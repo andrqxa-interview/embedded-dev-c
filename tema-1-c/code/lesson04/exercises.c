@@ -21,8 +21,9 @@ static void check(bool ok, const char *name)
 uint8_t next_packet_counter(uint8_t current)
 {
     /* TODO */
-    (void)current;
-    return 0;
+    // if (current == 255) return 0;
+    // return ++current;
+    return (uint8_t) ++current;
 }
 
 /* Вправа 2 (★): середнє двох цілих чисел як ДРОБОВЕ число.
@@ -30,9 +31,7 @@ uint8_t next_packet_counter(uint8_t current)
 double average_of_two(int a, int b)
 {
     /* TODO */
-    (void)a;
-    (void)b;
-    return 0.0;
+    return ((double)a + b) / 2;
 }
 
 /* Вправа 3 (★★): чи переповниться uint8_t, якщо скласти a і b (тобто сума більша за 255)?
@@ -40,9 +39,8 @@ double average_of_two(int a, int b)
 bool will_overflow_u8(uint8_t a, uint8_t b)
 {
     /* TODO */
-    (void)a;
-    (void)b;
-    return false;
+    return (int)a + b > UINT8_MAX;
+    // return a > UINT8_MAX - b;
 }
 
 /* Вправа 4 (★★): перетворити сире значення 12-бітного АЦП (0..4095) у вольти (0..3.3 В).
@@ -50,8 +48,7 @@ bool will_overflow_u8(uint8_t a, uint8_t b)
 double adc_to_volts(uint16_t raw)
 {
     /* TODO */
-    (void)raw;
-    return 0.0;
+    return raw * 3.3 / 4095;
 }
 
 /* Вправа 5 (★★★): перевести висоту в метрах (double) у сантиметри (int32_t) з ОКРУГЛЕННЯМ.
@@ -60,8 +57,7 @@ double adc_to_volts(uint16_t raw)
 int32_t meters_to_cm(double meters)
 {
     /* TODO */
-    (void)meters;
-    return 0;
+    return (int32_t)lround(meters * 100.0);
 }
 
 /* Вправа 6 (★★★): скільки байтів займе масив з count значень типу uint16_t?
@@ -69,8 +65,7 @@ int32_t meters_to_cm(double meters)
 size_t u16_array_bytes(size_t count)
 {
     /* TODO */
-    (void)count;
-    return 0;
+    return count * sizeof(uint16_t);
 }
 
 /* Вправа 7 (★★): температура в десятих частках градуса (int16_t, як віддає датчик)
@@ -78,8 +73,7 @@ size_t u16_array_bytes(size_t count)
 float tenths_to_celsius(int16_t tenths)
 {
     /* TODO */
-    (void)tenths;
-    return 0.0f;
+    return (float)tenths / 10.0f;
 }
 
 int main(void)
