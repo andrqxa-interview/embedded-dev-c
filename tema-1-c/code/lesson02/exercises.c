@@ -17,33 +17,33 @@ static void check(bool ok, const char *name)
 }
 
 /* Вправа 1 (★): команда, яка показує, в якій папці ти зараз знаходишся. */
-static const char *CMD_WHERE_AM_I = "";  /* TODO */
+static const char *CMD_WHERE_AM_I = "pwd";  /* TODO */
 
 /* Вправа 2 (★): команда (з ключем), яка показує ВСІ файли, включно з прихованими (що
    починаються з крапки), у детальному форматі (права, розмір, дата). */
-static const char *CMD_LIST_ALL_DETAILED = "";  /* TODO */
+static const char *CMD_LIST_ALL_DETAILED = "ls -la";  /* TODO */
 
 /* Вправа 3 (★): шлях до диска C: Windows зсередини WSL. */
-static const char *WSL_PATH_TO_DISK_C = "";  /* TODO */
+static const char *WSL_PATH_TO_DISK_C = "/mnt/c";  /* TODO */
 
 /* Вправа 4 (★★): команда, яка одним махом створює вкладені папки logs/2026/flight1
    (навіть якщо logs ще не існує). */
-static const char *CMD_MAKE_NESTED = "";  /* TODO */
+static const char *CMD_MAKE_NESTED = "mkdir -p logs/2026/flight1";  /* TODO */
 
 /* Вправа 5 (★★): команда, яка знаходить у файлі flight.log усі рядки зі словом ERROR. */
-static const char *CMD_FIND_ERRORS = "";  /* TODO */
+static const char *CMD_FIND_ERRORS = "grep ERROR flight.log";  /* TODO */
 
 /* Вправа 6 (★★): команда, яка встановлює компілятор C, make та інші базові інструменти
    в Ubuntu/WSL (одним пакетом, з ключем -y). Починається з sudo. */
-static const char *CMD_INSTALL_BUILD_TOOLS = "";  /* TODO */
+static const char *CMD_INSTALL_BUILD_TOOLS = "sudo apt install -y build-essential";  /* TODO */
 
 /* Вправа 7 (★★★): одна команда, яка перейде в батьківську папку (на рівень вище). */
-static const char *CMD_GO_UP = "";  /* TODO */
+static const char *CMD_GO_UP = "cd ..";  /* TODO */
 
 /* Вправа 8 (★★★): для команди  ./drone_log flight.csv --gps  чому дорівнюють argc
    і argv[2]? Впиши число і рядок. */
-static const int ARGC_VALUE = 0;           /* TODO */
-static const char *ARGV2_VALUE = "";       /* TODO */
+static const int ARGC_VALUE = 3;           /* TODO */
+static const char *ARGV2_VALUE = "--gps";       /* TODO */
 
 /* Допоміжна функція: чи збігається відповідь з одним із дозволених варіантів.
    strcmp(a, b) повертає 0, коли рядки однакові. */
