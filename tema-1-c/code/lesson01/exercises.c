@@ -20,16 +20,14 @@ static void check(bool ok, const char *name)
 long kb_to_bytes(long kb)
 {
     /* TODO: поверни kb, помножене на 1024 */
-    (void)kb;
-    return 0;
+    return 1024 * kb;
 }
 
 /* Вправа 2 (★): перевести гігагерци в мегагерци. 1 ГГц = 1000 МГц. */
 long ghz_to_mhz(long ghz)
 {
     /* TODO */
-    (void)ghz;
-    return 0;
+    return 1000 * ghz;
 }
 
 /* Вправа 3 (★★): скільки записів по record_bytes байтів влізе в ram_bytes байтів.
@@ -40,7 +38,11 @@ long records_that_fit(long ram_bytes, long record_bytes)
     /* TODO: спершу перевір record_bytes == 0, потім поділи */
     (void)ram_bytes;
     (void)record_bytes;
-    return 0;
+    if (record_bytes == 0) {
+        return 0;
+    }
+    
+    return ram_bytes / record_bytes;
 }
 
 /* Вправа 4 (★★): скільки мікросекунд займуть cycles тактів на частоті freq_mhz.
@@ -49,9 +51,7 @@ long records_that_fit(long ram_bytes, long record_bytes)
 long cycles_to_microseconds(long cycles, long freq_mhz)
 {
     /* TODO */
-    (void)cycles;
-    (void)freq_mhz;
-    return 0;
+    return cycles / freq_mhz;
 }
 
 /* Вправа 5 (★★★): скільки секунд можна писати лог у флеш розміром flash_kb,
@@ -60,9 +60,8 @@ long cycles_to_microseconds(long cycles, long freq_mhz)
 long logging_seconds(long flash_kb, long bytes_per_second)
 {
     /* TODO */
-    (void)flash_kb;
-    (void)bytes_per_second;
-    return 0;
+    if (bytes_per_second == 0) return 0;
+    return flash_kb * 1024 / bytes_per_second;
 }
 
 int main(void)
