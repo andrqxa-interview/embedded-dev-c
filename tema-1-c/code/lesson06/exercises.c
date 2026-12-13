@@ -18,8 +18,18 @@ static void check(bool ok, const char *name)
 int sum_to(int n)
 {
     /* TODO */
-    (void)n;
-    return -1;
+    if (n <= 0) {
+        return 0;
+    }
+    /*
+    int sum = 0;
+    for (int i = 1; i <= n; i++) {
+        sum += i;
+    }
+    return sum;
+    */
+    return n % 2 == 0 ? (n / 2) * (n + 1) : n * ((n +1) / 2); // protect from overhead
+    // return (n + 1) * n / 2; //simple formula
 }
 
 /* Вправа 2 (★★): перше число в діапазоні [from, to], яке ділиться на k без остачі.
@@ -28,10 +38,19 @@ int sum_to(int n)
 int first_divisible(int from, int to, int k)
 {
     /* TODO */
-    (void)from;
-    (void)to;
-    (void)k;
-    return 0;
+    if (k <= 0) {
+        return -1;
+    }
+    // int result = -1;
+    for(int i = from; i <= to; i++) {
+        if (i % k == 0) {
+            // result = i;
+            // break;
+            return i;
+        }
+    }
+    // return result;
+    return -1;
 }
 
 /* Вправа 3 (★★): за скільки секунд батарея розрядиться до 0, якщо щосекунди
@@ -42,9 +61,13 @@ int first_divisible(int from, int to, int k)
 int seconds_to_empty(int charge, int drain_per_sec)
 {
     /* TODO */
-    (void)charge;
-    (void)drain_per_sec;
-    return 0;
+    if (drain_per_sec <= 0) {
+        return -1;
+    } 
+    if (charge <= 0) {
+        return 0;
+    }
+    return charge % drain_per_sec == 0 ? charge / drain_per_sec : (charge / drain_per_sec) + 1;
 }
 
 /* Вправа 4 (★★): кількість цифр у цілому невід'ємному числі (do-while + ділення на 10).
@@ -52,8 +75,12 @@ int seconds_to_empty(int charge, int drain_per_sec)
 int digit_count(int n)
 {
     /* TODO */
-    (void)n;
-    return 0;
+    int digits = 0;
+    do {
+        n /= 10;
+        digits++;
+    } while (n > 0);
+    return digits;
 }
 
 /* Вправа 5 (★★): найменший степінь двійки, який >= n (розмір буфера).
@@ -61,17 +88,28 @@ int digit_count(int n)
 int next_pow2(int n)
 {
     /* TODO */
-    (void)n;
-    return 0;
+    if (n <= 1) {
+        return 1;
+    }
+    int pow = 1;
+    while (pow < n) {
+        pow *= 2;
+    }
+    return pow;
 }
 
 /* Вправа 6 (★★): скільки чисел від 1 до n НЕ діляться ні на 3, ні на 5.
    Використай continue для чисел, які треба пропустити. */
 int count_not_div_3_5(int n)
 {
-    /* TODO */
-    (void)n;
-    return -1;
+    int count = 0;
+    for (int i = 1; i <= n; i++) {
+        if (i % 3 == 0 || i % 5 == 0) {
+            continue;
+        }
+        count++;
+    }
+    return count;
 }
 
 /* Вправа 7 (★★★): скільки клітинок карти (x, y) з цілими координатами від -r до r
@@ -80,13 +118,22 @@ int count_not_div_3_5(int n)
 int cells_in_radius(int r)
 {
     /* TODO */
-    (void)r;
-    return 0;
+    int count = 0;
+    int r2 = r * r;
+    for (int x = -r; x <= r; x++) {
+        for (int y = -r; y <= r; y++) {
+            if (x * x + y * y <= r2) {
+                count++;
+            }
+        }
+    }
+    return count;
 }
 
 int main(void)
 {
     check(sum_to(10) == 55, "sum_to(10) == 55");
+    check(sum_to(11) == 66, "sum_to(11) == 66");
     check(sum_to(1) == 1, "sum_to(1) == 1");
     check(sum_to(0) == 0 && sum_to(-5) == 0, "sum_to(0) і sum_to(-5) == 0");
 
