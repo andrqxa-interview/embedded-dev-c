@@ -22,8 +22,16 @@ static void check(bool ok, const char *name)
 const char *battery_status(int percent)
 {
     /* TODO */
-    (void)percent;
-    return "";
+    if (percent < 0 || percent > 100) {
+        return "INVALID";
+    }
+    if (percent < 20) {
+        return "CRITICAL";
+    }
+    if (percent < 50) {
+        return "LOW";
+    }
+    return "OK";
 }
 
 /* Вправа 2 (★): чи можна злітати? Потрібно все одночасно:
@@ -31,9 +39,9 @@ const char *battery_status(int percent)
 bool can_take_off(int battery, bool gps_fix, bool armed)
 {
     /* TODO */
-    (void)battery;
-    (void)gps_fix;
-    (void)armed;
+    if (battery > 29 && gps_fix && armed) {
+        return true;
+    }
     return false;
 }
 
@@ -44,18 +52,24 @@ bool can_take_off(int battery, bool gps_fix, bool armed)
 const char *mode_name(char command)
 {
     /* TODO */
-    (void)command;
-    return "";
+    switch (command) {
+        case 'S':
+        case 's': return "STABILIZE";
+        case 'L':
+        case 'l': return "LOITER";
+        case 'R':
+        case 'r': return "RTL";
+        case 'D':
+        case 'd': return "LAND";
+        default: return "UNKNOWN";
+    }
 }
 
 /* Вправа 4 (★★): чи висота в дозволеному коридорі: від min_alt до max_alt ВКЛЮЧНО. */
 bool in_corridor(double altitude, double min_alt, double max_alt)
 {
     /* TODO */
-    (void)altitude;
-    (void)min_alt;
-    (void)max_alt;
-    return false;
+    return altitude >= min_alt && altitude <= max_alt;
 }
 
 /* Вправа 5 (★★★): максимальна дозволена швидкість, м/с.
@@ -64,10 +78,18 @@ bool in_corridor(double altitude, double min_alt, double max_alt)
    незалежно від часу доби. */
 double max_speed(double wind, bool night)
 {
-    /* TODO */
-    (void)wind;
-    (void)night;
-    return -1.0;
+    const double BASE_SPEED = 15.0;
+    const double WINDY_SPEED = 8.0;
+    const double WINDY_WIND = 10.0;
+    const double NO_FLY_WIND = 15.0;
+    const double PROHIBIT_FLY = 0.0;
+
+    if(wind > NO_FLY_WIND) return PROHIBIT_FLY;
+    double limit = wind <= WINDY_WIND ? BASE_SPEED : WINDY_SPEED;
+    if (night) {
+        return limit / 2;
+    }
+    return limit;
 }
 
 int main(void)
