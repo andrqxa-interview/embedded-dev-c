@@ -1,4 +1,5 @@
 # Збірка
+target/
 build/
 build-*/
 .pio/
@@ -9,10 +10,12 @@ build-*/
 *.map
 *.log
 
-# Бінарники прикладів і вправ (gcc ... -o example)
+# Бінарники прикладів і вправ (rustc example.rs, gcc ... -o example)
 tema-*/code/lesson*/example
 tema-*/code/lesson*/exercises
 tema-*/code/lesson*/buggy
+*.ll
+*.s
 
 # Зовнішні бібліотеки — завантажуються скриптами get_*.sh, у Git не комітимо
 third_party/

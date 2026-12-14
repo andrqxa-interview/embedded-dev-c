@@ -1,0 +1,13 @@
+[package]
+name = "drone"
+version = "0.1.0"
+edition = "2024"
+
+# Бібліотека src/lib.rs і програма src/main.rs - cargo знаходить їх сам.
+
+[dependencies]
+# сюди cargo add додає крейти з crates.io
+
+[profile.release]
+opt-level = "s"   # оптимізувати розмір - як для прошивки
+lto = true        # оптимізація між крейтами під час лінкування
