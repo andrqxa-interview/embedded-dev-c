@@ -1,263 +1,301 @@
-# Урок 9. Структури і модулі
+# Урок 9. Структури, методи, enum і модулі
 
 > Тема 1 · аудиторія 5 год · самостійно 7 год
 
 ## Що вивчимо
 
 - `struct` — як зібрати кілька значень в один тип (пакет телеметрії, точка маршруту);
-- `typedef`, вкладені структури, масив структур, доступ через `.` і `->`;
-- `enum` — іменовані константи для режимів і кодів;
-- `union` — коротко: кілька поглядів на ті самі байти;
-- "об'єкт" у стилі C: `struct` + функції `battery_init`, `battery_percent`;
-- модуль = заголовок `.h` (з include guards) + реалізація `.c`; `static` для приватних функцій;
-- чому в C немає класів і як великі проєкти обходяться без них.
+- вкладені структури, масив структур, оновлення `..other`, кортежні структури і newtype;
+- методи: блок `impl`, `&self`, `&mut self`, асоційовані функції на кшталт `new`;
+- `#[derive(...)]`: `Debug`, `Clone`, `Copy`, `PartialEq`, `Default`;
+- `enum` з даними — "або те, або інше" з різним вмістом; розбір через `match`;
+- байти числа замість `union`: `to_le_bytes`, `from_le_bytes`;
+- модулі: `mod`, `pub`, файли модулів, `use`; приватність за замовчуванням.
 
 ## Навіщо це дрону / embedded-розробнику
 
 Пакет телеметрії — це не одне число, а набір: час, координати, висота, заряд, режим. Передавати
 їх у функції восьмома окремими параметрами незручно і небезпечно (легко переплутати порядок).
-Структура збирає їх в одне ціле. Повідомлення протоколу MAVLink у бібліотеці на C — це структури
-(`mavlink_heartbeat_t`, `mavlink_gps_raw_int_t`), а драйвери STM32 HAL описують кожен пристрій
-структурою (`UART_HandleTypeDef`, `I2C_HandleTypeDef`) і набором функцій до неї. Модулі (`.h` +
-`.c`) — це спосіб розкласти прошивку на частини: драйвер барометра, фільтр, протокол.
+Структура збирає їх в одне ціле. Повідомлення MAVLink у крейті `mavlink` — це структури
+(`HEARTBEAT_DATA`, `GPS_RAW_INT_DATA`), а все повідомлення — `enum` з варіантом на кожен тип.
+Драйвери Rust embedded описують кожен пристрій структурою з методами: `uart.write(...)`,
+`led.toggle()`. Модулі розкладають прошивку на частини: драйвер барометра, фільтр, протокол.
 
 ## Теорія
 
 ### struct
 
-```c
+```rust
 struct GeoPoint {
-    double lat;   // широта, градуси
-    double lon;   // довгота, градуси
-};
+    lat: f64,   // широта, градуси
+    lon: f64,   // довгота, градуси
+}
 
-struct GeoPoint home = {50.4501, 30.5234};
-printf("%.4f\n", home.lat);   // доступ до поля - через крапку
-home.lon = 30.5300;
+let mut home = GeoPoint { lat: 50.4501, lon: 30.5234 };
+println!("{:.4}", home.lat);   // доступ до поля - через крапку
+home.lon = 30.5300;            // змінювати - лише якщо змінна mut
 ```
 
 **Структура** — новий тип, що складається з **полів** різних типів. Аналогія: бланк польотного
 журналу з графами "час", "координати", "висота" — кожен запис заповнює ті самі графи.
 
-### typedef
+- Імена типів — `CamelCase` (`GeoPoint`, `Battery`), полів — `snake_case`.
+- Створюючи значення, треба заповнити **всі** поля — "забутого" поля зі сміттям бути не може.
+- Поля задаються іменами, порядок не важливий. Якщо змінна називається як поле — скорочення:
+  `GeoPoint { lat, lon }` замість `GeoPoint { lat: lat, lon: lon }`.
+- `mut` стосується всієї змінної: не можна зробити змінюваним лише одне поле.
 
-Писати щоразу `struct GeoPoint` довго. `typedef` дає типу коротке ім'я:
+**Оновлення з іншої структури** — взяти всі поля, крім перелічених:
 
-```c
-typedef struct {
-    double lat;
-    double lon;
-} GeoPoint;
-
-GeoPoint home = {50.4501, 30.5234};
-```
-
-Так у C зазвичай і пишуть. Імена типів — `ВеликоюЛітерою` (`GeoPoint`, `Battery`), щоб відрізняти
-від змінних.
-
-Ініціалізація з іменами полів (C99) — читається краще і не залежить від порядку полів:
-
-```c
-GeoPoint wp = {.lat = 50.4520, .lon = 30.5260};
+```rust
+let next = Telemetry { altitude: 42.0, ..t };   // решта полів - з t
 ```
 
 ### Вкладені структури і масив структур
 
-```c
-typedef struct {
-    uint32_t time_ms;
-    GeoPoint position;     // структура всередині структури
-    float altitude;
-    FlightMode mode;
-} Telemetry;
-
-Telemetry t = {1000, {50.45010, 30.52340}, 35.5f, MODE_LOITER};
-printf("%.5f\n", t.position.lat);    // крапка за крапкою
-
-GeoPoint route[3] = {{50.4501, 30.5234}, {50.4520, 30.5260}, {50.4535, 30.5301}};
-printf("%.4f\n", route[1].lon);      // елемент масиву, потім поле
-```
-
-Структури можна присвоювати цілком (`GeoPoint a = b;` — копіюються всі поля), але не можна
-порівнювати через `==` — тільки поле за полем.
-
-### Структура у функції: значення чи вказівник
-
-Структура, як і `int`, передається **за значенням** — копіюється вся. Для маленьких (дві
-координати) це нормально. Для великих — і щоб функція могла змінити структуру — передають
-вказівник:
-
-```c
-void print_telemetry(const Telemetry *t)    // const: тільки читаємо
-{
-    printf("alt=%.1f\n", t->altitude);      // -> для доступу через вказівник
+```rust
+struct Telemetry {
+    time_ms: u32,
+    position: GeoPoint,     // структура всередині структури
+    altitude: f32,
+    mode: FlightMode,
 }
 
-print_telemetry(&t);
+println!("{:.5}", t.position.lat);    // крапка за крапкою
+
+let route = [
+    GeoPoint { lat: 50.4501, lon: 30.5234 },
+    GeoPoint { lat: 50.4520, lon: 30.5260 },
+];
+println!("{:.4}", route[1].lon);      // елемент масиву, потім поле
 ```
 
-`t->altitude` — скорочення для `(*t).altitude`: "поле `altitude` структури, на яку вказує `t`".
-Правило: змінна-структура — крапка `.`, вказівник на структуру — стрілка `->`.
+`size_of::<Telemetry>()` може бути більшим за суму полів: компілятор додає порожні байти
+(**вирівнювання**), щоб процесору було зручно читати поля. На відміну від C, Rust ще й має право
+**переставляти поля** для економії місця. Коли точний порядок у пам'яті важливий (обмін зі
+структурою C, регістри), над структурою пишуть `#[repr(C)]` — урок 19.
 
-`sizeof(Telemetry)` може бути більшим за суму розмірів полів: компілятор додає порожні байти
-(**вирівнювання**), щоб процесору було зручно читати поля. У нашому прикладі поля займають
-4 + 16 + 4 + 4 = 28 байтів, а `sizeof` дає 32.
+### Кортежні структури і newtype
 
-### enum
+Структура може мати поля без імен — тоді вони нумеруються, як у кортежі:
 
-```c
-typedef enum {
-    MODE_STABILIZE,   // 0
-    MODE_LOITER,      // 1
-    MODE_RTL,         // 2
-    MODE_LAND         // 3
-} FlightMode;
-
-FlightMode mode = MODE_RTL;
+```rust
+struct Rgb(u8, u8, u8);
+let red = Rgb(255, 0, 0);
+println!("{}", red.0);
 ```
 
-`enum` — набір іменованих цілих констант. Можна задати значення явно: `MODE_RTL = 6` (саме такий
-номер RTL має в ArduCopter). Константи `enum` прийнято писати `ВЕЛИКИМИ` зі спільним префіксом.
-Ідеально працює зі `switch` (урок 5): компілятор попередить, якщо якийсь режим не оброблено.
+Особливо корисний випадок — структура з одним полем, **newtype** ("новий тип"):
 
-### union — коротко
+```rust
+struct Meters(f64);
+struct Feet(f64);
 
-`union` схожий на `struct`, але всі поля лежать в **одних і тих самих байтах**. Розмір — як у
-найбільшого поля. У кожен момент "справжнє" лише одне поле.
+fn set_altitude(alt: Meters) { /* ... */ }
 
-```c
-typedef union {
-    float value;
-    uint8_t bytes[4];
-} FloatBytes;
-
-FloatBytes fb;
-fb.value = 15.4f;
-// fb.bytes[0..3] - ті самі 4 байти, з яких складається float
+set_altitude(Meters(120.0));   // OK
+set_altitude(Feet(400.0));     // ПОМИЛКА: expected `Meters`, found `Feet`
 ```
 
-В embedded `union` використовують, щоб подивитися на число як на байти (для передачі по
-UART) або щоб зберегти "або те, або інше" повідомлення в одному буфері. Новачкам він потрібен
-рідко — достатньо знати, що це таке.
+Усередині — те саме `f64`, у пам'яті newtype не займає жодного зайвого байта. Але сплутати
+одиниці тепер неможливо. Зонд NASA Mars Climate Orbiter у 1999 році розбився саме через плутанину
+фунт-секунд і ньютон-секунд між двома командами.
 
-### "Об'єкт" у C: struct + функції
+### Методи: impl
 
-У C++, Java, Python є **класи**: дані і функції, що з ними працюють, записані разом. У C класів
-немає. Натомість використовують простий і дуже поширений прийом:
+Функції, що працюють з типом, записують у блок `impl` ("implementation"):
 
-1. дані — у `struct`;
-2. функції, що працюють з цими даними, приймають **вказівник на структуру першим параметром**
-   і мають спільний префікс у назві.
+```rust
+impl Battery {
+    fn new(cells: u8, capacity_mah: u32) -> Self {   // асоційована функція: немає self
+        Self { cells, capacity_mah, used_mah: 0 }
+    }
 
-```c
-typedef struct {
-    int cells;
-    int capacity_mah;
-    int used_mah;
-} Battery;
+    fn percent(&self) -> u32 {                       // метод: читає self
+        (self.capacity_mah - self.used_mah) * 100 / self.capacity_mah
+    }
 
-void battery_init(Battery *b, int cells, int capacity_mah);
-void battery_consume(Battery *b, int mah);
-int  battery_percent(const Battery *b);    // const: функція лише читає
-bool battery_is_low(const Battery *b);
+    fn consume(&mut self, mah: u32) {                // метод: змінює self
+        self.used_mah += mah;
+    }
+}
+
+let mut pack = Battery::new(4, 5000);   // виклик асоційованої функції - через ::
+pack.consume(1000);                     // виклик методу - через крапку
+println!("{}%", pack.percent());
 ```
 
-Використання:
-
-```c
-Battery pack;
-battery_init(&pack, 4, 5000);       // "конструктор": привести в початковий стан
-battery_consume(&pack, 1000);
-printf("%d%%\n", battery_percent(&pack));
-```
-
-| Ідея з ООП | Як у C |
-|---|---|
-| клас `Battery` | `typedef struct { ... } Battery;` |
-| метод `pack.percent()` | функція `battery_percent(&pack)` |
-| конструктор | функція `battery_init(&pack, ...)` |
-| приватні методи | `static`-функції в `.c` (див. нижче) |
-| `this` | перший параметр `Battery *b` |
-
-Саме так написані STM32 HAL (`HAL_UART_Transmit(&huart2, ...)`), FreeRTOS, ядро Linux. Правило:
-не чіпай поля структури напряму з інших частин програми — користуйся функціями модуля. Тоді,
-змінивши устрій структури, ти зміниш лише один файл.
-
-### Модуль: .h + .c
-
-Коли функцій багато, їх виносять в окремий **модуль** — пару файлів:
-
-| Файл | Що містить | Аналогія |
+| Перший параметр | Означає | Аналог у C |
 |---|---|---|
-| `battery.h` (заголовок) | тип `Battery` і **прототипи** функцій — публічний інтерфейс | зміст книги |
-| `battery.c` (реалізація) | **тіла** функцій і приватні допоміжні функції | самі розділи |
+| немає `self` | асоційована функція, викликається `Type::f()` | `battery_init(...)` |
+| `&self` | метод читає значення | `int battery_percent(const Battery *b)` |
+| `&mut self` | метод змінює значення | `void battery_consume(Battery *b, ...)` |
+| `self` | метод **забирає** значення собі (урок 10) | — |
 
-```c
-/* battery.h */
-#ifndef BATTERY_H          // include guard: якщо BATTERY_H ще не визначено...
-#define BATTERY_H          // ...визначити і включити вміст
+- `Self` (з великої) — скорочення для імені типу всередині `impl`.
+- `self.поле` — доступ до полів. Окремого `->`, як у C, немає: крапка працює і для значень, і для
+  посилань — Rust сам "розіменовує".
+- Конструкторів у мові немає; `new` — лише домовленість про ім'я звичайної функції.
+- При виклику `pack.consume(1000)` Rust сам бере `&mut pack`. Тому змінна `pack` має бути `mut`.
 
-#include <stdbool.h>
+| Ідея з ООП | Як у Rust |
+|---|---|
+| клас `Battery` | `struct Battery { ... }` + `impl Battery { ... }` |
+| метод `pack.percent()` | `fn percent(&self)` — і викликається так само |
+| конструктор | `fn new(...) -> Self` (домовленість) |
+| приватні поля і методи | усе приватне за замовчуванням, публічне — `pub` |
+| `this` | `self` |
+| спадкування | **немає**; замість нього — трейти ([урок 14](14_treity_i_uzahalnennya.md)) і композиція |
 
-typedef struct {
-    int cells;
-    int capacity_mah;
-    int used_mah;
-} Battery;
+### derive: готові можливості
 
-void battery_init(Battery *b, int cells, int capacity_mah);
-int battery_percent(const Battery *b);
+Деякі можливості компілятор вміє дописати сам:
 
-#endif /* BATTERY_H */     // при повторному #include вміст буде пропущено
-```
-
-```c
-/* battery.c */
-#include "battery.h"       // свій заголовок - у лапках
-
-static int clamp(int value, int low, int high)   // static: видно ЛИШЕ в battery.c
-{
-    ...
-}
-
-int battery_percent(const Battery *b)
-{
-    ...
-    return clamp(left * 100 / b->capacity_mah, 0, 100);
+```rust
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+struct GeoPoint {
+    lat: f64,
+    lon: f64,
 }
 ```
 
-```c
-/* example.c */
-#include <stdio.h>         // стандартний - у кутових дужках
-#include "battery.h"       // тепер example.c знає тип Battery і функції battery_...
+| derive | Що дає |
+|---|---|
+| `Debug` | друк через `{:?}`: `GeoPoint { lat: 50.45, lon: 30.52 }`; `{:#?}` — гарно з відступами |
+| `Clone` | метод `.clone()` — явна копія |
+| `Copy` | значення копіюється автоматично при присвоєнні й передачі (як числа) |
+| `PartialEq` | порівняння `==` і `!=` (у C структури порівнювали поле за полем) |
+| `Default` | `GeoPoint::default()` — усі поля нульові / порожні |
+
+`Copy` можна лише для типів, усі поля яких теж `Copy` (числа, `bool`, `char`, інші `Copy`-структури).
+`String` чи `Vec` — не `Copy`. Чому — в уроці 10. Насправді `derive` — це **трейти** ("уміння" типу),
+про них [урок 14](14_treity_i_uzahalnennya.md).
+
+### enum з даними
+
+В уроці 5 `enum` був простим переліком. Але варіанти можуть **нести дані** — і кожен свої:
+
+```rust
+enum Command {
+    Takeoff { altitude: f32 },   // з іменованими полями
+    Goto(GeoPoint),              // з одним значенням
+    Loiter { seconds: u32 },
+    Land,                        // без даних
+}
+
+let mission = [
+    Command::Takeoff { altitude: 30.0 },
+    Command::Goto(GeoPoint { lat: 50.452, lon: 30.526 }),
+    Command::Land,
+];
+
+for cmd in &mission {
+    match cmd {
+        Command::Takeoff { altitude } => println!("зліт на {altitude} м"),
+        Command::Goto(p) => println!("до {:.3}, {:.3}", p.lat, p.lon),
+        Command::Loiter { seconds } => println!("висіти {seconds} с"),
+        Command::Land => println!("посадка"),
+    }
+}
 ```
 
-- **Include guards** (`#ifndef / #define / #endif`) захищають від повторного включення: якщо два
-  заголовки підключають `battery.h`, без них компілятор побачить тип `Battery` двічі і видасть
-  помилку `redefinition`. Альтернатива — `#pragma once` (не стандарт, але підтримується всіма
-  компіляторами); у курсі використовуємо стандартні guards.
-- `static` перед **функцією** або глобальною змінною у `.c` означає "приватна, видно лише в цьому
-  файлі". Це аналог приватних методів класу: інші файли не можуть викликати `clamp`, а в різних
-  модулях можуть бути свої `clamp` без конфлікту імен.
-- У `.h` — тільки оголошення, типи, `#define`. Тіла функцій — у `.c`, інакше при підключенні
-  заголовка у два `.c` лінкер скаже `multiple definition`.
+Такий тип називають **сумою типів** (sum type): значення — це **рівно один** з варіантів, і `match`
+не дасть забути жоден. У C для цього пишуть `struct` з полем-міткою `type` і `union` з даними — і
+сподіваються, що ніхто не прочитає поле не того варіанта. `Option<T>` з уроку 5 — саме такий
+`enum`: `Some(T)` з даними і `None` без.
 
-Збирати потрібно **всі** `.c` файли разом:
+Перевірити варіант без розбору — макрос `matches!`: `matches!(cmd, Command::Goto(_) | Command::Rtl)`.
 
-```bash
-gcc -std=c11 -Wall -Wextra example.c battery.c -o example
+У `enum` теж можна писати `impl` з методами — як у структури.
+
+### Байти числа замість union
+
+У C, щоб подивитися на `float` як на 4 байти (для передачі по UART), використовують `union`. У
+Rust `union` теж є, але читати його можна лише в `unsafe` — бо компілятор не знає, яке поле
+"справжнє". Для перетворення числа в байти є безпечні методи:
+
+```rust
+let bytes = 15.4f32.to_le_bytes();         // [0x66, 0x66, 0x76, 0x41]
+let back = f32::from_le_bytes(bytes);      // 15.4
+let crc = u16::from_be_bytes([0x12, 0x34]); // 0x1234
 ```
 
-Кожен `.c` компілюється окремо, а лінкер з'єднує результати (урок 1). Якщо забути `battery.c`,
-буде помилка лінкування `undefined reference to 'battery_init'`. Коли файлів десятки,
-збирати їх руками незручно — для цього Make і CMake ([урок 13](13_make_i_cmake.md)).
+`le` — little-endian (молодший байт першим, як у ПК і STM32), `be` — big-endian (як у мережевих
+протоколах). Детально — тема 2.
+
+### Модулі
+
+Коли коду багато, його ділять на **модулі**. Модуль — простір імен з власною приватністю.
+Можна оголосити його прямо у файлі:
+
+```rust
+mod geo {
+    pub struct Point { pub x: f64, pub y: f64 }
+
+    pub fn distance(a: &Point, b: &Point) -> f64 {
+        square(a.x - b.x).sqrt()   // спрощено
+    }
+
+    fn square(v: f64) -> f64 { v * v }   // приватна: поза модулем не видно
+}
+
+let p = geo::Point { x: 1.0, y: 2.0 };   // шлях: модуль::ім'я
+```
+
+А частіше — в окремому файлі. Рядок `mod battery;` означає "модуль `battery` лежить у файлі
+`battery.rs` поруч":
+
+```
+code/lesson09/
+├── example.rs      mod battery;  use battery::Battery;
+└── battery.rs      pub struct Battery { ... }  impl Battery { pub fn new ... }
+```
+
+```rust
+// battery.rs
+pub struct Battery {
+    cells: u8,          // поле без pub - приватне
+    capacity_mah: u32,
+    used_mah: u32,
+}
+
+impl Battery {
+    pub fn new(cells: u8, capacity_mah: u32) -> Self { ... }
+    pub fn percent(&self) -> u32 { ... }
+}
+
+fn clamp(value: u32, low: u32, high: u32) -> u32 { ... }   // приватна функція модуля
+```
+
+```rust
+// example.rs
+mod battery;               // підключити файл battery.rs як модуль
+use battery::Battery;      // скорочення: тепер можна писати просто Battery
+
+let pack = Battery::new(4, 5000);
+// pack.used_mah = 0;      // ПОМИЛКА: field `used_mah` of struct `Battery` is private
+// battery::clamp(1, 0, 2); // ПОМИЛКА: function `clamp` is private
+```
+
+Головні правила:
+
+- **Усе приватне за замовчуванням.** Відкрити назовні — `pub` перед `fn`, `struct`, полем, `mod`.
+  Це протилежність C, де все видно, а приховують через `static`.
+- Приватні поля змушують інші частини програми працювати через методи. Змінив устрій структури —
+  змінюєш лише один модуль.
+- `use шлях::Ім'я;` — скорочує шлях. `use` нічого не "включає", як `#include`, — лише дає коротке ім'я.
+- Заголовкових файлів немає, include guards теж: компілятор сам бачить усі модулі, і подвійного
+  визначення не буває.
+- Збирати треба лише головний файл: `rustc example.rs` сам знайде `battery.rs` за рядком `mod`.
+
+Модуль `battery` з підмодулями кладуть у папку: `battery/mod.rs` або `battery.rs` + папка `battery/`.
+Як організувати великий проєкт з бібліотекою і тестами — [урок 13](13_cargo.md).
 
 ## Запусти приклад
 
 ```bash
 cd tema-1-c/code/lesson09
-gcc -std=c11 -Wall -Wextra example.c battery.c -o example && ./example
+rustc --edition 2024 example.rs && ./example
 ```
 
 **Що маєш побачити:**
@@ -266,77 +304,87 @@ gcc -std=c11 -Wall -Wextra example.c battery.c -o example && ./example
 === struct ===
 t=1000 мс  50.45010, 30.52340  alt=35.5 м  LOITER
 t=1000 мс  50.45010, 30.52340  alt=42.0 м  RTL
-sizeof(Telemetry) = 32 байт
+size_of::<Telemetry>() = 32 байт
 === масив структур: маршрут ===
 WP1: 50.4501, 30.5234
 WP2: 50.4520, 30.5260
 WP3: 50.4535, 30.5301
 === модуль battery ===
-старт: 100%
+старт: 100% (4S)
 хв 1: 80%
 хв 2: 60%
 хв 3: 40%
 хв 4: 20% - LOW, повертаємося
-=== union ===
-15.4f у байтах: 66 66 76 41
+=== enum з даними ===
+зліт на 30 м
+летимо до 50.4520, 30.5260
+посадка
+Takeoff { altitude: 30.0 }
+=== newtype і байти ===
+висота 35.5 м
+15.4f32 у байтах (little-endian): [66, 66, 76, 41]
 ```
 
-Останній рядок: `float` 15.4 зберігається як 4 байти `0x41766666`; процесор ПК (і STM32) кладе
-молодший байт першим, тому в пам'яті вони йдуть у зворотному порядку (little-endian, тема 2).
+Останній рядок: `f32` 15.4 зберігається як 4 байти `0x41766666`; процесор ПК (і STM32) кладе
+молодший байт першим, тому `to_le_bytes` дає їх у зворотному порядку.
 
-Спробуй: у `example.c` викликати `clamp(5, 0, 3)` — і побачиш, що `static`-функцію з іншого файлу
-не видно.
+Спробуй: в `example.rs` написати `pack.used_mah = 0;` або викликати `battery::clamp(5, 0, 3)` —
+і прочитай, що компілятор каже про приватність. Прибери `Copy` з `derive` у `GeoPoint` і подивись,
+де програма перестане збиратися (підказка до уроку 10).
 
 ## Типові помилки
 
 | Помилка | Що буде | Як виправити |
 |---|---|---|
-| `p.altitude` для вказівника `p` | `request for member ... in something not a structure` | `p->altitude` |
-| `s->altitude` для змінної-структури | `invalid type argument of '->'` | `s.altitude` |
-| Забута `;` після `}` структури | дивні помилки в наступному рядку | `typedef struct { ... } Name;` |
-| `if (a == b)` для структур | помилка компіляції | порівнюй поля |
-| Велика структура за значенням | зайве копіювання, повільно на МК | `const Type *` |
-| Немає include guards | `redefinition of 'Battery'` | `#ifndef X_H / #define X_H / #endif` |
-| Тіло функції в `.h` | `multiple definition of ...` | у `.h` прототип, тіло в `.c` |
-| Забули `.c` у команді збірки | `undefined reference to ...` | `gcc example.c battery.c ...` |
-| Структуру не ініціалізовано | сміття в полях | `battery_init(&b, ...)` або `= {0}` |
+| Не всі поля при створенні | ``missing field `altitude` in initializer`` | заповни всі або `..Default::default()` |
+| Метод змінює поле, а параметр `&self` | ``cannot assign to `self.x`, which is behind a `&` reference`` | `&mut self` |
+| Виклик методу з `&mut self` на незмінній змінній | ``cannot borrow `pack` as mutable`` | `let mut pack` |
+| `Battery.new(...)` | помилка | асоційовані функції — через `::`: `Battery::new(...)` |
+| `{:?}` для своєї структури | ``doesn't implement `Debug` `` | `#[derive(Debug)]` |
+| `a == b` для структур | ``binary operation `==` cannot be applied`` | `#[derive(PartialEq)]` |
+| Доступ до приватного поля з іншого модуля | ``field `x` of struct `T` is private`` | метод або `pub` на полі |
+| `mod battery;` без файлу `battery.rs` | ``file not found for module `battery` `` | поклади файл поруч або виправ ім'я |
+| Забутий варіант `enum` у `match` | ``non-exhaustive patterns`` | обробити або `_ =>` |
 
 ## Вправи
 
-Файл: `code/lesson09/exercises.c`.
+Файл: `code/lesson09/exercises.rs`.
 
 ```bash
-gcc -std=c11 -Wall -Wextra exercises.c -o exercises -lm && ./exercises
+rustc --edition 2024 exercises.rs && ./exercises
 ```
 
 | № | Що зробити | Складність |
 |---|---|---|
-| 1 | `point_distance` — відстань між двома `Point2D` | ★ |
-| 2 | `packet_is_valid` — перевірка меж полів пакета телеметрії (через `->`) | ★ |
-| 3 | `flight_mode_name` — назва режиму з `enum` | ★ |
-| 4 | "Об'єкт" `FlightStats`: `stats_init`, `stats_add`, `stats_average`, `stats_max` | ★★ |
-| 5 | `Route` — масив точок у структурі: `route_add` (з перевіркою місця), `route_length` | ★★★ |
+| 1 | `Point2D::distance` — відстань між двома точками | ★ |
+| 2 | `TelemetryPacket::is_valid` — перевірка меж полів пакета | ★ |
+| 3 | `FlightMode::from_mavlink` — режим за номером MAVLink або `None` | ★ |
+| 4 | `FlightStats`: `new`, `add`, `average`, `max` (з `Option`) | ★★ |
+| 5 | `Route` — масив точок фіксованого розміру: `add` з `Result`, `points`, `length` | ★★★ |
+| 6 | `Command` — `enum` з даними: `needs_gps`, `fixed_duration_s` | ★★ |
+| 7 | `Feet::to_meters` — newtype для одиниць | ★★ |
 
-Додатково (без перевірки): винеси `Point2D` і `point_distance` в модуль `geo.h` / `geo.c` з include
-guards і збери `exercises.c` разом з `geo.c`.
+Додатково (без перевірки): винеси `Point2D` в модуль `geo.rs` поруч із `exercises.rs`, зроби потрібне
+`pub` і підключи через `mod geo; use geo::Point2D;`.
 
 ## Перевір себе
 
-1. Чим `.` відрізняється від `->`?
-   <details><summary>Відповідь</summary><code>.</code> — доступ до поля змінної-структури. <code>-&gt;</code> — доступ до поля через вказівник на структуру (<code>p-&gt;x</code> = <code>(*p).x</code>).</details>
-2. Як у C зробити "клас" `Motor` з "методами"?
-   <details><summary>Відповідь</summary><code>typedef struct { ... } Motor;</code> і функції з префіксом, що приймають вказівник першим параметром: <code>motor_init(Motor *m, ...)</code>, <code>motor_set_throttle(Motor *m, float t)</code>, <code>motor_rpm(const Motor *m)</code>.</details>
-3. Навіщо include guards?
-   <details><summary>Відповідь</summary>Щоб вміст заголовка потрапив у файл лише один раз, навіть якщо його підключено кілька разів (напряму і через інші заголовки). Інакше — помилки повторного визначення типів.</details>
-4. Що означає `static` перед функцією в `.c`-файлі?
-   <details><summary>Відповідь</summary>Функція приватна для цього файлу: її не видно і не можна викликати з інших <code>.c</code>. Це захищає внутрішні деталі модуля і уникає конфліктів імен.</details>
-5. Що кладуть у `.h`, а що в `.c`?
-   <details><summary>Відповідь</summary>У <code>.h</code> — типи (<code>struct</code>, <code>enum</code>), прототипи публічних функцій, <code>#define</code>-константи. У <code>.c</code> — тіла функцій і приватні (<code>static</code>) функції та змінні.</details>
+1. Чим `&self` відрізняється від `&mut self` у методі?
+   <details><summary>Відповідь</summary><code>&amp;self</code> — метод лише читає значення. <code>&amp;mut self</code> — може змінювати поля; викликати його можна тільки на <code>mut</code>-змінній.</details>
+2. Як у Rust зробити "клас" `Motor` з "методами"?
+   <details><summary>Відповідь</summary><code>struct Motor { ... }</code> і <code>impl Motor { fn new(...) -&gt; Self; fn set_throttle(&amp;mut self, t: f32); fn rpm(&amp;self) -&gt; u32; }</code>. Поля приватні, доступ — через методи.</details>
+3. Чим `enum` з даними кращий за C-шну пару `type` + `union`?
+   <details><summary>Відповідь</summary>Значення завжди рівно одного варіанта, і дані доступні лише через <code>match</code> на цей варіант. Прочитати "чужі" дані або забути варіант неможливо — компілятор перевіряє.</details>
+4. Що означає відсутність `pub` у полі структури?
+   <details><summary>Відповідь</summary>Поле приватне для модуля, де оголошено структуру: інші модулі не можуть ні читати, ні змінювати його напряму — лише через публічні методи.</details>
+5. Навіщо newtype `struct Meters(f64)`, якщо можна просто `f64`?
+   <details><summary>Відповідь</summary>Щоб компілятор не дав сплутати одиниці: функція, що чекає <code>Meters</code>, не прийме <code>Feet</code> чи напругу. У пам'яті це те саме <code>f64</code>, тож ціни немає.</details>
 
 ## Коротко
 
-- `typedef struct { ... } Name;` — свій тип з полів; доступ `.` (змінна) і `->` (вказівник).
-- Великі структури передавай як `const Name *`; змінювати — через `Name *`.
-- `enum` — іменовані константи для режимів і кодів; `union` — кілька поглядів на ті самі байти.
-- Класів у C немає: "об'єкт" = `struct` + функції `module_action(Module *m, ...)`.
-- Модуль = `.h` (типи, прототипи, include guards) + `.c` (тіла, `static`-приватні функції); збирай усі `.c` разом.
+- `struct Name { поле: тип }` — свій тип; усі поля заповнюються при створенні; `..other` — решта з іншого значення.
+- Методи — у `impl`: `&self` читає, `&mut self` змінює, без `self` — асоційована функція (`Type::new`).
+- `#[derive(Debug, Clone, Copy, PartialEq, Default)]` — готові можливості від компілятора.
+- `enum` з даними — "рівно один варіант зі своїм вмістом"; розбір через `match`.
+- Newtype `struct Meters(f64)` — безпека одиниць без витрат; байти числа — `to_le_bytes`.
+- Модулі: `mod name;` (файл `name.rs`), усе приватне за замовчуванням, відкривається `pub`, `use` — коротке ім'я.

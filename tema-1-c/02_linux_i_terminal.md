@@ -6,10 +6,10 @@
 
 - що таке термінал і навіщо він розробнику;
 - як встановити робоче середовище на Windows (WSL Ubuntu), macOS і Linux:
-  `gcc`, `clang`, `make`, `cmake`, `gdb`, `git`;
+  `rustup`, `rustc`, `cargo`, `gdb`, `git`;
 - базові команди: `pwd`, `ls`, `cd`, `mkdir`, `cp`, `mv`, `rm`, `cat`, `nano`, `grep`, `man`;
 - як влаштовані шляхи до файлів і де в WSL лежить диск `C:`;
-- як програма на C отримує аргументи командного рядка (`argc`, `argv`).
+- як програма на Rust отримує аргументи командного рядка (`std::env::args`).
 
 ## Навіщо це дрону / embedded-розробнику
 
@@ -42,8 +42,9 @@ ls   -l   /home
 
 ### Встановлення середовища
 
-Нам потрібні: компілятори C (`gcc` і `clang`), `make` і `cmake` (системи збірки,
-[урок 13](13_make_i_cmake.md)), відлагоджувач `gdb` ([урок 11](11_pomylky_i_vidlagodzhennya.md)),
+Нам потрібні: **rustup** (встановлювач Rust: дає компілятор `rustc`, менеджер проєктів `cargo`,
+форматувальник `rustfmt` і лінтер `clippy`), системний лінкер і бібліотека C (Rust використовує
+їх для збирання програм під Linux), відлагоджувач `gdb` ([урок 11](11_pomylky_i_vidlagodzhennya.md)),
 `git` ([урок 12](12_git.md)) і редактор коду VS Code.
 
 **Windows (через WSL).** WSL (Windows Subsystem for Linux) — справжній Linux усередині Windows.
@@ -59,58 +60,56 @@ wsl --install -d Ubuntu
 
 ```bash
 sudo apt update
-sudo apt install -y build-essential clang gdb cmake git valgrind
+sudo apt install -y build-essential gdb git curl
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-| Пакет | Що в ньому |
+Встановлювач rustup спитає про варіант встановлення — натисни `Enter` (стандартний). Після цього
+**закрий і знову відкрий термінал**, щоб команди `rustc` і `cargo` з'явились у `PATH`.
+
+| Що | Навіщо |
 |---|---|
-| `build-essential` | `gcc`, `make`, стандартна бібліотека C і заголовки (`stdio.h` тощо) |
-| `clang` | другий компілятор C — інші, часто зрозуміліші повідомлення про помилки |
-| `gdb` | відлагоджувач |
-| `cmake` | генератор систем збірки |
+| `build-essential` | лінкер `cc` і стандартна бібліотека C — без них `rustc` не зможе склеїти програму |
+| `gdb` | відлагоджувач (Rust постачає обгортку `rust-gdb`, яка гарно показує типи Rust) |
 | `git` | контроль версій |
-| `valgrind` | пошук витоків пам'яті (урок 11) |
+| `curl` | завантажити встановлювач rustup |
+| `rustup` | ставить і оновлює Rust: `rustc`, `cargo`, `rustfmt`, `clippy`, цілі для крос-компіляції |
 
 `sudo` означає "виконати від імені адміністратора" — система попросить твій пароль Ubuntu.
+Сам Rust ставиться **без** `sudo` — у твою домашню папку (`~/.cargo` і `~/.rustup`).
 
-**Linux (Ubuntu / Debian).** Ті самі дві команди `apt`, що й для WSL.
+**Linux (Ubuntu / Debian).** Ті самі команди, що й для WSL. Не став Rust через `apt install rustc`:
+у пакетах Ubuntu він зазвичай застарілий, а rustup завжди дає свіжу версію.
 
-**macOS.** Відкрий програму "Термінал" і встанови інструменти розробника Apple (там є
-компілятор `clang`, який також відгукується на ім'я `gcc`, `make` і відлагоджувач `lldb`):
+**macOS.** Відкрий програму "Термінал" і встанови інструменти розробника Apple (там є лінкер,
+`clang`, `make` і відлагоджувач `lldb`), а потім rustup:
 
 ```bash
 xcode-select --install
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-Потім встанови менеджер пакетів Homebrew (команда з сайту brew.sh) і через нього решту:
-
-```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-brew install cmake git
-```
-
-На macOS замість `gdb` використовуємо `lldb` (таблиця відповідностей — в уроці 11), а `valgrind`
-не працює — його заміняють санітайзери.
+На macOS замість `gdb` використовуємо `rust-lldb` (таблиця відповідностей — в уроці 11).
 
 **Перевір, що все встановилось** (на будь-якій системі):
 
 ```bash
-gcc --version
-clang --version
-make --version
-cmake --version
+rustc --version
+cargo --version
+gdb --version
 git --version
 ```
 
-Кожна команда має надрукувати номер версії, наприклад `gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0`.
-Якщо бачиш `command not found` — пакет не встановився.
+Кожна команда має надрукувати номер версії, наприклад `rustc 1.92.0 (ded5c06cf 2025-12-08)`.
+Якщо бачиш `command not found` — пакет не встановився, або ти не перевідкрив термінал після rustup.
+Оновити Rust пізніше: `rustup update`.
 
 **VS Code.** Завантаж з code.visualstudio.com і встанови розширення:
 
 | Розширення | Для чого |
 |---|---|
-| C/C++ (Microsoft) | підсвітка, підказки, відлагодження |
-| CMake Tools | робота з CMake ([урок 13](13_make_i_cmake.md)) |
+| rust-analyzer | підсвітка, підказки, типи змінних прямо в коді, помилки до компіляції |
+| CodeLLDB | відлагодження Rust-програм у редакторі |
 | WSL (тільки Windows) | VS Code відкриває файли всередині WSL |
 
 У WSL зручно відкривати VS Code прямо з терміналу: перейди в папку проєкту і набери `code .`
@@ -125,10 +124,11 @@ git --version
 /                      корінь
 ├── home/
 │   └── oleh/          твоя домашня папка, скорочено ~
+│       ├── .cargo/bin/ rustc, cargo (поставив rustup)
 │       ├── embedded-dev-c/
 │       └── notes.txt
 ├── usr/bin/           програми (gcc, git...)
-├── usr/include/       заголовки C: stdio.h, stdint.h...
+├── usr/include/       заголовки C (знадобляться для FFI)
 ├── etc/               налаштування системи
 └── mnt/
     └── c/             у WSL: диск C: Windows
@@ -160,13 +160,14 @@ git --version
 | `cat` | показати вміст файлу | `cat flight.log` |
 | `less` | гортати довгий файл (вихід — `q`) | `less flight.log` |
 | `nano` | простий текстовий редактор у терміналі | `nano notes.txt` |
-| `grep` | знайти рядки з текстом | `grep ERROR flight.log`, `grep -rn "main" *.c` |
+| `grep` | знайти рядки з текстом | `grep ERROR flight.log`, `grep -rn "main" *.rs` |
 | `man` | довідка по команді (вихід — `q`) | `man ls`, `man 3 printf` |
 
 У `nano`: зберегти — `Ctrl+O`, потім `Enter`; вийти — `Ctrl+X`.
 
-`man 3 printf` — довідка по **функції C** `printf` (розділ 3 — бібліотека C). Так само можна
-подивитись `man 3 strlen`, `man 3 malloc` — знадобиться в наступних уроках.
+Для Rust аналог `man` — офлайн-документація: `rustup doc --std` відкриває в браузері
+довідку стандартної бібліотеки (наприклад, `std::env::args`), а `rustup doc --book` — книгу
+"The Rust Programming Language". Пояснення до будь-якої помилки компілятора: `rustc --explain E0308`.
 
 ### Корисні прийоми
 
@@ -175,36 +176,39 @@ git --version
 - **Ctrl+C** — перервати програму, що зависла (наприклад, нескінченний цикл).
 - `clear` або **Ctrl+L** — очистити екран.
 - `history` — список останніх команд.
-- `*` — "будь-що": `ls *.c` покаже всі файли з розширенням `.c`.
+- `*` — "будь-що": `ls *.rs` покаже всі файли з розширенням `.rs`.
 - `>` — записати вивід у файл: `./example > out.txt`.
 - `|` (конвеєр) — передати вивід однієї команди іншій: `cat flight.log | grep GPS`.
 - `echo $?` — код повернення останньої команди (0 = успіх).
 
-### Аргументи командного рядка в C
+### Аргументи командного рядка в Rust
 
-Коли ти пишеш `grep ERROR flight.log`, програма `grep` (до речі, написана на C) отримує два
-аргументи: `ERROR` і `flight.log`. Твої програми теж можуть їх отримувати — через параметри
-функції `main`:
+Коли ти пишеш `grep ERROR flight.log`, програма `grep` отримує два аргументи: `ERROR` і
+`flight.log`. Твої програми теж можуть їх отримувати — через функцію `std::env::args()`:
 
-```c
-int main(int argc, char *argv[])
+```rust
+let args: Vec<String> = std::env::args().collect();
 ```
 
-- `argc` (argument count) — кількість слів у команді **разом з іменем програми**;
-- `argv` (argument values) — самі слова: `argv[0]` — ім'я програми, `argv[1]` — перший аргумент.
-  Запис `char *argv[]` означає "масив рядків"; що таке `*` і масиви, розберемо в уроках 7–8.
+- `std::env::args()` видає слова команди по одному, **разом з іменем програми**;
+- `.collect()` складає їх у `Vec<String>` — список рядків (що таке `Vec` і `String`, розберемо
+  в уроці 8);
+- `args.len()` — кількість слів, `args[0]` — ім'я програми, `args[1]` — перший аргумент.
 
 Для команди `./example telemetry.csv --verbose`:
 
 | | значення |
 |---|---|
-| `argc` | 3 |
-| `argv[0]` | `"./example"` |
-| `argv[1]` | `"telemetry.csv"` |
-| `argv[2]` | `"--verbose"` |
+| `args.len()` | 3 |
+| `args[0]` | `"./example"` |
+| `args[1]` | `"telemetry.csv"` |
+| `args[2]` | `"--verbose"` |
 
-Рядок друкується через `printf("%s", argv[1])`, а порівнюється функцією `strcmp`: вона повертає 0,
-якщо рядки однакові. Порівнювати рядки через `==` у C **не можна** — чому, дізнаєшся в уроці 8.
+Рядок друкується через `println!("{}", args[1])`, а порівнюється звичайним `==`:
+`args[2] == "--verbose"`. Якщо ж звернутися до `args[1]`, коли аргументів немає, програма не
+прочитає сміття з пам'яті, а одразу зупиниться з повідомленням `index out of bounds` — це
+перша зустріч із безпекою пам'яті Rust. Акуратніше — `args.get(1)`, яке повертає "або значення,
+або нічого" (`Option`, урок 5).
 
 ## Запусти приклад
 
@@ -215,7 +219,7 @@ int main(int argc, char *argv[])
 cd ~
 git clone <посилання-на-репозиторій-курсу> embedded-dev-c
 cd embedded-dev-c/tema-1-c/code/lesson02
-gcc -std=c11 -Wall -Wextra example.c -o example
+rustc --edition 2024 example.rs
 ./example telemetry.csv --verbose
 ```
 
@@ -247,7 +251,8 @@ echo $?
 ```
 
 Код `1` означає "щось пішло не так" — так програми повідомляють про помилку скриптам і
-іншим програмам. Саме так `make` розуміє, що компіляція провалилась, і зупиняється.
+іншим програмам. Саме так `cargo` чи скрипт збірки розуміють, що крок провалився, і зупиняються.
+У Rust код повернення задають через `std::process::exit(1)`.
 
 ## Типові помилки
 
@@ -260,8 +265,9 @@ echo $?
 | Застряг у `man` або `less` | "нічого не реагує" | натисни `q` |
 | Забув `sudo` для `apt install` | `Permission denied` | `sudo apt install ...` |
 | `mkdir logs/2026/may` без `-p` | `No such file or directory` | `mkdir -p` створює всі проміжні папки |
-| `fatal error: stdio.h: No such file or directory` | не встановлено заголовки C | `sudo apt install build-essential` |
-| Звертання до `argv[1]`, коли аргументів немає | програма падає | спершу перевір `argc` |
+| `error: linker `cc` not found` | не встановлено лінкер | `sudo apt install build-essential` |
+| `rustc: command not found` одразу після rustup | термінал не бачить `~/.cargo/bin` | перевідкрий термінал або виконай `source ~/.cargo/env` |
+| Звертання до `args[1]`, коли аргументів немає | `index out of bounds`, програма зупиняється | спершу перевір `args.len()` або бери `args.get(1)` |
 
 ## Вправи
 
@@ -277,12 +283,12 @@ echo $?
 | 4 | Створи `logs/2026/flight1` однією командою, скопіюй туди `flight.log`, перейменуй копію на `day1.log` | ★★ |
 | 5 | (WSL) Подивись вміст робочого столу Windows через `/mnt/c/Users/<ім'я>/Desktop`. (macOS/Linux) — домашньої папки з прихованими файлами | ★★ |
 | 6 | Збережи вивід `./example a b c` у файл `args.txt` через `>` і покажи його `cat` | ★★ |
-| 7 | Знайди, в якому файлі системи оголошено `printf`: `grep -n "printf" /usr/include/stdio.h \| head` | ★★ |
-| 8 | Відкрий `man grep`, знайди, що робить ключ `-n`, і застосуй до `flight.log`. Потім відкрий `man 3 strcmp` і прочитай розділ RETURN VALUE | ★★★ |
+| 7 | Знайди всі місця, де в уроках курсу згадано `cargo`: `grep -rn cargo ~/embedded-dev-c/tema-1-c/*.md \| head` | ★★ |
+| 8 | Відкрий `man grep`, знайди, що робить ключ `-n`, і застосуй до `flight.log`. Потім виконай `rustc --explain E0425` і прочитай, що означає ця помилка | ★★★ |
 
-### Тест (exercises.c)
+### Тест (exercises.rs)
 
-Файл: `code/lesson02/exercises.c`. Впиши в лапки правильні команди — програма перевірить.
+Файл: `code/lesson02/exercises.rs`. Впиши в лапки правильні команди — програма перевірить.
 
 | № | Що зробити | Складність |
 |---|---|---|
@@ -291,12 +297,12 @@ echo $?
 | 3 | Шлях до диска `C:` у WSL | ★ |
 | 4 | Створити вкладені папки `logs/2026/flight1` однією командою | ★★ |
 | 5 | Знайти рядки з `ERROR` у `flight.log` | ★★ |
-| 6 | Встановити `build-essential` | ★★ |
+| 6 | Встановити `build-essential` (лінкер для Rust) | ★★ |
 | 7 | Перейти на рівень вище | ★★★ |
-| 8 | `argc` і `argv[2]` для заданої команди | ★★★ |
+| 8 | `args.len()` і `args[2]` для заданої команди | ★★★ |
 
 ```bash
-gcc -std=c11 -Wall -Wextra exercises.c -o exercises && ./exercises
+rustc --edition 2024 exercises.rs && ./exercises
 ```
 
 ## Перевір себе
@@ -307,16 +313,16 @@ gcc -std=c11 -Wall -Wextra exercises.c -o exercises && ./exercises
    <details><summary>Відповідь</summary>Поточна папка, батьківська папка (на рівень вище) і домашня папка користувача.</details>
 3. Чому в WSL проєкти краще тримати в `~`, а не в `/mnt/c`?
    <details><summary>Відповідь</summary>Доступ до файлів Windows з WSL повільний — компіляція і Git працюватимуть у рази довше.</details>
-4. Для команди `./prog a b` чому дорівнюють `argc` і `argv[1]`?
-   <details><summary>Відповідь</summary><code>argc</code> = 3 (ім'я програми + 2 аргументи), <code>argv[1]</code> = <code>"a"</code>.</details>
-5. Що встановлює пакет `build-essential`?
-   <details><summary>Відповідь</summary>Компілятор <code>gcc</code>, <code>make</code>, стандартну бібліотеку C і її заголовки — мінімум, щоб збирати програми на C.</details>
+4. Для команди `./prog a b` чому дорівнюють `args.len()` і `args[1]`?
+   <details><summary>Відповідь</summary><code>args.len()</code> = 3 (ім'я програми + 2 аргументи), <code>args[1]</code> = <code>"a"</code>.</details>
+5. Навіщо Rust-у пакет `build-essential`, якщо компілятор ставить rustup?
+   <details><summary>Відповідь</summary>Там лінкер <code>cc</code> і системна бібліотека C. <code>rustc</code> перекладає код сам, але склеює готову програму системним лінкером.</details>
 
 ## Коротко
 
 - Термінал — основний інструмент розробника: компілятори, Git і прошивальники працюють з нього.
-- Windows: `wsl --install -d Ubuntu`, потім `sudo apt install -y build-essential clang gdb cmake git valgrind`;
-  macOS: `xcode-select --install` + Homebrew (`brew install cmake git`).
+- Windows: `wsl --install -d Ubuntu`, потім `sudo apt install -y build-essential gdb git curl` і rustup
+  (`curl ... https://sh.rustup.rs | sh`); macOS: `xcode-select --install` + rustup.
 - Основні команди: `pwd`, `ls`, `cd`, `mkdir -p`, `cp`, `mv`, `rm`, `cat`, `nano`, `grep`, `man`.
 - Шляхи: `/` — корінь, `~` — дім, `..` — вище; диск `C:` у WSL — `/mnt/c`.
-- Програма на C отримує аргументи через `main(int argc, char *argv[])`; `argv[0]` — ім'я програми.
+- Програма на Rust отримує аргументи через `std::env::args()`; перший елемент — ім'я програми.
