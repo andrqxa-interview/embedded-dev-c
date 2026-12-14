@@ -302,7 +302,7 @@ test telemetry::tests::checksum_works ... FAILED
 test telemetry::tests::format_frame_works ... FAILED
 ...
 ---- telemetry::tests::format_frame_works stdout ----
-thread 'telemetry::tests::format_frame_works' panicked at src/telemetry.rs:77:9:
+thread 'telemetry::tests::format_frame_works' panicked at src/telemetry.rs:81:9:
 assertion `left == right` failed
   left: ""
  right: "ALT=120.5;BAT=87;GPS=1"

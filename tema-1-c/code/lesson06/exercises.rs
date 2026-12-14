@@ -86,13 +86,13 @@ fn main() {
     check(sum_to(0) == 0 && sum_to(-5) == 0, "sum_to(0) і sum_to(-5) == 0");
 
     check(first_divisible(10, 20, 7) == Some(14), "first_divisible(10, 20, 7) == Some(14)");
-    check(first_divisible(10, 13, 7) == None, "first_divisible(10, 13, 7) == None");
-    check(first_divisible(1, 5, 0) == None, "first_divisible(k = 0) == None");
+    check(first_divisible(10, 13, 7).is_none(), "first_divisible(10, 13, 7) == None");
+    check(first_divisible(1, 5, 0).is_none(), "first_divisible(k = 0) == None");
 
     check(seconds_to_empty(10, 3) == Some(4), "seconds_to_empty(10, 3) == Some(4)");
     check(seconds_to_empty(9, 3) == Some(3), "seconds_to_empty(9, 3) == Some(3)");
     check(seconds_to_empty(0, 3) == Some(0), "seconds_to_empty(0, 3) == Some(0)");
-    check(seconds_to_empty(10, 0) == None, "seconds_to_empty(10, 0) == None");
+    check(seconds_to_empty(10, 0).is_none(), "seconds_to_empty(10, 0) == None");
 
     check(digit_count(0) == 1, "digit_count(0) == 1");
     check(digit_count(7) == 1, "digit_count(7) == 1");
@@ -113,7 +113,7 @@ fn main() {
     check(cells_in_radius(10) == 317, "cells_in_radius(10) == 317");
 
     check(first_peak(10, 10, 45) == Some((7, 0)), "first_peak(10, 10, 45) == Some((7, 0))");
-    check(first_peak(3, 3, 45) == None, "first_peak(3, 3, 45) == None");
+    check(first_peak(3, 3, 45).is_none(), "first_peak(3, 3, 45) == None");
 
     if failed == 0 {
         println!("\nУсе зроблено!");

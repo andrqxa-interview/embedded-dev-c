@@ -14,7 +14,11 @@ fn main() {
         println!("  {v:.1} В -> {p}% [{}]", battery::status(p));
     }
 
-    let frame = TelemetryFrame { altitude: 120.5, battery: battery::percent(15.4, CELLS), gps_fix: true };
+    let frame = TelemetryFrame {
+        altitude: 120.5,
+        battery: battery::percent(15.4, CELLS),
+        gps_fix: true,
+    };
     let line = format_frame(&frame);
     println!("Кадр телеметрії: {line:?}");
     println!("Контрольна сума: {}", checksum(&line));

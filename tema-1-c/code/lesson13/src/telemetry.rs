@@ -12,7 +12,7 @@ pub struct TelemetryFrame {
 /// Чому кадр не вдалося розібрати.
 #[derive(Debug, PartialEq)]
 pub enum FrameError {
-    Format,     // поля не в тому порядку, немає поля, зайві символи
+    Format, // поля не в тому порядку, немає поля, зайві символи
     BadAltitude,
     BadBattery,
     BadGps,
@@ -62,7 +62,11 @@ pub fn parse_frame(line: &str) -> Result<TelemetryFrame, FrameError> {
 mod tests {
     use super::*;
 
-    const F1: TelemetryFrame = TelemetryFrame { altitude: 120.5, battery: 87, gps_fix: true };
+    const F1: TelemetryFrame = TelemetryFrame {
+        altitude: 120.5,
+        battery: 87,
+        gps_fix: true,
+    };
 
     #[test]
     fn checksum_works() {
@@ -75,8 +79,16 @@ mod tests {
     #[test]
     fn format_frame_works() {
         assert_eq!(format_frame(&F1), "ALT=120.5;BAT=87;GPS=1");
-        let zero = TelemetryFrame { altitude: 0.0, battery: 0, gps_fix: false };
-        assert_eq!(format_frame(&zero), "ALT=0.0;BAT=0;GPS=0", "один знак після коми");
+        let zero = TelemetryFrame {
+            altitude: 0.0,
+            battery: 0,
+            gps_fix: false,
+        };
+        assert_eq!(
+            format_frame(&zero),
+            "ALT=0.0;BAT=0;GPS=0",
+            "один знак після коми"
+        );
     }
 
     #[test]
@@ -92,9 +104,20 @@ mod tests {
     #[test]
     fn validity_edges() {
         assert!(is_frame_valid(&F1));
-        assert!(is_frame_valid(&TelemetryFrame { altitude: -50.0, battery: 0, gps_fix: false }));
-        assert!(is_frame_valid(&TelemetryFrame { altitude: 1000.0, battery: 100, gps_fix: false }));
-        assert!(!is_frame_valid(&TelemetryFrame { altitude: 1000.1, ..F1 }));
+        assert!(is_frame_valid(&TelemetryFrame {
+            altitude: -50.0,
+            battery: 0,
+            gps_fix: false
+        }));
+        assert!(is_frame_valid(&TelemetryFrame {
+            altitude: 1000.0,
+            battery: 100,
+            gps_fix: false
+        }));
+        assert!(!is_frame_valid(&TelemetryFrame {
+            altitude: 1000.1,
+            ..F1
+        }));
         assert!(!is_frame_valid(&TelemetryFrame { battery: 101, ..F1 }));
     }
 
@@ -102,18 +125,37 @@ mod tests {
     fn parse_good() {
         assert_eq!(parse_frame("ALT=120.5;BAT=87;GPS=1"), Ok(F1));
         let f = parse_frame("ALT=-2.0;BAT=5;GPS=0").unwrap();
-        assert_eq!(f, TelemetryFrame { altitude: -2.0, battery: 5, gps_fix: false });
+        assert_eq!(
+            f,
+            TelemetryFrame {
+                altitude: -2.0,
+                battery: 5,
+                gps_fix: false
+            }
+        );
     }
 
     #[test]
     fn parse_bad() {
         assert_eq!(parse_frame(""), Err(FrameError::Format));
         assert_eq!(parse_frame("BAT=87;ALT=1.0;GPS=1"), Err(FrameError::Format));
-        assert_eq!(parse_frame("ALT=abc;BAT=87;GPS=1"), Err(FrameError::BadAltitude));
-        assert_eq!(parse_frame("ALT=1.0;BAT=8x;GPS=1"), Err(FrameError::BadBattery));
+        assert_eq!(
+            parse_frame("ALT=abc;BAT=87;GPS=1"),
+            Err(FrameError::BadAltitude)
+        );
+        assert_eq!(
+            parse_frame("ALT=1.0;BAT=8x;GPS=1"),
+            Err(FrameError::BadBattery)
+        );
         assert_eq!(parse_frame("ALT=1.0;BAT=87;GPS=2"), Err(FrameError::BadGps));
-        assert_eq!(parse_frame("ALT=1.0;BAT=87;GPS=11"), Err(FrameError::BadGps));
+        assert_eq!(
+            parse_frame("ALT=1.0;BAT=87;GPS=11"),
+            Err(FrameError::BadGps)
+        );
         assert_eq!(parse_frame("ALT=1.0;BAT=87"), Err(FrameError::Format));
-        assert_eq!(parse_frame("ALT=1.0;BAT=87;GPS=1;X=5"), Err(FrameError::Format));
+        assert_eq!(
+            parse_frame("ALT=1.0;BAT=87;GPS=1;X=5"),
+            Err(FrameError::Format)
+        );
     }
 }

@@ -179,7 +179,7 @@ pio run -t upload && pio device monitor
 | Модель чипа | регістр налагоджувального блоку | `DBGMCU->IDCODE & 0xFFF` (0x421 = F446) |
 | Унікальний номер | 96 бітів за адресою `UID_BASE` | три слова `uint32_t` |
 
-Звернення `*(const volatile uint16_t *)FLASHSIZE_BASE` — це вказівник з [теми 1](../tema-1-c/10_vkazivnyky_i_pamyat.md),
+Звернення `*(const volatile uint16_t *)FLASHSIZE_BASE` — це вказівник з [теми 1](../tema-1-c/10_volodinnya_i_pamyat.md),
 тільки адреса тепер не змінної, а комірки всередині чипа. `volatile` каже компілятору: «читай щоразу
 з пам'яті, не вигадуй».
 

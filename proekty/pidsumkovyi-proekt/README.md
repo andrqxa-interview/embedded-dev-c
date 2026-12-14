@@ -20,7 +20,7 @@
 
 - C — [тема 1](../../tema-1-c/README.md): функції, `struct`, масиви й рядки
   ([урок 8](../../tema-1-c/08_masyvy_i_ryadky.md)), модулі `.h` + `.c` ([урок 9](../../tema-1-c/09_struktury_i_moduli.md)),
-  вказівники ([урок 10](../../tema-1-c/10_vkazivnyky_i_pamyat.md)), [Make і CMake](../../tema-1-c/13_make_i_cmake.md).
+  вказівники ([урок 10](../../tema-1-c/10_volodinnya_i_pamyat.md)), [Make і CMake](../../tema-1-c/13_cargo.md).
 - BFS — [тема 2, урок 6](../../tema-2-algorytmy/06_grafy_bfs.md); координати і відстань — [уроки 8–9](../../tema-2-algorytmy/08_koordynaty.md).
 - ArduPilot і MAVLink C library — [тема 4, уроки 2–7](../../tema-4-miltech/README.md) (SITL, наземна станція,
   [MAVLink на C](../../tema-4-miltech/03_mavlink_c.md), [керування](../../tema-4-miltech/05_keruvannya.md), Lua).

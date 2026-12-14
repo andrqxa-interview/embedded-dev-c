@@ -187,7 +187,7 @@ fn main() {
     check(FlightMode::from_mavlink(5) == Some(FlightMode::Loiter), "from_mavlink(5) == Loiter");
     check(FlightMode::from_mavlink(9) == Some(FlightMode::Land), "from_mavlink(9) == Land");
     check(FlightMode::from_mavlink(0) == Some(FlightMode::Stabilize), "from_mavlink(0) == Stabilize");
-    check(FlightMode::from_mavlink(42) == None, "from_mavlink(42) == None");
+    check(FlightMode::from_mavlink(42).is_none(), "from_mavlink(42) == None");
 
     let mut stats = FlightStats::new();
     check(stats.average().is_none() && stats.max().is_none(), "порожня статистика -> None");
@@ -217,7 +217,7 @@ fn main() {
     check(Command::Takeoff { altitude: 25.0 }.fixed_duration_s() == Some(13), "Takeoff(25 м) == 13 с");
     check(Command::Loiter { seconds: 30 }.fixed_duration_s() == Some(30), "Loiter(30) == 30 с");
     check(Command::Land.fixed_duration_s() == Some(15), "Land == 15 с");
-    check(goto.fixed_duration_s() == None, "Goto == None");
+    check(goto.fixed_duration_s().is_none(), "Goto == None");
 
     check((Feet(100.0).to_meters().0 - 30.48).abs() < 1e-9, "100 футів == 30.48 м");
 

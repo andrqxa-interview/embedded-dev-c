@@ -119,10 +119,10 @@ fn main() {
 
     check(parse_mode('L') == Some(FlightMode::Loiter), "parse_mode('L') == Some(Loiter)");
     check(parse_mode('d') == Some(FlightMode::Land), "parse_mode('d') == Some(Land)");
-    check(parse_mode('?') == None, "parse_mode('?') == None");
+    check(parse_mode('?').is_none(), "parse_mode('?') == None");
 
     check(average_charge(240, 3) == Some(80), "average_charge(240, 3) == Some(80)");
-    check(average_charge(0, 0) == None, "average_charge(0, 0) == None (немає вимірювань)");
+    check(average_charge(0, 0).is_none(), "average_charge(0, 0) == None (немає вимірювань)");
 
     use FlightMode::*; // тепер можна писати Land замість FlightMode::Land
     check(transition_allowed(Loiter, Land, false), "Loiter -> Land (завжди)");

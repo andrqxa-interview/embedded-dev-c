@@ -86,7 +86,7 @@ fn main() {
 
     check(index_of_max(&[3, 9, 2, 9, 1]) == Some(1), "index_of_max([3,9,2,9,1]) == Some(1)");
     check(index_of_max(&[-5, -2, -8]) == Some(1), "index_of_max([-5,-2,-8]) == Some(1)");
-    check(index_of_max(&[]) == None, "index_of_max([]) == None");
+    check(index_of_max(&[]).is_none(), "index_of_max([]) == None");
 
     let cells = [4.1, 3.6, 3.75, 3.2];
     check(count_below(&cells, 3.7) == 2, "count_below(4 банки, 3.7) == 2");
@@ -119,16 +119,16 @@ fn main() {
 
     check(parse_percent("87") == Some(87), "parse_percent(\"87\") == Some(87)");
     check(parse_percent("0") == Some(0), "parse_percent(\"0\") == Some(0)");
-    check(parse_percent("") == None, "parse_percent(\"\") == None");
-    check(parse_percent("8x") == None, "parse_percent(\"8x\") == None");
-    check(parse_percent("101") == None, "parse_percent(\"101\") == None");
-    check(parse_percent("-5") == None, "parse_percent(\"-5\") == None");
-    check(parse_percent("300") == None, "parse_percent(\"300\") == None (не влазить в u8)");
+    check(parse_percent("").is_none(), "parse_percent(\"\") == None");
+    check(parse_percent("8x").is_none(), "parse_percent(\"8x\") == None");
+    check(parse_percent("101").is_none(), "parse_percent(\"101\") == None");
+    check(parse_percent("-5").is_none(), "parse_percent(\"-5\") == None");
+    check(parse_percent("300").is_none(), "parse_percent(\"300\") == None (не влазить в u8)");
 
     let gga = "$GPGGA,123519,4807.038,N";
     check(nmea_field(gga, 0) == Some("$GPGGA"), "nmea_field(0) == $GPGGA");
     check(nmea_field(gga, 2) == Some("4807.038"), "nmea_field(2) == 4807.038");
-    check(nmea_field(gga, 9) == None, "nmea_field(9) == None");
+    check(nmea_field(gga, 9).is_none(), "nmea_field(9) == None");
 
     check(truncate_chars("Дрон-розвідник", 4) == "Дрон", "truncate_chars(\"Дрон-розвідник\", 4) == \"Дрон\"");
     check(truncate_chars("SKY", 10) == "SKY", "truncate_chars(\"SKY\", 10) == \"SKY\"");

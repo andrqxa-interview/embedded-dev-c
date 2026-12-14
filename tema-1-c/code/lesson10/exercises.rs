@@ -128,7 +128,7 @@ fn main() {
 
     check(first_word("GPS lost now") == "GPS", "first_word(\"GPS lost now\") == GPS");
     check(first_word("RTL") == "RTL", "first_word(\"RTL\") == RTL");
-    check(first_word("") == "", "first_word(\"\") == \"\"");
+    check(first_word("").is_empty(), "first_word(\"\") == \"\"");
 
     check(longest("LOITER", "RTL") == "LOITER", "longest(LOITER, RTL) == LOITER");
     check(longest("AB", "CD") == "AB", "longest(AB, CD) == AB (рівні - перший)");

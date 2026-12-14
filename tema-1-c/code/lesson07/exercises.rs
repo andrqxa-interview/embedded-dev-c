@@ -88,7 +88,7 @@ fn main() {
     check(x == 7 && y == 3, "swap_i32(3, 7) -> 7, 3");
 
     check(safe_divide(17, 5) == Some(3), "safe_divide(17, 5) == Some(3)");
-    check(safe_divide(17, 0) == None, "safe_divide(17, 0) == None");
+    check(safe_divide(17, 0).is_none(), "safe_divide(17, 0) == None");
 
     check(map_range(1500.0, 1000.0, 2000.0, -1.0, 1.0).abs() < 1e-9, "map_range(1500) == 0.0");
     check((map_range(1000.0, 1000.0, 2000.0, -1.0, 1.0) + 1.0).abs() < 1e-9, "map_range(1000) == -1.0");
