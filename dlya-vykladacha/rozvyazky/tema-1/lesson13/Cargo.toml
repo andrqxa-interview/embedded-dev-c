@@ -1,0 +1,15 @@
+[package]
+name = "drone"
+version = "0.1.0"
+edition = "2024"
+default-run = "drone" # з src/bin/ програм дві - `cargo run` запускає цю
+
+# Бібліотека src/lib.rs і програма src/main.rs - cargo знаходить їх сам.
+
+[dependencies]
+heapless = "0.9.4"
+# сюди cargo add додає крейти з crates.io
+
+[profile.release]
+opt-level = "s"   # оптимізувати розмір - як для прошивки
+lto = true        # оптимізація між крейтами під час лінкування
