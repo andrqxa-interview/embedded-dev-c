@@ -26,16 +26,20 @@ ArduPilot не шле кожному клієнту все підряд: кан�
 Тому перше, що робить програма після HEARTBEAT, — **просить частоту** потрібних повідомлень
 командою `MAV_CMD_SET_MESSAGE_INTERVAL` (номер 511) у повідомленні COMMAND_LONG:
 
-```c
-mavlink_msg_command_long_pack(link->sysid, link->compid, &msg,
-                              link->target_sysid, link->target_compid,   /* кому: 1, 1 */
-                              MAV_CMD_SET_MESSAGE_INTERVAL,
-                              0,                                         /* confirmation */
-                              MAVLINK_MSG_ID_GLOBAL_POSITION_INT,        /* param1: яке повідомлення */
-                              500000,                                    /* param2: інтервал, МІКРОсекунди */
-                              0, 0, 0, 0, 0);                            /* param3..7 не потрібні */
-mav_send(link, &msg);
+```rust
+use mavlink::MessageData; // дає константу ID кожного повідомлення
+
+link.send(&MavMessage::COMMAND_LONG(COMMAND_LONG_DATA {
+    command: MavCmd::MAV_CMD_SET_MESSAGE_INTERVAL,
+    param1: GLOBAL_POSITION_INT_DATA::ID as f32,  // яке повідомлення (33)
+    param2: 500_000.0,                            // інтервал, МІКРОсекунди
+    target_system: link.target_sysid,             // кому: 1, 1
+    target_component: link.target_compid,
+    ..Default::default()                          // confirmation і param3..7 — нулі
+}))?;
 ```
+
+Параметри команди — завжди `f32`, тому номер повідомлення перетворюємо `as f32`.
 
 | param2 | Що означає |
 |---|---|
@@ -61,32 +65,33 @@ mav_send(link, &msg);
 
 | Поле | Тип | Одиниці | Як перевести |
 |---|---|---|---|
-| `lat`, `lon` | `int32_t` | градуси × 10⁷ | `p.lat / 1e7` → 50.4501 |
-| `alt` | `int32_t` | мм над рівнем моря (AMSL) | `p.alt / 1000.0` → 180.0 м |
-| `relative_alt` | `int32_t` | мм над домом | `p.relative_alt / 1000.0` → 15.0 м |
-| `vx`, `vy`, `vz` | `int16_t` | см/с: північ, схід, **вниз** | `/ 100.0` → м/с |
-| `hdg` | `uint16_t` | сотні градуса, 0..35999; 65535 = невідомо | `/ 100.0` |
+| `lat`, `lon` | `i32` | градуси × 10⁷ | `f64::from(p.lat) / 1e7` → 50.4501 |
+| `alt` | `i32` | мм над рівнем моря (AMSL) | `f64::from(p.alt) / 1000.0` → 180.0 м |
+| `relative_alt` | `i32` | мм над домом | `f64::from(p.relative_alt) / 1000.0` → 15.0 м |
+| `vx`, `vy`, `vz` | `i16` | см/с: північ, схід, **вниз** | `/ 100.0` → м/с |
+| `hdg` | `u16` | сотні градуса, 0..35999; 65535 (`u16::MAX`) = невідомо | `/ 100.0` |
 
-Чому цілі числа? `int32_t` × 10⁷ дає точність ~1 см і займає 4 байти, а `double` — 8.
+Чому цілі числа? `i32` × 10⁷ дає точність ~1 см і займає 4 байти, а `f64` — 8.
 Для повільного радіоканалу це важливо. Поки EKF не знає позиції, ArduPilot шле `lat = lon = 0` —
 перевіряй це, інакше «дрон» опиниться в Атлантичному океані біля Африки (0°, 0°).
 
-```c
-case MAVLINK_MSG_ID_GLOBAL_POSITION_INT: {
-    mavlink_global_position_int_t p;
-    mavlink_msg_global_position_int_decode(msg, &p);
-    if (p.lat == 0 && p.lon == 0) {
-        break;                                   /* EKF ще не готовий */
+```rust
+MavMessage::GLOBAL_POSITION_INT(p) => {
+    if p.lat == 0 && p.lon == 0 {
+        t.pos = None;                            // EKF ще не готовий
+        return;
     }
-    t->lat = p.lat / 1e7;
-    t->rel_alt = p.relative_alt / 1000.0;
-    t->ground_speed = sqrt((double)p.vx * p.vx + (double)p.vy * p.vy) / 100.0;
-    break;
+    t.pos = Some((f64::from(p.lat) / 1e7, f64::from(p.lon) / 1e7));
+    t.rel_alt = f64::from(p.relative_alt) / 1000.0;
+    t.ground_speed = f64::from(p.vx).hypot(f64::from(p.vy)) / 100.0;
 }
 ```
 
-Зверни увагу на `(double)p.vx * p.vx`: без приведення `int16_t * int16_t` рахується в `int`, що тут
-безпечно, але звичка приводити до `double` до множення рятує від переповнень у більших типах.
+Зверни увагу на `f64::from(p.vx)`: спершу перетворюємо `i16` у `f64`, потім рахуємо. У Rust
+`p.vx * p.vx` рахувався б в `i16` і переповнився б уже при 1.82 м/с (182² > 32767; у debug-збірці —
+паніка). `f64::from` компілюється лише для перетворень без втрат, а `as` може мовчки обрізати.
+
+Позиція — `Option`: `None` означає «ще не знаємо». Нуль тут не підходить, бо 0° — справжня точка на карті.
 
 ### Дві висоти
 
@@ -106,42 +111,42 @@ case MAVLINK_MSG_ID_GLOBAL_POSITION_INT: {
 
 | Поле | Тип | Одиниці | Особливе значення |
 |---|---|---|---|
-| `voltage_battery` | `uint16_t` | мВ | `UINT16_MAX` — невідомо |
-| `current_battery` | `int16_t` | сА (10 мА) | -1 — невідомо |
-| `battery_remaining` | `int8_t` | % 0..100 | **-1 — невідомо** |
+| `voltage_battery` | `u16` | мВ | `u16::MAX` — невідомо |
+| `current_battery` | `i16` | сА (10 мА) | -1 — невідомо |
+| `battery_remaining` | `i8` | % 0..100 | **-1 — невідомо** |
 
 `battery_remaining` рахує сам автопілот з виміряного струму і параметра `BATT_CAPACITY` (урок 7, 8).
 Якщо датчик струму не відкалібровано — відсоток бреше. Тому на справжньому дроні дивимося й на напругу.
 
 ### HEARTBEAT: режим і ARM
 
-```c
-mavlink_heartbeat_t hb;
-mavlink_msg_heartbeat_decode(msg, &hb);
-if (hb.type == MAV_TYPE_GCS) {
-    return;                         /* це HEARTBEAT іншої наземної станції, не дрона */
+```rust
+MavMessage::HEARTBEAT(hb) => {
+    if hb.mavtype == MavType::MAV_TYPE_GCS {
+        return;                     // це HEARTBEAT іншої наземної станції, не дрона
+    }
+    let armed = hb.base_mode.contains(MavModeFlag::MAV_MODE_FLAG_SAFETY_ARMED); // біт 7, значення 128
+    let mode = hb.custom_mode;      // 0 STABILIZE, 4 GUIDED, 5 LOITER, 6 RTL, 9 LAND
 }
-bool armed = (hb.base_mode & MAV_MODE_FLAG_SAFETY_ARMED) != 0;   /* біт 7, значення 128 */
-uint32_t mode = hb.custom_mode;     /* 0 STABILIZE, 4 GUIDED, 5 LOITER, 6 RTL, 9 LAND */
 ```
 
 `base_mode` — набір бітів (тема 2, урок 10). Нас цікавить біт `MAV_MODE_FLAG_SAFETY_ARMED` (0x80).
 `custom_mode` для ArduPilot — номер режиму з таблиці уроку 2. Назву за номером дає функція
-`copter_mode_name()` з `common/drone.c`.
+`mode_name()` з `src/drone.rs`, а `enum CopterMode` там само дає режимам імена: `CopterMode::Guided as u32 == 4`.
 
 ### STATUSTEXT: текст без гарантованого кінця
 
-Повідомлення для оператора (`PreArm: Need 3D Fix`, `Arming motors`) — це `char text[50]`.
-Якщо текст рівно 50 символів, **`'\0'` у кінці немає**. `printf("%s", st.text)` тоді читатиме далі,
-поки випадково не натрапить на нуль. Правильно:
+Повідомлення для оператора (`PreArm: Need 3D Fix`, `Arming motors`) — це 50 байтів (`CharArray<50>`).
+Якщо текст рівно 50 символів, **нуля в кінці немає**. У C `printf("%s", st.text)` тоді читав би
+далі, поки випадково не натрапить на нуль. У Rust читати за межі масиву не вийде, а `to_str()` бере
+байти до першого нуля або всі 50:
 
-```c
-char text[51];
-memcpy(text, st.text, 50);
-text[50] = '\0';
+```rust
+MavMessage::STATUSTEXT(st) => println!("  [автопілот] {}", st.text.to_str().unwrap_or("?")),
 ```
 
-Та сама історія з іменами параметрів (урок 7): `param_id[16]` без гарантованого `'\0'`.
+`to_str()` повертає `Result`: байти можуть бути не UTF-8. Та сама історія з іменами параметрів
+(урок 7): `param_id` — 16 байтів без гарантованого нуля.
 
 ### GPS_RAW_INT: супутники і тип фіксу
 
@@ -150,17 +155,18 @@ text[50] = '\0';
 
 ### Один цикл — усі повідомлення
 
-Програма уроку `src/lesson04_telemetry.c` — головний цикл без потоків:
+Програма уроку `src/bin/lesson04_telemetry.rs` — один головний цикл:
 
 ```
- ┌─► mav_recv(.., 100 мс) ──► є повідомлення? ──► switch (msg.msgid) ──► оновити struct Telemetry
+ ┌─► link.recv(100 мс) ──► Some(повідомлення)? ──► match msg ──► оновити struct Telemetry
  │                                                                              │
  └──────────── раз на секунду: print_dashboard() ◄──────────────────────────────┘
 ```
 
-Стан лежить в одній `struct Telemetry`, кожне повідомлення оновлює свої поля. Це простіше
-і надійніше, ніж окремі потоки: немає гонок даних (тема 3, урок 12). У наступних уроках те саме
-робить `common/drone.c` (`drone_poll`, `drone_spin`), а `struct Drone` — це розширена `Telemetry`.
+Стан лежить в одній `struct Telemetry`, кожне повідомлення оновлює свої поля. Окремий потік
+у `link.rs` лише читає з'єднання; стан змінює тільки головний цикл, тому м'ютекси не потрібні
+і гонок даних немає (тема 3, урок 12). У наступних уроках те саме робить `src/drone.rs`
+(`poll`, `spin`), а `struct Drone` — це розширена `Telemetry`.
 
 ## Запусти приклад
 
@@ -170,15 +176,15 @@ SITL і GCS запущені (урок 2). Для цікавішої карти�
 ```bash
 cd tema-4-miltech/code
 ./scripts/run.sh lesson04_telemetry                     # 20 с
-./scripts/run.sh lesson04_telemetry tcp:127.0.0.1:5762 60
+./scripts/run.sh lesson04_telemetry tcpout:127.0.0.1:5762 60
 ```
 
-**Що маєш побачити** (вивід з імітатора, дрон на землі; у SITL рядки й числа можуть відрізнятися,
+**Що маєш побачити** (вивід з імітатора з `--speedup 5`, дрон на землі; у SITL рядки й числа можуть відрізнятися,
 наприклад GPS fix буде 3 або 6, а супутників — 10):
 
 ```
-=== Запускаю lesson04_telemetry tcp:127.0.0.1:5762 5 ===
-Підключаюся до tcp:127.0.0.1:5762 ...
+=== Запускаю lesson04_telemetry tcpout:127.0.0.1:5762 5 ===
+Підключаюся до tcpout:127.0.0.1:5762 ...
 >>> Режим: STABILIZE (0)
 >>> DISARMED (мотори вимкнено)
 Автопілот знайдено (sysid 1).
@@ -190,7 +196,7 @@ COMMAND_ACK: команда 511 -> ACCEPTED
 [ 2] 50.450100, 30.523400 | висота 0.0 м (AMSL 180.0 м) | курс 0° | швидкість 0.0 м/с | батарея 100% 12.60 В | GPS fix 6, супутників 14
 [ 3] 50.450100, 30.523400 | висота 0.0 м (AMSL 180.0 м) | курс 0° | швидкість 0.0 м/с | батарея 100% 12.60 В | GPS fix 6, супутників 14
 [ 4] 50.450100, 30.523400 | висота 0.0 м (AMSL 180.0 м) | курс 0° | швидкість 0.0 м/с | батарея 100% 12.60 В | GPS fix 6, супутників 14
-Отримано повідомлень: 128, надіслано: 9. Готово.
+Отримано повідомлень: 127, надіслано: 9. Готово.
 ```
 
 Три `COMMAND_ACK` — відповіді на три запити частоти (позиція, батарея, GPS).
@@ -200,7 +206,7 @@ COMMAND_ACK: команда 511 -> ACCEPTED
 Тепер переконайся, що без запиту частоти даних немає:
 
 ```bash
-./scripts/run.sh lesson04_telemetry tcp:127.0.0.1:5762 3 --no-rates
+./scripts/run.sh lesson04_telemetry tcpout:127.0.0.1:5762 3 --no-rates
 ```
 
 (вивід з імітатора, скорочено)
@@ -221,27 +227,27 @@ COMMAND_ACK: команда 511 -> ACCEPTED
 |---|---|---|
 | Немає запиту SET_MESSAGE_INTERVAL | «Позиції ще немає» назавжди | Просити частоту одразу після першого HEARTBEAT |
 | Інтервал у мілісекундах (500 замість 500000) | 2000 повідомлень на секунду — канал «захлинається» | param2 — у **мікросекундах** |
-| `p.lat` без ділення на 1e7 | Широта 504501000° | `p.lat / 1e7` |
+| `p.lat` без ділення на 1e7 | Широта 504501000° | `f64::from(p.lat) / 1e7` |
 | Показують оператору `alt` | «Дрон на висоті 180 м» на землі | Для оператора — `relative_alt` |
 | Не перевірили `lat == 0 && lon == 0` | Дрон «в океані біля Африки» перші секунди | Пропускати нульову позицію |
 | `battery_remaining` -1 вважають «-1 %» | Тривога «батарея сіла» на старті | -1 — «невідомо» |
 | `vz > 0` вважають набором висоти | Плутанина «злітає / сідає» | Вісь вниз: `vz < 0` — набір висоти |
-| HEARTBEAT від Mission Planner прийняли за дрон | Режим «стрибає» на 0, `armed` скидається | Пропускати `hb.type == MAV_TYPE_GCS` |
-| `printf("%s")` для STATUSTEXT | Сміття в кінці рядка | Копія в `char[51]` + `'\0'` |
+| HEARTBEAT від Mission Planner прийняли за дрон | Режим «стрибає» на 0, `armed` скидається | Пропускати `hb.mavtype == MavType::MAV_TYPE_GCS` |
+| `st.text.to_str().unwrap()` | Паніка на тексті не в UTF-8 | `unwrap_or("?")` або `match` |
 
 ## Вправи
 
-Код: `code/exercises/lesson04_exercises.c` (без дрона) і заготовка `code/exercises/sitl/lesson04_dashboard_todo.c` (у SITL).
+Код: `code/lesson04/exercises.rs` (без дрона) і заготовка `code/src/bin/lesson04_dashboard_todo.rs` (у SITL).
 
 | № | Що зробити | Складність |
 |---|---|---|
-| 1 | `e7_to_deg`, `deg_to_e7` (з округленням `lround`!), `mm_to_m` | ★ |
+| 1 | `e7_to_deg`, `deg_to_e7` (з округленням `.round()`!), `mm_to_m` | ★ |
 | 2 | `battery_level` — рівень для оператора з урахуванням -1 | ★ |
-| 3 | `compass_direction` — курс → сторона світу (з нормалізацією -90, 450) | ★★ |
+| 3 | `compass_direction` — курс → сторона світу (з нормалізацією -90, 450 через `rem_euclid`) | ★★ |
 | 4 | `ground_speed` і `climb_state` (см/с, вісь vz спрямована вниз) | ★★ |
 | 5 | `interval_us` — частота → param2 для SET_MESSAGE_INTERVAL | ★★ |
-| 6 | `average_valid` — середнє без NAN, порожній масив | ★★★ |
-| 7 | SITL: доповни `lesson04_dashboard_todo.c` (TODO 1–3), запусти `./scripts/run.sh lesson04_dashboard_todo`, політай з GCS далі 100 м | ★★ |
+| 6 | `average_valid` — середнє по `&[Option<f64>]`, пропускаючи `None`; порожній зріз | ★★★ |
+| 7 | SITL: доповни `lesson04_dashboard_todo.rs` (TODO 1–3: `distance_from`, `battery_text`, `need_warning` з `Option`), запусти `./scripts/run.sh lesson04_dashboard_todo`, політай з GCS далі 100 м | ★★ |
 
 ## Перевір себе
 
@@ -252,7 +258,7 @@ COMMAND_ACK: команда 511 -> ACCEPTED
 <details><summary>Відповідь</summary>Висоту над домом: 150 мм = 0.15 м. 180150 мм = 180.15 м — над рівнем моря.</details>
 
 3. Як за HEARTBEAT дізнатися, що мотори увімкнено?
-<details><summary>Відповідь</summary>Перевірити біт 7 поля `base_mode`: `(hb.base_mode & MAV_MODE_FLAG_SAFETY_ARMED) != 0`.</details>
+<details><summary>Відповідь</summary>Перевірити біт 7 поля `base_mode`: `hb.base_mode.contains(MavModeFlag::MAV_MODE_FLAG_SAFETY_ARMED)`.</details>
 
 4. `vz = -200`. Що робить дрон?
 <details><summary>Відповідь</summary>Набирає висоту зі швидкістю 2 м/с: вісь z спрямована вниз, від'ємне значення — рух угору.</details>
@@ -263,4 +269,4 @@ COMMAND_ACK: команда 511 -> ACCEPTED
 - GLOBAL_POSITION_INT: lat/lon × 1e7, alt і relative_alt у мм, швидкості в см/с (z вниз); нульова позиція = EKF не готовий.
 - SYS_STATUS: `battery_remaining` 0..100 або -1, напруга в мВ.
 - HEARTBEAT: режим — `custom_mode`, ARM — біт `MAV_MODE_FLAG_SAFETY_ARMED` у `base_mode`.
-- Текстові поля MAVLink (`text[50]`, `param_id[16]`) можуть бути без `'\0'`.
+- Текстові поля MAVLink (`text` 50 байтів, `param_id` 16) можуть бути без нуля в кінці: `to_str()` це враховує.
