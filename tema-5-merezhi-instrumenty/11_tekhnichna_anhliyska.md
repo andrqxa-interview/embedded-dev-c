@@ -4,7 +4,7 @@
 
 ## Що вивчимо
 
-- робочий словник інженера: ~170 термінів EN → UA з прикладами (embedded, мова C, мережі, Linux, дрони, тестування, Git);
+- робочий словник інженера: ~170 термінів EN → UA з прикладами (embedded, мова Rust, мережі, Linux, дрони, тестування, Git);
 - як читати datasheet: де pinout, electrical characteristics, register map — на прикладі STM32 і BMP280;
 - шаблонні фрази для баг-репорту, коміту, pull request, стендапу і співбесіди;
 - типові помилки українців у технічній англійській;
@@ -56,30 +56,32 @@
 | endianness (little-endian) | порядок байтів | MAVLink fields are little-endian. |
 | datasheet | технічна документація на чип | According to the datasheet, the max current is 25 mA. |
 
-### Словник: мова C і збірка
+### Словник: мова Rust і збірка
 
 | EN | UA | Приклад |
 |---|---|---|
-| source file / header file | файл коду (.c) / заголовковий файл (.h) | Declare the function in the header file. |
-| include guard | захист від повторного включення | The header is missing an include guard. |
-| declaration / definition | оголошення / визначення | The declaration doesn't match the definition. |
-| pointer / null pointer | вказівник / нульовий вказівник | The function crashes on a null pointer. |
-| to dereference | розіменувати (взяти значення за вказівником) | Don't dereference the pointer before the check. |
-| function pointer | вказівник на функцію | Pass the ADC reader as a function pointer. |
-| struct / enum | структура / перелічення | The telemetry packet is a struct. |
-| macro / preprocessor | макрос / препроцесор | CHECK is a macro, not a function. |
-| array / buffer / out of bounds | масив / буфер / вихід за межі | The loop reads out of bounds. |
-| buffer overflow | переповнення буфера | Use snprintf to avoid a buffer overflow. |
-| memory leak | витік пам'яті | Every malloc needs a free, or we leak memory. |
-| undefined behaviour (UB) | невизначена поведінка | Shifting a 32-bit value by 32 is undefined behaviour. |
+| crate / module | крейт (пакет) / модуль | Move the parser into its own module. |
+| dependency / lock file | залежність / файл фіксації версій | Commit `Cargo.lock` so CI builds the same versions. |
+| ownership / borrowing | володіння / позичання | The buffer is borrowed, not moved. |
+| lifetime | час життя (посилання) | The packet can't outlive the capture buffer. |
+| borrow checker | перевірка позичань у компіляторі | The borrow checker rejects two mutable references. |
+| reference / mutable reference | посилання / змінне посилання | Pass a mutable reference to the ring buffer. |
+| trait / generic | трейт / узагальнений тип | Hide the LED behind a trait so tests can use a fake. |
+| closure | замикання | Pass the ADC reader as a closure. |
+| struct / enum / match | структура / перелічення / зіставлення | `match` must cover every enum variant. |
+| macro | макрос | `check!` is a macro, not a function. |
+| slice / out of bounds | зріз / вихід за межі | Indexing out of bounds panics instead of reading garbage. |
+| panic / unwrap | паніка (аварійна зупинка) / «розпакувати або впасти» | Don't `unwrap()` data that comes from the network. |
+| `Option` / `Result` | «є або немає» / «успіх або помилка» | The parser returns `None` on a bad checksum. |
+| error propagation (`?`) | передати помилку нагору | Use `?` instead of `unwrap()` in `main`. |
 | integer overflow / integer division | переповнення цілого / ціле ділення | The root cause was integer division. |
-| cast / implicit conversion | приведення типу / неявне перетворення | Add an explicit cast to uint16_t. |
-| segmentation fault (segfault) | падіння через доступ до чужої пам'яті | The parser segfaults on an empty line. |
-| compiler warning | попередження компілятора | Fix all compiler warnings before review. |
-| linker error / undefined reference | помилка лінкера / невизначене посилання | `undefined reference to 'setUp'` is a linker error. |
-| object file / static library | об'єктний файл / статична бібліотека | CMake builds the logic as a static library. |
-| volatile | `volatile` (змінну може змінити залізо або переривання) | The flag set in the ISR must be volatile. |
-| sanitizer (ASan, UBSan) | санітайзер (перевірка пам'яті під час роботи) | AddressSanitizer found a heap overflow. |
+| cast / type conversion | приведення типу / перетворення | Use `u16::from(cells)` instead of an `as` cast. |
+| `unsafe` | небезпечний блок (компілятор не перевіряє) | Keep `unsafe` in the HAL, not in the logic. |
+| `no_std` / target | без стандартної бібліотеки / цільова платформа | The firmware is `no_std` and builds for `thumbv7em-none-eabihf`. |
+| compiler warning / lint | попередження компілятора / правило clippy | Fix all clippy lints before review. |
+| formatter | форматувальник коду | CI fails if `cargo fmt --check` finds a diff. |
+| linker error | помилка лінкера | The linker error says `memory.x` is missing. |
+| release build / debug build | оптимізована / налагоджувальна збірка | Overflow panics only in the debug build. |
 
 ### Словник: мережі
 
@@ -118,7 +120,7 @@
 |---|---|---|
 | shell / terminal | оболонка / термінал | Run the command in the shell. |
 | path | шлях | Add the folder to your PATH. |
-| environment variable | змінна середовища | Set the `CC` environment variable to clang. |
+| environment variable | змінна середовища | Set `RUST_BACKTRACE=1` to see the backtrace. |
 | permission denied | доступ заборонено | I got "Permission denied" when opening /dev/ttyUSB0. |
 | owner / group | власник / група | Change the owner with chown. |
 | root / superuser | адміністратор | Don't run Wireshark as root. |
@@ -178,9 +180,9 @@
 | flaky test | нестабільний тест | The SITL test is flaky: it fails 1 in 20 runs. |
 | unit / integration test | модульний / інтеграційний тест | Add a unit test for the parser. |
 | test case / test plan | тест-кейс / тест-план | The test plan has 40 test cases. |
-| test fixture (setUp / tearDown) | підготовка і прибирання для тесту | Reset the fake HAL in setUp. |
+| test fixture (setUp / tearDown) | підготовка і прибирання для тесту | Each test builds its own fake, so we need no setUp. |
 | fake / stub / mock | заглушка замість справжнього модуля | The test uses a fake ADC. |
-| to pass / to fail | пройти / впасти (про тест) | Two tests fail on clang. |
+| to pass / to fail | пройти / впасти (про тест) | Two tests fail on the beta toolchain. |
 | test coverage | покриття тестами | Coverage is 80%. |
 | assertion | перевірка (assert) | The assertion failed on line 42. |
 | crash / hang / freeze | падіння / зависання | The app crashes on startup. |
@@ -260,7 +262,7 @@ electrical characteristics. **Reference manual** (для F446 — RM0390) — т
 | *Steps to reproduce: 1. ... 2. ...* | кроки відтворення |
 | *Expected result: ... / Actual result: ...* | очікувано / фактично |
 | *Reproducible: always / intermittently (about 1 in 5 runs)* | частота |
-| *Environment: Ubuntu 24.04 (WSL2), gcc 13.3, commit a1b2c3d* | середовище |
+| *Environment: Ubuntu 24.04 (WSL2), rustc 1.100, commit a1b2c3d* | середовище |
 | *The issue started after commit ... / since version 1.3* | з якого моменту |
 | *Workaround: restarting the service helps.* | обхід |
 | *Logs and a capture are attached.* | вкладення |
@@ -270,7 +272,7 @@ electrical characteristics. **Reference manual** (для F446 — RM0390) — т
 ```
 Fix battery percent integer division
 Add CRC check to telemetry parser
-Update Unity to v2.6.1 in CI
+Run clippy with -D warnings in CI
 Remove unused GPS debug output
 
 Fixes #12
@@ -289,7 +291,7 @@ Integer division dropped the fractional volts, so a full pack showed 77%. Fixes 
 
 ## How tested
 - Added regression tests (12.45 V -> 94%, 9.0 V -> 0%).
-- Built with gcc and clang, all tests pass in CI.
+- Tested on stable and beta, clippy is clean, all tests pass in CI.
 ```
 
 Корисне в код-рев'ю: *Could you take a look?* / *LGTM* (Looks good to me) / *nit:* (дрібниця) /
@@ -311,9 +313,9 @@ I'm blocked by the missing access to the test bench — could someone help with 
 Коротко, 1–2 хвилини, з конкретикою.
 
 **Tell me about yourself.** (зразок — підстав свою історію)
-> I'm a junior embedded developer. I completed a 420-hour course in C and embedded systems, where I worked
+> I'm a junior embedded developer. I completed a 420-hour course in Rust and embedded systems, where I worked
 > with STM32, sensors over I2C and UART, and ArduPilot in simulation. My final project was an autonomous mission
-> in SITL controlled by a C program using the MAVLink C library, with unit tests running in CI. Before that I served in the army, so I understand how drones
+> in SITL controlled by a Rust program using the mavlink crate, with unit tests running in CI. Before that I served in the army, so I understand how drones
 > are used in the field and why reliability matters.
 
 **Tell me about a bug you fixed.**
