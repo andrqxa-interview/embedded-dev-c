@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 8. Баг-трекінг (Ticketing) · Embedded Dev C</title>
+<title>Урок 8. Баг-трекінг (Ticketing) · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,12 +13,12 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 5. Мережі та інструменти інженера</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_linux_pohlybleno.html"><span class="nav-num">1</span><span class="nav-name">Linux поглиблено: права, процеси, сервіси, логи, ssh, bash-скрипти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_merezhi_osnovy.html"><span class="nav-num">2</span><span class="nav-name">Мережі: основи</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_ip_pidmerezhi.html"><span class="nav-num">3</span><span class="nav-name">IP-адреси і підмережі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_komutaciya_vlan.html"><span class="nav-num">4</span><span class="nav-name">Комутація і VLAN (Switching)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_marshrutyzaciya.html"><span class="nav-num">5</span><span class="nav-name">Маршрутизація (Routing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_tcpdump_wireshark.html"><span class="nav-num">6</span><span class="nav-name">tcpdump і Wireshark</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_sokety_c.html"><span class="nav-num">7</span><span class="nav-name">Сокети POSIX на C</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_bag_trekinh.html" aria-current="page"><span class="nav-num">8</span><span class="nav-name">Баг-трекінг (Ticketing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_modulni_testy_c.html"><span class="nav-num">9</span><span class="nav-name">Модульні тести і автоматизація тестування на C</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_ci_cd.html"><span class="nav-num">10</span><span class="nav-name">CI/CD</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_tekhnichna_anhliyska.html"><span class="nav-num">11</span><span class="nav-name">Технічна англійська (Technical English)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 5. Мережі та інструменти інженера</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_linux_pohlybleno.html"><span class="nav-num">1</span><span class="nav-name">Linux поглиблено: права, процеси, сервіси, логи, ssh, bash-скрипти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_merezhi_osnovy.html"><span class="nav-num">2</span><span class="nav-name">Мережі: основи</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_ip_pidmerezhi.html"><span class="nav-num">3</span><span class="nav-name">IP-адреси і підмережі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_komutaciya_vlan.html"><span class="nav-num">4</span><span class="nav-name">Комутація і VLAN (Switching)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_marshrutyzaciya.html"><span class="nav-num">5</span><span class="nav-name">Маршрутизація (Routing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_tcpdump_wireshark.html"><span class="nav-num">6</span><span class="nav-name">tcpdump і Wireshark</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_sokety.html"><span class="nav-num">7</span><span class="nav-name">Сокети: UDP і TCP у Rust (std::net)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_bag_trekinh.html" aria-current="page"><span class="nav-num">8</span><span class="nav-name">Баг-трекінг (Ticketing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_modulni_testy.html"><span class="nav-num">9</span><span class="nav-name">Модульні тести і автоматизація тестування на Rust</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_ci_cd.html"><span class="nav-num">10</span><span class="nav-name">CI/CD</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_tekhnichna_anhliyska.html"><span class="nav-num">11</span><span class="nav-name">Технічна англійська (Technical English)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
     <p class="crumbs"><a href="index.html">Тема 5. Мережі та інструменти інженера</a></p><h1><span class="lesson-num">Урок 8</span> Баг-трекінг (Ticketing)</h1><p class="lesson-meta">Тема 5 · аудиторія 3 год · самостійно 4 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-5-merezhi-instrumenty/code/lesson08" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-5-merezhi-instrumenty/08_bag_trekinh.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
@@ -55,7 +55,7 @@
 <tr>
 <td><strong>Task</strong></td>
 <td>технічна робота</td>
-<td>«Оновити MAVLink C library у CI»</td>
+<td>«Оновити крейт <code>mavlink</code> у CI»</td>
 </tr>
 <tr>
 <td><strong>Story</strong> (user story)</td>
@@ -190,7 +190,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="хороший-баг-репорт">Хороший баг-репорт</h3><div class="widget" data-widget="t5-bug-report"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
+<h3 id="хороший-баг-репорт">Хороший баг-репорт</h3>
 <p>Обов'язкові частини:</p>
 <ol>
 <li><strong>Заголовок</strong> — компонент + симптом, коротко і конкретно.</li>
@@ -212,12 +212,12 @@
 <p><strong>Добре:</strong></p>
 <blockquote>
 <p><strong>[BUG] Монітор батареї: заряд 3S показується східцями по ~1 В (77% для повної батареї)</strong></p>
-<p><strong>Кроки:</strong> 1. Зібрати <code>buggy.c</code> (коміт <code>a1b2c3d</code>). 2. Подати напругу 12600, 12450, 12050 мВ, <code>cells = 3</code>.</p>
+<p><strong>Кроки:</strong> 1. Зібрати <code>buggy.rs</code> (коміт <code>a1b2c3d</code>). 2. Подати напругу 12600, 12450, 12050 мВ, <code>cells = 3</code>.</p>
 <p><strong>Очікувано:</strong> 100%, 94%, 79% (лінійно 3.30–4.20 В на банку, специфікація в коментарі <code>battery_percent</code>).</p>
 <p><strong>Фактично:</strong> 77%, 77%, 77%. При 9900 мВ — <strong>−33%</strong>. Відсотки змінюються стрибками лише на межі цілих вольт.</p>
-<p><strong>Як часто:</strong> завжди. <strong>Середовище:</strong> Ubuntu 24.04 (WSL2), gcc 13.3. <strong>Severity:</strong> major — оператор
+<p><strong>Як часто:</strong> завжди. <strong>Середовище:</strong> Ubuntu 24.04 (WSL2), rustc 1.100. <strong>Severity:</strong> major — оператор
 бачить 77% на повній батареї, а на розрядженій — від'ємне число, попередження LOW спрацьовує запізно.</p>
-<p><strong>Здогадка:</strong> <code>millivolts / 1000</code> — ціле ділення, дробова частина вольтів губиться.</p>
+<p><strong>Здогадка:</strong> <code>millivolts / 1000</code> — ціле ділення <code>u16</code>, дробова частина вольтів губиться ще до <code>as f32</code>.</p>
 </blockquote>
 <h3 id="поганий-і-хороший-баг-у-sitl-місії">Поганий і хороший: баг у SITL-місії</h3>
 <p><strong>Погано:</strong> «Дрон не повертається додому, місія зламана».</p>
@@ -230,7 +230,7 @@
 <p><strong>Очікувано:</strong> на 150 м від дому програма перемикає режим у RTL і пише в лог <code>fence breach</code>.</p>
 <p><strong>Фактично:</strong> режим лишається AUTO, дрон долітає до точки 4 (300 м). Запису <code>fence breach</code> у лозі немає;
 відстань до дому в лозі росте правильно (151, 165, 190 м...).</p>
-<p><strong>Як часто:</strong> 3 з 3. <strong>Середовище:</strong> коміт <code>4f9e2c1</code>, Ubuntu 24.04 (WSL2), ArduCopter SITL 4.5, MAVLink C library (c_library_v2).
+<p><strong>Як часто:</strong> 3 з 3. <strong>Середовище:</strong> коміт <code>4f9e2c1</code>, Ubuntu 24.04 (WSL2), ArduCopter SITL 4.5, крейт <code>mavlink</code> (версія — з <code>Cargo.lock</code>).
 <strong>Вкладення:</strong> <code>mission_runner.log</code>, <code>sitl_5762.pcap</code> (команди зміни режиму з програми немає).</p>
 <p><strong>Здогадка:</strong> перевірка геозони викликається тільки під час переходу між точками, а не на кожне оновлення позиції.</p>
 </blockquote>
@@ -300,48 +300,38 @@
 </ol>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
 <div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-5-merezhi-instrumenty/code/lesson08
-gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>buggy.c<span class="w"> </span>-o<span class="w"> </span>buggy<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./buggy
-</code></pre></div><details class="run-example"><summary>Повний код <code>buggy.c</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-c"><span class="c1">// Урок 8. Програма з помилками (навмисно!): монітор батареї для наземної станції.</span>
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>buggy.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./buggy
+</code></pre></div><details class="run-example"><summary>Повний код <code>buggy.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Урок 8. Програма з помилками (навмисно!): монітор батареї для наземної станції.</span>
 <span class="c1">// Отримує напругу з телеметрії (SYS_STATUS.voltage_battery, мілівольти) і показує заряд LiPo.</span>
 <span class="c1">// Твоя задача: запустити, помітити дивне, написати баг-репорт і виправлення (див. урок).</span>
-<span class="c1">// Збірка: gcc -std=c11 -Wall -Wextra buggy.c -o buggy &amp;&amp; ./buggy</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdbool.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdint.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="c1">// Збірка: rustc --edition 2024 buggy.rs &amp;&amp; ./buggy</span>
 
-<span class="c1">// Заряд у відсотках: 3.30 В на банку = 0%, 4.20 В = 100%, між ними — лінійно.</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">battery_percent</span><span class="p">(</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">millivolts</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">cells</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">volts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">millivolts</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1000</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">per_cell</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">volts</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">cells</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)((</span><span class="n">per_cell</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">3.3f</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">4.2f</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">3.3f</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">percent</span><span class="p">;</span>
+<span class="c1">// Заряд у відсотках: 3.30 В на банку = 0%, 4.20 В = 100%, між ними - лінійно.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">battery_percent</span><span class="p">(</span><span class="n">millivolts</span><span class="p">:</span><span class="w"> </span><span class="kt">u16</span><span class="p">,</span><span class="w"> </span><span class="n">cells</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">volts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">millivolts</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">f32</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">per_cell</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">volts</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">cells</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">f32</span><span class="p">;</span>
+<span class="w">    </span><span class="p">((</span><span class="n">per_cell</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">3.3</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mf">4.2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">3.3</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">100.0</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">i32</span>
 <span class="p">}</span>
 
-<span class="c1">// Напруга для екрана: 12450 -&gt; "12.45 V" (у буфер out розміром size)</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">format_voltage</span><span class="p">(</span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">millivolts</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">out</span><span class="p">,</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">size</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">snprintf</span><span class="p">(</span><span class="n">out</span><span class="p">,</span><span class="w"> </span><span class="n">size</span><span class="p">,</span><span class="w"> </span><span class="s">"%u.%u V"</span><span class="p">,</span><span class="w"> </span><span class="n">millivolts</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1000u</span><span class="p">,</span><span class="w"> </span><span class="n">millivolts</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">1000u</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">10u</span><span class="p">);</span>
+<span class="c1">// Напруга для екрана: 12450 -&gt; "12.45 V"</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">format_voltage</span><span class="p">(</span><span class="n">millivolts</span><span class="p">:</span><span class="w"> </span><span class="kt">u16</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">format!</span><span class="p">(</span><span class="s">"{}.{} V"</span><span class="p">,</span><span class="w"> </span><span class="n">millivolts</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="n">millivolts</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">1000</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span>
 <span class="p">}</span>
 
-<span class="kt">bool</span><span class="w"> </span><span class="nf">is_low_battery</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">percent</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">is_low_battery</span><span class="p">(</span><span class="n">percent</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">percent</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">20</span>
 <span class="p">}</span>
 
-<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">cells</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w">  </span><span class="c1">// LiPo 3S</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">samples</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">12600</span><span class="p">,</span><span class="w"> </span><span class="mi">12450</span><span class="p">,</span><span class="w"> </span><span class="mi">12050</span><span class="p">,</span><span class="w"> </span><span class="mi">11700</span><span class="p">,</span><span class="w"> </span><span class="mi">11100</span><span class="p">,</span><span class="w"> </span><span class="mi">10500</span><span class="p">,</span><span class="w"> </span><span class="mi">9900</span><span class="p">,</span><span class="w"> </span><span class="mi">9600</span><span class="p">};</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Батарея %dS</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">cells</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"напруга     заряд  стан</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">samples</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">samples</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">battery_percent</span><span class="p">(</span><span class="n">samples</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="n">cells</span><span class="p">);</span>
-<span class="w">        </span><span class="kt">char</span><span class="w"> </span><span class="n">text</span><span class="p">[</span><span class="mi">16</span><span class="p">];</span>
-<span class="w">        </span><span class="n">format_voltage</span><span class="p">(</span><span class="n">samples</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">text</span><span class="p">));</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s    %d%%   %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="n">percent</span><span class="p">,</span><span class="w"> </span><span class="n">is_low_battery</span><span class="p">(</span><span class="n">percent</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"LOW"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"ok"</span><span class="p">);</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">cells</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="c1">// LiPo 3S</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">samples</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">12600</span><span class="p">,</span><span class="w"> </span><span class="mi">12450</span><span class="p">,</span><span class="w"> </span><span class="mi">12050</span><span class="p">,</span><span class="w"> </span><span class="mi">11700</span><span class="p">,</span><span class="w"> </span><span class="mi">11100</span><span class="p">,</span><span class="w"> </span><span class="mi">10500</span><span class="p">,</span><span class="w"> </span><span class="mi">9900</span><span class="p">,</span><span class="w"> </span><span class="mi">9600</span><span class="p">];</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Батарея {cells}S"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"напруга     заряд  стан"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">mv</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">samples</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">percent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">battery_percent</span><span class="p">(</span><span class="n">mv</span><span class="p">,</span><span class="w"> </span><span class="n">cells</span><span class="p">);</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">is_low_battery</span><span class="p">(</span><span class="n">percent</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"LOW"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"ok"</span><span class="w"> </span><span class="p">};</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}    {percent}%   {state}"</span><span class="p">,</span><span class="w"> </span><span class="n">format_voltage</span><span class="p">(</span><span class="n">mv</span><span class="p">));</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
 </details>
@@ -359,7 +349,8 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 9.60 V    -33%   LOW
 </code></pre></div>
 
-<p>Компілятор з <code>-Wall -Wextra</code> мовчить — а програма неправильна. Подивись уважно: тут <strong>дві</strong> різні помилки
+<p>Компілятор мовчить, навіть <code>clippy-driver --edition 2024 buggy.rs</code> не каже ні слова — а програма неправильна.
+Rust захищає від помилок пам'яті, але не від помилок логіки: ціле ділення і формат виводу — законний код. Подивись уважно: тут <strong>дві</strong> різні помилки
 (підказка: стовпчик «напруга» теж). Не читай код одразу — спершу опиши симптоми, як користувач.</p>
 </section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
 <table>
@@ -426,7 +417,7 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 <tbody>
 <tr>
 <td>1</td>
-<td>Запусти <code>buggy.c</code>, випиши всі симптоми (без читання коду)</td>
+<td>Запусти <code>buggy.rs</code>, випиши всі симптоми (без читання коду)</td>
 <td>★</td>
 </tr>
 <tr>
@@ -441,7 +432,7 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 </tr>
 <tr>
 <td>4</td>
-<td>Виправ обидві функції в <code>exercises.c</code> так, щоб усі тести стали <code>[OK]</code></td>
+<td>Виправ обидві функції в <code>exercises.rs</code> так, щоб усі тести стали <code>[OK]</code></td>
 <td>★★</td>
 </tr>
 <tr>
@@ -456,8 +447,8 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 </tr>
 </tbody>
 </table>
-<h3 id="тест-exercisesc">Тест (exercises.c)</h3>
-<p>Файл: <code>code/lesson08/exercises.c</code> — функції скопійовано з <code>buggy.c</code> разом з помилками, а тести —
+<h3 id="тест-exercisesrs">Тест (exercises.rs)</h3>
+<p>Файл: <code>code/lesson08/exercises.rs</code> — функції скопійовано з <code>buggy.rs</code> разом з помилками, а тести —
 регресійні: вони описують правильну поведінку.</p>
 <table>
 <thead>
@@ -470,17 +461,17 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 <tbody>
 <tr>
 <td>1</td>
-<td>Виправити <code>battery_percent</code>: точність, межі 0..100, <code>cells &lt;= 0</code></td>
+<td>Виправити <code>battery_percent</code>: точність, межі 0..100 (<code>clamp</code>), <code>cells == 0</code></td>
 <td>★★</td>
 </tr>
 <tr>
 <td>2</td>
-<td>Виправити <code>format_voltage</code>: дві цифри після крапки (згадай ширину поля в <code>printf</code>)</td>
+<td>Виправити <code>format_voltage</code>: дві цифри після крапки (згадай ширину поля в <code>format!</code>: <code>{:02}</code>)</td>
 <td>★</td>
 </tr>
 </tbody>
 </table>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>exercises.c<span class="w"> </span>-o<span class="w"> </span>exercises<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
 </code></pre></div>
 
 </section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
@@ -519,13 +510,13 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 <li>Баг-репорт: заголовок, кроки, очікувано/фактично, середовище, логи, частота. Один баг — один тікет.</li>
 <li>GitHub: шаблони в <code>.github/ISSUE_TEMPLATE/</code>, <code>Fixes #12</code> у коміті закриває issue; Jira: епік → сторі/таск/баг, Kanban/Scrum.</li>
 <li>Виправлення = код + регресійний тест + коментар у тікеті.</li>
-</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="07_sokety_c.html">← Урок 7. Сокети POSIX на C</a><a class="next" href="09_modulni_testy_c.html">Урок 9. Модульні тести і автоматизація тестування на C →</a></nav>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="07_sokety.html">← Урок 7. Сокети: UDP і TCP у Rust (std::net)</a><a class="next" href="09_modulni_testy.html">Урок 9. Модульні тести і автоматизація тестування на Rust →</a></nav>
   </main>
   <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
 </div>
 <script>window.LESSON = {"topic": "tema-5", "id": "08", "title": "Урок 8. Баг-трекінг (Ticketing)", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11"]};</script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/runner.js" defer></script>
-<script src="../assets/widgets/t5-bug-report.js" defer></script>
+
 </body>
 </html>

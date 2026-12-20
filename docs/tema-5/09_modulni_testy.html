@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 9. Модульні тести і автоматизація тестування на Rust · Embedded Dev Rust</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/code.css">
+<link rel="stylesheet" href="../assets/runner.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">До змісту</a>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
+  <div class="progress-mini" aria-live="polite"></div>
+  <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 5. Мережі та інструменти інженера</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_linux_pohlybleno.html"><span class="nav-num">1</span><span class="nav-name">Linux поглиблено: права, процеси, сервіси, логи, ssh, bash-скрипти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_merezhi_osnovy.html"><span class="nav-num">2</span><span class="nav-name">Мережі: основи</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_ip_pidmerezhi.html"><span class="nav-num">3</span><span class="nav-name">IP-адреси і підмережі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_komutaciya_vlan.html"><span class="nav-num">4</span><span class="nav-name">Комутація і VLAN (Switching)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_marshrutyzaciya.html"><span class="nav-num">5</span><span class="nav-name">Маршрутизація (Routing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_tcpdump_wireshark.html"><span class="nav-num">6</span><span class="nav-name">tcpdump і Wireshark</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_sokety.html"><span class="nav-num">7</span><span class="nav-name">Сокети: UDP і TCP у Rust (std::net)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_bag_trekinh.html"><span class="nav-num">8</span><span class="nav-name">Баг-трекінг (Ticketing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_modulni_testy.html" aria-current="page"><span class="nav-num">9</span><span class="nav-name">Модульні тести і автоматизація тестування на Rust</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_ci_cd.html"><span class="nav-num">10</span><span class="nav-name">CI/CD</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_tekhnichna_anhliyska.html"><span class="nav-num">11</span><span class="nav-name">Технічна англійська (Technical English)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <main id="main" class="content">
+    <p class="crumbs"><a href="index.html">Тема 5. Мережі та інструменти інженера</a></p><h1><span class="lesson-num">Урок 9</span> Модульні тести і автоматизація тестування на Rust</h1><p class="lesson-meta">Тема 5 · аудиторія 5 год · самостійно 7 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-5-merezhi-instrumenty/code/lesson09" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-5-merezhi-instrumenty/09_modulni_testy.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
+<ul>
+<li>навіщо тести і що таке піраміда тестування: модульні (unit), інтеграційні, системні й HIL;</li>
+<li>як улаштований мінімальний тестовий «фреймворк» (наш <code>check</code> з вправ) і чому зручніше макрос;</li>
+<li>вбудовані тести Rust: <code>#[test]</code>, <code>assert!</code>, <code>assert_eq!</code>, <code>assert_ne!</code>, <code>#[should_panic]</code>, <code>#[ignore]</code>;</li>
+<li><code>cargo test</code>: модульні тести поруч із кодом і інтеграційні в <code>tests/</code>, — і як це запускається в CI (<a href="10_ci_cd.html">урок 10</a>);</li>
+<li>як тестувати код прошивки на ПК без плати: відокремити логіку від HAL трейтом і підставити заглушку (fake);</li>
+<li>граничні випадки, покриття (<code>cargo llvm-cov</code>), тест-кейс і тест-план, автотест у SITL.</li>
+</ul>
+</section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
+<p>Помилка в розборі NMEA або в порозі батареї на столі — це рядок у тікеті, а в повітрі — дрон, що
+не повернувся. Перевіряти все руками після кожної зміни неможливо: на п'ятий раз щось пропустиш. <strong>Тести
+автоматизують перевірку</strong>: одна команда <code>cargo test</code> за секунду проганяє сотні випадків, а CI робить це на
+кожен коміт. Вимога <strong>Test Automation</strong> є у вакансії Automation Engineer, і саме так її закривають у
+Rust-проєктах: модульні тести на ПК + автотести в SITL (<a href="../tema-4/09_testuvannya_bezpeka.html">тема 4, урок 9</a>).</p>
+</section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
+<h3 id="що-таке-модульний-тест">Що таке модульний тест</h3>
+<p><strong>Модульний тест</strong> (unit test) — маленька функція, яка викликає ОДНУ функцію з відомими вхідними
+даними і перевіряє результат. Він не потребує плати, мережі чи SITL і виконується за мілісекунди.</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="cp">#[test]</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">kyiv_battery_percent</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// перевіряємо одну функцію: дали 12450 мВ і 3 банки -&gt; чекаємо 94 %</span>
+<span class="w">    </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">battery_percent</span><span class="p">(</span><span class="mi">12450</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">),</span><span class="w"> </span><span class="mi">94</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Добрий тест <strong>повторюваний</strong> (щоразу той самий результат), <strong>незалежний</strong> (не залежить від порядку
+запуску інших тестів) і <strong>швидкий</strong>. Тест, що іноді падає без змін коду, — <em>flaky</em>, йому перестають вірити.</p>
+<h3 id="піраміда-тестування">Піраміда тестування</h3>
+<div class="hl"><pre><span></span><code class="language-text">                 /\
+                /  \     HIL — справжня плата і датчики на стенді: мало, повільно, дорого
+               /----\
+              /      \   системні — уся програма в SITL: "злетіти, долетіти, повернутись"
+             /--------\
+            /          \ інтеграційні — кілька модулів разом: UART -&gt; кільцевий буфер -&gt; розбір NMEA
+           /------------\
+          /              \ модульні — одна функція: crc8, nmea::parse_gga, battery_percent
+         /________________\  багато, за мілісекунди, на кожен коміт
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Рівень</th>
+<th>Що перевіряє</th>
+<th>Де запускається</th>
+<th>Скільки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Модульний (unit)</td>
+<td>одна функція або модуль</td>
+<td>ПК, CI, кожен коміт</td>
+<td>сотні</td>
+</tr>
+<tr>
+<td>Інтеграційний</td>
+<td>модулі разом, з fake замість заліза</td>
+<td>ПК, CI</td>
+<td>десятки</td>
+</tr>
+<tr>
+<td>Системний</td>
+<td>уся програма проти SITL (<a href="../tema-4/09_testuvannya_bezpeka.html">тема 4</a>)</td>
+<td>ПК/CI, на PR або щоночі</td>
+<td>одиниці–десятки</td>
+</tr>
+<tr>
+<td>HIL (hardware-in-the-loop)</td>
+<td>прошивка на справжній платі, датчики підмінює стенд</td>
+<td>лабораторія</td>
+<td>одиниці</td>
+</tr>
+</tbody>
+</table>
+<p>Чим нижче рівень, тим дешевше знайти помилку: модульний тест показує файл і рядок, а системний — лише
+«дрон не повернувся».</p>
+<h3 id="свій-мінімальний-фреймворк">Свій мінімальний фреймворк</h3>
+<p>У кожних вправах курсу вже є маленький фреймворк — замикання <code>check(умова, назва)</code>. Воно рахує провали
+і дає код виходу. Наступний крок — макрос: тільки він може підставити ім'я файлу, номер рядка і <strong>текст
+самої умови</strong> (<code>stringify!</code> перетворює вираз на рядок):</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="fm">macro_rules!</span><span class="w"> </span><span class="n">check</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="cp">$stats</span><span class="p">:</span><span class="nc">expr</span><span class="p">,</span><span class="w"> </span><span class="cp">$cond</span><span class="p">:</span><span class="nc">expr</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">        </span><span class="cp">$stats</span><span class="p">.</span><span class="mi">0</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">!</span><span class="cp">$cond</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}:{}: ПРОВАЛ: {}"</span><span class="p">,</span><span class="w"> </span><span class="fm">file!</span><span class="p">(),</span><span class="w"> </span><span class="fm">line!</span><span class="p">(),</span><span class="w"> </span><span class="fm">stringify!</span><span class="p">(</span><span class="cp">$cond</span><span class="p">));</span>
+<span class="w">            </span><span class="cp">$stats</span><span class="p">.</span><span class="mi">1</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}};</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Функція бачила б лише <code>true</code>/<code>false</code> і свій власний рядок. Такий фреймворк — 10 рядків. Але в Rust
+писати його не треба: <code>assert!</code> — це рівно той самий макрос, а <code>cargo test</code> — готовий запускальник.</p>
+<h3 id="вбудовані-тести-rust">Вбудовані тести Rust</h3>
+<p>У C для тестів беруть сторонній фреймворк (Unity, CTest). У Rust тестовий фреймворк є частиною мови і
+Cargo: нічого не завантажуєш, не підключаєш і не налаштовуєш.</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">lesson09</span><span class="p">::</span><span class="n">ring_buffer</span><span class="p">::</span><span class="n">RingBuffer</span><span class="p">;</span>
+
+<span class="cp">#[test]</span><span class="w">                                  </span><span class="c1">// cargo test знайде і запустить цю функцію</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">bytes_come_out_in_fifo_order</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">rb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RingBuffer</span><span class="p">::</span><span class="n">new</span><span class="p">();</span><span class="w">      </span><span class="c1">// замість setUp: кожен тест сам готує свій стан</span>
+<span class="w">    </span><span class="n">rb</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="mh">0xAA</span><span class="p">);</span>
+<span class="w">    </span><span class="n">rb</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="mh">0x55</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">rb</span><span class="p">.</span><span class="n">pop</span><span class="p">(),</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mh">0xAA</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">rb</span><span class="p">.</span><span class="n">pop</span><span class="p">(),</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mh">0x55</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Кожен тест — окрема функція, і запускаються вони <strong>паралельно</strong> в окремих потоках. Тест пройшов, якщо
+функція завершилась; провалився, якщо запанікувала. Спільних глобальних змінних між тестами немає —
+тож немає й <code>setUp</code>/<code>tearDown</code>: стан, потрібний кільком тестам, виносять у звичайну функцію-помічника.</p>
+<table>
+<thead>
+<tr>
+<th>Макрос / атрибут</th>
+<th>Перевіряє</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>assert!(x)</code></td>
+<td>умова істинна; у звіті — текст умови</td>
+</tr>
+<tr>
+<td><code>assert_eq!(фактичне, очікуване)</code> / <code>assert_ne!(a, b)</code></td>
+<td>значення рівні / різні; у звіті — обидва (<code>left</code>, <code>right</code>)</td>
+</tr>
+<tr>
+<td><code>assert!((a - b).abs() &lt;= tol)</code></td>
+<td>дробові з допуском (ніколи не порівнюй <code>f64</code> через <code>==</code>)</td>
+</tr>
+<tr>
+<td><code>assert_eq!(parse(s), None)</code></td>
+<td><code>Option</code>/<code>Result</code> порівнюються як звичайні значення</td>
+</tr>
+<tr>
+<td><code>assert!(cond, "byte {i}, bit {bit}")</code></td>
+<td>те саме + пояснення у звіті (як <code>_MESSAGE</code> в Unity)</td>
+</tr>
+<tr>
+<td><code>#[should_panic(expected = "...")]</code></td>
+<td>тест проходить, лише якщо код запанікував з таким текстом</td>
+</tr>
+<tr>
+<td><code>#[ignore = "needs SITL"]</code></td>
+<td>пропустити тест (запуск — <code>cargo test -- --ignored</code>)</td>
+</tr>
+<tr>
+<td><code>todo!("...")</code></td>
+<td>заглушка: тест падає з <code>not yet implemented: ...</code></td>
+</tr>
+</tbody>
+</table>
+<p>Так виглядає провал <code>assert_eq!</code> (перевірено на rustc 1.100):</p>
+<div class="hl"><pre><span></span><code class="language-text">assertion `left == right` failed: crc of 0x01
+  left: 7
+ right: 8
+</code></pre></div>
+
+<p>Домовленість — <strong>спершу фактичне, потім очікуване</strong>: <code>assert_eq!(crc8(&amp;[0x01]), 0x07)</code>. Rust не плутає їх
+місцями, як Unity з «Expected/Was», але читати звіт легше, коли в усьому проєкті порядок однаковий.
+Повідомлення можна писати українською: це звичайний UTF-8 рядок.</p>
+<h3 id="де-живуть-тести">Де живуть тести</h3>
+<p><strong>1. Модульні — поруч із кодом</strong>, у тому самому файлі. <code>#[cfg(test)]</code> означає «компілювати лише для
+<code>cargo test</code>», тож у прошивку цей код не потрапить. Такі тести бачать і приватні функції модуля:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// src/crc8.rs</span>
+<span class="cp">#[cfg(test)]</span>
+<span class="k">mod</span><span class="w"> </span><span class="nn">tests</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">use</span><span class="w"> </span><span class="k">super</span><span class="p">::</span><span class="o">*</span><span class="p">;</span>
+
+<span class="w">    </span><span class="cp">#[test]</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">single_byte</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">crc8</span><span class="p">(</span><span class="o">&amp;</span><span class="p">[</span><span class="mh">0x01</span><span class="p">]),</span><span class="w"> </span><span class="mh">0x07</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>2. Інтеграційні — у папці <code>tests/</code></strong>. Кожен файл <code>tests/*.rs</code> — окрема програма, яка бачить крейт
+тільки ззовні, через публічний API (<code>use lesson09::nmea::parse_gga;</code>), як і справжній користувач.
+У <code>code/lesson09/</code> вправи саме такі: <code>tests/test_crc8.rs</code>, <code>tests/test_nmea.rs</code> і так далі.</p>
+<p>Чужі бібліотеки лише для тестів (наприклад, <code>proptest</code> для тестів на випадкових даних) вказують у
+<code>[dev-dependencies]</code> у <code>Cargo.toml</code>: Cargo завантажить фіксовану версію з <code>Cargo.lock</code>, а в
+прошивку вони не потраплять. Ні скриптів завантаження, ні submodule, як для Unity в C, не треба.</p>
+<h3 id="cargo-test-усі-тести-однією-командою">cargo test: усі тести однією командою</h3>
+<table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Що робить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cargo test</code></td>
+<td>зібрати і запустити всі тести; першого ж проваленого файлу досить, щоб зупинитись</td>
+</tr>
+<tr>
+<td><code>cargo test --no-fail-fast</code></td>
+<td>прогнати всі файли тестів, навіть якщо якийсь упав</td>
+</tr>
+<tr>
+<td><code>cargo test --test test_nmea</code></td>
+<td>тільки тести з <code>tests/test_nmea.rs</code></td>
+</tr>
+<tr>
+<td><code>cargo test kyiv</code></td>
+<td>тільки тести, в імені яких є <code>kyiv</code></td>
+</tr>
+<tr>
+<td><code>cargo test --lib</code></td>
+<td>тільки модульні тести в <code>src/</code></td>
+</tr>
+<tr>
+<td><code>cargo test -- --nocapture</code></td>
+<td>показати <code>println!</code> з тестів, що пройшли (зазвичай вивід ховається)</td>
+</tr>
+<tr>
+<td><code>cargo test -- --ignored</code></td>
+<td>тільки тести з <code>#[ignore]</code> (наприклад, SITL)</td>
+</tr>
+</tbody>
+</table>
+<p>Код виходу: 0 — усе пройшло, <strong>101</strong> — щось упало. Саме за ним CI вирішує, чи крок червоний (<a href="10_ci_cd.html">урок 10</a>).</p>
+<h3 id="тестування-embedded-коду-на-пк">Тестування embedded-коду на ПК</h3>
+<p>Код прошивки, що напряму викликає драйвер embassy чи регістри STM32, на ПК не збереться. Тому код
+ділять на два шари:</p>
+<div class="hl"><pre><span></span><code class="language-text">  ┌──────────────────────────────────────────────┐
+  │ ЛОГІКА: crc8, nmea, ring_buffer,             │  чистий Rust без заліза: тестуємо на ПК
+  │ battery_guard (пороги, відсіювання просідань)│
+  └───────────────┬──────────────────────────────┘
+                  │ hal.rs: trait Led, замикання FnMut() -&gt; u16
+  ┌───────────────┴───────────────┐   ┌───────────────────────────────┐
+  │ impl Led for Output (embassy) │   │ FakeLed у tests/ (fake)       │
+  │ збирає cargo для thumbv7em    │   │ збирає cargo test на ПК       │
+  └───────────────────────────────┘   └───────────────────────────────┘
+</code></pre></div>
+
+<p><strong>Заглушка</strong> (fake) — проста підміна заліза в тесті: замість АЦП повертає число, яке поклав тест, замість
+світлодіода запам'ятовує, що його просили ввімкнути. У <code>battery_guard</code> два способи підмінити:</p>
+<p><strong>1. Трейт</strong> — модуль працює з будь-яким типом, що вміє <code>Led</code> (тема 1: трейти і generics):</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">pub</span><span class="w"> </span><span class="k">trait</span><span class="w"> </span><span class="n">Led</span><span class="w"> </span><span class="p">{</span><span class="w">                                   </span><span class="c1">// src/hal.rs</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">set</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">on</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">FakeLed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">on</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="n">calls</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">}</span><span class="w">           </span><span class="c1">// tests/test_battery_guard.rs</span>
+<span class="k">impl</span><span class="w"> </span><span class="n">Led</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">FakeLed</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">set</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">on</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">on</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">on</span><span class="p">;</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">calls</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>На платі той самий <code>BatteryGuard</code> отримує справжній вихід embassy, для якого написано <code>impl Led</code>.
+Код <code>battery_guard.rs</code> при цьому не змінюється ні на символ.</p>
+<p><strong>2. Замикання</strong> — модуль отримує «звідки читати» параметром, як вказівник на функцію в C:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">mv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Cell</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">12600</span><span class="p">);</span><span class="w">                         </span><span class="c1">// тест кладе сюди напругу</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BatteryGuard</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="o">||</span><span class="w"> </span><span class="n">mv</span><span class="p">.</span><span class="n">get</span><span class="p">(),</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">FakeLed</span><span class="p">::</span><span class="n">default</span><span class="p">());</span>
+<span class="n">mv</span><span class="p">.</span><span class="n">set</span><span class="p">(</span><span class="mi">10200</span><span class="p">);</span><span class="w">                                     </span><span class="c1">// "батарея просіла"</span>
+<span class="fm">assert_eq!</span><span class="p">(</span><span class="n">g</span><span class="p">.</span><span class="n">update</span><span class="p">(),</span><span class="w"> </span><span class="n">BatteryState</span><span class="p">::</span><span class="nb">Ok</span><span class="p">);</span><span class="w">          </span><span class="c1">// перший низький вимір ще не рахується</span>
+</code></pre></div>
+
+<p><code>Cell</code> дозволяє змінювати напругу, поки замикання тримає на неї посилання. У прошивці замість
+замикання — функція, що читає АЦП. Обидва способи generic: компілятор створює окрему копію коду для
+кожного типу, тож у прошивці fake не залишає ні байта, а виклик такий самий швидкий, як прямий.
+Ще кажуть <strong>stub</strong> (заглушка, що повертає фіксоване значення) і <strong>mock</strong> (заглушка, що ще й перевіряє,
+як її викликали) — для нас це різновиди fake.</p>
+<h3 id="граничні-випадки">Граничні випадки</h3>
+<p>Помилки живуть на межах. Для кожної функції спитай себе: що на краю?</p>
+<table>
+<thead>
+<tr>
+<th>Модуль</th>
+<th>Граничні випадки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CRC8</td>
+<td>порожні дані (<code>&amp;[]</code>), один байт, зміна будь-якого одного біта</td>
+</tr>
+<tr>
+<td>Кільцевий буфер</td>
+<td>порожній, повний, перехід індексу через кінець масиву (wraparound)</td>
+</tr>
+<tr>
+<td>Розбір NMEA</td>
+<td>немає фіксації (порожні поля), південь/захід (мінус), погана сума, немає <code>*</code>, речення довше 82 символів</td>
+</tr>
+<tr>
+<td>Сторож батареї</td>
+<td>рівно на порозі (3500 і 3499 мВ/банку), 0 банок, коротке просідання</td>
+</tr>
+</tbody>
+</table>
+<p>Частину меж у C перевіряли тестами, а в Rust закриває тип. <code>NULL</code> замість читача неможливий: замикання
+завжди є. Вихід за межі масиву не зіпсує пам'ять, а дасть паніку, тобто впалий тест. Ділення на нуль
+банок теж дасть паніку, тож тест на <code>cells = 0</code> усе одно потрібен: він перевіряє, що сторож ставить
+<code>Critical</code>, а не падає.</p>
+<h3 id="покриття-cargo-llvm-cov">Покриття: cargo llvm-cov</h3>
+<p><strong>Покриття</strong> (coverage) показує, які рядки коду тести хоч раз виконали. У Rust його рахує сам
+компілятор (LLVM), а зручну команду дає <code>cargo-llvm-cov</code>:</p>
+<div class="hl"><pre><span></span><code class="language-bash">rustup<span class="w"> </span>component<span class="w"> </span>add<span class="w"> </span>llvm-tools-preview<span class="w">     </span><span class="c1"># один раз</span>
+cargo<span class="w"> </span>install<span class="w"> </span>cargo-llvm-cov<span class="w">                </span><span class="c1"># один раз</span>
+cargo<span class="w"> </span>llvm-cov<span class="w">                              </span><span class="c1"># таблиця: відсоток рядків по кожному файлу src/</span>
+cargo<span class="w"> </span>llvm-cov<span class="w"> </span>--html<span class="w"> </span>--open<span class="w">                </span><span class="c1"># HTML-звіт: невиконані рядки підсвічено червоним</span>
+</code></pre></div>
+
+<p>У звіті для <code>nmea.rs</code> червоним буде гілка, яку жоден тест не пройшов, — наприклад, сума малими
+літерами <code>*6a</code>. Це підказка, який тест дописати. 100 % покриття не означає «помилок немає» (рядок
+виконався, але з одним значенням), а 40 % точно означає «більшість коду не перевірено».</p>
+<h3 id="тест-кейс-і-тест-план">Тест-кейс і тест-план</h3>
+<p>Автотест — це записаний <strong>тест-кейс</strong>. Перш ніж писати код, тест-кейс формулюють словами:</p>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Приклад</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>TC-BATT-003</td>
+</tr>
+<tr>
+<td>Мета</td>
+<td>Коротке просідання напруги не вмикає попередження</td>
+</tr>
+<tr>
+<td>Передумови</td>
+<td>Сторож створено, 3S, повна батарея</td>
+</tr>
+<tr>
+<td>Кроки</td>
+<td>Подати 10 200 мВ двічі поспіль, потім 12 000 мВ</td>
+</tr>
+<tr>
+<td>Очікуваний результат</td>
+<td>Стан Ok після кожного виміру, світлодіод не вмикався</td>
+</tr>
+<tr>
+<td>Фактичний результат / статус</td>
+<td>заповнюється при виконанні: Pass / Fail (+ посилання на тікет, <a href="08_bag_trekinh.html">урок 8</a>)</td>
+</tr>
+<tr>
+<td>Автоматизація</td>
+<td><code>tests/test_battery_guard.rs: two_low_samples_are_ignored</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Тест-план</strong> — документ на весь реліз: що тестуємо (обсяг) і що ні; рівні (unit / SITL / HIL); середовище
+(версії, SITL, плата); критерії входу (збірка зелена) і виходу (усі критичні кейси Pass, немає відкритих
+critical-тікетів); ризики. Для курсового проєкту це одна сторінка.</p>
+<h3 id="автотест-у-sitl">Автотест у SITL</h3>
+<p>Системний рівень — програма на Rust з крейтом <code>mavlink</code>, яка сама керує SITL і перевіряє результат
+(<a href="../tema-4/09_testuvannya_bezpeka.html">тема 4, урок 9</a>): підключитись, дочекатися HEARTBEAT,
+злетіти на 10 м, перевірити висоту з <code>GLOBAL_POSITION_INT</code> з допуском, увімкнути RTL, дочекатися посадки.
+Такий тест — звичайний <code>#[test]</code> у <code>tests/</code>, але позначений <code>#[ignore]</code>:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="cp">#[test]</span>
+<span class="cp">#[ignore = </span><span class="s">"needs running SITL on tcp:127.0.0.1:5762"</span><span class="cp">]</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">sitl_takeoff_rtl</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// підключитись, злетіти, RTL, дочекатися посадки; будь-який провал - panic</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Звичайний <code>cargo test</code> його пропускає, тож модульні тести запускаються завжди. SITL-тести —
+<code>cargo test -- --ignored</code> окремим job у CI або вночі, бо вони потребують запущеного симулятора і хвилин часу.</p>
+</section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
+<h3 id="1-свій-фреймворк">1. Свій фреймворк</h3>
+<p><code>examples/own_check.rs</code> тестує кільцевий буфер макросом <code>check!</code>. В останню перевірку навмисно закладено
+помилку <strong>в самому тесті</strong> — подивись, як виглядає провал:</p>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-5-merezhi-instrumenty/code/lesson09
+cargo<span class="w"> </span>run<span class="w"> </span>--example<span class="w"> </span>own_check
+</code></pre></div>
+
+<p><strong>Що маєш побачити</strong> (після рядків збірки від Cargo):</p>
+<div class="hl"><pre><span></span><code class="language-text">examples/own_check.rs:36: ПРОВАЛ: rb.len() == 9
+Перевірок: 7, провалено: 1
+</code></pre></div>
+
+<p>Код виходу — 1 (<code>echo $?</code>). Тест помилився, а не буфер: місткість 8. Виправ на <code>== 8</code> — провалів 0.</p>
+<h3 id="2-cargo-test">2. cargo test</h3>
+<div class="hl"><pre><span></span><code class="language-bash">cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--no-fail-fast
+</code></pre></div>
+
+<p><strong>Що маєш побачити</strong> (до виконання вправ; уривок):</p>
+<div class="hl"><pre><span></span><code class="language-text">     Running tests/test_crc8.rs (target/debug/.../test_crc8-...)
+
+running 4 tests
+test check_value_123456789 ... ok
+test empty_data_gives_zero ... FAILED
+test single_byte ... FAILED
+test detects_any_single_bit_flip ... FAILED
+
+failures:
+
+---- single_byte stdout ----
+
+thread 'single_byte' (...) panicked at tests/test_crc8.rs:25:5:
+not yet implemented: crc8(&amp;[0x01]) must be 0x07
+...
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+...
+     Running tests/test_ring_buffer.rs (target/debug/.../test_ring_buffer-...)
+
+running 5 tests
+...
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+...
+error: 3 targets failed:
+    `--test test_battery_guard`
+    `--test test_crc8`
+    `--test test_nmea`
+</code></pre></div>
+
+<p><code>test_ring_buffer.rs</code> — готовий зразок. В інших файлах на місці вправ стоїть <code>todo!("...")</code>, тож такі тести
+падають з <code>not yet implemented</code>. Один файл: <code>cargo test --test test_crc8</code>.</p>
+<p>Так виглядає справжня помилка: якщо в <code>RingBuffer::push</code> написати <code>self.count == CAPACITY + 1</code>,
+тест зразка скаже, де і що:</p>
+<div class="hl"><pre><span></span><code class="language-text">thread 'full_buffer_rejects_new_byte' (...) panicked at tests/test_ring_buffer.rs:36:5:
+assertion failed: !rb.push(0xFF)
+</code></pre></div>
+
+</section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
+<table>
+<thead>
+<tr>
+<th>Помилка</th>
+<th>Що буде</th>
+<th>Як виправити</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Порівнювати <code>f64</code> через <code>assert_eq!</code></td>
+<td>тест падає: <code>left: 0.30000000000000004</code>, <code>right: 0.3</code></td>
+<td>порівнюй з допуском: <code>assert!((a - b).abs() &lt;= tol)</code></td>
+</tr>
+<tr>
+<td>Забути <code>#[test]</code> над функцією</td>
+<td>тест не запускається і «проходить», бо його немає в списку</td>
+<td>перевір <code>cargo test -- --list</code></td>
+</tr>
+<tr>
+<td>Тести ділять спільний стан (<code>static</code>, файл, порт)</td>
+<td>тест проходить сам, а в наборі падає: тести йдуть паралельно</td>
+<td>кожен тест готує свій стан; в крайньому разі <code>cargo test -- --test-threads=1</code></td>
+</tr>
+<tr>
+<td>Модульні тести без <code>#[cfg(test)]</code></td>
+<td>тестовий код потрапляє у прошивку</td>
+<td><code>#[cfg(test)] mod tests { ... }</code></td>
+</tr>
+<tr>
+<td>Інтеграційний тест хоче приватну функцію</td>
+<td><code>error[E0603]: function `classify` is private</code></td>
+<td>тестуй через публічний API або перенеси тест у <code>#[cfg(test)] mod tests</code> модуля</td>
+</tr>
+<tr>
+<td>Тест логіки звертається до регістрів чи драйвера напряму</td>
+<td>на ПК не збирається</td>
+<td>логіку — окремо, залізо — за трейтом, у тестах — fake</td>
+</tr>
+<tr>
+<td>Тест, що ніколи не падав</td>
+<td>він може нічого не перевіряти</td>
+<td>зламай код навмисно — тест має впасти</td>
+</tr>
+<tr>
+<td>SITL-тест без <code>#[ignore]</code></td>
+<td><code>cargo test</code> у CI висить або падає без симулятора</td>
+<td><code>#[ignore = "needs SITL"]</code>, запуск окремо: <code>cargo test -- --ignored</code></td>
+</tr>
+<tr>
+<td>Чекати «100 % покриття = без помилок»</td>
+<td>граничні значення не перевірені</td>
+<td>покриття — підказка, а не мета; пиши тести на межі</td>
+</tr>
+</tbody>
+</table>
+</section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
+<p>Файли — у <code>code/lesson09/tests/</code>. Заміни кожен <code>todo!("...")</code> справжніми перевірками;
+мета — <code>cargo test</code> без жодного <code>FAILED</code>. Код у <code>src/</code> не змінюй (якщо тест знайшов у ньому помилку — це
+привід для баг-репорту, <a href="08_bag_trekinh.html">урок 8</a>).</p>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Що зробити</th>
+<th>Складність</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>test_crc8.rs</code>: порожні дані, один байт, «будь-який один біт змінює CRC» (два вкладені цикли)</td>
+<td>★–★★</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>test_nmea.rs</code>: розбір Києва з допуском (<code>assert_near</code>), південь/захід, без фіксації, зіпсовані речення, задовге речення</td>
+<td>★–★★★</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>test_battery_guard.rs</code>: два низькі виміри ігноруються, переривання просідання, точні пороги, стан не покращується, <code>cells = 0</code></td>
+<td>★–★★★</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Запусти <code>cargo llvm-cov --html</code>, знайди в <code>nmea.rs</code> червоні рядки і допиши тест, що їх покриває (наприклад, сума малими літерами <code>*6a</code>)</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Напиши 3 тест-кейси за шаблоном (ID, мета, передумови, кроки, очікуваний результат) для модуля NMEA і короткий тест-план для курсового проєкту</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Додай у <code>src/battery_guard.rs</code> модуль <code>#[cfg(test)] mod tests</code> з тестом приватної функції <code>classify</code> на чотирьох порогах; переконайся, що <code>cargo test --lib</code> його бачить, а <code>cargo build --release</code> — ні</td>
+<td>★★★</td>
+</tr>
+</tbody>
+</table>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-5-merezhi-instrumenty/code/lesson09
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--no-fail-fast
+</code></pre></div>
+
+</section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
+<ol>
+<li>
+<p>Чим модульний тест відрізняється від системного? Наведи приклад кожного для дрона.
+ <br />
+<details><summary>Відповідь</summary>Модульний перевіряє одну функцію на ПК за мілісекунди: <code>nmea::parse_gga</code> на реченні з Києва дає 50.4501. Системний перевіряє всю програму в оточенні: програма в SITL злітає на 10 м, вмикає RTL і дрон сідає вдома.</details></p>
+</li>
+<li>
+<p>Навіщо в прикладі <code>check!</code> — макрос, а не функція?
+ <br />
+<details><summary>Відповідь</summary>Тільки макрос підставляє <code>file!()</code> і <code>line!()</code> місця виклику і текст умови через <code>stringify!</code>. Функція бачила б лише значення <code>true/false</code> і свій власний рядок. З тієї ж причини <code>assert!</code> у Rust — теж макрос.</details></p>
+</li>
+<li>
+<p>Як протестувати на ПК функцію, яка вмикає світлодіод через драйвер embassy?
+ <br />
+<details><summary>Відповідь</summary>Сховати світлодіод за власним трейтом (<code>Led</code> у <code>hal.rs</code>) і зробити модуль generic. На платі — <code>impl Led</code> для виходу embassy, у тестах — fake-тип, який запам'ятовує виклики.</details></p>
+</li>
+<li>
+<p>Чому для широти не можна написати <code>assert_eq!(fix.lat_deg, 50.4501)</code>?
+ <br />
+<details><summary>Відповідь</summary>Дробові числа зберігаються наближено: 50.4501 може стати 50.45009999. Порівнюють з допуском (наприклад, 1e-5 градуса — близько метра).</details></p>
+</li>
+<li>
+<p>Як CI дізнається, що тест упав?
+ <br />
+<details><summary>Відповідь</summary>За кодом виходу: якщо хоч один тест запанікував, <code>cargo test</code> завершується з кодом 101 замість 0, і крок CI стає червоним.</details>
+</p>
+</li>
+</ol>
+</section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
+<ul>
+<li>Піраміда: багато модульних (ПК, мілісекунди) → інтеграційні → системні в SITL → трохи HIL.</li>
+<li>Тестовий фреймворк вбудовано: <code>#[test]</code>, <code>assert!</code>, <code>assert_eq!(фактичне, очікуване)</code>, допуск для <code>f64</code>, <code>#[ignore]</code>.</li>
+<li>Модульні тести — у <code>#[cfg(test)] mod tests</code> поруч із кодом, інтеграційні — у <code>tests/</code>; тестові залежності — <code>[dev-dependencies]</code>.</li>
+<li><code>cargo test</code> (<code>--no-fail-fast</code>, <code>--test</code>, фільтр за іменем); код виходу 101 — щось упало.</li>
+<li>Логіку відділяємо від заліза: трейт або замикання; у тестах — fake.</li>
+<li>Тестуй межі; <code>cargo llvm-cov</code> показує неперевірені рядки; тест-кейс і тест-план описують, що і навіщо перевіряємо.</li>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="08_bag_trekinh.html">← Урок 8. Баг-трекінг (Ticketing)</a><a class="next" href="10_ci_cd.html">Урок 10. CI/CD →</a></nav>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
+</div>
+<script>window.LESSON = {"topic": "tema-5", "id": "09", "title": "Урок 9. Модульні тести і автоматизація тестування на Rust", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11"]};</script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/runner.js" defer></script>
+
+</body>
+</html>

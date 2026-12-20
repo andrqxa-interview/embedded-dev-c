@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 7. Сокети: UDP і TCP у Rust (std::net) · Embedded Dev Rust</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/code.css">
+<link rel="stylesheet" href="../assets/runner.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">До змісту</a>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
+  <div class="progress-mini" aria-live="polite"></div>
+  <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 5. Мережі та інструменти інженера</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_linux_pohlybleno.html"><span class="nav-num">1</span><span class="nav-name">Linux поглиблено: права, процеси, сервіси, логи, ssh, bash-скрипти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_merezhi_osnovy.html"><span class="nav-num">2</span><span class="nav-name">Мережі: основи</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_ip_pidmerezhi.html"><span class="nav-num">3</span><span class="nav-name">IP-адреси і підмережі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_komutaciya_vlan.html"><span class="nav-num">4</span><span class="nav-name">Комутація і VLAN (Switching)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_marshrutyzaciya.html"><span class="nav-num">5</span><span class="nav-name">Маршрутизація (Routing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_tcpdump_wireshark.html"><span class="nav-num">6</span><span class="nav-name">tcpdump і Wireshark</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_sokety.html" aria-current="page"><span class="nav-num">7</span><span class="nav-name">Сокети: UDP і TCP у Rust (std::net)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_bag_trekinh.html"><span class="nav-num">8</span><span class="nav-name">Баг-трекінг (Ticketing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_modulni_testy.html"><span class="nav-num">9</span><span class="nav-name">Модульні тести і автоматизація тестування на Rust</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_ci_cd.html"><span class="nav-num">10</span><span class="nav-name">CI/CD</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_tekhnichna_anhliyska.html"><span class="nav-num">11</span><span class="nav-name">Технічна англійська (Technical English)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <main id="main" class="content">
+    <p class="crumbs"><a href="index.html">Тема 5. Мережі та інструменти інженера</a></p><h1><span class="lesson-num">Урок 7</span> Сокети: UDP і TCP у Rust (std::net)</h1><p class="lesson-meta">Тема 5 · аудиторія 4 год · самостійно 6 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-5-merezhi-instrumenty/code/lesson07" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-5-merezhi-instrumenty/07_sokety.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
+<ul>
+<li>що таке сокет і як ним користуватися через <code>std::net</code>;</li>
+<li>UDP: <code>UdpSocket::bind</code>, <code>send_to</code>, <code>recv_from</code>;</li>
+<li>TCP: <code>TcpStream::connect</code>, <code>write_all</code>, <code>read</code>, і чому TCP — це потік без меж повідомлень;</li>
+<li>порядок байтів: <code>to_be_bytes</code> / <code>from_be_bytes</code>; тайм-аути через <code>set_read_timeout</code> і неблокуючий режим;</li>
+<li>які системні виклики POSIX (<code>socket</code>, <code>bind</code>, <code>sendto</code>, <code>recvfrom</code>) стоять за кожним методом;</li>
+<li>передамо телеметрію з CRC з <a href="../tema-3/14_mini_proekt_telemetriya.html">теми 3</a> по UDP між двома програмами і зловимо її <code>tcpdump</code>.</li>
+</ul>
+</section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
+<p>Companion-комп'ютер пересилає телеметрію на наземну станцію по UDP, відеоприймач слухає порт,
+твоя програма з крейтом <code>mavlink</code> з <a href="../tema-4/index.html">теми 4</a> підключається до SITL по TCP 5762 —
+і все це сокети. <code>std::net</code> — тонка обгортка над сокетами операційної системи: на Linux і macOS це ті самі
+POSIX-виклики <code>socket</code>/<code>bind</code>/<code>sendto</code>, що й у програмі на C, на Windows — Winsock. Коли треба свій
+протокол, мікроконтролер з Ethernet (у embassy є <code>embassy-net</code> з тими самими ідеями) або зрозуміти,
+чому «пакети не доходять», — без знання сокетів не обійтися.</p>
+</section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
+<h3 id="сокет">Сокет</h3>
+<p><strong>Сокет</strong> — «розетка» програми в мережі: ОС дає програмі дескриптор (як файл), у який можна
+писати й читати. Адреса сокета — пара IP + порт (<a href="02_merezhi_osnovy.html">урок 2</a>).</p>
+<div class="hl"><pre><span></span><code class="language-text">   програма A                                  програма B
+ ┌────────────┐   UDP-датаграма 28 Б         ┌──────────────┐
+ │ bind(:0)   │ ───────────────────────────► │ bind(:14560) │
+ │ send_to(   │    127.0.0.1:49116 -&gt;        │ recv_from()  │
+ │  14560)    │    127.0.0.1:14560           │              │
+ └────────────┘                              └──────────────┘
+  порт відправника                            порт, який СЛУХАЄМО
+  вибирає ОС (ефемерний)                      задаємо самі
+</code></pre></div>
+
+<p><code>std::net</code> працює на <strong>Linux, WSL, macOS і Windows</strong> однаково — у курсі збираємо в WSL, як і все інше.</p>
+<h3 id="адреса-socketaddr">Адреса: SocketAddr</h3>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">net</span><span class="p">::{</span><span class="n">Ipv4Addr</span><span class="p">,</span><span class="w"> </span><span class="n">SocketAddrV4</span><span class="p">,</span><span class="w"> </span><span class="n">UdpSocket</span><span class="p">};</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">addr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SocketAddrV4</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">Ipv4Addr</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">127</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="mi">14560</span><span class="p">);</span><span class="w">   </span><span class="c1">// IP + порт</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">same</span><span class="p">:</span><span class="w"> </span><span class="nc">SocketAddrV4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"127.0.0.1:14560"</span><span class="p">.</span><span class="n">parse</span><span class="p">().</span><span class="n">unwrap</span><span class="p">();</span><span class="w">       </span><span class="c1">// з тексту</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">sock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UdpSocket</span><span class="p">::</span><span class="n">bind</span><span class="p">((</span><span class="s">"127.0.0.1"</span><span class="p">,</span><span class="w"> </span><span class="mi">14560</span><span class="p">))</span><span class="o">?</span><span class="p">;</span><span class="w">                   </span><span class="c1">// або просто кортеж (IP, порт)</span>
+</code></pre></div>
+
+<p>Методи сокетів приймають усе, що реалізує трейт <code>ToSocketAddrs</code> (<a href="../tema-1/14_treity_i_uzahalnennya.html">тема 1, урок 14</a>):
+<code>SocketAddr</code>, рядок <code>"127.0.0.1:14560"</code>, кортеж <code>("127.0.0.1", 14560)</code>. Для IPv6 є <code>SocketAddrV6</code>, а
+<code>SocketAddr</code> — <code>enum</code> з обох варіантів.</p>
+<h3 id="порядок-байтів-to-be-bytes-і-компанія">Порядок байтів: to_be_bytes і компанія</h3>
+<p>У заголовках IP/TCP/UDP числа — <strong>big-endian</strong> (<a href="02_merezhi_osnovy.html">урок 2</a>), а x86, ARM і STM32 зберігають
+їх little-endian. Порт 14560 = <code>0x38E0</code>. У пам'яті ПК: <code>E0 38</code>, у мережі: <code>38 E0</code>.</p>
+<p>У C порт перед записом у <code>struct sockaddr_in</code> треба перевернути вручну (<code>htons</code>), і забути це —
+класична помилка: програма слухає порт <code>0xE038</code> = 57400 і нічого не отримує. У Rust порт у <code>SocketAddr</code> — звичайне
+<code>u16</code>, перетворення робить <code>std</code> усередині, тож цієї помилки не буває.</p>
+<p>Але свої бінарні протоколи пакуєш сам, і там порядок байтів — твоя відповідальність:</p>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Що робить</th>
+<th>Аналог у C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>14560u16.to_be_bytes()</code></td>
+<td><code>[0x38, 0xE0]</code> — big-endian, «мережевий»</td>
+<td><code>htons</code></td>
+</tr>
+<tr>
+<td><code>u16::from_be_bytes([0x38, 0xE0])</code></td>
+<td><code>14560</code></td>
+<td><code>ntohs</code></td>
+</tr>
+<tr>
+<td><code>x.to_le_bytes()</code> / <code>from_le_bytes</code></td>
+<td>little-endian</td>
+<td><code>put_u16</code>/<code>get_u32</code> вручну</td>
+</tr>
+<tr>
+<td><code>u32::from(ip)</code> / <code>Ipv4Addr::from(n)</code></td>
+<td>адреса як 32-бітне число</td>
+<td><code>htonl</code> / <code>ntohl</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Дані</strong> (твій пакет телеметрії) мають той порядок, який записано в описі протоколу. Наш пакет
+з теми 3 — little-endian (як і MAVLink), і ми пакуємо його побайтово через <code>to_le_bytes</code>, тому від
+порядку байтів комп'ютера він не залежить. Головне правило: <strong>обидві сторони мають домовитися</strong>.</p>
+<h3 id="udp-відправник-і-приймач">UDP: відправник і приймач</h3>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// відправник</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">sock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UdpSocket</span><span class="p">::</span><span class="n">bind</span><span class="p">(</span><span class="s">"127.0.0.1:0"</span><span class="p">)</span><span class="o">?</span><span class="p">;</span><span class="w">            </span><span class="c1">// порт 0: ОС вибере вільний</span>
+<span class="n">sock</span><span class="p">.</span><span class="n">send_to</span><span class="p">(</span><span class="o">&amp;</span><span class="n">frame</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="s">"127.0.0.1"</span><span class="p">,</span><span class="w"> </span><span class="mi">14560</span><span class="p">))</span><span class="o">?</span><span class="p">;</span>
+<span class="c1">// закривати не треба: сокет закриється сам, коли змінна вийде з області видимості (Drop)</span>
+
+<span class="c1">// приймач</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">sock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UdpSocket</span><span class="p">::</span><span class="n">bind</span><span class="p">((</span><span class="s">"127.0.0.1"</span><span class="p">,</span><span class="w"> </span><span class="mi">14560</span><span class="p">))</span><span class="o">?</span><span class="p">;</span><span class="w">     </span><span class="c1">// «я слухаю цей порт»</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="k">u8</span><span class="p">;</span><span class="w"> </span><span class="mi">256</span><span class="p">];</span>
+<span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">from</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sock</span><span class="p">.</span><span class="n">recv_from</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">buf</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="c1">// n - розмір ОДНІЄЇ датаграми; from - хто надіслав (SocketAddr)</span>
+</code></pre></div>
+
+<p>Під капотом <code>UdpSocket::bind</code> викликає <code>socket(AF_INET, SOCK_DGRAM, 0)</code> і <code>bind</code>, <code>send_to</code> — <code>sendto</code>,
+<code>recv_from</code> — <code>recvfrom</code>. Подивитися можна так: <code>strace -e trace=network ./example recv 14560</code>.</p>
+<p>Властивості UDP, які треба пам'ятати:
+- один <code>send_to</code> = одна датаграма = один <code>recv_from</code> (межі повідомлень зберігаються);
+- <code>send_to</code> успішний, навіть якщо <strong>ніхто не слухає</strong> — UDP не повідомить, що дані пропали;
+- пакети можуть губитися і змінювати порядок, тому в пакеті є <code>seq</code>, а в кінці — CRC.</p>
+<p>Кожен метод повертає <code>io::Result</code> (<a href="../tema-1/11_pomylky_i_vidlagodzhennya.html">тема 1, урок 11</a>):
+помилку не можна випадково проігнорувати, а <code>println!("{e}")</code> друкує зрозумілий текст разом з кодом ОС:
+<code>Address already in use (os error 98)</code>. Тип помилки — <code>e.kind()</code>: <code>ErrorKind::AddrInUse</code>,
+<code>ConnectionRefused</code>, <code>WouldBlock</code>...</p>
+<h3 id="тайм-аут-set-read-timeout">Тайм-аут: set_read_timeout</h3>
+<p><code>recv_from</code> за замовчуванням <strong>блокує</strong> програму, поки щось не прийде. Якщо борт замовк, програма
+«зависне» назавжди. Тайм-аут задається на сокеті:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="n">sock</span><span class="p">.</span><span class="n">set_read_timeout</span><span class="p">(</span><span class="nb">Some</span><span class="p">(</span><span class="n">Duration</span><span class="p">::</span><span class="n">from_secs</span><span class="p">(</span><span class="mi">3</span><span class="p">)))</span><span class="o">?</span><span class="p">;</span>
+<span class="k">match</span><span class="w"> </span><span class="n">sock</span><span class="p">.</span><span class="n">recv_from</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">buf</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">((</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">from</span><span class="p">))</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* дані */</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="nb">Err</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">kind</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ErrorKind</span><span class="p">::</span><span class="n">WouldBlock</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* 3 с тиші (на Windows - TimedOut) */</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="nb">Err</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="n">e</span><span class="p">),</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Інший спосіб — <strong>неблокуючий режим</strong>: <code>sock.set_nonblocking(true)?</code>; тоді <code>recv_from</code> одразу повертає
+<code>Err</code> з <code>ErrorKind::WouldBlock</code>, якщо даних немає. Так пишуть цикли, що мають встигати ще щось робити
+(як <code>loop()</code> без <code>delay</code> у <a href="../tema-3/07_pereryvannya.html">темі 3</a>).</p>
+<p>Чекати на <strong>кількох</strong> сокетах одразу (телеметрія + команди + відео) у C роблять через <code>select</code>/<code>poll</code>.
+У Rust для цього або окремий потік на кожен сокет (<a href="../tema-1/17_potoky.html">тема 1, урок 17</a>), або
+<code>async</code> (<a href="../tema-1/18_async.html">тема 1, урок 18</a>) — tokio на ПК, embassy на мікроконтролері.</p>
+<h3 id="tcp-клієнт">TCP: клієнт</h3>
+<p>TCP-клієнт підключається до сервера (наприклад, до SITL на 5762) і читає <strong>потік байтів</strong>:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">io</span><span class="p">::</span><span class="n">Read</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">net</span><span class="p">::</span><span class="n">TcpStream</span><span class="p">;</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">stream</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">match</span><span class="w"> </span><span class="n">TcpStream</span><span class="p">::</span><span class="n">connect</span><span class="p">(</span><span class="s">"127.0.0.1:5762"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">,</span>
+<span class="w">    </span><span class="nb">Err</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">eprintln!</span><span class="p">(</span><span class="s">"connect: {e}"</span><span class="p">);</span><span class="w">      </span><span class="c1">// connect: Connection refused (os error 111) - ніхто не слухає</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="k">u8</span><span class="p">;</span><span class="w"> </span><span class="mi">512</span><span class="p">];</span>
+<span class="k">loop</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">stream</span><span class="p">.</span><span class="n">read</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">buf</span><span class="p">)</span><span class="o">?</span><span class="p">;</span><span class="w">     </span><span class="c1">// n байтів - будь-який шматок потоку: пів повідомлення, два з половиною...</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">break</span><span class="p">;</span><span class="w">                          </span><span class="c1">// інша сторона закрила з'єднання</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// розбирач(&amp;buf[..n])</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Писати в потік — <code>stream.write_all(&amp;bytes)?</code> (трейт <code>Write</code>): на відміну від <code>write</code>, він сам дописує,
+якщо ОС прийняла лише частину байтів.</p>
+<p>TCP вправі склеїти два надіслані шматки в один <code>read</code> або розрізати інакше. Тому дані TCP завжди
+йдуть у <strong>розбирач-автомат</strong>, який шукає <code>0xFD</code> / <code>0xAA 0x55</code> і перевіряє довжину й CRC
+(<a href="06_tcpdump_wireshark.html">урок 6</a>, вправа 5).</p>
+<p>TCP-сервер (як SITL) — <code>TcpListener::bind(адреса)?</code>, далі <code>listener.accept()?</code> повертає новий
+<code>TcpStream</code> для кожного клієнта. Для курсу досить клієнта.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>UDP</th>
+<th>TCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Тип у <code>std::net</code></td>
+<td><code>UdpSocket</code></td>
+<td><code>TcpStream</code> (клієнт), <code>TcpListener</code> (сервер)</td>
+</tr>
+<tr>
+<td>Приймач</td>
+<td><code>bind</code> + <code>recv_from</code></td>
+<td>сервер: <code>bind</code>, <code>accept</code>; клієнт: <code>connect</code></td>
+</tr>
+<tr>
+<td>Відправлення</td>
+<td><code>send_to(адреса)</code></td>
+<td><code>write_all</code> (адреса вже відома після <code>connect</code>)</td>
+</tr>
+<tr>
+<td>Одиниця читання</td>
+<td>датаграма цілком</td>
+<td>будь-який шматок потоку</td>
+</tr>
+<tr>
+<td>«Ніхто не слухає»</td>
+<td>тиша</td>
+<td><code>Connection refused</code></td>
+</tr>
+</tbody>
+</table>
+</section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
+<p><code>example.rs</code> — і відправник, і приймач (режим задається аргументом). Відправник шле 5 пакетів
+телеметрії з теми 3 (28 байтів: <code>0xAA 0x55</code>, LEN, дані, CRC8), а пакет seq=3 навмисно псує — імітуємо
+перешкоду в радіоканалі. Приймач перевіряє CRC і стежить за <code>seq</code>.</p>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-5-merezhi-instrumenty/code/lesson07
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>example.rs
+./example<span class="w"> </span>recv<span class="w"> </span><span class="m">14560</span><span class="w">          </span><span class="c1"># термінал 1</span>
+./example<span class="w"> </span>send<span class="w"> </span><span class="m">14560</span><span class="w"> </span><span class="m">5</span><span class="w">        </span><span class="c1"># термінал 2</span>
+sudo<span class="w"> </span>tcpdump<span class="w"> </span>-i<span class="w"> </span>lo<span class="w"> </span>-n<span class="w"> </span>-X<span class="w"> </span>udp<span class="w"> </span>port<span class="w"> </span><span class="m">14560</span><span class="w">     </span><span class="c1"># термінал 3 (запусти першим; macOS: -i lo0)</span>
+</code></pre></div>
+
+<p><strong>Що маєш побачити</strong> у терміналі 2:</p>
+<div class="hl"><pre><span></span><code class="language-text">надіслано seq=0 (28 байтів)
+надіслано seq=1 (28 байтів)
+надіслано seq=2 (28 байтів)
+надіслано seq=3 (28 байтів) [зіпсовано]
+надіслано seq=4 (28 байтів)
+</code></pre></div>
+
+<p>У терміналі 1 (порт відправника у тебе інший; приймач завершиться через 3 с тиші):</p>
+<div class="hl"><pre><span></span><code class="language-text">Слухаю UDP 127.0.0.1:14560 (вихід після 3 с тиші)
+від 127.0.0.1:58380 seq=0 alt=10.00 м lat=50.4501000 sats=12
+від 127.0.0.1:58380 seq=1 alt=10.50 м lat=50.4501000 sats=12
+від 127.0.0.1:58380 seq=2 alt=11.00 м lat=50.4501000 sats=12
+від 127.0.0.1:58380 28 Б — ПОМИЛКА CRC/формату, відкинуто
+від 127.0.0.1:58380 seq=4 alt=12.00 м lat=50.4501000 sats=12
+Прийнято 4, з помилкою 1, втрачено (за seq) 1
+</code></pre></div>
+
+<p>У терміналі 3 — ті самі байти «на дроті» (тут запис з портом відправника 49116):</p>
+<div class="hl"><pre><span></span><code class="language-text">13:55:21.811357 IP 127.0.0.1.49116 &gt; 127.0.0.1.14560: UDP, length 28
+    0x0000:  4500 0038 7054 4000 4011 cc5e 7f00 0001  E..8pT@.@..^....
+    0x0010:  7f00 0001 bfdc 38e0 0024 fe37 aa55 1800  ......8..$.7.U..
+    0x0020:  00e8 0300 006a ffe6 00e8 0300 0008 1312  .....j..........
+    0x0030:  1e50 8031 120c 0766                      .P.1...f
+</code></pre></div>
+
+<p>Розбери: <code>4011</code> — TTL 64 і протокол <code>0x11</code> = 17 (UDP); далі 8 байтів UDP: порт відправника <code>bfdc</code>
+(49116), порт отримувача <code>38e0</code> (14560 — big-endian, бо це заголовок!), довжина <code>0024</code> = 36 (8 + 28),
+контрольна сума. Потім наш пакет: <code>aa55</code>, <code>18</code> (LEN 24), <code>0000</code> (seq 0 — little-endian), <code>e8030000</code>
+(time_ms 1000 = <code>0x3E8</code>, little-endian) … і в кінці <code>66</code> — CRC8.</p>
+<p>Спробуй: запусти два приймачі на одному порту — другий скаже
+<code>bind: Address already in use (os error 98) (порт 14560 уже зайнятий?)</code>. Запусти відправника без приймача — він
+спокійно «надішле» все в нікуди.</p>
+</section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
+<table>
+<thead>
+<tr>
+<th>Помилка</th>
+<th>Що буде</th>
+<th>Як виправити</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.unwrap()</code> на <code>bind</code>/<code>connect</code></td>
+<td>паніка <code>called `Result::unwrap()` on an `Err` value: Os { code: 98, kind: AddrInUse, message: "Address already in use" }</code> замість зрозумілого повідомлення</td>
+<td><code>match</code> або <code>?</code> і <code>eprintln!("bind: {e}")</code> з підказкою</td>
+</tr>
+<tr>
+<td><code>bind</code> на порт, зайнятий іншою програмою (наприклад, Mission Planner на 14550)</td>
+<td><code>Address already in use (os error 98)</code></td>
+<td>інший порт або зупини ту програму; хто зайняв — <code>ss -ulnp</code></td>
+</tr>
+<tr>
+<td><code>recv_from</code> без тайм-ауту</td>
+<td>програма зависає, коли борт замовк</td>
+<td><code>set_read_timeout</code> або неблокуючий режим</td>
+</tr>
+<tr>
+<td>Перевіряти тайм-аут лише на <code>TimedOut</code></td>
+<td>на Linux тайм-аут приходить як <code>WouldBlock</code>, і програма вважає його фатальною помилкою</td>
+<td><code>matches!(e.kind(), ErrorKind::WouldBlock \| ErrorKind::TimedOut)</code></td>
+</tr>
+<tr>
+<td>Вважати, що <code>read</code> у TCP повертає ціле повідомлення</td>
+<td>рідкісні «биті» пакети, що не відтворюються</td>
+<td>буфер + розбирач з пошуком початку і перевіркою довжини/CRC</td>
+</tr>
+<tr>
+<td><code>stream.write(&amp;buf)</code> замість <code>write_all</code></td>
+<td>частина байтів іноді не відправляється</td>
+<td><code>write_all</code> дописує все</td>
+</tr>
+<tr>
+<td>Перетворювати структуру в байти через <code>unsafe</code> (<code>transmute</code>)</td>
+<td>на іншій платформі поля зсунуті (вирівнювання, порядок байтів)</td>
+<td>пакувати побайтово через <code>to_le_bytes</code>, як у темі 3</td>
+</tr>
+<tr>
+<td>Слухати <code>0.0.0.0</code> «бо так простіше»</td>
+<td>порт відкритий для всієї мережі</td>
+<td>для локальних тестів — <code>127.0.0.1</code></td>
+</tr>
+<tr>
+<td>Буфер <code>recv_from</code> менший за датаграму</td>
+<td>«зайві» байти датаграми мовчки відкидаються (6-байтова датаграма в буфер на 4 → <code>Ok((4, ...))</code>)</td>
+<td>буфер на максимальний розмір пакета (1500 Б для Ethernet)</td>
+</tr>
+</tbody>
+</table>
+</section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
+<p>Файл: <code>code/lesson07/exercises.rs</code> (Linux / WSL / macOS / Windows).</p>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Що зробити</th>
+<th>Складність</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>put_u16be</code> / <code>get_u32be</code> — мережевий порядок байтів вручну, зсувами</td>
+<td>★</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>pack_telemetry</code> — пакет 28 байтів з CRC8</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>unpack_telemetry</code> — перевірка синхробайтів, LEN, CRC</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>SeqTracker::feed</code> — облік втрат, дублів і переходу 65535 → 0 (<code>wrapping_sub</code>)</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>parse_endpoint</code> — <code>"127.0.0.1:14550"</code> у <code>SocketAddrV4</code> з перевіркою порту</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>udp_loopback</code> — справжні сокети: прийом і передача на localhost з тайм-аутом</td>
+<td>★★★</td>
+</tr>
+</tbody>
+</table>
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+</code></pre></div>
+
+<p>Додатково (★★★): додай у <code>example.rs</code> режим <code>tcp &lt;порт&gt;</code> — TCP-клієнт, що підключається до SITL
+(<code>5762</code>, <a href="../tema-4/02_ardupilot_sitl_gcs.html">тема 4, урок 2</a>) і рахує байти <code>0xFD</code> за 5 секунд
+(час — <code>std::time::Instant::now()</code> і <code>elapsed()</code>). Порівняй з тим, що показує <code>tcpdump -i lo tcp port 5762</code>.</p>
+</section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
+<ol>
+<li>
+<p>Чому порт у заголовку UDP — big-endian, а дані телеметрії — little-endian?
+ <br />
+<details><summary>Відповідь</summary>Порт — поле заголовка UDP/TCP, а там стандарт вимагає big-endian (у Rust це робить <code>std</code>, у C — <code>htons</code>). Дані — наш власний протокол, де ми самі вирішили: little-endian, і пакуємо їх побайтово через <code>to_le_bytes</code>.</details></p>
+</li>
+<li>
+<p>Відправник по UDP каже «надіслано», а приймач нічого не бачить. Що перевірити?
+ <br />
+<details><summary>Відповідь</summary>Чи запущений приймач і чи успішний його <code>bind</code>; порт; адресу (127.0.0.1 чи інший інтерфейс); <code>sudo tcpdump -i lo udp port ...</code> — чи пакети взагалі йдуть.</details></p>
+</li>
+<li>
+<p>Чим <code>read</code> у TCP відрізняється від <code>recv_from</code> у UDP щодо меж повідомлень?
+ <br />
+<details><summary>Відповідь</summary>UDP повертає рівно одну датаграму. TCP повертає довільний шматок потоку — частину повідомлення або кілька повідомлень разом.</details></p>
+</li>
+<li>
+<p>Навіщо <code>set_read_timeout</code>?
+ <br />
+<details><summary>Відповідь</summary>Щоб чекати даних обмежений час і помітити, що зв'язок пропав, а не блокуватись у <code>recv_from</code> назавжди.</details></p>
+</li>
+<li>
+<p>Пакети з <code>seq</code> 10, 11, 14 — скільки втрачено? А 65535, 0, 1?
+ <br />
+<details><summary>Відповідь</summary>У першому випадку 2 (12 і 13). У другому — 0: після 65535 лічильник u16 переходить у 0 (<code>65535u16.wrapping_add(1) == 0</code>).</details></p>
+</li>
+<li>
+<p>Чому в Rust не треба закривати сокет вручну?
+ <br />
+<details><summary>Відповідь</summary><code>UdpSocket</code> і <code>TcpStream</code> володіють дескриптором і закривають його в <code>Drop</code>, коли змінна виходить з області видимості — на будь-якому шляху виходу, навіть через <code>?</code>.</details>
+</p>
+</li>
+</ol>
+</section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
+<ul>
+<li>Сокет = дескриптор + адреса (IP:порт). UDP: <code>UdpSocket::bind</code>, <code>send_to</code>/<code>recv_from</code>.</li>
+<li>TCP: <code>TcpStream::connect</code>, <code>write_all</code>/<code>read</code>; потік без меж — потрібен розбирач з пошуком початку і CRC.</li>
+<li>Порт і адресу в заголовках перевертає <code>std</code>; свої дані — за описом протоколу, пакуй через <code>to_le_bytes</code>/<code>to_be_bytes</code>.</li>
+<li><code>set_read_timeout</code> дає тайм-аут, <code>set_nonblocking</code> — неблокуючий режим; кілька сокетів — потоки або async.</li>
+<li>Кожен виклик повертає <code>io::Result</code>; що реально летить — дивись <code>tcpdump</code>, які виклики робить програма — <code>strace</code>.</li>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="06_tcpdump_wireshark.html">← Урок 6. tcpdump і Wireshark</a><a class="next" href="08_bag_trekinh.html">Урок 8. Баг-трекінг (Ticketing) →</a></nav>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
+</div>
+<script>window.LESSON = {"topic": "tema-5", "id": "07", "title": "Урок 7. Сокети: UDP і TCP у Rust (std::net)", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11"]};</script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/runner.js" defer></script>
+
+</body>
+</html>

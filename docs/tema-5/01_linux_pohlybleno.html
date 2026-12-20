@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 1. Linux поглиблено: права, процеси, сервіси, логи, ssh, bash-скрипти · Embedded Dev C</title>
+<title>Урок 1. Linux поглиблено: права, процеси, сервіси, логи, ssh, bash-скрипти · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,12 +13,12 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 5. Мережі та інструменти інженера</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_linux_pohlybleno.html" aria-current="page"><span class="nav-num">1</span><span class="nav-name">Linux поглиблено: права, процеси, сервіси, логи, ssh, bash-скрипти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_merezhi_osnovy.html"><span class="nav-num">2</span><span class="nav-name">Мережі: основи</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_ip_pidmerezhi.html"><span class="nav-num">3</span><span class="nav-name">IP-адреси і підмережі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_komutaciya_vlan.html"><span class="nav-num">4</span><span class="nav-name">Комутація і VLAN (Switching)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_marshrutyzaciya.html"><span class="nav-num">5</span><span class="nav-name">Маршрутизація (Routing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_tcpdump_wireshark.html"><span class="nav-num">6</span><span class="nav-name">tcpdump і Wireshark</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_sokety_c.html"><span class="nav-num">7</span><span class="nav-name">Сокети POSIX на C</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_bag_trekinh.html"><span class="nav-num">8</span><span class="nav-name">Баг-трекінг (Ticketing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_modulni_testy_c.html"><span class="nav-num">9</span><span class="nav-name">Модульні тести і автоматизація тестування на C</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_ci_cd.html"><span class="nav-num">10</span><span class="nav-name">CI/CD</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_tekhnichna_anhliyska.html"><span class="nav-num">11</span><span class="nav-name">Технічна англійська (Technical English)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 5. Мережі та інструменти інженера</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_linux_pohlybleno.html" aria-current="page"><span class="nav-num">1</span><span class="nav-name">Linux поглиблено: права, процеси, сервіси, логи, ssh, bash-скрипти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_merezhi_osnovy.html"><span class="nav-num">2</span><span class="nav-name">Мережі: основи</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_ip_pidmerezhi.html"><span class="nav-num">3</span><span class="nav-name">IP-адреси і підмережі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_komutaciya_vlan.html"><span class="nav-num">4</span><span class="nav-name">Комутація і VLAN (Switching)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_marshrutyzaciya.html"><span class="nav-num">5</span><span class="nav-name">Маршрутизація (Routing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_tcpdump_wireshark.html"><span class="nav-num">6</span><span class="nav-name">tcpdump і Wireshark</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_sokety.html"><span class="nav-num">7</span><span class="nav-name">Сокети: UDP і TCP у Rust (std::net)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_bag_trekinh.html"><span class="nav-num">8</span><span class="nav-name">Баг-трекінг (Ticketing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_modulni_testy.html"><span class="nav-num">9</span><span class="nav-name">Модульні тести і автоматизація тестування на Rust</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_ci_cd.html"><span class="nav-num">10</span><span class="nav-name">CI/CD</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_tekhnichna_anhliyska.html"><span class="nav-num">11</span><span class="nav-name">Технічна англійська (Technical English)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
     <p class="crumbs"><a href="index.html">Тема 5. Мережі та інструменти інженера</a></p><h1><span class="lesson-num">Урок 1</span> Linux поглиблено: права, процеси, сервіси, логи, ssh, bash-скрипти</h1><p class="lesson-meta">Тема 5 · аудиторія 4 год · самостійно 6 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-5-merezhi-instrumenty/code/lesson01" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-5-merezhi-instrumenty/01_linux_pohlybleno.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
@@ -261,10 +261,10 @@ sudo<span class="w"> </span>apt<span class="w"> </span>upgrade<span class="w">  
 <span class="nb">echo</span><span class="w"> </span><span class="nv">$PATH</span><span class="w">                      </span><span class="c1"># /usr/local/bin:/usr/bin:/bin:...</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">SITL_PORT</span><span class="o">=</span><span class="m">5762</span><span class="w">           </span><span class="c1"># створити змінну для цього терміналу і його програм</span>
 env<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>SITL<span class="w">                 </span><span class="c1"># SITL_PORT=5762</span>
-which<span class="w"> </span>gcc<span class="w">                       </span><span class="c1"># де лежить програма: /usr/bin/gcc</span>
+which<span class="w"> </span>cargo<span class="w">                     </span><span class="c1"># де лежить програма: /home/oleh/.cargo/bin/cargo</span>
 </code></pre></div>
 
-<p><strong>PATH</strong> — список папок через <code>:</code>, де оболонка шукає програми. Коли ти пишеш <code>cmake</code>, bash по черзі
+<p><strong>PATH</strong> — список папок через <code>:</code>, де оболонка шукає програми. Коли ти пишеш <code>cargo</code>, bash по черзі
 перевіряє кожну папку з PATH і запускає <strong>перший</strong> знайдений файл. Тому свою програму з поточної
 папки запускаємо як <code>./example</code>: поточна папка в PATH не входить (і це безпечно).</p>
 <p>Додати папку назавжди — дописати в <code>~/.bashrc</code> (macOS: <code>~/.zshrc</code>):</p>
@@ -607,8 +607,8 @@ ssh<span class="w"> </span>pi@192.168.1.50<span class="w"> </span><span class="s
 </tr>
 </tbody>
 </table>
-<h3 id="тест-exercisesc">Тест (exercises.c)</h3>
-<p>Файл: <code>code/lesson01/exercises.c</code> — те саме, що роблять <code>chmod</code>, <code>kill</code>, <code>grep -c</code>, <code>uniq -c</code> і пошук у <code>PATH</code>, своїми руками на C.</p>
+<h3 id="тест-exercisesrs">Тест (exercises.rs)</h3>
+<p>Файл: <code>code/lesson01/exercises.rs</code> — те саме, що роблять <code>chmod</code>, <code>kill</code>, <code>grep -c</code>, <code>uniq -c</code> і пошук у <code>PATH</code>, своїми руками на Rust.</p>
 <table>
 <thead>
 <tr>
@@ -620,27 +620,27 @@ ssh<span class="w"> </span>pi@192.168.1.50<span class="w"> </span><span class="s
 <tbody>
 <tr>
 <td>1</td>
-<td><code>perms_to_octal("rwxr-x---")</code> → <code>0750</code></td>
+<td><code>perms_to_octal("rwxr-x---")</code> → <code>Some(0o750)</code></td>
 <td>★</td>
 </tr>
 <tr>
 <td>2</td>
-<td><code>octal_to_perms(0644, out)</code> → <code>"rw-r--r--"</code></td>
+<td><code>octal_to_perms(0o644)</code> → <code>"rw-r--r--"</code></td>
 <td>★★</td>
 </tr>
 <tr>
 <td>3</td>
-<td><code>signal_number("SIGTERM")</code> → 15</td>
+<td><code>signal_number("SIGTERM")</code> → <code>Some(15)</code></td>
 <td>★</td>
 </tr>
 <tr>
 <td>4</td>
-<td><code>count_matches</code> — аналог <code>grep -c</code> (підказка: <code>strstr</code>)</td>
+<td><code>count_matches</code> — аналог <code>grep -c</code> (підказка: <code>contains</code>)</td>
 <td>★</td>
 </tr>
 <tr>
 <td>5</td>
-<td><code>count_field</code> — аналог <code>awk '{print $N}' \| sort \| uniq -c</code> (масив структур «значення — лічильник»)</td>
+<td><code>count_field</code> — аналог <code>awk '{print $N}' \| sort \| uniq -c</code> (<code>HashMap</code> «значення — лічильник»)</td>
 <td>★★</td>
 </tr>
 <tr>
@@ -650,7 +650,7 @@ ssh<span class="w"> </span>pi@192.168.1.50<span class="w"> </span><span class="s
 </tr>
 </tbody>
 </table>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>exercises.c<span class="w"> </span>-o<span class="w"> </span>exercises<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
 </code></pre></div>
 
 </section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>

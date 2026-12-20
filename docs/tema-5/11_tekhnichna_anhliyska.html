@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 11. Технічна англійська (Technical English) · Embedded Dev C</title>
+<title>Урок 11. Технічна англійська (Technical English) · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,16 +13,16 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 5. Мережі та інструменти інженера</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_linux_pohlybleno.html"><span class="nav-num">1</span><span class="nav-name">Linux поглиблено: права, процеси, сервіси, логи, ssh, bash-скрипти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_merezhi_osnovy.html"><span class="nav-num">2</span><span class="nav-name">Мережі: основи</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_ip_pidmerezhi.html"><span class="nav-num">3</span><span class="nav-name">IP-адреси і підмережі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_komutaciya_vlan.html"><span class="nav-num">4</span><span class="nav-name">Комутація і VLAN (Switching)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_marshrutyzaciya.html"><span class="nav-num">5</span><span class="nav-name">Маршрутизація (Routing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_tcpdump_wireshark.html"><span class="nav-num">6</span><span class="nav-name">tcpdump і Wireshark</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_sokety_c.html"><span class="nav-num">7</span><span class="nav-name">Сокети POSIX на C</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_bag_trekinh.html"><span class="nav-num">8</span><span class="nav-name">Баг-трекінг (Ticketing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_modulni_testy_c.html"><span class="nav-num">9</span><span class="nav-name">Модульні тести і автоматизація тестування на C</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_ci_cd.html"><span class="nav-num">10</span><span class="nav-name">CI/CD</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_tekhnichna_anhliyska.html" aria-current="page"><span class="nav-num">11</span><span class="nav-name">Технічна англійська (Technical English)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 5. Мережі та інструменти інженера</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_linux_pohlybleno.html"><span class="nav-num">1</span><span class="nav-name">Linux поглиблено: права, процеси, сервіси, логи, ssh, bash-скрипти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_merezhi_osnovy.html"><span class="nav-num">2</span><span class="nav-name">Мережі: основи</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_ip_pidmerezhi.html"><span class="nav-num">3</span><span class="nav-name">IP-адреси і підмережі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_komutaciya_vlan.html"><span class="nav-num">4</span><span class="nav-name">Комутація і VLAN (Switching)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_marshrutyzaciya.html"><span class="nav-num">5</span><span class="nav-name">Маршрутизація (Routing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_tcpdump_wireshark.html"><span class="nav-num">6</span><span class="nav-name">tcpdump і Wireshark</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_sokety.html"><span class="nav-num">7</span><span class="nav-name">Сокети: UDP і TCP у Rust (std::net)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_bag_trekinh.html"><span class="nav-num">8</span><span class="nav-name">Баг-трекінг (Ticketing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_modulni_testy.html"><span class="nav-num">9</span><span class="nav-name">Модульні тести і автоматизація тестування на Rust</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_ci_cd.html"><span class="nav-num">10</span><span class="nav-name">CI/CD</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_tekhnichna_anhliyska.html" aria-current="page"><span class="nav-num">11</span><span class="nav-name">Технічна англійська (Technical English)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
     <p class="crumbs"><a href="index.html">Тема 5. Мережі та інструменти інженера</a></p><h1><span class="lesson-num">Урок 11</span> Технічна англійська (Technical English)</h1><p class="lesson-meta">Тема 5 · аудиторія 3 год · самостійно 3 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-5-merezhi-instrumenty/code/lesson11" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-5-merezhi-instrumenty/11_tekhnichna_anhliyska.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
-<li>робочий словник інженера: ~170 термінів EN → UA з прикладами (embedded, мова C, мережі, Linux, дрони, тестування, Git);</li>
+<li>робочий словник інженера: ~170 термінів EN → UA з прикладами (embedded, мова Rust, мережі, Linux, дрони, тестування, Git);</li>
 <li>як читати datasheet: де pinout, electrical characteristics, register map — на прикладі STM32 і BMP280;</li>
 <li>шаблонні фрази для баг-репорту, коміту, pull request, стендапу і співбесіди;</li>
 <li>типові помилки українців у технічній англійській;</li>
@@ -197,7 +197,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="словник-мова-c-і-збірка">Словник: мова C і збірка</h3>
+<h3 id="словник-мова-rust-і-збірка">Словник: мова Rust і збірка</h3>
 <table>
 <thead>
 <tr>
@@ -208,64 +208,74 @@
 </thead>
 <tbody>
 <tr>
-<td>source file / header file</td>
-<td>файл коду (.c) / заголовковий файл (.h)</td>
-<td>Declare the function in the header file.</td>
+<td>crate / module</td>
+<td>крейт (пакет) / модуль</td>
+<td>Move the parser into its own module.</td>
 </tr>
 <tr>
-<td>include guard</td>
-<td>захист від повторного включення</td>
-<td>The header is missing an include guard.</td>
+<td>dependency / lock file</td>
+<td>залежність / файл фіксації версій</td>
+<td>Commit <code>Cargo.lock</code> so CI builds the same versions.</td>
 </tr>
 <tr>
-<td>declaration / definition</td>
-<td>оголошення / визначення</td>
-<td>The declaration doesn't match the definition.</td>
+<td>ownership / borrowing</td>
+<td>володіння / позичання</td>
+<td>The buffer is borrowed, not moved.</td>
 </tr>
 <tr>
-<td>pointer / null pointer</td>
-<td>вказівник / нульовий вказівник</td>
-<td>The function crashes on a null pointer.</td>
+<td>lifetime</td>
+<td>час життя (посилання)</td>
+<td>The packet can't outlive the capture buffer.</td>
 </tr>
 <tr>
-<td>to dereference</td>
-<td>розіменувати (взяти значення за вказівником)</td>
-<td>Don't dereference the pointer before the check.</td>
+<td>borrow checker</td>
+<td>перевірка позичань у компіляторі</td>
+<td>The borrow checker rejects two mutable references.</td>
 </tr>
 <tr>
-<td>function pointer</td>
-<td>вказівник на функцію</td>
-<td>Pass the ADC reader as a function pointer.</td>
+<td>reference / mutable reference</td>
+<td>посилання / змінне посилання</td>
+<td>Pass a mutable reference to the ring buffer.</td>
 </tr>
 <tr>
-<td>struct / enum</td>
-<td>структура / перелічення</td>
-<td>The telemetry packet is a struct.</td>
+<td>trait / generic</td>
+<td>трейт / узагальнений тип</td>
+<td>Hide the LED behind a trait so tests can use a fake.</td>
 </tr>
 <tr>
-<td>macro / preprocessor</td>
-<td>макрос / препроцесор</td>
-<td>CHECK is a macro, not a function.</td>
+<td>closure</td>
+<td>замикання</td>
+<td>Pass the ADC reader as a closure.</td>
 </tr>
 <tr>
-<td>array / buffer / out of bounds</td>
-<td>масив / буфер / вихід за межі</td>
-<td>The loop reads out of bounds.</td>
+<td>struct / enum / match</td>
+<td>структура / перелічення / зіставлення</td>
+<td><code>match</code> must cover every enum variant.</td>
 </tr>
 <tr>
-<td>buffer overflow</td>
-<td>переповнення буфера</td>
-<td>Use snprintf to avoid a buffer overflow.</td>
+<td>macro</td>
+<td>макрос</td>
+<td><code>check!</code> is a macro, not a function.</td>
 </tr>
 <tr>
-<td>memory leak</td>
-<td>витік пам'яті</td>
-<td>Every malloc needs a free, or we leak memory.</td>
+<td>slice / out of bounds</td>
+<td>зріз / вихід за межі</td>
+<td>Indexing out of bounds panics instead of reading garbage.</td>
 </tr>
 <tr>
-<td>undefined behaviour (UB)</td>
-<td>невизначена поведінка</td>
-<td>Shifting a 32-bit value by 32 is undefined behaviour.</td>
+<td>panic / unwrap</td>
+<td>паніка (аварійна зупинка) / «розпакувати або впасти»</td>
+<td>Don't <code>unwrap()</code> data that comes from the network.</td>
+</tr>
+<tr>
+<td><code>Option</code> / <code>Result</code></td>
+<td>«є або немає» / «успіх або помилка»</td>
+<td>The parser returns <code>None</code> on a bad checksum.</td>
+</tr>
+<tr>
+<td>error propagation (<code>?</code>)</td>
+<td>передати помилку нагору</td>
+<td>Use <code>?</code> instead of <code>unwrap()</code> in <code>main</code>.</td>
 </tr>
 <tr>
 <td>integer overflow / integer division</td>
@@ -273,39 +283,39 @@
 <td>The root cause was integer division.</td>
 </tr>
 <tr>
-<td>cast / implicit conversion</td>
-<td>приведення типу / неявне перетворення</td>
-<td>Add an explicit cast to uint16_t.</td>
+<td>cast / type conversion</td>
+<td>приведення типу / перетворення</td>
+<td>Use <code>u16::from(cells)</code> instead of an <code>as</code> cast.</td>
 </tr>
 <tr>
-<td>segmentation fault (segfault)</td>
-<td>падіння через доступ до чужої пам'яті</td>
-<td>The parser segfaults on an empty line.</td>
+<td><code>unsafe</code></td>
+<td>небезпечний блок (компілятор не перевіряє)</td>
+<td>Keep <code>unsafe</code> in the HAL, not in the logic.</td>
 </tr>
 <tr>
-<td>compiler warning</td>
-<td>попередження компілятора</td>
-<td>Fix all compiler warnings before review.</td>
+<td><code>no_std</code> / target</td>
+<td>без стандартної бібліотеки / цільова платформа</td>
+<td>The firmware is <code>no_std</code> and builds for <code>thumbv7em-none-eabihf</code>.</td>
 </tr>
 <tr>
-<td>linker error / undefined reference</td>
-<td>помилка лінкера / невизначене посилання</td>
-<td><code>undefined reference to 'setUp'</code> is a linker error.</td>
+<td>compiler warning / lint</td>
+<td>попередження компілятора / правило clippy</td>
+<td>Fix all clippy lints before review.</td>
 </tr>
 <tr>
-<td>object file / static library</td>
-<td>об'єктний файл / статична бібліотека</td>
-<td>CMake builds the logic as a static library.</td>
+<td>formatter</td>
+<td>форматувальник коду</td>
+<td>CI fails if <code>cargo fmt --check</code> finds a diff.</td>
 </tr>
 <tr>
-<td>volatile</td>
-<td><code>volatile</code> (змінну може змінити залізо або переривання)</td>
-<td>The flag set in the ISR must be volatile.</td>
+<td>linker error</td>
+<td>помилка лінкера</td>
+<td>The linker error says <code>memory.x</code> is missing.</td>
 </tr>
 <tr>
-<td>sanitizer (ASan, UBSan)</td>
-<td>санітайзер (перевірка пам'яті під час роботи)</td>
-<td>AddressSanitizer found a heap overflow.</td>
+<td>release build / debug build</td>
+<td>оптимізована / налагоджувальна збірка</td>
+<td>Overflow panics only in the debug build.</td>
 </tr>
 </tbody>
 </table>
@@ -474,7 +484,7 @@
 <tr>
 <td>environment variable</td>
 <td>змінна середовища</td>
-<td>Set the <code>CC</code> environment variable to clang.</td>
+<td>Set <code>RUST_BACKTRACE=1</code> to see the backtrace.</td>
 </tr>
 <tr>
 <td>permission denied</td>
@@ -748,7 +758,7 @@
 <tr>
 <td>test fixture (setUp / tearDown)</td>
 <td>підготовка і прибирання для тесту</td>
-<td>Reset the fake HAL in setUp.</td>
+<td>Each test builds its own fake, so we need no setUp.</td>
 </tr>
 <tr>
 <td>fake / stub / mock</td>
@@ -758,7 +768,7 @@
 <tr>
 <td>to pass / to fail</td>
 <td>пройти / впасти (про тест)</td>
-<td>Two tests fail on clang.</td>
+<td>Two tests fail on the beta toolchain.</td>
 </tr>
 <tr>
 <td>test coverage</td>
@@ -1017,7 +1027,7 @@ electrical characteristics. <strong>Reference manual</strong> (для F446 — R
 <td>частота</td>
 </tr>
 <tr>
-<td><em>Environment: Ubuntu 24.04 (WSL2), gcc 13.3, commit a1b2c3d</em></td>
+<td><em>Environment: Ubuntu 24.04 (WSL2), rustc 1.100, commit a1b2c3d</em></td>
 <td>середовище</td>
 </tr>
 <tr>
@@ -1037,7 +1047,7 @@ electrical characteristics. <strong>Reference manual</strong> (для F446 — R
 <p><strong>Повідомлення коміту</strong> — наказовий спосіб, до ~50 символів у першому рядку, без крапки:</p>
 <div class="hl"><pre><span></span><code class="language-text">Fix battery percent integer division
 Add CRC check to telemetry parser
-Update Unity to v2.6.1 in CI
+Run clippy with -D warnings in CI
 Remove unused GPS debug output
 
 Fixes #12
@@ -1053,7 +1063,7 @@ Integer division dropped the fractional volts, so a full pack showed 77%. Fixes 
 
 ## How tested
 - Added regression tests (12.45 V -&gt; 94%, 9.0 V -&gt; 0%).
-- Built with gcc and clang, all tests pass in CI.
+- Tested on stable and beta, clippy is clean, all tests pass in CI.
 </code></pre></div>
 
 <p>Корисне в код-рев'ю: <em>Could you take a look?</em> / <em>LGTM</em> (Looks good to me) / <em>nit:</em> (дрібниця) /
@@ -1070,9 +1080,9 @@ I'm blocked by the missing access to the test bench — could someone help with 
 Коротко, 1–2 хвилини, з конкретикою.</p>
 <p><strong>Tell me about yourself.</strong> (зразок — підстав свою історію)</p>
 <blockquote>
-<p>I'm a junior embedded developer. I completed a 420-hour course in C and embedded systems, where I worked
+<p>I'm a junior embedded developer. I completed a 420-hour course in Rust and embedded systems, where I worked
 with STM32, sensors over I2C and UART, and ArduPilot in simulation. My final project was an autonomous mission
-in SITL controlled by a C program using the MAVLink C library, with unit tests running in CI. Before that I served in the army, so I understand how drones
+in SITL controlled by a Rust program using the mavlink crate, with unit tests running in CI. Before that I served in the army, so I understand how drones
 are used in the field and why reliability matters.</p>
 </blockquote>
 <p><strong>Tell me about a bug you fixed.</strong></p>

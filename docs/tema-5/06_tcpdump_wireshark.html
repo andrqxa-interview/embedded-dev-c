@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 6. tcpdump і Wireshark · Embedded Dev C</title>
+<title>Урок 6. tcpdump і Wireshark · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,12 +13,12 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 5. Мережі та інструменти інженера</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_linux_pohlybleno.html"><span class="nav-num">1</span><span class="nav-name">Linux поглиблено: права, процеси, сервіси, логи, ssh, bash-скрипти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_merezhi_osnovy.html"><span class="nav-num">2</span><span class="nav-name">Мережі: основи</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_ip_pidmerezhi.html"><span class="nav-num">3</span><span class="nav-name">IP-адреси і підмережі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_komutaciya_vlan.html"><span class="nav-num">4</span><span class="nav-name">Комутація і VLAN (Switching)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_marshrutyzaciya.html"><span class="nav-num">5</span><span class="nav-name">Маршрутизація (Routing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_tcpdump_wireshark.html" aria-current="page"><span class="nav-num">6</span><span class="nav-name">tcpdump і Wireshark</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_sokety_c.html"><span class="nav-num">7</span><span class="nav-name">Сокети POSIX на C</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_bag_trekinh.html"><span class="nav-num">8</span><span class="nav-name">Баг-трекінг (Ticketing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_modulni_testy_c.html"><span class="nav-num">9</span><span class="nav-name">Модульні тести і автоматизація тестування на C</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_ci_cd.html"><span class="nav-num">10</span><span class="nav-name">CI/CD</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_tekhnichna_anhliyska.html"><span class="nav-num">11</span><span class="nav-name">Технічна англійська (Technical English)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 5. Мережі та інструменти інженера</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_linux_pohlybleno.html"><span class="nav-num">1</span><span class="nav-name">Linux поглиблено: права, процеси, сервіси, логи, ssh, bash-скрипти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_merezhi_osnovy.html"><span class="nav-num">2</span><span class="nav-name">Мережі: основи</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_ip_pidmerezhi.html"><span class="nav-num">3</span><span class="nav-name">IP-адреси і підмережі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_komutaciya_vlan.html"><span class="nav-num">4</span><span class="nav-name">Комутація і VLAN (Switching)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_marshrutyzaciya.html"><span class="nav-num">5</span><span class="nav-name">Маршрутизація (Routing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_tcpdump_wireshark.html" aria-current="page"><span class="nav-num">6</span><span class="nav-name">tcpdump і Wireshark</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_sokety.html"><span class="nav-num">7</span><span class="nav-name">Сокети: UDP і TCP у Rust (std::net)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_bag_trekinh.html"><span class="nav-num">8</span><span class="nav-name">Баг-трекінг (Ticketing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_modulni_testy.html"><span class="nav-num">9</span><span class="nav-name">Модульні тести і автоматизація тестування на Rust</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_ci_cd.html"><span class="nav-num">10</span><span class="nav-name">CI/CD</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_tekhnichna_anhliyska.html"><span class="nav-num">11</span><span class="nav-name">Технічна англійська (Technical English)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
     <p class="crumbs"><a href="index.html">Тема 5. Мережі та інструменти інженера</a></p><h1><span class="lesson-num">Урок 6</span> tcpdump і Wireshark</h1><p class="lesson-meta">Тема 5 · аудиторія 5 год · самостійно 7 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-5-merezhi-instrumenty/code/lesson06" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-5-merezhi-instrumenty/06_tcpdump_wireshark.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
@@ -26,7 +26,7 @@
 <li>аналізувати в Wireshark: display-фільтри, Follow TCP Stream, рукостискання, ретрансміти;</li>
 <li>бачити MAVLink у сирих байтах: <code>0xFD</code> / <code>0xFE</code>, довжина, msgid;</li>
 <li>згенерувати Wireshark-дисектор MAVLink утилітою mavgen і підключити його;</li>
-<li>прочитати <code>.pcap</code> своєю програмою на C.</li>
+<li>прочитати <code>.pcap</code> своєю програмою на Rust.</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
 <p>«Mission Planner не бачить дрон», «телеметрія приходить з затримкою», «команда не виконується» —
@@ -312,9 +312,9 @@ ArduPilot (ним і знято <code>sitl_mavlink.pcap</code>). Слухача�
 хвилину на радіоканалі — тікет «погана якість зв'язку».</p>
 <h3 id="дисектор-mavlink-для-wireshark">Дисектор MAVLink для Wireshark</h3>
 <p>Wireshark «з коробки» не знає MAVLink і показує просто <code>TCP ... Len=21</code>. Дисектор (розбирач) на
-Lua генерує утиліта <strong>mavgen</strong> — той самий генератор, яким зроблено MAVLink C library з
-<a href="../tema-4/03_mavlink_c.html">теми 4, уроку 3</a> (там <code>--lang=C</code>, тут <code>--lang=WLua</code>). mavgen написаний
-на Python, але програмувати на ньому не треба: це звичайна утиліта командного рядка, як <code>cmake</code>, і ставиться
+Lua генерує утиліта <strong>mavgen</strong> — офіційний генератор MAVLink: з тих самих XML-описів повідомлень, з яких
+зроблено крейт <code>mavlink</code> з <a href="../tema-4/index.html">теми 4</a>, вона вміє робити код для різних мов (тут <code>--lang=WLua</code>). mavgen написаний
+на Python, але програмувати на ньому не треба: це звичайна утиліта командного рядка, як <code>cargo</code>, і ставиться
 одним пакетом <code>pymavlink</code>. XML-описи повідомлень уже лежать усередині пакета:
 <code>pymavlink/dialects/v20/common.xml</code>, <code>ardupilotmega.xml</code> тощо.</p>
 <div class="hl"><pre><span></span><code class="language-bash">python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>~/mavenv<span class="w">                 </span><span class="c1"># окреме оточення для утиліти, щоб не чіпати системні пакети</span>
@@ -390,10 +390,10 @@ mavlink (<code>git clone https://github.com/mavlink/mavlink</code>), шлях і
 <li>Дані пакетів усередині — у мережевому порядку (big-endian), MAVLink — little-endian. Три різні порядки в одному файлі!</li>
 </ul>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
-<p><code>example.c</code> читає <code>.pcap</code> (<code>fopen</code>/<code>fread</code> у буфер з <code>malloc</code>), рахує пакети і байти, дістає дані TCP і рахує MAVLink за msgid
+<p><code>example.rs</code> читає <code>.pcap</code> (<code>std::fs::read</code> — весь файл у <code>Vec&lt;u8&gt;</code>), рахує пакети і байти, дістає дані TCP і рахує MAVLink за msgid
 (перше повідомлення в кожному сегменті):</p>
 <div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-5-merezhi-instrumenty/code/lesson06
-gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>example.c<span class="w"> </span>-o<span class="w"> </span>example<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example<span class="w"> </span>sitl_mavlink.pcap
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>example.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example<span class="w"> </span>sitl_mavlink.pcap
 </code></pre></div>
 
 <p><strong>Що маєш побачити:</strong></p>
@@ -457,9 +457,9 @@ MAVLink 2 за msgid (перше повідомлення в кожному па
 <td>зберегти як pcap або <code>tcpdump -w</code></td>
 </tr>
 <tr>
-<td>Не перевірити <code>fopen</code> на <code>NULL</code> або читати поле за межами <code>incl_len</code></td>
-<td><code>Segmentation fault</code> на чужому чи обрізаному файлі</td>
-<td>перевіряй кожен вказівник і довжину перед читанням; збирай з <code>-fsanitize=address</code></td>
+<td>Читати поле за межами <code>incl_len</code> через <code>pkt[i]</code></td>
+<td>паніка <code>index out of bounds: the len is ... but the index is ...</code> на чужому чи обрізаному файлі</td>
+<td>спершу перевір довжину; <code>pkt.get(a..b)</code> повертає <code>None</code> замість паніки</td>
 </tr>
 <tr>
 <td>Знімати «все підряд» годину</td>
@@ -474,8 +474,8 @@ MAVLink 2 за msgid (перше повідомлення в кожному па
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<h3 id="код-exercisesc">Код (exercises.c)</h3>
-<p>Файл: <code>code/lesson06/exercises.c</code>, запускай з папки <code>code/lesson06</code> (вправа 6 читає <code>sitl_mavlink.pcap</code>).</p>
+<h3 id="код-exercisesrs">Код (exercises.rs)</h3>
+<p>Файл: <code>code/lesson06/exercises.rs</code>, запускай з папки <code>code/lesson06</code> (вправа 6 читає <code>sitl_mavlink.pcap</code>).</p>
 <table>
 <thead>
 <tr>
@@ -497,7 +497,7 @@ MAVLink 2 за msgid (перше повідомлення в кожному па
 </tr>
 <tr>
 <td>3</td>
-<td><code>read_packets</code> — усі записи в масив <code>Packet</code> (дані — вказівник усередину файлу), обрізаний останній відкинути</td>
+<td><code>read_packets</code> — усі записи у <code>Vec&lt;Packet&gt;</code> (дані — зріз <code>&amp;[u8]</code> усередині файлу), обрізаний останній відкинути</td>
 <td>★★</td>
 </tr>
 <tr>
@@ -512,12 +512,12 @@ MAVLink 2 за msgid (перше повідомлення в кожному па
 </tr>
 <tr>
 <td>6</td>
-<td><code>load_file</code> (<code>fopen</code>, <code>fseek</code>/<code>ftell</code>, <code>malloc</code>, <code>fread</code>) + перевірка на справжньому <code>sitl_mavlink.pcap</code>: 62 пакети, 5164 байти</td>
-<td>★★</td>
+<td><code>load_file</code> (<code>std::fs::read</code>) + перевірка на справжньому <code>sitl_mavlink.pcap</code>: 62 пакети, 5164 байти</td>
+<td>★</td>
 </tr>
 </tbody>
 </table>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>exercises.c<span class="w"> </span>-o<span class="w"> </span>exercises<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
 </code></pre></div>
 
 <h3 id="практика-з-інструментами">Практика з інструментами</h3>
@@ -588,7 +588,7 @@ MAVLink 2 за msgid (перше повідомлення в кожному па
 <li>Follow TCP Stream, Conversations, <code>tcp.analysis.retransmission</code>, SYN/RST — головні інструменти діагностики.</li>
 <li>MAVLink: <code>0xFD</code> (v2: len, flags, seq, sysid, compid, msgid 3 Б) / <code>0xFE</code> (v1); дисектор — <code>mavgen --lang=WLua</code>.</li>
 <li><code>.pcap</code> = 24 байти заголовка + записи (16 байтів + дані), little-endian, magic <code>0xa1b2c3d4</code>.</li>
-</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="05_marshrutyzaciya.html">← Урок 5. Маршрутизація (Routing)</a><a class="next" href="07_sokety_c.html">Урок 7. Сокети POSIX на C →</a></nav>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="05_marshrutyzaciya.html">← Урок 5. Маршрутизація (Routing)</a><a class="next" href="07_sokety.html">Урок 7. Сокети: UDP і TCP у Rust (std::net) →</a></nav>
   </main>
   <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
 </div>

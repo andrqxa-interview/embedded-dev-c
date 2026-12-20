@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 10. CI/CD · Embedded Dev C</title>
+<title>Урок 10. CI/CD · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,20 +13,20 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 5. Мережі та інструменти інженера</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_linux_pohlybleno.html"><span class="nav-num">1</span><span class="nav-name">Linux поглиблено: права, процеси, сервіси, логи, ssh, bash-скрипти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_merezhi_osnovy.html"><span class="nav-num">2</span><span class="nav-name">Мережі: основи</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_ip_pidmerezhi.html"><span class="nav-num">3</span><span class="nav-name">IP-адреси і підмережі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_komutaciya_vlan.html"><span class="nav-num">4</span><span class="nav-name">Комутація і VLAN (Switching)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_marshrutyzaciya.html"><span class="nav-num">5</span><span class="nav-name">Маршрутизація (Routing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_tcpdump_wireshark.html"><span class="nav-num">6</span><span class="nav-name">tcpdump і Wireshark</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_sokety_c.html"><span class="nav-num">7</span><span class="nav-name">Сокети POSIX на C</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_bag_trekinh.html"><span class="nav-num">8</span><span class="nav-name">Баг-трекінг (Ticketing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_modulni_testy_c.html"><span class="nav-num">9</span><span class="nav-name">Модульні тести і автоматизація тестування на C</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_ci_cd.html" aria-current="page"><span class="nav-num">10</span><span class="nav-name">CI/CD</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_tekhnichna_anhliyska.html"><span class="nav-num">11</span><span class="nav-name">Технічна англійська (Technical English)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 5. Мережі та інструменти інженера</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_linux_pohlybleno.html"><span class="nav-num">1</span><span class="nav-name">Linux поглиблено: права, процеси, сервіси, логи, ssh, bash-скрипти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_merezhi_osnovy.html"><span class="nav-num">2</span><span class="nav-name">Мережі: основи</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_ip_pidmerezhi.html"><span class="nav-num">3</span><span class="nav-name">IP-адреси і підмережі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_komutaciya_vlan.html"><span class="nav-num">4</span><span class="nav-name">Комутація і VLAN (Switching)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_marshrutyzaciya.html"><span class="nav-num">5</span><span class="nav-name">Маршрутизація (Routing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_tcpdump_wireshark.html"><span class="nav-num">6</span><span class="nav-name">tcpdump і Wireshark</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_sokety.html"><span class="nav-num">7</span><span class="nav-name">Сокети: UDP і TCP у Rust (std::net)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_bag_trekinh.html"><span class="nav-num">8</span><span class="nav-name">Баг-трекінг (Ticketing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_modulni_testy.html"><span class="nav-num">9</span><span class="nav-name">Модульні тести і автоматизація тестування на Rust</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_ci_cd.html" aria-current="page"><span class="nav-num">10</span><span class="nav-name">CI/CD</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_tekhnichna_anhliyska.html"><span class="nav-num">11</span><span class="nav-name">Технічна англійська (Technical English)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
     <p class="crumbs"><a href="index.html">Тема 5. Мережі та інструменти інженера</a></p><h1><span class="lesson-num">Урок 10</span> CI/CD</h1><p class="lesson-meta">Тема 5 · аудиторія 4 год · самостійно 5 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-5-merezhi-instrumenty/code/lesson10" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-5-merezhi-instrumenty/10_ci_cd.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
 <li>що таке безперервна інтеграція (CI) і доставка (CD) і навіщо вони в embedded;</li>
 <li>GitHub Actions: workflow, тригери <code>on:</code>, jobs, <code>runs-on</code>, steps, <code>uses</code>/<code>run</code>;</li>
-<li>matrix (gcc і clang), артефакти, кеш, секрети, бейдж статусу;</li>
+<li>matrix (stable і beta), артефакти, кеш, секрети, бейдж статусу;</li>
 <li>CD: теги і GitHub Releases з бінарниками й прошивками;</li>
-<li>CI для CMake-проєкту на C з тестами Unity і <code>ctest</code> (<a href="09_modulni_testy_c.html">урок 9</a>) і для прошивки PlatformIO; розберемо CI цього курсу.</li>
+<li>CI для Cargo-проєкту: <code>cargo fmt --check</code>, <code>cargo clippy -- -D warnings</code>, <code>cargo test</code> (<a href="09_modulni_testy.html">урок 9</a>) і для прошивки embassy; розберемо CI цього курсу.</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
 <p>Прошивку збирають десятки людей. Без CI «у мене збирається» зустрічається з «а на стенді впало».
@@ -48,7 +48,7 @@ CI на <strong>кожен коміт</strong> збирає прошивку і 
 <tr>
 <td><strong>CI</strong> (Continuous Integration)</td>
 <td>на кожен push/PR автоматично: зібрати, перевірити попередження, запустити тести</td>
-<td>«PR #42: збірка gcc OK, clang OK, тести 57/57»</td>
+<td>«PR #42: stable OK, beta OK, clippy чистий, тести 57/57»</td>
 </tr>
 <tr>
 <td><strong>CD</strong> (Continuous Delivery)</td>
@@ -65,17 +65,17 @@ CI на <strong>кожен коміт</strong> збирає прошивку і 
 <div class="hl"><pre><span></span><code class="language-text">  git push ──► GitHub ──► runner (чиста віртуальна машина Ubuntu)
                            1. checkout коду
                            2. встановити інструменти
-                           3. зібрати (gcc, clang)            ──► червоне: PR не зливаємо
-                           4. тести (ctest + Unity, SITL)     ──► зелене: можна в main
+                           3. fmt, clippy, зібрати            ──► червоне: PR не зливаємо
+                           4. тести (cargo test, SITL)        ──► зелене: можна в main
                            5. артефакт: бінарник / firmware.bin
   git tag v1.0.0 ──► release workflow ──► GitHub Release з файлами
 </code></pre></div>
 
 <p>Чим це корисно саме в embedded:
 - збірка прошивки на «чистій» машині ловить «забув закомітити файл» і «працює тільки з моєю версією бібліотеки»;
-- тести логіки (CRC, розбір протоколу, батарея) на ПК — Unity і CTest з <a href="09_modulni_testy_c.html">уроку 9</a>, як <code>pc_test</code> у <a href="../tema-3/14_mini_proekt_telemetriya.html">темі 3, уроці 14</a>;
+- тести логіки (CRC, розбір протоколу, батарея) на ПК — <code>cargo test</code> з <a href="09_modulni_testy.html">уроку 9</a>, як тести логіки у <a href="../tema-3/14_mini_proekt_telemetriya.html">темі 3, уроці 14</a>;
 - артефакт — точно відомо, який бінарник з якого коміту прошили на стенд;
-- тести в SITL (<a href="../tema-4/09_testuvannya_bezpeka.html">тема 4, урок 9</a>) у CI — автоматичний «політ» на кожен PR або щоночі (<a href="09_modulni_testy_c.html">урок 9</a>, розділ «Автотест у SITL»).</p>
+- тести в SITL (<a href="../tema-4/09_testuvannya_bezpeka.html">тема 4, урок 9</a>) у CI — автоматичний «політ» на кожен PR або щоночі (<a href="09_modulni_testy.html">урок 9</a>, розділ «Автотест у SITL»).</p>
 <h3 id="github-actions-з-чого-складається">GitHub Actions: з чого складається</h3>
 <p>Workflow — YAML-файл у <strong><code>.github/workflows/</code></strong> у корені репозиторію. GitHub запускає його сам.</p>
 <div class="hl"><pre><span></span><code class="language-yaml"><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ci</span><span class="w">                       </span><span class="c1"># назва у вкладці Actions</span>
@@ -90,12 +90,12 @@ CI на <strong>кожен коміт</strong> збирає прошивку і 
 <span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-24.04</span><span class="w">      </span><span class="c1"># на якій машині (runner)</span>
 <span class="w">    </span><span class="nt">steps</span><span class="p">:</span><span class="w">                     </span><span class="c1"># кроки по черзі; впав крок — job червоний</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span><span class="w">          </span><span class="c1"># готова дія (action) з GitHub Marketplace</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sudo apt-get update &amp;&amp; sudo apt-get install -y cmake gcc</span><span class="w">   </span><span class="c1"># команда shell</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./get_unity.sh</span><span class="w">                </span><span class="c1"># завантажити Unity (урок 9)</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rustup toolchain install stable --profile minimal --component rustfmt,clippy</span><span class="w">   </span><span class="c1"># команда shell</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cargo fmt --check</span><span class="w">             </span><span class="c1"># код відформатовано (rustfmt)</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cargo clippy --all-targets -- -D warnings</span><span class="w">   </span><span class="c1"># жодного попередження</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span><span class="w">                             </span><span class="c1"># кілька команд</span>
-<span class="w">          </span><span class="no">cmake -S . -B build</span>
-<span class="w">          </span><span class="no">cmake --build build</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ctest --test-dir build --output-on-failure</span>
+<span class="w">          </span><span class="no">cargo test</span>
+<span class="w">          </span><span class="no">cargo build --release</span>
 </code></pre></div>
 
 <table>
@@ -128,7 +128,7 @@ CI на <strong>кожен коміт</strong> збирає прошивку і 
 </tr>
 <tr>
 <td><code>${{ ... }}</code></td>
-<td>вирази: <code>${{ matrix.compiler }}</code>, <code>${{ secrets.TOKEN }}</code>, <code>${{ github.ref_name }}</code></td>
+<td>вирази: <code>${{ matrix.toolchain }}</code>, <code>${{ secrets.TOKEN }}</code>, <code>${{ github.ref_name }}</code></td>
 </tr>
 </tbody>
 </table>
@@ -138,31 +138,37 @@ CI на <strong>кожен коміт</strong> збирає прошивку і 
 <div class="hl"><pre><span></span><code class="language-yaml"><span class="w">    </span><span class="nt">strategy</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">fail-fast</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span><span class="w">               </span><span class="c1"># не зупиняти інші варіанти, якщо один впав</span>
 <span class="w">      </span><span class="nt">matrix</span><span class="p">:</span>
-<span class="w">        </span><span class="nt">compiler</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">gcc</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">clang</span><span class="p p-Indicator">]</span><span class="w">       </span><span class="c1"># job запуститься двічі паралельно</span>
+<span class="w">        </span><span class="nt">toolchain</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">stable</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">beta</span><span class="p p-Indicator">]</span><span class="w">    </span><span class="c1"># job запуститься двічі паралельно</span>
 <span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cmake -S . -B build -DCMAKE_C_COMPILER=${{ matrix.compiler }}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">          </span><span class="no">rustup toolchain install ${{ matrix.toolchain }} --profile minimal --component rustfmt,clippy</span>
+<span class="w">          </span><span class="no">rustup default ${{ matrix.toolchain }}</span>
 </code></pre></div>
 
-<p>Різні компілятори знаходять різні попередження і помилки — саме тому весь курс перевіряється і gcc, і clang.
-Матриця може бути багатовимірною: <code>os: [ubuntu-24.04, macos-latest]</code> × <code>compiler</code> = 4 job.</p>
+<p><code>beta</code> — наступна версія Rust, що вийде за шість тижнів: її нові попередження clippy і зміни компілятора
+видно заздалегідь, а не в день релізу. Матриця може бути багатовимірною:
+<code>os: [ubuntu-24.04, windows-latest]</code> × <code>toolchain</code> = 4 job.</p>
 <h3 id="артефакти-і-кеш">Артефакти і кеш</h3>
 <p><strong>Артефакт</strong> — файл, який job зберігає після себе (бінарник, прошивка, лог, <code>.pcap</code>). Завантажити — на
 сторінці запуску workflow, розділ <em>Artifacts</em>.</p>
 <div class="hl"><pre><span></span><code class="language-yaml"><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/upload-artifact@v4</span>
 <span class="w">        </span><span class="nt">with</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">battery_monitor-${{ matrix.compiler }}</span><span class="w">   </span><span class="c1"># у v4 ім'я має бути унікальним у межах запуску!</span>
-<span class="w">          </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">build/battery_monitor</span>
+<span class="w">          </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">battery-monitor-${{ matrix.toolchain }}</span><span class="w">   </span><span class="c1"># у v4 ім'я має бути унікальним у межах запуску!</span>
+<span class="w">          </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">target/release/battery-monitor</span>
 <span class="w">          </span><span class="nt">retention-days</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">7</span>
 </code></pre></div>
 
-<p><strong>Кеш</strong> — зберегти між запусками те, що довго завантажувати (тулчейни PlatformIO, залежності):</p>
+<p><strong>Кеш</strong> — зберегти між запусками те, що довго завантажувати і збирати (крейти, зібрані залежності):</p>
 <div class="hl"><pre><span></span><code class="language-yaml"><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/cache@v4</span>
 <span class="w">        </span><span class="nt">with</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~/.platformio</span>
-<span class="w">          </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pio-${{ runner.os }}-${{ hashFiles('**/platformio.ini') }}</span>
+<span class="w">          </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">            </span><span class="no">~/.cargo/registry</span>
+<span class="w">            </span><span class="no">target</span>
+<span class="w">          </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cargo-${{ runner.os }}-${{ matrix.toolchain }}-${{ hashFiles('**/Cargo.lock') }}</span>
 </code></pre></div>
 
-<p>Змінився <code>platformio.ini</code> — змінився ключ — кеш створиться заново.</p>
+<p>Змінився <code>Cargo.lock</code> — змінився ключ — кеш створиться заново. Готова дія <code>Swatinem/rust-cache@v2</code> робить
+те саме одним рядком.</p>
 <h3 id="секрети">Секрети</h3>
 <p>Токени, паролі, ключі <strong>ніколи не комітять</strong> у репозиторій — навіть у приватний (історія Git зберігає все,
 <a href="../tema-1/12_git.html">тема 1, урок 12</a>). Їх кладуть у <strong>Settings → Secrets and variables → Actions</strong> і
@@ -181,7 +187,7 @@ CI на <strong>кожен коміт</strong> збирає прошивку і 
 </code></pre></div>
 
 <p>Зелений «passing» / червоний «failing» — одразу видно, чи <code>main</code> у робочому стані.</p>
-<h3 id="cd-теги-і-github-releases">CD: теги і GitHub Releases</h3><div class="widget" data-widget="t5-ci-pipeline"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
+<h3 id="cd-теги-і-github-releases">CD: теги і GitHub Releases</h3>
 <p>Версію позначають <strong>тегом</strong> (<code>v1.0.0</code>), на тег спрацьовує окремий workflow, що збирає і публікує
 реліз з файлами (<code>code/lesson10/.github/workflows/release.yml</code>):</p>
 <div class="hl"><pre><span></span><code class="language-yaml"><span class="nt">on</span><span class="p">:</span>
@@ -194,49 +200,45 @@ CI на <strong>кожен коміт</strong> збирає прошивку і 
 <span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-24.04</span>
 <span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Збірка і тести</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Тести і збірка</span>
 <span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
-<span class="w">          </span><span class="no">./get_unity.sh</span>
-<span class="w">          </span><span class="no">cmake -S . -B build -DCMAKE_BUILD_TYPE=Release</span>
-<span class="w">          </span><span class="no">cmake --build build</span>
-<span class="w">          </span><span class="no">ctest --test-dir build --output-on-failure</span>
+<span class="w">          </span><span class="no">rustup toolchain install stable --profile minimal</span>
+<span class="w">          </span><span class="no">cargo test</span>
+<span class="w">          </span><span class="no">cargo build --release</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">GitHub Release</span>
 <span class="w">        </span><span class="nt">env</span><span class="p">:</span>
 <span class="w">          </span><span class="nt">GH_TOKEN</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ github.token }}</span>
-<span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gh release create "${{ github.ref_name }}" build/battery_monitor --title "${{ github.ref_name }}" --generate-notes</span>
+<span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gh release create "${{ github.ref_name }}" target/release/battery-monitor --title "${{ github.ref_name }}" --generate-notes</span>
 </code></pre></div>
 
 <div class="hl"><pre><span></span><code class="language-bash">git<span class="w"> </span>tag<span class="w"> </span>v1.0.0
 git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>v1.0.0<span class="w">         </span><span class="c1"># тег треба пушити окремо</span>
 </code></pre></div>
 
-<p>Для прошивки замість <code>build/battery_monitor</code> прикладають <code>firmware.bin</code>/<code>firmware.elf</code>. Нумерація
+<p>Для прошивки замість <code>target/release/battery-monitor</code> прикладають ELF-файл прошивки (його прошиває <code>probe-rs</code>).
+Версію в <code>Cargo.toml</code> (<code>version = "1.0.0"</code>) тримай такою самою, як тег. Нумерація
 <strong>MAJOR.MINOR.PATCH</strong> (semantic versioning): PATCH — виправлення, MINOR — нові можливості, MAJOR —
 несумісні зміни (наприклад, змінився формат пакета телеметрії).</p>
-<h3 id="ci-для-прошивки-platformio">CI для прошивки PlatformIO</h3>
+<h3 id="ci-для-прошивки-embassy">CI для прошивки (embassy)</h3>
 <div class="hl"><pre><span></span><code class="language-yaml"><span class="nt">jobs</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">firmware</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-24.04</span>
 <span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/setup-python@v5</span>
-<span class="w">        </span><span class="nt">with</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">python-version</span><span class="p">:</span><span class="w"> </span><span class="s">'3.12'</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/cache@v4</span>
-<span class="w">        </span><span class="nt">with</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">~/.platformio</span>
-<span class="w">          </span><span class="nt">key</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pio-${{ runner.os }}-${{ hashFiles('**/platformio.ini') }}</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pip install platformio</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pio run</span><span class="w">                      </span><span class="c1"># збирає всі [env:...] з platformio.ini</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">          </span><span class="no">rustup toolchain install stable --profile minimal</span>
+<span class="w">          </span><span class="no">rustup target add thumbv7em-none-eabihf   # Cortex-M4F (Nucleo-F446RE)</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cargo build --release</span><span class="w">                  </span><span class="c1"># target задано в .cargo/config.toml (тема 3)</span>
 <span class="w">        </span><span class="nt">working-directory</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">firmware</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/upload-artifact@v4</span>
 <span class="w">        </span><span class="nt">with</span><span class="p">:</span>
 <span class="w">          </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">firmware-nucleo_f446re</span>
-<span class="w">          </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">firmware/.pio/build/nucleo_f446re/firmware.bin</span>
+<span class="w">          </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">firmware/target/thumbv7em-none-eabihf/release/firmware</span>
 </code></pre></div>
 
-<p>Плату для цього не потрібно: CI тільки <strong>компілює</strong>. Тести логіки — окремим job на ПК (<code>gcc</code> + Unity + <code>ctest</code>, <a href="09_modulni_testy_c.html">урок 9</a>),
-тести на залізі — на спеціальному стенді (self-hosted runner) — це вже рівень великих команд.</p>
+<p>Плату для цього не потрібно: CI тільки <strong>компілює</strong>. Тести логіки — окремим job на ПК (<code>cargo test</code>, <a href="09_modulni_testy.html">урок 9</a>):
+тести на <code>thumbv7em</code> не запускаються, тож логіку тримай в окремому крейті, який збирається і для ПК.
+Тести на залізі — на спеціальному стенді (self-hosted runner) — це вже рівень великих команд.</p>
 <h3 id="приклад-ci-цього-курсу">Приклад: CI цього курсу</h3>
 <p>Файл <code>.github/workflows/ci.yml</code> у корені репозиторію курсу влаштований так (скорочено):</p>
 <div class="hl"><pre><span></span><code class="language-yaml"><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">check-course</span>
@@ -248,74 +250,71 @@ git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </
 <span class="nt">jobs</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">check</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">runs-on</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ubuntu-24.04</span>
-<span class="w">    </span><span class="nt">strategy</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">fail-fast</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-<span class="w">      </span><span class="nt">matrix</span><span class="p">:</span>
-<span class="w">        </span><span class="nt">compiler</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">gcc</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">clang</span><span class="p p-Indicator">]</span>
 <span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v4</span>
 
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Інструменти</span>
-<span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sudo apt-get update &amp;&amp; sudo apt-get install -y build-essential clang cmake</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Rust</span>
+<span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
+<span class="w">          </span><span class="no">rustup toolchain install stable --profile minimal --component rustfmt,clippy</span>
+<span class="w">          </span><span class="no">rustup target add thumbv7em-none-eabihf</span>
 
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">MAVLink C library (лише заголовки, для теми 4 і проєктів)</span>
-<span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">git clone --depth 1 https://github.com/mavlink/c_library_v2.git third_party/c_library_v2</span>
-
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Перевірка курсу (${{ matrix.compiler }})</span>
-<span class="w">        </span><span class="nt">env</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">CC</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${{ matrix.compiler }}</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Перевірка курсу</span>
 <span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bash scripts/check_all.sh</span>
 </code></pre></div>
 
-<p>Читаємо: на <strong>будь-який</strong> push і PR (без фільтра гілок) запускаються два job — gcc і clang; кожен ставить
-інструменти, завантажує заголовки MAVLink C library (у серйозному проєкті версію фіксують тегом або комітом,
-як Unity в <a href="09_modulni_testy_c.html">уроці 9</a>, — тоді збірка відтворювана) і запускає скрипт
-<code>scripts/check_all.sh</code>, який збирає всі приклади й вправи з <code>-Werror</code> і проганяє розв'язки. Компілятор
-передається скрипту через змінну середовища <code>CC</code> (<a href="01_linux_pohlybleno.html">урок 1</a>). Уся логіка — у скрипті,
-тож те саме можна запустити локально: <code>CC=clang bash scripts/check_all.sh</code>. Це добра практика:
+<p>Читаємо: на <strong>будь-який</strong> push і PR (без фільтра гілок) запускається job, який ставить Rust з clippy і
+target для STM32 і запускає скрипт <code>scripts/check_all.sh</code>. Скрипт збирає всі приклади з <code>-D warnings</code>,
+вправи, Cargo-проєкти тем і прошивки, проганяє розв'язки через clippy і <code>cargo test</code>. Уся логіка — у
+скрипті, тож те саме можна запустити локально: <code>bash scripts/check_all.sh</code>. Це добра практика:
 workflow — тонка обгортка, перевірки відтворюються без GitHub.</p>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
-<p><code>code/lesson10/</code> — готовий міні-проєкт на C: бібліотека монітора батареї (виправлена версія з
-<a href="08_bag_trekinh.html">уроку 8</a>), програма, тести на Unity (<a href="09_modulni_testy_c.html">урок 9</a>) і workflow.
-Спершу локально:</p>
+<p><code>code/lesson10/</code> — готовий міні-проєкт на Rust: бібліотека монітора батареї (виправлена версія з
+<a href="08_bag_trekinh.html">уроку 8</a>), програма, тести (<a href="09_modulni_testy.html">урок 9</a>) і workflow.
+Спершу локально — ті самі команди, що виконає CI:</p>
 <div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-5-merezhi-instrumenty/code/lesson10
-./get_unity.sh
-cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build
-cmake<span class="w"> </span>--build<span class="w"> </span>build
-ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>--output-on-failure
-./build/battery_monitor<span class="w"> </span><span class="m">12450</span>
+cargo<span class="w"> </span>fmt<span class="w"> </span>--check
+cargo<span class="w"> </span>clippy<span class="w"> </span>--all-targets<span class="w"> </span>--<span class="w"> </span>-D<span class="w"> </span>warnings
+cargo<span class="w"> </span><span class="nb">test</span>
+cargo<span class="w"> </span>run<span class="w"> </span>--release<span class="w"> </span>--<span class="w"> </span><span class="m">12450</span>
 </code></pre></div>
 
-<p><strong>Що маєш побачити</strong> (кінець виводу):</p>
-<div class="hl"><pre><span></span><code class="language-text">    Start 1: battery_tests
-1/1 Test #1: battery_tests ....................   Passed    0.00 sec
+<p><strong>Що маєш побачити</strong> (уривок):</p>
+<div class="hl"><pre><span></span><code class="language-text">     Running tests/test_battery.rs (target/debug/.../test_battery-...)
 
-100% tests passed, 0 tests failed out of 1
+running 5 tests
+test low_battery_warning ... ok
+test percent_in_range ... ok
+test percent_is_clamped ... ok
+test voltage_has_two_decimals ... ok
+test zero_cells_gives_zero ... ok
 
-Total Test time (real) =   0.00 sec
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+...
 12.45 V, 3S: 94%
 </code></pre></div>
 
-<p>Тепер зламай тест (у <code>tests/test_battery.c</code> заміни <code>TEST_ASSERT_EQUAL_INT(94, ...)</code> на <code>95</code>), збери
-(<code>cmake --build build</code>) і запусти <code>ctest --test-dir build --output-on-failure</code> ще раз (шляхи скорочено):</p>
-<div class="hl"><pre><span></span><code class="language-text">1/1 Test #1: battery_tests ....................***Failed    0.00 sec
-.../tests/test_battery.c:16:test_percent_in_range:FAIL: Expected 95 Was 94
-.../tests/test_battery.c:47:test_percent_is_clamped:PASS
+<p><code>cargo fmt --check</code> і <code>cargo clippy</code> нічого не друкують, коли все гаразд. Тепер зламай тест (у
+<code>tests/test_battery.rs</code> заміни <code>94</code> на <code>95</code>) і запусти <code>cargo test</code> ще раз:</p>
+<div class="hl"><pre><span></span><code class="language-text">test percent_in_range ... FAILED
 ...
-5 Tests 1 Failures 0 Ignored
-FAIL
+thread 'percent_in_range' (...) panicked at tests/test_battery.rs:7:5:
+assertion `left == right` failed
+  left: 94
+ right: 95
+...
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-0% tests passed, 1 tests failed out of 1
-...
-Errors while running CTest
+error: test failed, to rerun pass `--test test_battery`
 </code></pre></div>
 
-<p><code>ctest</code> повернув ненульовий код — у GitHub Actions крок «Тести» стане червоним. Саме так CI зупиняє
-зламаний код. Поверни <code>94</code>.</p>
+<p><code>cargo test</code> повернув код 101 — у GitHub Actions крок «Тести» стане червоним. Саме так CI зупиняє
+зламаний код. Поверни <code>94</code>. Так само червоним стане крок «Формат», якщо код не відформатовано
+(<code>cargo fmt --check</code> друкує <code>Diff in .../src/lib.rs:16:</code> і різницю), і крок «Clippy» на будь-якому
+попередженні, наприклад <code>error: function `unused_helper` is never used</code>.</p>
 <p><strong>Запуск у GitHub:</strong> workflow працює тільки з <code>.github/workflows/</code> <strong>у корені</strong> репозиторію. Тому створи новий
 репозиторій <code>battery-monitor</code> і скопіюй у його корінь <strong>вміст</strong> <code>code/lesson10</code> разом з прихованою папкою <code>.github</code>:</p>
 <div class="hl"><pre><span></span><code class="language-bash">mkdir<span class="w"> </span>~/battery-monitor<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>cp<span class="w"> </span>-r<span class="w"> </span>tema-5-merezhi-instrumenty/code/lesson10/.<span class="w"> </span>~/battery-monitor/
-<span class="nb">cd</span><span class="w"> </span>~/battery-monitor<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>build<span class="w"> </span>third_party<span class="w">      </span><span class="c1"># зібране і Unity не комітимо (.gitignore)</span>
+<span class="nb">cd</span><span class="w"> </span>~/battery-monitor<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>target<span class="w">               </span><span class="c1"># зібране не комітимо (.gitignore)</span>
 git<span class="w"> </span>init<span class="w"> </span>-b<span class="w"> </span>main<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>add<span class="w"> </span>.<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Battery monitor with CI"</span>
 git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>origin<span class="w"> </span>git@github.com:&lt;користувач&gt;/battery-monitor.git
 git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span>origin<span class="w"> </span>main
@@ -343,9 +342,19 @@ git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span
 <td>тільки пробіли; перевір <code>yamllint</code></td>
 </tr>
 <tr>
+<td>Забули <code>cargo fmt</code> перед комітом</td>
+<td>крок «Формат» червоний: <code>Diff in ...</code></td>
+<td><code>cargo fmt</code> локально; у редакторі — format on save</td>
+</tr>
+<tr>
+<td>Нове попередження clippy у <code>beta</code></td>
+<td><code>stable</code> зелений, <code>beta</code> червоний</td>
+<td>виправ попередження зараз — за шість тижнів воно буде і в <code>stable</code></td>
+</tr>
+<tr>
 <td>Однакове ім'я артефакту в matrix (upload-artifact v4)</td>
 <td>другий job падає з конфліктом імені</td>
-<td><code>name: app-${{ matrix.compiler }}</code></td>
+<td><code>name: app-${{ matrix.toolchain }}</code></td>
 </tr>
 <tr>
 <td>Токен у коді або в <code>run: curl -H "Authorization: ..."</code></td>
@@ -358,14 +367,14 @@ git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span
 <td>логіку — у скрипт (<code>check_all.sh</code>), CI тільки викликає його; фіксуй версії залежностей</td>
 </tr>
 <tr>
-<td>Тести не повертають ненульовий код при провалі</td>
+<td>Свій тестовий «фреймворк» не повертає ненульовий код</td>
 <td>CI зелений, хоча тест упав</td>
-<td><code>return UNITY_END();</code> (або <code>return g_failed == 0 ? 0 : 1;</code>)</td>
+<td><code>#[test]</code> + <code>cargo test</code> роблять це самі; у своєму — <code>std::process::exit(1)</code> при провалі</td>
 </tr>
 <tr>
-<td>У CI немає Unity</td>
-<td><code>Unity не знайдено</code> або тести не зібрались</td>
-<td>крок <code>./get_unity.sh</code>; для submodule — <code>actions/checkout@v4</code> з <code>submodules: true</code></td>
+<td>У CI немає target для прошивки</td>
+<td><code>error[E0463]: can't find crate for `core`</code> і <code>note: the `thumbv7em-none-eabihf` target may not be installed</code></td>
+<td>крок <code>rustup target add thumbv7em-none-eabihf</code></td>
 </tr>
 <tr>
 <td>Забули <code>git push origin v1.0.0</code></td>
@@ -375,7 +384,7 @@ git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span
 <tr>
 <td><code>ubuntu-latest</code> змінився і зламав збірку</td>
 <td>раптом червоне без змін коду</td>
-<td>фіксуй <code>ubuntu-24.04</code>, версії дій <code>@v4</code></td>
+<td>фіксуй <code>ubuntu-24.04</code>, версії дій <code>@v4</code>; версію Rust — файлом <code>rust-toolchain.toml</code></td>
 </tr>
 </tbody>
 </table>
@@ -397,12 +406,12 @@ git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span
 </tr>
 <tr>
 <td>2</td>
-<td>TODO 1–2 у <code>ci.yml</code>: додай <code>clang</code> у matrix і пакет <code>clang</code>; перевір, що запускається 2 job</td>
-<td>★</td>
+<td>TODO 1–2 у <code>ci.yml</code>: додай <code>beta</code> у matrix і кеш Cargo; перевір, що запускається 2 job і другий запуск швидший</td>
+<td>★–★★</td>
 </tr>
 <tr>
 <td>3</td>
-<td>TODO 3: завантаж <code>build/battery_monitor</code> як артефакт з унікальним іменем для кожного компілятора; скачай його зі сторінки запуску</td>
+<td>TODO 3: завантаж <code>target/release/battery-monitor</code> як артефакт з унікальним іменем для кожної версії Rust; скачай його зі сторінки запуску</td>
 <td>★★</td>
 </tr>
 <tr>
@@ -422,7 +431,7 @@ git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span
 </tr>
 <tr>
 <td>7</td>
-<td>Додай job <code>firmware</code> для свого PlatformIO-проєкту з теми 3 (<code>pip install platformio</code>, <code>pio run</code>, артефакт <code>firmware.bin</code>, кеш <code>~/.platformio</code>)</td>
+<td>Додай job <code>firmware</code> для свого embassy-проєкту з теми 3 (<code>rustup target add thumbv7em-none-eabihf</code>, <code>cargo build --release</code>, артефакт — ELF прошивки, кеш <code>target</code>)</td>
 <td>★★★</td>
 </tr>
 </tbody>
@@ -443,7 +452,7 @@ git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span
 <li>
 <p>Що робить <code>strategy.matrix</code> і навіщо <code>fail-fast: false</code>?
  <br />
-<details><summary>Відповідь</summary>Матриця запускає той самий job для кожного набору значень (gcc і clang) паралельно. <code>fail-fast: false</code> не скасовує інші варіанти, коли один упав, — видно всі проблеми одразу.</details></p>
+<details><summary>Відповідь</summary>Матриця запускає той самий job для кожного набору значень (stable і beta) паралельно. <code>fail-fast: false</code> не скасовує інші варіанти, коли один упав, — видно всі проблеми одразу.</details></p>
 </li>
 <li>
 <p>Як передати токен у workflow безпечно?
@@ -453,7 +462,7 @@ git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span
 <li>
 <p>Чому CI має «падати», а не просто друкувати <code>[FAIL]</code>?
  <br />
-<details><summary>Відповідь</summary>GitHub Actions визначає результат кроку за кодом виходу команди. Тести мають повертати ненульовий код при провалі, інакше CI буде зеленим зі зламаним кодом.</details></p>
+<details><summary>Відповідь</summary>GitHub Actions визначає результат кроку за кодом виходу команди. Тести мають повертати ненульовий код при провалі (<code>cargo test</code> повертає 101), інакше CI буде зеленим зі зламаним кодом.</details></p>
 </li>
 <li>
 <p>Навіщо прошивку збирати в CI, якщо на runner немає плати?
@@ -464,18 +473,18 @@ git<span class="w"> </span>push<span class="w"> </span>-u<span class="w"> </span
 </ol>
 </section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
 <ul>
-<li>CI: на кожен push/PR — збірка, попередження, тести; CD: тег → реліз з бінарником/прошивкою.</li>
+<li>CI: на кожен push/PR — <code>cargo fmt --check</code>, <code>cargo clippy -- -D warnings</code>, <code>cargo test</code>; CD: тег → реліз з бінарником/прошивкою.</li>
 <li>GitHub Actions: <code>.github/workflows/*.yml</code> → <code>on</code>, <code>jobs</code>, <code>runs-on</code>, <code>steps</code> (<code>uses</code>/<code>run</code>).</li>
-<li>Matrix (gcc/clang), артефакти (<code>upload-artifact@v4</code>, унікальні імена), кеш (<code>actions/cache@v4</code>), секрети (<code>secrets.*</code>), бейдж.</li>
-<li>Прошивка PlatformIO в CI: <code>pip install platformio</code>, <code>pio run</code>, артефакт <code>.pio/build/&lt;env&gt;/firmware.bin</code>.</li>
+<li>Matrix (stable/beta), артефакти (<code>upload-artifact@v4</code>, унікальні імена), кеш (<code>actions/cache@v4</code>), секрети (<code>secrets.*</code>), бейдж.</li>
+<li>Прошивка в CI: <code>rustup target add thumbv7em-none-eabihf</code>, <code>cargo build --release</code>, артефакт — ELF з <code>target/thumbv7em-none-eabihf/release/</code>.</li>
 <li>Логіку перевірок — у скрипт, workflow — тонка обгортка (як <code>check_all.sh</code> у цьому курсі).</li>
-</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="09_modulni_testy_c.html">← Урок 9. Модульні тести і автоматизація тестування на C</a><a class="next" href="11_tekhnichna_anhliyska.html">Урок 11. Технічна англійська (Technical English) →</a></nav>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="09_modulni_testy.html">← Урок 9. Модульні тести і автоматизація тестування на Rust</a><a class="next" href="11_tekhnichna_anhliyska.html">Урок 11. Технічна англійська (Technical English) →</a></nav>
   </main>
   <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
 </div>
 <script>window.LESSON = {"topic": "tema-5", "id": "10", "title": "Урок 10. CI/CD", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11"]};</script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/runner.js" defer></script>
-<script src="../assets/widgets/t5-ci-pipeline.js" defer></script>
+
 </body>
 </html>

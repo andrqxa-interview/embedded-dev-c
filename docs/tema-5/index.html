@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Тема 5. Мережі та інструменти інженера · Embedded Dev C</title>
+<title>Тема 5. Мережі та інструменти інженера · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,22 +13,22 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 5. Мережі та інструменти інженера</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_linux_pohlybleno.html"><span class="nav-num">1</span><span class="nav-name">Linux поглиблено: права, процеси, сервіси, логи, ssh, bash-скрипти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_merezhi_osnovy.html"><span class="nav-num">2</span><span class="nav-name">Мережі: основи</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_ip_pidmerezhi.html"><span class="nav-num">3</span><span class="nav-name">IP-адреси і підмережі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_komutaciya_vlan.html"><span class="nav-num">4</span><span class="nav-name">Комутація і VLAN (Switching)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_marshrutyzaciya.html"><span class="nav-num">5</span><span class="nav-name">Маршрутизація (Routing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_tcpdump_wireshark.html"><span class="nav-num">6</span><span class="nav-name">tcpdump і Wireshark</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_sokety_c.html"><span class="nav-num">7</span><span class="nav-name">Сокети POSIX на C</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_bag_trekinh.html"><span class="nav-num">8</span><span class="nav-name">Баг-трекінг (Ticketing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_modulni_testy_c.html"><span class="nav-num">9</span><span class="nav-name">Модульні тести і автоматизація тестування на C</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_ci_cd.html"><span class="nav-num">10</span><span class="nav-name">CI/CD</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_tekhnichna_anhliyska.html"><span class="nav-num">11</span><span class="nav-name">Технічна англійська (Technical English)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 5. Мережі та інструменти інженера</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_linux_pohlybleno.html"><span class="nav-num">1</span><span class="nav-name">Linux поглиблено: права, процеси, сервіси, логи, ssh, bash-скрипти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_merezhi_osnovy.html"><span class="nav-num">2</span><span class="nav-name">Мережі: основи</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_ip_pidmerezhi.html"><span class="nav-num">3</span><span class="nav-name">IP-адреси і підмережі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_komutaciya_vlan.html"><span class="nav-num">4</span><span class="nav-name">Комутація і VLAN (Switching)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_marshrutyzaciya.html"><span class="nav-num">5</span><span class="nav-name">Маршрутизація (Routing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_tcpdump_wireshark.html"><span class="nav-num">6</span><span class="nav-name">tcpdump і Wireshark</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_sokety.html"><span class="nav-num">7</span><span class="nav-name">Сокети: UDP і TCP у Rust (std::net)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_bag_trekinh.html"><span class="nav-num">8</span><span class="nav-name">Баг-трекінг (Ticketing)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_modulni_testy.html"><span class="nav-num">9</span><span class="nav-name">Модульні тести і автоматизація тестування на Rust</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_ci_cd.html"><span class="nav-num">10</span><span class="nav-name">CI/CD</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_tekhnichna_anhliyska.html"><span class="nav-num">11</span><span class="nav-name">Технічна англійська (Technical English)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
-    <h1>Тема 5. Мережі та інструменти інженера</h1><div class="topic-progress"></div><h2 id="uroky-interaktyv">Уроки</h2><ol class="lesson-cards"><li data-lesson="01"><a href="01_linux_pohlybleno.html"><span class="card-num">1</span><span class="card-name">Linux поглиблено: права, процеси, сервіси, логи, ssh, bash-скрипти</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_merezhi_osnovy.html"><span class="card-num">2</span><span class="card-name">Мережі: основи</span><span class="card-hours">аудиторія 4 год · самостійно 5 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_ip_pidmerezhi.html"><span class="card-num">3</span><span class="card-name">IP-адреси і підмережі</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_komutaciya_vlan.html"><span class="card-num">4</span><span class="card-name">Комутація і VLAN (Switching)</span><span class="card-hours">аудиторія 4 год · самостійно 5 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_marshrutyzaciya.html"><span class="card-num">5</span><span class="card-name">Маршрутизація (Routing)</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_tcpdump_wireshark.html"><span class="card-num">6</span><span class="card-name">tcpdump і Wireshark</span><span class="card-hours">аудиторія 5 год · самостійно 7 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_sokety_c.html"><span class="card-num">7</span><span class="card-name">Сокети POSIX на C</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_bag_trekinh.html"><span class="card-num">8</span><span class="card-name">Баг-трекінг (Ticketing)</span><span class="card-hours">аудиторія 3 год · самостійно 4 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_modulni_testy_c.html"><span class="card-num">9</span><span class="card-name">Модульні тести і автоматизація тестування на C</span><span class="card-hours">аудиторія 5 год · самостійно 7 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_ci_cd.html"><span class="card-num">10</span><span class="card-name">CI/CD</span><span class="card-hours">аудиторія 4 год · самостійно 5 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_tekhnichna_anhliyska.html"><span class="card-num">11</span><span class="card-name">Технічна англійська (Technical English)</span><span class="card-hours">аудиторія 3 год · самостійно 3 год</span><span class="card-done" aria-hidden="true"></span></a></li></ol><blockquote>
+    <h1>Тема 5. Мережі та інструменти інженера</h1><div class="topic-progress"></div><h2 id="uroky-interaktyv">Уроки</h2><ol class="lesson-cards"><li data-lesson="01"><a href="01_linux_pohlybleno.html"><span class="card-num">1</span><span class="card-name">Linux поглиблено: права, процеси, сервіси, логи, ssh, bash-скрипти</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_merezhi_osnovy.html"><span class="card-num">2</span><span class="card-name">Мережі: основи</span><span class="card-hours">аудиторія 4 год · самостійно 5 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_ip_pidmerezhi.html"><span class="card-num">3</span><span class="card-name">IP-адреси і підмережі</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_komutaciya_vlan.html"><span class="card-num">4</span><span class="card-name">Комутація і VLAN (Switching)</span><span class="card-hours">аудиторія 4 год · самостійно 5 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_marshrutyzaciya.html"><span class="card-num">5</span><span class="card-name">Маршрутизація (Routing)</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_tcpdump_wireshark.html"><span class="card-num">6</span><span class="card-name">tcpdump і Wireshark</span><span class="card-hours">аудиторія 5 год · самостійно 7 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_sokety.html"><span class="card-num">7</span><span class="card-name">Сокети: UDP і TCP у Rust (std::net)</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_bag_trekinh.html"><span class="card-num">8</span><span class="card-name">Баг-трекінг (Ticketing)</span><span class="card-hours">аудиторія 3 год · самостійно 4 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_modulni_testy.html"><span class="card-num">9</span><span class="card-name">Модульні тести і автоматизація тестування на Rust</span><span class="card-hours">аудиторія 5 год · самостійно 7 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_ci_cd.html"><span class="card-num">10</span><span class="card-name">CI/CD</span><span class="card-hours">аудиторія 4 год · самостійно 5 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_tekhnichna_anhliyska.html"><span class="card-num">11</span><span class="card-name">Технічна англійська (Technical English)</span><span class="card-hours">аудиторія 3 год · самостійно 3 год</span><span class="card-done" aria-hidden="true"></span></a></li></ol><blockquote>
 <p>Аудиторія 44 год · самостійно 60 год · <strong>додаткова тема</strong> (поза планом 420 год)</p>
 </blockquote>
 <p>Тема <strong>додаткова — під вимоги компанії-партнера</strong>. Курс створено разом з компанією, яка готова
 працевлаштувати випускників на ролі <strong>Support Engineer</strong>, <strong>Automation Engineer</strong> і <strong>Software Engineer</strong>.
-Теми 1–4 готують Embedded/MilTech-розробника на C, а для цих ролей партнер вимагає ще кілька навичок:
+Теми 1–4 готують Embedded/MilTech-розробника на Rust, а для цих ролей партнер вимагає ще кілька навичок:
 Linux на рівні адміністратора, комутацію і маршрутизацію, <code>tcpdump</code>/Wireshark, роботу з тікетами,
 автоматизацію тестування, CI/CD і технічну англійську. Ця тема закриває саме їх — на тому ж матеріалі
-курсу: телеметрія, MAVLink, SITL, батарея, бортова мережа дрона. Весь код — на C (C11).</p>
+курсу: телеметрія, MAVLink, SITL, батарея, бортова мережа дрона. Весь код — на Rust (редакція 2024).</p>
 <p>Тема не входить у 420 годин основного плану. Проходь її після тем 1–4 (уроки 1–3, 8 і 11 можна раніше —
 паралельно з темою 4).</p>
 <h2 id="навіщо-вимога-партнера-урок">Навіщо: вимога партнера → урок</h2>
@@ -69,7 +69,7 @@ Linux на рівні адміністратора, комутацію і мар
 <td>так</td>
 <td>так</td>
 <td>так</td>
-<td><a href="06_tcpdump_wireshark.html">урок 6</a>, <a href="07_sokety_c.html">урок 7</a></td>
+<td><a href="06_tcpdump_wireshark.html">урок 6</a>, <a href="07_sokety.html">урок 7</a></td>
 </tr>
 <tr>
 <td>Ticketing / Bug Tracking</td>
@@ -97,14 +97,14 @@ Linux на рівні адміністратора, комутацію і мар
 <td>—</td>
 <td>так</td>
 <td>—</td>
-<td><a href="09_modulni_testy_c.html">урок 9</a> (Unity, CTest) + <a href="../tema-4/09_testuvannya_bezpeka.html">тема 4, урок 9</a> (автотести в SITL)</td>
+<td><a href="09_modulni_testy.html">урок 9</a> (<code>cargo test</code>, fake через трейт) + <a href="../tema-4/09_testuvannya_bezpeka.html">тема 4, урок 9</a> (автотести в SITL)</td>
 </tr>
 <tr>
 <td>C</td>
 <td>—</td>
 <td>—</td>
 <td>так</td>
-<td>увесь курс (теми 1–4); тут — сокети POSIX (<a href="07_sokety_c.html">урок 7</a>) і тести (<a href="09_modulni_testy_c.html">урок 9</a>)</td>
+<td><strong>прогалина</strong>: курс переписано на Rust. Сокети <code>std::net</code> (<a href="07_sokety.html">урок 7</a>) повторюють POSIX API з C (<code>bind</code>, <code>recvfrom</code>, <code>htons</code> — таблиця в уроці), а <code>strace</code> показує ті самі системні виклики. Читати C-код (ArduPilot, драйвери, MAVLink C library) після тем 1–4 можна; писати C на рівні Software Engineer треба вчити окремо</td>
 </tr>
 <tr>
 <td>Technical English (Intermediate+)</td>
@@ -164,7 +164,7 @@ Linux на рівні адміністратора, комутацію і мар
 </tr>
 <tr>
 <td>7</td>
-<td><a href="07_sokety_c.html">Сокети POSIX на C</a></td>
+<td><a href="07_sokety.html">Сокети: std::net (UDP і TCP)</a></td>
 <td>4</td>
 <td>6</td>
 </tr>
@@ -176,7 +176,7 @@ Linux на рівні адміністратора, комутацію і мар
 </tr>
 <tr>
 <td>9</td>
-<td><a href="09_modulni_testy_c.html">Модульні тести і автоматизація тестування на C</a></td>
+<td><a href="09_modulni_testy.html">Модульні тести і автоматизація тестування на Rust</a></td>
 <td>5</td>
 <td>7</td>
 </tr>
@@ -211,9 +211,9 @@ Linux на рівні адміністратора, комутацію і мар
 </thead>
 <tbody>
 <tr>
-<td>Компілятори C (gcc, clang), CMake, git</td>
-<td><code>sudo apt install -y build-essential clang cmake git</code></td>
-<td><code>xcode-select --install</code>, <code>brew install cmake</code></td>
+<td>Rust (rustc, cargo, clippy, rustfmt), git</td>
+<td><code>sudo apt install -y build-essential git curl</code>, потім <code>curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \| sh</code> (<a href="../tema-1/index.html">тема 1</a>)</td>
+<td><code>xcode-select --install</code>, потім та сама команда <code>rustup</code></td>
 </tr>
 <tr>
 <td>Мережеві утиліти</td>
@@ -241,8 +241,8 @@ Linux на рівні адміністратора, комутацію і мар
 <td><code>python3 -m venv ~/mavenv &amp;&amp; source ~/mavenv/bin/activate &amp;&amp; pip install pymavlink</code></td>
 </tr>
 <tr>
-<td>Unity (урок 9, 10)</td>
-<td>завантажує <code>./get_unity.sh</code> у папці уроку (потрібні git і інтернет)</td>
+<td>cargo-llvm-cov (урок 9, вправа 4, необов'язково)</td>
+<td><code>rustup component add llvm-tools-preview &amp;&amp; cargo install cargo-llvm-cov</code></td>
 <td>те саме</td>
 </tr>
 <tr>
@@ -263,7 +263,7 @@ Linux на рівні адміністратора, комутацію і мар
 <p><strong>Нюанси WSL:</strong> усе працює в Ubuntu під WSL2; <code>systemd</code> має бути увімкнений (урок 1). Для лабораторних з
 namespaces потрібен <code>sudo</code>.</p>
 <p>Перевірка, що все на місці:</p>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>--version<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>clang<span class="w"> </span>--version<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>cmake<span class="w"> </span>--version
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--version<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>cargo<span class="w"> </span>--version<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>cargo<span class="w"> </span>clippy<span class="w"> </span>--version
 ip<span class="w"> </span>-br<span class="w"> </span>addr<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>tcpdump<span class="w"> </span>--version<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>tshark<span class="w"> </span>--version
 </code></pre></div>
 
@@ -281,43 +281,43 @@ ip<span class="w"> </span>-br<span class="w"> </span>addr<span class="w"> </span
 <tbody>
 <tr>
 <td>1</td>
-<td><code>telemetry.log</code>, <code>log_report.sh</code>, <code>exercises.c</code></td>
-<td><code>gcc -std=c11 -Wall -Wextra exercises.c -o exercises &amp;&amp; ./exercises</code></td>
+<td><code>telemetry.log</code>, <code>log_report.sh</code>, <code>exercises.rs</code></td>
+<td><code>rustc --edition 2024 exercises.rs &amp;&amp; ./exercises</code></td>
 </tr>
 <tr>
 <td>2, 3, 5</td>
-<td><code>example.c</code>, <code>exercises.c</code> (+ <code>lab_router.sh</code> в уроці 5)</td>
+<td><code>example.rs</code>, <code>exercises.rs</code> (+ <code>lab_router.sh</code> в уроці 5)</td>
 <td>те саме</td>
 </tr>
 <tr>
 <td>4</td>
-<td><code>example.c</code>, <code>exercises.c</code>, <code>lab_switch.sh</code></td>
+<td><code>example.rs</code>, <code>exercises.rs</code>, <code>lab_switch.sh</code></td>
 <td>те саме; лабораторна — <code>sudo ./lab_switch.sh up</code></td>
 </tr>
 <tr>
 <td>6</td>
-<td><code>example.c</code>, <code>exercises.c</code>, <code>sitl_mavlink.pcap</code> (генератор трафіку для викладача — <code>dlya-vykladacha/instrumenty/mavlink_demo.py</code>)</td>
+<td><code>example.rs</code>, <code>exercises.rs</code>, <code>sitl_mavlink.pcap</code> (генератор трафіку для викладача — <code>dlya-vykladacha/instrumenty/mavlink_demo.py</code>)</td>
 <td>запускати з папки <code>code/lesson06</code></td>
 </tr>
 <tr>
 <td>7</td>
-<td><code>example.c</code> (відправник і приймач UDP), <code>exercises.c</code></td>
+<td><code>example.rs</code> (відправник і приймач UDP), <code>exercises.rs</code></td>
 <td>те саме (Linux / WSL / macOS)</td>
 </tr>
 <tr>
 <td>8</td>
-<td><code>buggy.c</code>, <code>exercises.c</code>, <code>.github/ISSUE_TEMPLATE/bug_report.md</code></td>
+<td><code>buggy.rs</code>, <code>exercises.rs</code>, <code>.github/ISSUE_TEMPLATE/bug_report.md</code></td>
 <td>те саме</td>
 </tr>
 <tr>
 <td>9</td>
-<td><code>example.c</code>, модулі в <code>src/</code>, тести Unity в <code>tests/</code>, <code>CMakeLists.txt</code>, <code>get_unity.sh</code></td>
-<td><code>./get_unity.sh &amp;&amp; cmake -S . -B build &amp;&amp; cmake --build build &amp;&amp; ctest --test-dir build --output-on-failure</code></td>
+<td>Cargo-проєкт: модулі в <code>src/</code>, тести в <code>tests/</code>, приклад <code>examples/own_check.rs</code></td>
+<td><code>cargo test --no-fail-fast</code></td>
 </tr>
 <tr>
 <td>10</td>
-<td>міні-проєкт CMake з тестами Unity і <code>.github/workflows/</code></td>
-<td><code>./get_unity.sh &amp;&amp; cmake -S . -B build &amp;&amp; cmake --build build &amp;&amp; ctest --test-dir build</code></td>
+<td>Cargo-проєкт монітора батареї з тестами і <code>.github/workflows/</code></td>
+<td><code>cargo fmt --check &amp;&amp; cargo clippy --all-targets -- -D warnings &amp;&amp; cargo test</code></td>
 </tr>
 <tr>
 <td>11</td>
@@ -326,7 +326,7 @@ ip<span class="w"> </span>-br<span class="w"> </span>addr<span class="w"> </span
 </tr>
 </tbody>
 </table>
-<p>Вправи друкують <code>[OK]</code> / <code>[FAIL]</code> (в уроці 9 — звіт Unity і <code>ctest</code>); мета — усі <code>[OK]</code> без попереджень компілятора.</p>
+<p>Вправи друкують <code>[OK]</code> / <code>[FAIL]</code> (в уроках 9–10 — звіт <code>cargo test</code>); мета — усі <code>[OK]</code> без попереджень компілятора.</p>
 <h2 id="правила-безпеки-для-лабораторних">Правила безпеки для лабораторних</h2>
 <ul>
 <li>Захоплюй трафік (<code>tcpdump</code>, Wireshark) <strong>тільки</strong> на своєму комп'ютері, своїх стендах і в мережах, де маєш

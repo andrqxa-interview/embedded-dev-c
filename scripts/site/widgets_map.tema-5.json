@@ -35,30 +35,6 @@
    "t5-packet-dissector"
   ]
  ],
- "07": [
-  [
-   "TCP: клієнт",
-   "t5-socket-flow"
-  ]
- ],
- "08": [
-  [
-   "Хороший баг-репорт",
-   "t5-bug-report"
-  ]
- ],
- "09": [
-  [
-   "Unity",
-   "t5-unit-test-runner"
-  ]
- ],
- "10": [
-  [
-   "CD: теги і GitHub Releases",
-   "t5-ci-pipeline"
-  ]
- ],
  "11": [
   [
    "Словник: Git, CI і робота в команді",
