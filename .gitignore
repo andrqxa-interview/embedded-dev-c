@@ -1,4 +1,4 @@
-# Збірка
+# Збірка (Cargo — target/, C-проєкти — build/)
 target/
 build/
 build-*/
@@ -10,10 +10,12 @@ build-*/
 *.map
 *.log
 
-# Бінарники прикладів і вправ (rustc example.rs, gcc ... -o example)
+# Бінарники прикладів, вправ і розв'язків (rustc example.rs, gcc ... -o example)
 tema-*/code/lesson*/example
 tema-*/code/lesson*/exercises
 tema-*/code/lesson*/buggy
+dlya-vykladacha/rozvyazky/tema-*/lesson*_exercises
+*.rlib
 *.ll
 *.s
 
