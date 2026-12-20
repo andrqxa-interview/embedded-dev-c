@@ -33,7 +33,7 @@ assignees: ''
 
 - Версія / коміт: <!-- git rev-parse --short HEAD або версія прошивки -->
 - ОС: <!-- Ubuntu 24.04 у WSL2 / macOS 15 / ... -->
-- Компілятор / інструменти: <!-- gcc 13.3, PlatformIO 6.x, ArduPilot SITL 4.x ... -->
+- Компілятор / інструменти: <!-- rustc 1.100 (rustc -V), probe-rs, ArduPilot SITL 4.x ... -->
 - Залізо: <!-- Nucleo-F446RE, батарея 3S, модем ... або "тільки SITL" -->
 
 ## Логи і вкладення
