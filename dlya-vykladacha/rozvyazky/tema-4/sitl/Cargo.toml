@@ -1,0 +1,11 @@
+[package]
+name = "tema4-rozvyazky"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Розв'язки SITL-вправ теми 4 і імітатор автопілота для перевірки без ArduPilot.
+# Спільний код (link, geo, drone) — з крейта теми; шлях відносний: тримайте папки поруч.
+[dependencies]
+tema4 = { path = "../../../../tema-4-miltech/code" }
+mavlink = { version = "0.21", default-features = false, features = ["std", "dialect-ardupilotmega", "transport-tcp"] }

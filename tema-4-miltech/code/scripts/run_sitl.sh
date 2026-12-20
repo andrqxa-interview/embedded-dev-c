@@ -14,7 +14,7 @@
 #
 # Порти:
 #   TCP 5760 (SERIAL0) — Mission Planner / QGroundControl.  SITL ЧЕКАЄ на це підключення!
-#   TCP 5762 (SERIAL1) — наша програма на C (tcp:127.0.0.1:5762)
+#   TCP 5762 (SERIAL1) — наша програма на Rust (tcpout:127.0.0.1:5762)
 set -e
 
 ARDUPILOT_DIR="${ARDUPILOT_DIR:-$HOME/ardupilot}"
@@ -45,7 +45,7 @@ fi
 echo "SITL: $BIN"
 echo "Робоча папка: $WORK_DIR (сюди клади scripts/*.lua)"
 echo "Дім: $HOME_LOC, speedup: $SPEEDUP"
-echo "Підключи Mission Planner / QGC до TCP 127.0.0.1:5760, програму на C — до tcp:127.0.0.1:5762"
+echo "Підключи Mission Planner / QGC до TCP 127.0.0.1:5760, програму на Rust — до tcpout:127.0.0.1:5762"
 
 exec "$BIN" --model quad --speedup "$SPEEDUP" --home "$HOME_LOC" \
     --defaults "$DEFAULTS" "${EXTRA_ARGS[@]}"
