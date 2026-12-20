@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 1. Швидкість алгоритму: рахуємо кроки (O-нотація) · Embedded Dev C</title>
+<title>Урок 1. Швидкість алгоритму: рахуємо кроки (O-нотація) · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,18 +13,18 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 2. Алгоритми, структури даних і математика</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_shvydkist_o_notaciya.html" aria-current="page"><span class="nav-num">1</span><span class="nav-name">Швидкість алгоритму: рахуємо кроки (O-нотація)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_masyvy_poshuk.html"><span class="nav-num">2</span><span class="nav-name">Масиви: пошук, сума, мінімум і максимум</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_sortuvannya_binarnyi_poshuk.html"><span class="nav-num">3</span><span class="nav-name">Сортування та бінарний пошук</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_stek_cherga_kilcevyi_bufer.html"><span class="nav-num">4</span><span class="nav-name">Стек, черга, кільцевий буфер</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_slovnyky_hesh.html"><span class="nav-num">5</span><span class="nav-name">Словники і хеш-таблиці</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_grafy_bfs.html"><span class="nav-num">6</span><span class="nav-name">Карта як граф, пошук шляху в обхід перешкод (BFS)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_filtraciya_syhnaliv.html"><span class="nav-num">7</span><span class="nav-name">Фільтрація сигналів датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_koordynaty.html"><span class="nav-num">8</span><span class="nav-name">Вектори та координатні системи, широта і довгота</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_vidstan_shvydkist.html"><span class="nav-num">9</span><span class="nav-name">Відстань між точками, швидкість, траєкторія</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_bity.html"><span class="nav-num">10</span><span class="nav-name">Робота з бітами та типи фіксованого розміру</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 2. Алгоритми, структури даних і математика</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_shvydkist_o_notaciya.html" aria-current="page"><span class="nav-num">1</span><span class="nav-name">Швидкість алгоритму: рахуємо кроки (O-нотація)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_masyvy_poshuk.html"><span class="nav-num">2</span><span class="nav-name">Масиви: пошук, сума, мінімум і максимум</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_sortuvannya_binarnyi_poshuk.html"><span class="nav-num">3</span><span class="nav-name">Сортування та бінарний пошук</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_stek_cherga_kilcevyi_bufer.html"><span class="nav-num">4</span><span class="nav-name">Стек, черга, кільцевий буфер</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_slovnyky_hesh.html"><span class="nav-num">5</span><span class="nav-name">Словники і хеш-таблиці</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_grafy_bfs.html"><span class="nav-num">6</span><span class="nav-name">Карта як граф, пошук шляху в обхід перешкод (BFS)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_filtraciya_syhnaliv.html"><span class="nav-num">7</span><span class="nav-name">Фільтрація сигналів датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_koordynaty.html"><span class="nav-num">8</span><span class="nav-name">Вектори та координатні системи, широта і довгота</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_vidstan_shvydkist.html"><span class="nav-num">9</span><span class="nav-name">Відстань між точками, швидкість, траєкторія</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_bity.html"><span class="nav-num">10</span><span class="nav-name">Робота з бітами та типи фіксованого розміру</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
     <p class="crumbs"><a href="index.html">Тема 2. Алгоритми, структури даних і математика</a></p><h1><span class="lesson-num">Урок 1</span> Швидкість алгоритму: рахуємо кроки (O-нотація)</h1><p class="lesson-meta">Тема 2 · аудиторія 3 год · самостійно 4 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-2-algorytmy/code/lesson01" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-2-algorytmy/01_shvydkist_o_notaciya.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
 <li>Що таке алгоритм і чому одну задачу можна розв'язати швидко або повільно.</li>
 <li>Як оцінити швидкість, рахуючи кроки: O(1), O(log n), O(n), O(n²).</li>
-<li>Як виміряти реальний час роботи коду через <code>clock_gettime(CLOCK_MONOTONIC, ...)</code>.</li>
+<li>Як виміряти реальний час роботи коду через <code>std::time::Instant</code>.</li>
 <li>Чому на мікроконтролері з частотою 168 МГц це питання «полетить чи ні».</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
@@ -97,26 +97,26 @@
 
 <h3 id="як-розпізнати-складність-у-коді">Як розпізнати складність у коді</h3>
 <p><strong>O(1)</strong> — немає циклів по даних:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">altitudes</span><span class="p">[</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">];</span><span class="w">  </span><span class="cm">/* один крок */</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">altitudes</span><span class="p">[</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">];</span><span class="w">  </span><span class="c1">// один крок</span>
 </code></pre></div>
 
 <p><strong>O(n)</strong> — один цикл по всіх даних:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="cm">/* n повторів */</span>
-<span class="w">    </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">altitudes</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="n">n</span><span class="w"> </span><span class="p">{</span><span class="w">               </span><span class="c1">// n повторів</span>
+<span class="w">    </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">altitudes</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
 <span class="p">}</span>
 </code></pre></div>
 
 <p><strong>O(n²)</strong> — цикл у циклі по тих самих даних:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">         </span><span class="cm">/* n разів */</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">     </span><span class="cm">/*   ще по n разів */</span>
-<span class="w">        </span><span class="cm">/* ... */</span><span class="w">                     </span><span class="cm">/* разом n * n */</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="n">n</span><span class="w"> </span><span class="p">{</span><span class="w">               </span><span class="c1">// n разів</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="n">n</span><span class="w"> </span><span class="p">{</span><span class="w">           </span><span class="c1">//   ще по n разів</span>
+<span class="w">        </span><span class="c1">// ...                // разом n * n</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 
 <p><strong>O(log n)</strong> — на кожному кроці задача зменшується вдвічі:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">   </span><span class="cm">/* 1000 -&gt; 500 -&gt; 250 -&gt; ... -&gt; 1: лише ~10 кроків */</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">while</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">n</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">      </span><span class="c1">// 1000 -&gt; 500 -&gt; 250 -&gt; ... -&gt; 1: лише ~10 кроків</span>
 <span class="p">}</span>
 </code></pre></div>
 
@@ -125,35 +125,32 @@
 </blockquote>
 <h3 id="чому-on²-небезпечно">Чому O(n²) — небезпечно</h3>
 <p>Подвоїли дані — <code>O(n)</code> працює вдвічі довше, а <code>O(n²)</code> — <strong>вчетверо</strong>. Збільшили в 10 разів — <code>O(n²)</code> повільніший у 100 разів. На тестах з 10 записами все літає, а на реальному лозі з 10 000 записів програма «зависає».</p>
-<h3 id="вимірюємо-реальний-час-clock-gettime">Вимірюємо реальний час: <code>clock_gettime</code></h3>
-<p>Щоб переконатися на практиці, засічемо час. У Linux і macOS є функція <code>clock_gettime</code> з <code>&lt;time.h&gt;</code> — це «секундомір». Вона записує поточний час у структуру <code>struct timespec</code> з двома полями: <code>tv_sec</code> (цілі секунди) і <code>tv_nsec</code> (наносекунди, від 0 до 999 999 999).</p>
-<p>Зручно загорнути її у функцію, яка повертає мікросекунди одним числом:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="cp">#define _POSIX_C_SOURCE 199309L   </span><span class="cm">/* ПЕРШИМ рядком файлу, до #include */</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;time.h&gt;</span>
+<h3 id="вимірюємо-реальний-час-instant">Вимірюємо реальний час: <code>Instant</code></h3>
+<p>Щоб переконатися на практиці, засічемо час. У стандартній бібліотеці є «секундомір»
+<code>std::time::Instant</code>. <code>Instant::now()</code> запам'ятовує момент, а різниця двох моментів — це
+<code>Duration</code> (тривалість), яку можна перевести в мікросекунди:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">time</span><span class="p">::</span><span class="n">Instant</span><span class="p">;</span>
 
-<span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">now_us</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">timespec</span><span class="w"> </span><span class="n">ts</span><span class="p">;</span>
-<span class="w">    </span><span class="n">clock_gettime</span><span class="p">(</span><span class="n">CLOCK_MONOTONIC</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ts</span><span class="p">);</span><span class="w">   </span><span class="cm">/* передаємо адресу: функція заповнить ts */</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">ts</span><span class="p">.</span><span class="n">tv_sec</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1000000L</span><span class="n">L</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ts</span><span class="p">.</span><span class="n">tv_nsec</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1000</span><span class="p">;</span>
-<span class="p">}</span>
-
-<span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">t0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">now_us</span><span class="p">();</span><span class="w">               </span><span class="cm">/* натиснули "старт" */</span>
-<span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sum_all</span><span class="p">(</span><span class="n">altitudes</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span><span class="w"> </span><span class="cm">/* код, який міряємо */</span>
-<span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">t1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">now_us</span><span class="p">();</span><span class="w">               </span><span class="cm">/* натиснули "стоп" */</span>
-<span class="n">printf</span><span class="p">(</span><span class="s">"минуло %lld мкс</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">t1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">);</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">t0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Instant</span><span class="p">::</span><span class="n">now</span><span class="p">();</span><span class="w">            </span><span class="c1">// натиснули "старт"</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sum_all</span><span class="p">(</span><span class="o">&amp;</span><span class="n">altitudes</span><span class="p">);</span><span class="w">      </span><span class="c1">// код, який міряємо</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">t1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Instant</span><span class="p">::</span><span class="n">now</span><span class="p">();</span><span class="w">            </span><span class="c1">// натиснули "стоп"</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"минуло {} мкс"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">t1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">).</span><span class="n">as_micros</span><span class="p">());</span>
+<span class="c1">// або коротше: t0.elapsed().as_micros()</span>
 </code></pre></div>
 
 <ul>
-<li><code>CLOCK_MONOTONIC</code> — годинник, який завжди йде рівно вперед. Системний час (<code>CLOCK_REALTIME</code>) можуть перевести вручну або через інтернет — і різниця вийде від'ємною. Для вимірів беремо тільки монотонний.</li>
-<li><code>clock_gettime</code> — частина стандарту <strong>POSIX</strong> (спільний стандарт Unix-систем), а не самої мови C11. Рядок <code>#define _POSIX_C_SOURCE 199309L</code> на самому початку файлу каже заголовкам: «покажи й POSIX-функції». Без нього з <code>-std=c11</code> компілятор скаже, що <code>CLOCK_MONOTONIC</code> не оголошено.</li>
-<li><code>(long long)</code> перед множенням — щоб не було переповнення: секунд від запуску системи може бути багато, а мільйон мікросекунд у секунді.</li>
+<li><code>Instant</code> — <strong>монотонний</strong> годинник: він завжди йде рівно вперед. Системний час
+  (<code>std::time::SystemTime</code>) можуть перевести вручну або через інтернет — і різниця вийде
+  неправильною. Для вимірів беремо тільки <code>Instant</code>.</li>
+<li><code>as_micros()</code> повертає <code>u128</code> — переповнення не буде, хоч скільки секунд минуло.</li>
+<li>Під капотом у Linux <code>Instant</code> — це той самий <code>clock_gettime(CLOCK_MONOTONIC)</code>, яким користуються
+  програми на C. Rust просто ховає структуру <code>timespec</code> і перерахунок одиниць.</li>
 </ul>
 <p>1 мс (мілісекунда) = 1000 мкс (мікросекунд). 1 с = 1 000 000 мкс.</p>
 <blockquote>
-<p>На мікроконтролері в темі 3 <code>clock_gettime</code> немає. Там час рахують апаратні таймери: <code>HAL_GetTick()</code> дає мілісекунди, а лічильник тактів процесора — точність до такту. Ідея та сама: запам'ятали «до», запам'ятали «після», відняли.</p>
+<p>На мікроконтролері в темі 3 <code>std</code> немає, а отже і <code>std::time::Instant</code>. Там час рахують апаратні таймери: <code>embassy_time::Instant::now()</code> дає мікросекунди від старту, а лічильник тактів процесора (<code>DWT::cycle_count()</code> з крейту <code>cortex-m</code>) — точність до такту. Ідея та сама: запам'ятали «до», запам'ятали «після», відняли.</p>
 </blockquote>
-<h3 id="мікроконтролер-168-мгц-рахуємо-бюджет">Мікроконтролер 168 МГц: рахуємо бюджет</h3><div class="widget" data-widget="t2-complexity"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
+<h3 id="мікроконтролер-168-мгц-рахуємо-бюджет">Мікроконтролер 168 МГц: рахуємо бюджет</h3>
 <p>STM32F446 (наша плата в темі 3) працює на 168 МГц — це 168 мільйонів тактів за секунду, або <strong>168 тактів за мікросекунду</strong>. Грубо вважаємо: одна проста операція ≈ один такт.</p>
 <div class="hl"><pre><span></span><code class="language-text">бюджет циклу 400 Гц = 1 / 400 с = 2.5 мс = 2500 мкс
 2500 мкс * 168 операцій/мкс ≈ 420 000 операцій на ВСЕ
@@ -186,139 +183,125 @@
 <p>І це без урахування читання датчиків, фільтрів, зв'язку. Висновок: у циклі керування — тільки O(1) і O(n) з невеликим n.</p>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
 <div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-2-algorytmy/code/lesson01
-gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>example.c<span class="w"> </span>-o<span class="w"> </span>example<span class="w"> </span>-lm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
-</code></pre></div><details class="run-example"><summary>Повний код <code>example.c</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-c"><span class="cm">/* Урок 1. Швидкість алгоритму: рахуємо кроки</span>
-<span class="cm"> * Збірка: gcc -std=c11 -Wall -Wextra example.c -o example -lm &amp;&amp; ./example</span>
-<span class="cm"> */</span>
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>example.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
+</code></pre></div><details class="run-example"><summary>Повний код <code>example.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Урок 1. Швидкість алгоритму: рахуємо кроки.</span>
+<span class="c1">// Збірка: rustc --edition 2024 example.rs &amp;&amp; ./example</span>
 
-<span class="cm">/* clock_gettime і CLOCK_MONOTONIC — це POSIX, а не чистий C11.</span>
-<span class="cm"> * Цей рядок (до будь-яких #include) вмикає POSIX-частину заголовків. */</span>
-<span class="cp">#define _POSIX_C_SOURCE 199309L</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">time</span><span class="p">::</span><span class="n">Instant</span><span class="p">;</span>
 
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;time.h&gt;</span>
+<span class="k">const</span><span class="w"> </span><span class="n">MAX_N</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4000</span><span class="p">;</span>
 
-<span class="cp">#define MAX_N 4000</span>
-
-<span class="cm">/* O(1): відповідь за один крок, хоч би скільки було даних */</span>
-<span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">steps_constant</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="cm">/* розмір даних не впливає на кількість кроків */</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="c1">// O(1): відповідь за один крок, хоч би скільки було даних</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">steps_constant</span><span class="p">(</span><span class="n">_n</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="mi">1</span>
 <span class="p">}</span>
 
-<span class="cm">/* O(log n): щоразу ділимо задачу навпіл */</span>
-<span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">steps_log</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
-<span class="w">        </span><span class="n">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="c1">// O(log n): щоразу ділимо задачу навпіл</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">steps_log</span><span class="p">(</span><span class="k">mut</span><span class="w"> </span><span class="n">n</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">n</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">        </span><span class="n">steps</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">steps</span><span class="p">;</span>
+<span class="w">    </span><span class="n">steps</span>
 <span class="p">}</span>
 
-<span class="cm">/* O(n): один прохід по всіх даних */</span>
-<span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">steps_linear</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="c1">// O(n): один прохід по всіх даних</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">steps_linear</span><span class="p">(</span><span class="n">n</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="n">n</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">steps</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">steps</span><span class="p">;</span>
+<span class="w">    </span><span class="n">steps</span>
 <span class="p">}</span>
 
-<span class="cm">/* O(n²): кожен елемент порівнюємо з кожним */</span>
-<span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">steps_quadratic</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="c1">// O(n²): кожен елемент порівнюємо з кожним</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">steps_quadratic</span><span class="p">(</span><span class="n">n</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">steps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="n">n</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="n">n</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">steps</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">steps</span><span class="p">;</span>
+<span class="w">    </span><span class="n">steps</span>
 <span class="p">}</span>
 
-<span class="cm">/* O(n): сума всіх показів висоти */</span>
-<span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">sum_all</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="c1">// O(n): сума всіх показів висоти</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">sum_all</span><span class="p">(</span><span class="n">data</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">i32</span><span class="p">])</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">i64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">i64</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">sum</span><span class="p">;</span>
+<span class="w">    </span><span class="n">sum</span>
 <span class="p">}</span>
 
-<span class="cm">/* O(n²): скільки пар однакових показів (кожен з кожним) */</span>
-<span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">count_equal_pairs</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">pairs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="n">j</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">pairs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pairs</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="c1">// O(n²): скільки пар однакових показів (кожен з кожним)</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">count_equal_pairs</span><span class="p">(</span><span class="n">data</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">i32</span><span class="p">])</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">pairs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="n">data</span><span class="p">.</span><span class="n">len</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="o">..</span><span class="n">data</span><span class="p">.</span><span class="n">len</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">pairs</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">pairs</span><span class="p">;</span>
+<span class="w">    </span><span class="n">pairs</span>
 <span class="p">}</span>
 
-<span class="cm">/* Поточний час монотонного годинника в мікросекундах */</span>
-<span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">now_us</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">timespec</span><span class="w"> </span><span class="n">ts</span><span class="p">;</span>
-<span class="w">    </span><span class="n">clock_gettime</span><span class="p">(</span><span class="n">CLOCK_MONOTONIC</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ts</span><span class="p">);</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">)</span><span class="n">ts</span><span class="p">.</span><span class="n">tv_sec</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1000000L</span><span class="n">L</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ts</span><span class="p">.</span><span class="n">tv_nsec</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1000</span><span class="p">;</span>
-<span class="p">}</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">altitudes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="k">i32</span><span class="p">;</span><span class="w"> </span><span class="n">MAX_N</span><span class="p">];</span><span class="w"> </span><span class="c1">// 16 КБ на стеку - для ПК це дрібниця</span>
 
-<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">altitudes</span><span class="p">[</span><span class="n">MAX_N</span><span class="p">];</span><span class="w"> </span><span class="cm">/* static: 16 КБ не на стеку */</span>
-
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== Кількість кроків ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"n</span><span class="se">\t</span><span class="s">O(1)</span><span class="se">\t</span><span class="s">O(logn)</span><span class="se">\t</span><span class="s">O(n)</span><span class="se">\t</span><span class="s">O(n^2)</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">sizes</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">};</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sizes</span><span class="p">[</span><span class="n">k</span><span class="p">];</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%lld</span><span class="se">\t</span><span class="s">%lld</span><span class="se">\t</span><span class="s">%lld</span><span class="se">\t</span><span class="s">%lld</span><span class="se">\t</span><span class="s">%lld</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">steps_constant</span><span class="p">(</span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="n">steps_log</span><span class="p">(</span><span class="n">n</span><span class="p">),</span>
-<span class="w">               </span><span class="n">steps_linear</span><span class="p">(</span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="n">steps_quadratic</span><span class="p">(</span><span class="n">n</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Кількість кроків ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"n</span><span class="se">\t</span><span class="s">O(1)</span><span class="se">\t</span><span class="s">O(logn)</span><span class="se">\t</span><span class="s">O(n)</span><span class="se">\t</span><span class="s">O(n^2)"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">sizes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">10</span><span class="k">u64</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">];</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">sizes</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span>
+<span class="w">            </span><span class="s">"{n}</span><span class="se">\t</span><span class="s">{}</span><span class="se">\t</span><span class="s">{}</span><span class="se">\t</span><span class="s">{}</span><span class="se">\t</span><span class="s">{}"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">steps_constant</span><span class="p">(</span><span class="n">n</span><span class="p">),</span>
+<span class="w">            </span><span class="n">steps_log</span><span class="p">(</span><span class="n">n</span><span class="p">),</span>
+<span class="w">            </span><span class="n">steps_linear</span><span class="p">(</span><span class="n">n</span><span class="p">),</span>
+<span class="w">            </span><span class="n">steps_quadratic</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
+<span class="w">        </span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== Вимірюємо час (у тебе числа будуть інші) ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">counts</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="mi">2000</span><span class="p">,</span><span class="w"> </span><span class="mi">4000</span><span class="p">};</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">counts</span><span class="p">[</span><span class="n">k</span><span class="p">];</span>
-<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">altitudes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">50</span><span class="p">;</span><span class="w"> </span><span class="cm">/* "показ висоти" від 0 до 49 */</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== Вимірюємо час (у тебе числа будуть інші) ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">[</span><span class="mi">1000</span><span class="k">usize</span><span class="p">,</span><span class="w"> </span><span class="mi">2000</span><span class="p">,</span><span class="w"> </span><span class="mi">4000</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">altitudes</span><span class="p">[</span><span class="o">..</span><span class="n">n</span><span class="p">].</span><span class="n">iter_mut</span><span class="p">().</span><span class="n">enumerate</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="o">*</span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">i32</span><span class="p">;</span><span class="w"> </span><span class="c1">// "показ висоти" від 0 до 49</span>
 <span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">altitudes</span><span class="p">[</span><span class="o">..</span><span class="n">n</span><span class="p">];</span>
 
-<span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">t0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">now_us</span><span class="p">();</span>
-<span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sum_all</span><span class="p">(</span><span class="n">altitudes</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
-<span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">t1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">now_us</span><span class="p">();</span>
-<span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">pairs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">count_equal_pairs</span><span class="p">(</span><span class="n">altitudes</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
-<span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">t2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">now_us</span><span class="p">();</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">t0</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Instant</span><span class="p">::</span><span class="n">now</span><span class="p">();</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sum_all</span><span class="p">(</span><span class="n">data</span><span class="p">);</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">t1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Instant</span><span class="p">::</span><span class="n">now</span><span class="p">();</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">pairs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">count_equal_pairs</span><span class="p">(</span><span class="n">data</span><span class="p">);</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">t2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Instant</span><span class="p">::</span><span class="n">now</span><span class="p">();</span>
 
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"n=%d  сума=%lld за %lld мкс  пари=%lld за %lld мкс</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">sum</span><span class="p">,</span><span class="w"> </span><span class="n">t1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">,</span><span class="w"> </span><span class="n">pairs</span><span class="p">,</span>
-<span class="w">               </span><span class="n">t2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t1</span><span class="p">);</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span>
+<span class="w">            </span><span class="s">"n={n}  сума={sum} за {} мкс  пари={pairs} за {} мкс"</span><span class="p">,</span>
+<span class="w">            </span><span class="p">(</span><span class="n">t1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="p">).</span><span class="n">as_micros</span><span class="p">(),</span>
+<span class="w">            </span><span class="p">(</span><span class="n">t2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t1</span><span class="p">).</span><span class="n">as_micros</span><span class="p">()</span>
+<span class="w">        </span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== Що це означає для мікроконтролера 168 МГц ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">ops_per_us</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">168.0</span><span class="p">;</span><span class="w">    </span><span class="cm">/* грубо: 1 проста операція за такт */</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">loop_budget_us</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2500.0</span><span class="p">;</span><span class="w"> </span><span class="cm">/* цикл керування 400 Гц = 2.5 мс */</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sizes</span><span class="p">[</span><span class="n">k</span><span class="p">];</span>
-<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">us_linear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">ops_per_us</span><span class="p">;</span>
-<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">us_quadratic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">ops_per_us</span><span class="p">;</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"n=%lld: O(n) ~ %.1f мкс, O(n^2) ~ %.1f мкс%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">us_linear</span><span class="p">,</span><span class="w"> </span><span class="n">us_quadratic</span><span class="p">,</span>
-<span class="w">               </span><span class="n">us_quadratic</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">loop_budget_us</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"  &lt;- НЕ влазить у 2500 мкс!"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">""</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== Що це означає для мікроконтролера 168 МГц ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">ops_per_us</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">168.0</span><span class="p">;</span><span class="w"> </span><span class="c1">// грубо: 1 проста операція за такт</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">loop_budget_us</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2500.0</span><span class="p">;</span><span class="w"> </span><span class="c1">// цикл керування 400 Гц = 2.5 мс</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">sizes</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">us_linear</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">ops_per_us</span><span class="p">;</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">us_quadratic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">ops_per_us</span><span class="p">;</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">warn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">us_quadratic</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">loop_budget_us</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="s">"  &lt;- НЕ влазить у 2500 мкс!"</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="s">""</span>
+<span class="w">        </span><span class="p">};</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"n={n}: O(n) ~ {us_linear:.1} мкс, O(n^2) ~ {us_quadratic:.1} мкс{warn}"</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
 </details>
 
-<p>Програма рахує кроки для різних класів, міряє реальний час суми (O(n)) і пошуку однакових пар (O(n²)), а потім оцінює час на мікроконтролері. Масив <code>altitudes</code> оголошено як <code>static int altitudes[MAX_N]</code> — так 16 КБ лежать не на стеку, а в статичній пам'яті (як глобальна змінна).</p>
+<p>Програма рахує кроки для різних класів, міряє реальний час суми (O(n)) і пошуку однакових пар (O(n²)), а потім оцінює час на мікроконтролері. Масив <code>altitudes</code> (<code>[i32; 4000]</code>, 16 КБ) лежить на стеку — для ПК це дрібниця, а на мікроконтролері великі буфери кладуть у <code>static</code>.</p>
 <p><strong>Що маєш побачити:</strong> (числа мікросекунд у другому блоці у тебе будуть інші — вони залежать від комп'ютера і змінюються від запуску до запуску; важливо, як вони ростуть)</p>
 <div class="hl"><pre><span></span><code class="language-text">=== Кількість кроків ===
 n   O(1)    O(logn) O(n)    O(n^2)
@@ -327,9 +310,9 @@ n   O(1)    O(logn) O(n)    O(n^2)
 1000    1   9   1000    1000000
 
 === Вимірюємо час (у тебе числа будуть інші) ===
-n=1000  сума=24500 за 2 мкс  пари=9500 за 637 мкс
-n=2000  сума=49000 за 3 мкс  пари=39000 за 2682 мкс
-n=4000  сума=98000 за 8 мкс  пари=158000 за 8723 мкс
+n=1000  сума=24500 за 3 мкс  пари=9500 за 2917 мкс
+n=2000  сума=49000 за 6 мкс  пари=39000 за 11664 мкс
+n=4000  сума=98000 за 12 мкс  пари=158000 за 46602 мкс
 
 === Що це означає для мікроконтролера 168 МГц ===
 n=10: O(n) ~ 0.1 мкс, O(n^2) ~ 0.6 мкс
@@ -337,7 +320,8 @@ n=100: O(n) ~ 0.6 мкс, O(n^2) ~ 59.5 мкс
 n=1000: O(n) ~ 6.0 мкс, O(n^2) ~ 5952.4 мкс  &lt;- НЕ влазить у 2500 мкс!
 </code></pre></div>
 
-<p>Подивись на другий блок: n подвоюється — час суми приблизно подвоюється (2 → 3 → 8), а час пар <strong>учетверяється</strong> (637 → 2682 → 8723). Це O(n) і O(n²) наживо. Маленькі числа на кшталт «2 мкс» дуже неточні — тому порівнюй порядок, а не окремі цифри.</p>
+<p>Подивись на другий блок: n подвоюється — час суми приблизно подвоюється (3 → 6 → 12), а час пар <strong>учетверяється</strong> (2917 → 11664 → 46602). Це O(n) і O(n²) наживо. Маленькі числа на кшталт «3 мкс» дуже неточні — тому порівнюй порядок, а не окремі цифри.</p>
+<p>Спробуй зібрати з оптимізацією: <code>rustc --edition 2024 -O example.rs &amp;&amp; ./example</code>. Без <code>-O</code> компілятор робить налагоджувальну збірку — повільну, але з перевірками переповнення. З <code>-O</code> пари рахуються в рази швидше, а <code>steps_linear</code> компілятор може взагалі замінити на «відповідь = n» без циклу. Тому міряють завжди ту збірку, яка піде в політ (<code>cargo build --release</code>), і на даних, які компілятор не може передбачити.</p>
 </section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
 <table>
 <thead>
@@ -369,25 +353,25 @@ n=1000: O(n) ~ 6.0 мкс, O(n^2) ~ 5952.4 мкс  &lt;- НЕ влазить у 
 <td>1 мс = 1000 мкс, підписуй одиниці в іменах: <code>time_us</code>, <code>time_ms</code></td>
 </tr>
 <tr>
-<td><code>int</code> для n*n при великих n</td>
-<td>Переповнення, від'ємні «кроки»</td>
-<td>Для великих добутків використовуй <code>long long</code></td>
+<td><code>u32</code> для n*n при великих n</td>
+<td>Паніка <code>attempt to multiply with overflow</code> у debug, тихе «загортання» в release</td>
+<td>Для великих добутків бери <code>u64</code>: <code>n as u64 * n as u64</code></td>
 </tr>
 <tr>
-<td><code>#define _POSIX_C_SOURCE</code> після <code>#include</code> або взагалі без нього</td>
-<td><code>CLOCK_MONOTONIC undeclared</code></td>
-<td>Постав define першим рядком файлу</td>
+<td>Міряти debug-збірку</td>
+<td>Числа в рази гірші, ніж буде в польоті</td>
+<td>Міряй <code>-O</code> / <code>cargo build --release</code></td>
 </tr>
 <tr>
-<td>Міряти через <code>CLOCK_REALTIME</code></td>
-<td>Час могли перевести — різниця від'ємна або завелика</td>
-<td>Для вимірів тільки <code>CLOCK_MONOTONIC</code></td>
+<td>Міряти через <code>SystemTime</code></td>
+<td>Час могли перевести — різниця неправильна, <code>duration_since</code> повертає <code>Err</code></td>
+<td>Для вимірів тільки <code>Instant</code></td>
 </tr>
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Файл: <code>code/lesson01/exercises.c</code>. Збери й запусти — побачиш <code>[FAIL]</code>. Виконуй <code>TODO</code> по черзі, доки всі рядки не стануть <code>[OK]</code>.</p>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>exercises.c<span class="w"> </span>-o<span class="w"> </span>exercises<span class="w"> </span>-lm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+<p>Файл: <code>code/lesson01/exercises.rs</code>. Збери й запусти — побачиш <code>[FAIL]</code>. Виконуй <code>TODO</code> по черзі, доки всі рядки не стануть <code>[OK]</code>.</p>
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
 </code></pre></div>
 
 <table>
@@ -416,7 +400,7 @@ n=1000: O(n) ~ 6.0 мкс, O(n^2) ~ 5952.4 мкс  &lt;- НЕ влазить у 
 </tr>
 <tr>
 <td>4</td>
-<td><code>estimate_ops</code> — кількість операцій за типом складності <code>'c'</code>, <code>'g'</code>, <code>'l'</code>, <code>'q'</code></td>
+<td><code>estimate_ops</code> — кількість операцій за типом складності <code>'c'</code>, <code>'g'</code>, <code>'l'</code>, <code>'q'</code> (<code>match</code>, невідомий тип -&gt; <code>None</code>)</td>
 <td>★★</td>
 </tr>
 <tr>
@@ -448,7 +432,7 @@ n=1000: O(n) ~ 6.0 мкс, O(n^2) ~ 5952.4 мкс  &lt;- НЕ влазить у 
 <details><summary>Відповідь</summary>Близько 20, бо 2²⁰ ≈ 1 000 000.</details>
 
 <ol start="4">
-<li>Чому для виміру часу беруть <code>CLOCK_MONOTONIC</code>, а не системний годинник?</li>
+<li>Чому для виміру часу беруть <code>Instant</code>, а не системний годинник <code>SystemTime</code>?</li>
 </ol>
 <details><summary>Відповідь</summary>Монотонний годинник завжди йде рівно вперед. Системний час можуть перевести (вручну, через NTP), і різниця «після − до» вийде неправильною або навіть від'ємною.</details>
 
@@ -461,7 +445,7 @@ n=1000: O(n) ~ 6.0 мкс, O(n^2) ~ 5952.4 мкс  &lt;- НЕ влазить у 
 <ul>
 <li>O-нотація показує, як росте кількість кроків при зростанні даних.</li>
 <li>O(1) &lt; O(log n) &lt; O(n) &lt; O(n²): цикл у циклі — сигнал небезпеки.</li>
-<li>Час міряємо <code>clock_gettime(CLOCK_MONOTONIC, &amp;ts)</code> до і після коду; це POSIX, тому потрібен <code>#define _POSIX_C_SOURCE 199309L</code>.</li>
+<li>Час міряємо <code>Instant::now()</code> до і після коду, різниця — <code>Duration</code>; міряй оптимізовану збірку (<code>-O</code>).</li>
 <li>На МК 168 МГц у цикл 400 Гц вміщується близько 420 тисяч операцій — O(n²) на тисячі елементів туди не влазить.</li>
 </ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><span></span><a class="next" href="02_masyvy_poshuk.html">Урок 2. Масиви: пошук, сума, мінімум і максимум →</a></nav>
   </main>
@@ -470,6 +454,6 @@ n=1000: O(n) ~ 6.0 мкс, O(n^2) ~ 5952.4 мкс  &lt;- НЕ влазить у 
 <script>window.LESSON = {"topic": "tema-2", "id": "01", "title": "Урок 1. Швидкість алгоритму: рахуємо кроки (O-нотація)", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"]};</script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/runner.js" defer></script>
-<script src="../assets/widgets/t2-complexity.js" defer></script>
+
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 8. Вектори та координатні системи, широта і довгота · Embedded Dev C</title>
+<title>Урок 8. Вектори та координатні системи, широта і довгота · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,41 +13,52 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 2. Алгоритми, структури даних і математика</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_shvydkist_o_notaciya.html"><span class="nav-num">1</span><span class="nav-name">Швидкість алгоритму: рахуємо кроки (O-нотація)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_masyvy_poshuk.html"><span class="nav-num">2</span><span class="nav-name">Масиви: пошук, сума, мінімум і максимум</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_sortuvannya_binarnyi_poshuk.html"><span class="nav-num">3</span><span class="nav-name">Сортування та бінарний пошук</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_stek_cherga_kilcevyi_bufer.html"><span class="nav-num">4</span><span class="nav-name">Стек, черга, кільцевий буфер</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_slovnyky_hesh.html"><span class="nav-num">5</span><span class="nav-name">Словники і хеш-таблиці</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_grafy_bfs.html"><span class="nav-num">6</span><span class="nav-name">Карта як граф, пошук шляху в обхід перешкод (BFS)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_filtraciya_syhnaliv.html"><span class="nav-num">7</span><span class="nav-name">Фільтрація сигналів датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_koordynaty.html" aria-current="page"><span class="nav-num">8</span><span class="nav-name">Вектори та координатні системи, широта і довгота</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_vidstan_shvydkist.html"><span class="nav-num">9</span><span class="nav-name">Відстань між точками, швидкість, траєкторія</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_bity.html"><span class="nav-num">10</span><span class="nav-name">Робота з бітами та типи фіксованого розміру</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 2. Алгоритми, структури даних і математика</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_shvydkist_o_notaciya.html"><span class="nav-num">1</span><span class="nav-name">Швидкість алгоритму: рахуємо кроки (O-нотація)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_masyvy_poshuk.html"><span class="nav-num">2</span><span class="nav-name">Масиви: пошук, сума, мінімум і максимум</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_sortuvannya_binarnyi_poshuk.html"><span class="nav-num">3</span><span class="nav-name">Сортування та бінарний пошук</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_stek_cherga_kilcevyi_bufer.html"><span class="nav-num">4</span><span class="nav-name">Стек, черга, кільцевий буфер</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_slovnyky_hesh.html"><span class="nav-num">5</span><span class="nav-name">Словники і хеш-таблиці</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_grafy_bfs.html"><span class="nav-num">6</span><span class="nav-name">Карта як граф, пошук шляху в обхід перешкод (BFS)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_filtraciya_syhnaliv.html"><span class="nav-num">7</span><span class="nav-name">Фільтрація сигналів датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_koordynaty.html" aria-current="page"><span class="nav-num">8</span><span class="nav-name">Вектори та координатні системи, широта і довгота</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_vidstan_shvydkist.html"><span class="nav-num">9</span><span class="nav-name">Відстань між точками, швидкість, траєкторія</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_bity.html"><span class="nav-num">10</span><span class="nav-name">Робота з бітами та типи фіксованого розміру</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
     <p class="crumbs"><a href="index.html">Тема 2. Алгоритми, структури даних і математика</a></p><h1><span class="lesson-num">Урок 8</span> Вектори та координатні системи, широта і довгота</h1><p class="lesson-meta">Тема 2 · аудиторія 3 год · самостійно 4 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-2-algorytmy/code/lesson08" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-2-algorytmy/08_koordynaty.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
-<li>Вектор (x, y) як <code>struct</code>: додавання, віднімання, довжина, одиничний вектор.</li>
+<li>Вектор (x, y) як <code>struct</code>: додавання, віднімання (оператори <code>+</code>, <code>-</code>, <code>*</code>), довжина, одиничний вектор.</li>
 <li>Система координат NED (північ — схід — вниз), якою «думає» автопілот.</li>
-<li>Градуси і радіани: чому <code>cos(60)</code> — це не 0.5; бібліотека <code>math.h</code> і ключ <code>-lm</code>.</li>
+<li>Градуси і радіани: чому <code>60.0_f64.cos()</code> — це не 0.5; математика як методи <code>f64</code>.</li>
 <li>Широта і довгота: як перевести зсув у метрах у зсув у градусах і назад.</li>
 <li>Як клітинку карти з уроку 6 перетворити на GPS-точку.</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
 <p>GPS видає положення в градусах широти й довготи, а людина і регулятор мислять метрами: «пролети 100 м на північ», «зміщення від точки зльоту 30 м». Автопілоти ArduPilot і PX4 всередині рахують у локальній системі NED у метрах, а в градуси переходять лише на вході (GPS) і виході (маршрут). Без цих перетворень не побудуєш маршрут, не перевіриш геозону і не перетвориш клітинки карти на точки для польоту в підсумковому проєкті.</p>
 </section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
-<h3 id="математика-в-c-mathh-і-lm">Математика в C: <code>math.h</code> і <code>-lm</code></h3>
-<p>Функції <code>sqrt</code>, <code>sin</code>, <code>cos</code>, <code>atan2</code>, <code>fabs</code> оголошені в заголовку <code>&lt;math.h&gt;</code>, а їхній код лежить в окремій бібліотеці <code>libm</code>. Тому до команди збирання додаємо <code>-lm</code> («link math») — <strong>у кінці</strong>, після імені файлу:</p>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>example.c<span class="w"> </span>-o<span class="w"> </span>example<span class="w"> </span>-lm
+<h3 id="математика-в-rust-методи-f64">Математика в Rust: методи <code>f64</code></h3>
+<p>У C функції <code>sqrt</code>, <code>sin</code>, <code>cos</code> живуть в окремій бібліотеці <code>libm</code> (заголовок <code>&lt;math.h&gt;</code>, ключ <code>-lm</code>). У Rust це <strong>методи</strong> самих чисел, нічого підключати не треба:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">y</span><span class="p">).</span><span class="n">sqrt</span><span class="p">();</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">angle_rad</span><span class="p">.</span><span class="n">cos</span><span class="p">();</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dy</span><span class="p">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">dx</span><span class="p">);</span><span class="w">          </span><span class="c1">// кут вектора (dx, dy), урок 9</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">).</span><span class="n">abs</span><span class="p">();</span>
 </code></pre></div>
 
-<p>Без <code>-lm</code> на Linux буде помилка компонування <code>undefined reference to 'cos'</code> (на macOS бібліотека підключається сама, але ключ не завадить).</p>
-<p>Функції без суфікса працюють з <code>double</code>: <code>cos</code>, <code>sqrt</code>. Для <code>float</code> є версії з <code>f</code>: <code>cosf</code>, <code>sqrtf</code> — їх беруть у прошивках (урок 7). Координати ж завжди рахуємо в <code>double</code> — нижче побачиш чому.</p>
-<p>Константи <code>M_PI</code> стандарт C11 не гарантує (з <code>-std=c11</code> її може не бути), тож визначаємо свою:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="cp">#define PI 3.14159265358979323846</span>
+<p>Методи є і для <code>f32</code>, і для <code>f64</code> — тип визначає точність (урок 7: у прошивках фільтри на <code>f32</code>). Координати ж завжди рахуємо в <code>f64</code> — нижче побачиш чому.</p>
+<p>Пастка для літералів: у <code>60.0.cos()</code> компілятор не знає, <code>f32</code> це чи <code>f64</code>:</p>
+<div class="hl"><pre><span></span><code class="language-text">error[E0689]: can't call method `cos` on ambiguous numeric type `{float}`
 </code></pre></div>
 
+<p>Вкажи тип: <code>60.0_f64.cos()</code> або <code>let x: f64 = 60.0;</code>.</p>
+<p>Число π — готова константа <code>std::f64::consts::PI</code>, свою визначати не треба:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="kt">f64</span><span class="p">::</span><span class="n">consts</span><span class="p">::</span><span class="n">PI</span><span class="p">;</span>
+</code></pre></div>
+
+<blockquote>
+<p>На мікроконтролері без стандартної бібліотеки (<code>#![no_std]</code>, тема 3) методів <code>sqrt</code>/<code>cos</code> у <code>core</code> немає — там їх бере крейт <code>libm</code> або <code>micromath</code>. Сама формула від цього не змінюється.</p>
+</blockquote>
 <h3 id="вектор-стрілка-з-довжиною-і-напрямком">Вектор — стрілка з довжиною і напрямком</h3>
 <p><strong>Вектор</strong> — пара чисел (x, y), що описує зсув: «на x метрів по одній осі і на y по іншій». Швидкість вітру, переміщення між точками, напрямок польоту — усе це вектори.</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w">   </span><span class="cm">/* у нашому курсі: північ */</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w">   </span><span class="cm">/* схід */</span>
-<span class="p">}</span><span class="w"> </span><span class="n">Vec2</span><span class="p">;</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="cp">#[derive(Clone, Copy, Debug, PartialEq)]</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Vec2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w">   </span><span class="c1">// у нашому курсі: північ</span>
+<span class="w">    </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w">   </span><span class="c1">// схід</span>
+<span class="p">}</span>
 </code></pre></div>
 
 <div class="hl"><pre><span></span><code class="language-text">        північ (x)
@@ -97,28 +108,36 @@
 </tr>
 </tbody>
 </table>
-<p>У C немає операторів <code>+</code> для структур, тож пишемо функції. Маленькі структури зручно передавати й повертати <strong>за значенням</strong> — копіюються лише 16 байтів:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="n">Vec2</span><span class="w"> </span><span class="nf">vec_add</span><span class="p">(</span><span class="n">Vec2</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">Vec2</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">Vec2</span><span class="p">){</span><span class="n">a</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">y</span><span class="p">};</span><span class="w">   </span><span class="cm">/* складений літерал (урок 6) */</span>
-<span class="p">}</span>
+<p>Rust дозволяє навчити структуру операторам <code>+</code>, <code>-</code>, <code>*</code> — для цього реалізують трейти <code>Add</code>, <code>Sub</code>, <code>Mul</code> з <code>std::ops</code> (<a href="../tema-1/14_treity_i_uzahalnennya.html">тема 1, урок 14</a>). <code>Vec2</code> — <code>Copy</code>, тому передаємо й повертаємо її <strong>за значенням</strong>: копіюються лише 16 байтів.</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">ops</span><span class="p">::{</span><span class="n">Add</span><span class="p">,</span><span class="w"> </span><span class="n">Mul</span><span class="p">,</span><span class="w"> </span><span class="n">Sub</span><span class="p">};</span>
 
-<span class="kt">double</span><span class="w"> </span><span class="nf">vec_length</span><span class="p">(</span><span class="n">Vec2</span><span class="w"> </span><span class="n">a</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">sqrt</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">y</span><span class="p">);</span>
-<span class="p">}</span>
-
-<span class="n">Vec2</span><span class="w"> </span><span class="nf">vec_normalize</span><span class="p">(</span><span class="n">Vec2</span><span class="w"> </span><span class="n">a</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vec_length</span><span class="p">(</span><span class="n">a</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">len</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">Vec2</span><span class="p">){</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">};</span><span class="w">   </span><span class="cm">/* нульовий вектор не має напрямку */</span>
+<span class="k">impl</span><span class="w"> </span><span class="n">Add</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">Vec2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="nc">Output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vec2</span><span class="p">;</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="nc">Vec2</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Vec2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Vec2</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="nc">self</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="nc">self</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">Vec2</span><span class="p">){</span><span class="n">a</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">len</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">len</span><span class="p">};</span>
 <span class="p">}</span>
+<span class="c1">// Sub - так само з мінусом; Mul&lt;f64&gt; - множення на число</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Vec2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">y</span><span class="p">).</span><span class="n">sqrt</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">normalize</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Vec2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">length</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">len</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">Vec2</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">};</span><span class="w">   </span><span class="c1">// нульовий вектор не має напрямку</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">Vec2</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="nc">self</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">len</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="nc">self</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">len</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wp2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">wp1</span><span class="p">;</span><span class="w">              </span><span class="c1">// викликає Sub::sub(wp2, wp1)</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">half</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wp1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.5</span><span class="p">;</span><span class="w">       </span><span class="c1">// середина відрізка</span>
 </code></pre></div>
 
-<p>Одиничний вектор потрібен, коли важливий лише <strong>напрямок</strong>: «лети в бік цілі зі швидкістю 5 м/с» = <code>vec_scale(vec_normalize(vec_sub(target, pos)), 5.0)</code>.</p>
+<p>Одиничний вектор потрібен, коли важливий лише <strong>напрямок</strong>: «лети в бік цілі зі швидкістю 5 м/с» = <code>(target - pos).normalize() * 5.0</code>.</p>
 <h3 id="ned-як-рахує-автопілот">NED: як рахує автопілот</h3>
 <p><strong>NED</strong> (North-East-Down) — локальна система координат з початком у точці зльоту (home):</p>
 <div class="hl"><pre><span></span><code class="language-text">              N (north, північ)
@@ -131,11 +150,11 @@
               D (down, вниз — у землю)
 </code></pre></div>
 
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">north</span><span class="p">;</span><span class="w">   </span><span class="cm">/* м, + на північ, - на південь */</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">east</span><span class="p">;</span><span class="w">    </span><span class="cm">/* м, + на схід, - на захід */</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">down</span><span class="p">;</span><span class="w">    </span><span class="cm">/* м, + ВНИЗ! */</span>
-<span class="p">}</span><span class="w"> </span><span class="n">Ned</span><span class="p">;</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">struct</span><span class="w"> </span><span class="nc">Ned</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">north</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w">   </span><span class="c1">// м, + на північ, - на південь</span>
+<span class="w">    </span><span class="n">east</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w">    </span><span class="c1">// м, + на схід, - на захід</span>
+<span class="w">    </span><span class="n">down</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w">    </span><span class="c1">// м, + ВНИЗ!</span>
+<span class="p">}</span>
 </code></pre></div>
 
 <p>Найчастіша пастка: <strong>down додатний униз</strong>. Дрон на висоті 30 м має <code>down = -30</code>. Так зроблено, щоб система була «правою» (як у математиці) — просто запам'ятай: висота = <code>-down</code>.</p>
@@ -165,14 +184,15 @@
 </table>
 <p>Зв'язок з картою з <a href="06_grafy_bfs.html">уроку 6</a>: там <code>row</code> росте на <strong>південь</strong>, тому <code>north = -row * cell_size</code>, а <code>east = col * cell_size</code>.</p>
 <h3 id="градуси-і-радіани">Градуси і радіани</h3>
-<p>Кут можна виміряти в градусах (повне коло 360°) або в <strong>радіанах</strong> (повне коло 2π ≈ 6.28). Усі тригонометричні функції <code>math.h</code> (<code>sin</code>, <code>cos</code>) приймають <strong>радіани</strong>.</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">double</span><span class="w"> </span><span class="nf">deg_to_rad</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">deg</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">deg</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">PI</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">180.0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-<span class="kt">double</span><span class="w"> </span><span class="nf">rad_to_deg</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">rad</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">rad</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">180.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">PI</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<p>Кут можна виміряти в градусах (повне коло 360°) або в <strong>радіанах</strong> (повне коло 2π ≈ 6.28). Усі тригонометричні методи (<code>sin</code>, <code>cos</code>) приймають <strong>радіани</strong>.</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">fn</span><span class="w"> </span><span class="nf">deg_to_rad</span><span class="p">(</span><span class="n">deg</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">deg</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">PI</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">180.0</span><span class="w"> </span><span class="p">}</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">rad_to_deg</span><span class="p">(</span><span class="n">rad</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">rad</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">180.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">PI</span><span class="w"> </span><span class="p">}</span>
 
-<span class="n">cos</span><span class="p">(</span><span class="mf">60.0</span><span class="p">);</span><span class="w">               </span><span class="cm">/* -0.95 — косинус 60 РАДІАН, нісенітниця */</span>
-<span class="n">cos</span><span class="p">(</span><span class="n">deg_to_rad</span><span class="p">(</span><span class="mf">60.0</span><span class="p">));</span><span class="w">   </span><span class="cm">/* 0.5 — правильно */</span>
+<span class="mf">60.0_</span><span class="k">f64</span><span class="p">.</span><span class="n">cos</span><span class="p">();</span><span class="w">            </span><span class="c1">// -0.95 - косинус 60 РАДІАН, нісенітниця</span>
+<span class="n">deg_to_rad</span><span class="p">(</span><span class="mf">60.0</span><span class="p">).</span><span class="n">cos</span><span class="p">();</span><span class="w">    </span><span class="c1">// 0.5 - правильно</span>
 </code></pre></div>
 
+<p>У стандартній бібліотеці це вже є: <code>60.0_f64.to_radians()</code> і <code>x.to_degrees()</code>. Свої функції ми пишемо, щоб побачити формулу.</p>
 <table>
 <thead>
 <tr>
@@ -247,29 +267,29 @@
 <div class="hl"><pre><span></span><code class="language-text">Δlon = east / (111320 * cos(lat))
 </code></pre></div>
 
-<div class="hl"><pre><span></span><code class="language-c"><span class="cp">#define METERS_PER_DEG_LAT 111320.0</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">const</span><span class="w"> </span><span class="n">METERS_PER_DEG_LAT</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">111_320.0</span><span class="p">;</span><span class="w">   </span><span class="c1">// _ - роздільник розрядів, як пробіл</span>
 
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">lat</span><span class="p">;</span><span class="w">   </span><span class="cm">/* широта, градуси (+ північ) */</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">lon</span><span class="p">;</span><span class="w">   </span><span class="cm">/* довгота, градуси (+ схід) */</span>
-<span class="p">}</span><span class="w"> </span><span class="n">GeoPoint</span><span class="p">;</span>
+<span class="cp">#[derive(Clone, Copy)]</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">GeoPoint</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">lat</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w">   </span><span class="c1">// широта, градуси (+ північ)</span>
+<span class="w">    </span><span class="n">lon</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w">   </span><span class="c1">// довгота, градуси (+ схід)</span>
+<span class="p">}</span>
 
-<span class="n">GeoPoint</span><span class="w"> </span><span class="nf">offset_meters</span><span class="p">(</span><span class="n">GeoPoint</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">north</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">east</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">GeoPoint</span><span class="w"> </span><span class="n">r</span><span class="p">;</span>
-<span class="w">    </span><span class="n">r</span><span class="p">.</span><span class="n">lat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">lat</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">north</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">METERS_PER_DEG_LAT</span><span class="p">;</span>
-<span class="w">    </span><span class="n">r</span><span class="p">.</span><span class="n">lon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">lon</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">east</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">METERS_PER_DEG_LAT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cos</span><span class="p">(</span><span class="n">deg_to_rad</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">lat</span><span class="p">)));</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">r</span><span class="p">;</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">offset_meters</span><span class="p">(</span><span class="n">p</span><span class="p">:</span><span class="w"> </span><span class="nc">GeoPoint</span><span class="p">,</span><span class="w"> </span><span class="n">north</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">east</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">GeoPoint</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">GeoPoint</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">lat</span><span class="p">:</span><span class="w"> </span><span class="nc">p</span><span class="p">.</span><span class="n">lat</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">north</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">METERS_PER_DEG_LAT</span><span class="p">,</span>
+<span class="w">        </span><span class="n">lon</span><span class="p">:</span><span class="w"> </span><span class="nc">p</span><span class="p">.</span><span class="n">lon</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">east</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">METERS_PER_DEG_LAT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">deg_to_rad</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">lat</span><span class="p">).</span><span class="n">cos</span><span class="p">()),</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 
 <p>Зворотна задача — «на скільки метрів точка від home» — ті самі формули навпаки:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">double</span><span class="w"> </span><span class="n">north</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">lat</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">home</span><span class="p">.</span><span class="n">lat</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">METERS_PER_DEG_LAT</span><span class="p">;</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">east</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">lon</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">home</span><span class="p">.</span><span class="n">lon</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">METERS_PER_DEG_LAT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cos</span><span class="p">(</span><span class="n">deg_to_rad</span><span class="p">(</span><span class="n">home</span><span class="p">.</span><span class="n">lat</span><span class="p">));</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">north</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">lat</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">home</span><span class="p">.</span><span class="n">lat</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">METERS_PER_DEG_LAT</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">east</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">lon</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">home</span><span class="p">.</span><span class="n">lon</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">METERS_PER_DEG_LAT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">deg_to_rad</span><span class="p">(</span><span class="n">home</span><span class="p">.</span><span class="n">lat</span><span class="p">).</span><span class="n">cos</span><span class="p">();</span>
 </code></pre></div>
 
 <p>Це <strong>наближення пласкої Землі</strong>: точне до кількох кілометрів, чого досить для місій малого дрона. Для великих відстаней є формула гаверсинуса — <a href="09_vidstan_shvydkist.html">урок 9</a>.</p>
-<h3 id="точність-скільки-знаків-після-коми-і-чому-double">Точність: скільки знаків після коми і чому <code>double</code></h3><div class="widget" data-widget="t2-latlon-meters"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
+<h3 id="точність-скільки-знаків-після-коми-і-чому-f64">Точність: скільки знаків після коми і чому <code>f64</code></h3>
 <table>
 <thead>
 <tr>
@@ -292,147 +312,186 @@
 </tr>
 </tbody>
 </table>
-<p>Тому координати друкують мінімум з 6 знаками (<code>%.6f</code>) і зберігають у <code>double</code>. У <code>float</code> лише ~7 значущих цифр: біля широти 50.45° найменший крок <code>float</code> — 0.0000038° ≈ <strong>0.42 м</strong> (приклад це рахує функцією <code>nextafterf</code>). Після кількох обчислень похибки накопичуються до метрів. Протокол MAVLink через це передає координати не дробовими числами, а цілими <code>int32_t</code> у градусах × 10⁷ (тема 4).</p>
+<p>Тому координати друкують мінімум з 6 знаками (<code>{:.6}</code>) і зберігають у <code>f64</code>. У <code>f32</code> лише ~7 значущих цифр: біля широти 50.45° найменший крок <code>f32</code> — 0.0000038° ≈ <strong>0.42 м</strong> (приклад це рахує методом <code>next_up</code>, що дає наступне більше число <code>f32</code>). Після кількох обчислень похибки накопичуються до метрів. Протокол MAVLink через це передає координати не дробовими числами, а цілими <code>i32</code> у градусах × 10⁷ (тема 4).</p>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
 <div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-2-algorytmy/code/lesson08
-gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>example.c<span class="w"> </span>-o<span class="w"> </span>example<span class="w"> </span>-lm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
-</code></pre></div><details class="run-example"><summary>Повний код <code>example.c</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-c"><span class="cm">/* Урок 8. Вектори та координатні системи, широта і довгота</span>
-<span class="cm"> * Збірка: gcc -std=c11 -Wall -Wextra example.c -o example -lm &amp;&amp; ./example</span>
-<span class="cm"> */</span>
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>example.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
+</code></pre></div><details class="run-example"><summary>Повний код <code>example.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Урок 8. Вектори та координатні системи, широта і довгота.</span>
+<span class="c1">// Збірка: rustc --edition 2024 example.rs &amp;&amp; ./example</span>
 
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;math.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="kt">f64</span><span class="p">::</span><span class="n">consts</span><span class="p">::</span><span class="n">PI</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">ops</span><span class="p">::{</span><span class="n">Add</span><span class="p">,</span><span class="w"> </span><span class="n">Mul</span><span class="p">,</span><span class="w"> </span><span class="n">Sub</span><span class="p">};</span>
 
-<span class="cp">#define PI 3.14159265358979323846</span>
-<span class="cp">#define METERS_PER_DEG_LAT 111320.0 </span><span class="cm">/* метрів в одному градусі широти */</span>
+<span class="k">const</span><span class="w"> </span><span class="n">METERS_PER_DEG_LAT</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">111_320.0</span><span class="p">;</span><span class="w"> </span><span class="c1">// метрів в одному градусі широти</span>
 
-<span class="cm">/* Вектор на площині. У системі NED: x — північ, y — схід. */</span>
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
-<span class="p">}</span><span class="w"> </span><span class="n">Vec2</span><span class="p">;</span>
-
-<span class="n">Vec2</span><span class="w"> </span><span class="nf">vec_add</span><span class="p">(</span><span class="n">Vec2</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">Vec2</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">Vec2</span><span class="p">){</span><span class="n">a</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">y</span><span class="p">};</span>
+<span class="c1">// Вектор на площині. У системі NED: x - північ, y - схід.</span>
+<span class="cp">#[derive(Clone, Copy, Debug, PartialEq)]</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Vec2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span>
 <span class="p">}</span>
 
-<span class="n">Vec2</span><span class="w"> </span><span class="nf">vec_sub</span><span class="p">(</span><span class="n">Vec2</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">Vec2</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">Vec2</span><span class="p">){</span><span class="n">a</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">y</span><span class="p">};</span>
-<span class="p">}</span>
-
-<span class="n">Vec2</span><span class="w"> </span><span class="nf">vec_scale</span><span class="p">(</span><span class="n">Vec2</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">k</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">Vec2</span><span class="p">){</span><span class="n">a</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">k</span><span class="p">};</span>
-<span class="p">}</span>
-
-<span class="kt">double</span><span class="w"> </span><span class="nf">vec_length</span><span class="p">(</span><span class="n">Vec2</span><span class="w"> </span><span class="n">a</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">sqrt</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">y</span><span class="p">);</span>
-<span class="p">}</span>
-
-<span class="n">Vec2</span><span class="w"> </span><span class="nf">vec_normalize</span><span class="p">(</span><span class="n">Vec2</span><span class="w"> </span><span class="n">a</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vec_length</span><span class="p">(</span><span class="n">a</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">len</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">Vec2</span><span class="p">){</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">};</span><span class="w"> </span><span class="cm">/* нульовий вектор не має напрямку */</span>
+<span class="k">impl</span><span class="w"> </span><span class="n">Add</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">Vec2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="nc">Output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vec2</span><span class="p">;</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="nc">Vec2</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Vec2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Vec2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="nc">self</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">x</span><span class="p">,</span>
+<span class="w">            </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="nc">self</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">y</span><span class="p">,</span>
+<span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">Vec2</span><span class="p">){</span><span class="n">a</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">len</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">len</span><span class="p">};</span>
 <span class="p">}</span>
 
-<span class="cm">/* Точка в системі NED (метри від точки старту) */</span>
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">north</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">east</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">down</span><span class="p">;</span><span class="w"> </span><span class="cm">/* УВАГА: вниз — додатне. Висота 30 м = down -30 */</span>
-<span class="p">}</span><span class="w"> </span><span class="n">Ned</span><span class="p">;</span>
-
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">lat</span><span class="p">;</span><span class="w"> </span><span class="cm">/* широта, градуси (+ північ) */</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">lon</span><span class="p">;</span><span class="w"> </span><span class="cm">/* довгота, градуси (+ схід) */</span>
-<span class="p">}</span><span class="w"> </span><span class="n">GeoPoint</span><span class="p">;</span>
-
-<span class="kt">double</span><span class="w"> </span><span class="nf">deg_to_rad</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">deg</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">deg</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">PI</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">180.0</span><span class="p">;</span>
+<span class="k">impl</span><span class="w"> </span><span class="n">Sub</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">Vec2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="nc">Output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vec2</span><span class="p">;</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">sub</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="nc">Vec2</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Vec2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Vec2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="nc">self</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">x</span><span class="p">,</span>
+<span class="w">            </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="nc">self</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">y</span><span class="p">,</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 
-<span class="kt">double</span><span class="w"> </span><span class="nf">rad_to_deg</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">rad</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">rad</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">180.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">PI</span><span class="p">;</span>
+<span class="k">impl</span><span class="w"> </span><span class="n">Mul</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">Vec2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="nc">Output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vec2</span><span class="p">;</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">mul</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Vec2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Vec2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="nc">self</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">k</span><span class="p">,</span>
+<span class="w">            </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="nc">self</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">k</span><span class="p">,</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 
-<span class="cm">/* Скільки метрів в одному градусі довготи на цій широті */</span>
-<span class="kt">double</span><span class="w"> </span><span class="nf">meters_per_deg_lon</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">lat_deg</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">METERS_PER_DEG_LAT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">cos</span><span class="p">(</span><span class="n">deg_to_rad</span><span class="p">(</span><span class="n">lat_deg</span><span class="p">));</span>
+<span class="k">impl</span><span class="w"> </span><span class="n">Vec2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">y</span><span class="p">).</span><span class="n">sqrt</span><span class="p">()</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">normalize</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Vec2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">length</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">len</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">Vec2</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">};</span><span class="w"> </span><span class="c1">// нульовий вектор не має напрямку</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">Vec2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="nc">self</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">len</span><span class="p">,</span>
+<span class="w">            </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="nc">self</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">len</span><span class="p">,</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 
-<span class="cm">/* Зсунути точку на north/east метрів (для відстаней до кількох км) */</span>
-<span class="n">GeoPoint</span><span class="w"> </span><span class="nf">offset_meters</span><span class="p">(</span><span class="n">GeoPoint</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">north</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">east</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">GeoPoint</span><span class="w"> </span><span class="n">r</span><span class="p">;</span>
-<span class="w">    </span><span class="n">r</span><span class="p">.</span><span class="n">lat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">lat</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">north</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">METERS_PER_DEG_LAT</span><span class="p">;</span>
-<span class="w">    </span><span class="n">r</span><span class="p">.</span><span class="n">lon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">lon</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">east</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">meters_per_deg_lon</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">lat</span><span class="p">);</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">r</span><span class="p">;</span>
+<span class="c1">// Точка в системі NED (метри від точки старту)</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Ned</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">north</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="n">east</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="n">down</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="c1">// УВАГА: вниз - додатне. Висота 30 м = down -30</span>
 <span class="p">}</span>
 
-<span class="cm">/* Зворотне: на скільки метрів на північ (x) і схід (y) точка p від home */</span>
-<span class="n">Vec2</span><span class="w"> </span><span class="nf">to_north_east</span><span class="p">(</span><span class="n">GeoPoint</span><span class="w"> </span><span class="n">home</span><span class="p">,</span><span class="w"> </span><span class="n">GeoPoint</span><span class="w"> </span><span class="n">p</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">north</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">lat</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">home</span><span class="p">.</span><span class="n">lat</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">METERS_PER_DEG_LAT</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">east</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">lon</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">home</span><span class="p">.</span><span class="n">lon</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">meters_per_deg_lon</span><span class="p">(</span><span class="n">home</span><span class="p">.</span><span class="n">lat</span><span class="p">);</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">Vec2</span><span class="p">){</span><span class="n">north</span><span class="p">,</span><span class="w"> </span><span class="n">east</span><span class="p">};</span>
+<span class="cp">#[derive(Clone, Copy)]</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">GeoPoint</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">lat</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="c1">// широта, градуси (+ північ)</span>
+<span class="w">    </span><span class="n">lon</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="c1">// довгота, градуси (+ схід)</span>
 <span class="p">}</span>
 
-<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== Вектори (x = північ, y = схід), м ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">Vec2</span><span class="w"> </span><span class="n">wind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mf">3.0</span><span class="p">,</span><span class="w"> </span><span class="mf">4.0</span><span class="p">};</span>
-<span class="w">    </span><span class="n">Vec2</span><span class="w"> </span><span class="n">flight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mf">10.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">};</span>
-<span class="w">    </span><span class="n">Vec2</span><span class="w"> </span><span class="n">ground</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vec_add</span><span class="p">(</span><span class="n">flight</span><span class="p">,</span><span class="w"> </span><span class="n">wind</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Довжина вітру {3, 4}: %.2f м/с</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">vec_length</span><span class="p">(</span><span class="n">wind</span><span class="p">));</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Політ + вітер: {%.2f, %.2f}</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">ground</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">ground</span><span class="p">.</span><span class="n">y</span><span class="p">);</span>
-<span class="w">    </span><span class="n">Vec2</span><span class="w"> </span><span class="n">dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vec_normalize</span><span class="p">(</span><span class="n">wind</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Напрямок вітру (одиничний): {%.2f, %.2f}, довжина %.2f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">dir</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">dir</span><span class="p">.</span><span class="n">y</span><span class="p">,</span>
-<span class="w">           </span><span class="n">vec_length</span><span class="p">(</span><span class="n">dir</span><span class="p">));</span>
-<span class="w">    </span><span class="n">Vec2</span><span class="w"> </span><span class="n">wp1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mf">100.0</span><span class="p">,</span><span class="w"> </span><span class="mf">50.0</span><span class="p">};</span>
-<span class="w">    </span><span class="n">Vec2</span><span class="w"> </span><span class="n">wp2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mf">160.0</span><span class="p">,</span><span class="w"> </span><span class="mf">130.0</span><span class="p">};</span>
-<span class="w">    </span><span class="n">Vec2</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vec_sub</span><span class="p">(</span><span class="n">wp2</span><span class="p">,</span><span class="w"> </span><span class="n">wp1</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Від WP1 до WP2: {%.2f, %.2f}, відстань %.2f м</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">vec_length</span><span class="p">(</span><span class="n">d</span><span class="p">));</span>
-<span class="w">    </span><span class="n">Vec2</span><span class="w"> </span><span class="n">half</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vec_add</span><span class="p">(</span><span class="n">wp1</span><span class="p">,</span><span class="w"> </span><span class="n">vec_scale</span><span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">));</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Середина відрізка: {%.2f, %.2f}</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">half</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">half</span><span class="p">.</span><span class="n">y</span><span class="p">);</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">deg_to_rad</span><span class="p">(</span><span class="n">deg</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">deg</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">PI</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">180.0</span>
+<span class="p">}</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== NED ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">Ned</span><span class="w"> </span><span class="n">hover</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mf">20.0</span><span class="p">,</span><span class="w"> </span><span class="mf">-5.0</span><span class="p">,</span><span class="w"> </span><span class="mf">-30.0</span><span class="p">};</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"north=%.2f east=%.2f down=%.2f -&gt; висота %.2f м, на захід %.2f м</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">hover</span><span class="p">.</span><span class="n">north</span><span class="p">,</span>
-<span class="w">           </span><span class="n">hover</span><span class="p">.</span><span class="n">east</span><span class="p">,</span><span class="w"> </span><span class="n">hover</span><span class="p">.</span><span class="n">down</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">hover</span><span class="p">.</span><span class="n">down</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">hover</span><span class="p">.</span><span class="n">east</span><span class="p">);</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">rad_to_deg</span><span class="p">(</span><span class="n">rad</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">rad</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">180.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">PI</span>
+<span class="p">}</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== Градуси і радіани ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"90 град = %.2f рад</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">deg_to_rad</span><span class="p">(</span><span class="mf">90.0</span><span class="p">));</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"PI рад = %.2f град</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">rad_to_deg</span><span class="p">(</span><span class="n">PI</span><span class="p">));</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"cos(60) без перетворення = %.2f (це 60 РАДІАН!)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">cos</span><span class="p">(</span><span class="mf">60.0</span><span class="p">));</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"cos(60 град) = %.2f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">cos</span><span class="p">(</span><span class="n">deg_to_rad</span><span class="p">(</span><span class="mf">60.0</span><span class="p">)));</span>
+<span class="c1">// Скільки метрів в одному градусі довготи на цій широті</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">meters_per_deg_lon</span><span class="p">(</span><span class="n">lat_deg</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">METERS_PER_DEG_LAT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">deg_to_rad</span><span class="p">(</span><span class="n">lat_deg</span><span class="p">).</span><span class="n">cos</span><span class="p">()</span>
+<span class="p">}</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== Широта і довгота ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">GeoPoint</span><span class="w"> </span><span class="n">home</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mf">50.450100</span><span class="p">,</span><span class="w"> </span><span class="mf">30.523400</span><span class="p">};</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Home: %.6f, %.6f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">home</span><span class="p">.</span><span class="n">lat</span><span class="p">,</span><span class="w"> </span><span class="n">home</span><span class="p">.</span><span class="n">lon</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"1 град широти = %.1f м</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">METERS_PER_DEG_LAT</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"1 град довготи на екваторі = %.1f м</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">meters_per_deg_lon</span><span class="p">(</span><span class="mf">0.0</span><span class="p">));</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"1 град довготи на широті Home = %.1f м</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">meters_per_deg_lon</span><span class="p">(</span><span class="n">home</span><span class="p">.</span><span class="n">lat</span><span class="p">));</span>
+<span class="c1">// Зсунути точку на north/east метрів (для відстаней до кількох км)</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">offset_meters</span><span class="p">(</span><span class="n">p</span><span class="p">:</span><span class="w"> </span><span class="nc">GeoPoint</span><span class="p">,</span><span class="w"> </span><span class="n">north</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">east</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">GeoPoint</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">GeoPoint</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">lat</span><span class="p">:</span><span class="w"> </span><span class="nc">p</span><span class="p">.</span><span class="n">lat</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">north</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">METERS_PER_DEG_LAT</span><span class="p">,</span>
+<span class="w">        </span><span class="n">lon</span><span class="p">:</span><span class="w"> </span><span class="nc">p</span><span class="p">.</span><span class="n">lon</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">east</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">meters_per_deg_lon</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">lat</span><span class="p">),</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
 
-<span class="w">    </span><span class="n">GeoPoint</span><span class="w"> </span><span class="n">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">offset_meters</span><span class="p">(</span><span class="n">home</span><span class="p">,</span><span class="w"> </span><span class="mf">100.0</span><span class="p">,</span><span class="w"> </span><span class="mf">200.0</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"100 м на північ і 200 м на схід: %.6f, %.6f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">target</span><span class="p">.</span><span class="n">lat</span><span class="p">,</span><span class="w"> </span><span class="n">target</span><span class="p">.</span><span class="n">lon</span><span class="p">);</span>
-<span class="w">    </span><span class="n">Vec2</span><span class="w"> </span><span class="n">back</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">to_north_east</span><span class="p">(</span><span class="n">home</span><span class="p">,</span><span class="w"> </span><span class="n">target</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Перевірка назад: north=%.2f м, east=%.2f м</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">back</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">back</span><span class="p">.</span><span class="n">y</span><span class="p">);</span>
+<span class="c1">// Зворотне: на скільки метрів на північ (x) і схід (y) точка p від home</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">to_north_east</span><span class="p">(</span><span class="n">home</span><span class="p">:</span><span class="w"> </span><span class="nc">GeoPoint</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">:</span><span class="w"> </span><span class="nc">GeoPoint</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Vec2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Vec2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">lat</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">home</span><span class="p">.</span><span class="n">lat</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">METERS_PER_DEG_LAT</span><span class="p">,</span>
+<span class="w">        </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">lon</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">home</span><span class="p">.</span><span class="n">lon</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">meters_per_deg_lon</span><span class="p">(</span><span class="n">home</span><span class="p">.</span><span class="n">lat</span><span class="p">),</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
 
-<span class="w">    </span><span class="cm">/* Чому координати — у double: найменший крок float поблизу наших чисел */</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">lat_f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">float</span><span class="p">)</span><span class="n">home</span><span class="p">.</span><span class="n">lat</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">lat_step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nextafterf</span><span class="p">(</span><span class="n">lat_f</span><span class="p">,</span><span class="w"> </span><span class="mf">90.0f</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lat_f</span><span class="p">;</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Крок float біля широти 50.45: %.7f град = %.2f м</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">lat_step</span><span class="p">,</span>
-<span class="w">           </span><span class="n">lat_step</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">METERS_PER_DEG_LAT</span><span class="p">);</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Вектори (x = північ, y = схід), м ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">wind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vec2</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="mf">3.0</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="mf">4.0</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">flight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vec2</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="mf">10.0</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">ground</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flight</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">wind</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Довжина вітру {{3, 4}}: {:.2} м/с"</span><span class="p">,</span><span class="w"> </span><span class="n">wind</span><span class="p">.</span><span class="n">length</span><span class="p">());</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Політ + вітер: {{{:.2}, {:.2}}}"</span><span class="p">,</span><span class="w"> </span><span class="n">ground</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">ground</span><span class="p">.</span><span class="n">y</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wind</span><span class="p">.</span><span class="n">normalize</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"Напрямок вітру (одиничний): {{{:.2}, {:.2}}}, довжина {:.2}"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">dir</span><span class="p">.</span><span class="n">x</span><span class="p">,</span>
+<span class="w">        </span><span class="n">dir</span><span class="p">.</span><span class="n">y</span><span class="p">,</span>
+<span class="w">        </span><span class="n">dir</span><span class="p">.</span><span class="n">length</span><span class="p">()</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">wp1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vec2</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="mf">100.0</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="mf">50.0</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">wp2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vec2</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="mf">160.0</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="mf">130.0</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wp2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">wp1</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"Від WP1 до WP2: {{{:.2}, {:.2}}}, відстань {:.2} м"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">d</span><span class="p">.</span><span class="n">x</span><span class="p">,</span>
+<span class="w">        </span><span class="n">d</span><span class="p">.</span><span class="n">y</span><span class="p">,</span>
+<span class="w">        </span><span class="n">d</span><span class="p">.</span><span class="n">length</span><span class="p">()</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">half</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wp1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.5</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Середина відрізка: {{{:.2}, {:.2}}}"</span><span class="p">,</span><span class="w"> </span><span class="n">half</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">half</span><span class="p">.</span><span class="n">y</span><span class="p">);</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== NED ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">hover</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ned</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">north</span><span class="p">:</span><span class="w"> </span><span class="mf">20.0</span><span class="p">,</span>
+<span class="w">        </span><span class="n">east</span><span class="p">:</span><span class="w"> </span><span class="o">-</span><span class="mf">5.0</span><span class="p">,</span>
+<span class="w">        </span><span class="n">down</span><span class="p">:</span><span class="w"> </span><span class="o">-</span><span class="mf">30.0</span><span class="p">,</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"north={:.2} east={:.2} down={:.2} -&gt; висота {:.2} м, на захід {:.2} м"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">hover</span><span class="p">.</span><span class="n">north</span><span class="p">,</span><span class="w"> </span><span class="n">hover</span><span class="p">.</span><span class="n">east</span><span class="p">,</span><span class="w"> </span><span class="n">hover</span><span class="p">.</span><span class="n">down</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">hover</span><span class="p">.</span><span class="n">down</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">hover</span><span class="p">.</span><span class="n">east</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== Градуси і радіани ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"90 град = {:.2} рад"</span><span class="p">,</span><span class="w"> </span><span class="n">deg_to_rad</span><span class="p">(</span><span class="mf">90.0</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"PI рад = {:.2} град"</span><span class="p">,</span><span class="w"> </span><span class="n">rad_to_deg</span><span class="p">(</span><span class="n">PI</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"cos(60) без перетворення = {:.2} (це 60 РАДІАН!)"</span><span class="p">,</span><span class="w"> </span><span class="mf">60.0_</span><span class="k">f64</span><span class="p">.</span><span class="n">cos</span><span class="p">());</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"cos(60 град) = {:.2}"</span><span class="p">,</span><span class="w"> </span><span class="n">deg_to_rad</span><span class="p">(</span><span class="mf">60.0</span><span class="p">).</span><span class="n">cos</span><span class="p">());</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Вбудоване: 60.0_f64.to_radians() = {:.4}"</span><span class="p">,</span><span class="w"> </span><span class="mf">60.0_</span><span class="k">f64</span><span class="p">.</span><span class="n">to_radians</span><span class="p">());</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== Широта і довгота ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">home</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GeoPoint</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">lat</span><span class="p">:</span><span class="w"> </span><span class="mf">50.450100</span><span class="p">,</span>
+<span class="w">        </span><span class="n">lon</span><span class="p">:</span><span class="w"> </span><span class="mf">30.523400</span><span class="p">,</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Home: {:.6}, {:.6}"</span><span class="p">,</span><span class="w"> </span><span class="n">home</span><span class="p">.</span><span class="n">lat</span><span class="p">,</span><span class="w"> </span><span class="n">home</span><span class="p">.</span><span class="n">lon</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"1 град широти = {METERS_PER_DEG_LAT:.1} м"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"1 град довготи на екваторі = {:.1} м"</span><span class="p">,</span><span class="w"> </span><span class="n">meters_per_deg_lon</span><span class="p">(</span><span class="mf">0.0</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"1 град довготи на широті Home = {:.1} м"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">meters_per_deg_lon</span><span class="p">(</span><span class="n">home</span><span class="p">.</span><span class="n">lat</span><span class="p">)</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">offset_meters</span><span class="p">(</span><span class="n">home</span><span class="p">,</span><span class="w"> </span><span class="mf">100.0</span><span class="p">,</span><span class="w"> </span><span class="mf">200.0</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"100 м на північ і 200 м на схід: {:.6}, {:.6}"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">target</span><span class="p">.</span><span class="n">lat</span><span class="p">,</span><span class="w"> </span><span class="n">target</span><span class="p">.</span><span class="n">lon</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">back</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">to_north_east</span><span class="p">(</span><span class="n">home</span><span class="p">,</span><span class="w"> </span><span class="n">target</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Перевірка назад: north={:.2} м, east={:.2} м"</span><span class="p">,</span><span class="w"> </span><span class="n">back</span><span class="p">.</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">back</span><span class="p">.</span><span class="n">y</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// Чому координати - у f64: найменший крок f32 поблизу наших чисел</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">lat_f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">home</span><span class="p">.</span><span class="n">lat</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">f32</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">lat_step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lat_f</span><span class="p">.</span><span class="n">next_up</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lat_f</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"Крок f32 біля широти 50.45: {lat_step:.7} град = {:.2} м"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">lat_step</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">METERS_PER_DEG_LAT</span>
+<span class="w">    </span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 </details>
@@ -453,6 +512,7 @@ north=20.00 east=-5.00 down=-30.00 -&gt; висота 30.00 м, на захід 
 PI рад = 180.00 град
 cos(60) без перетворення = -0.95 (це 60 РАДІАН!)
 cos(60 град) = 0.50
+Вбудоване: 60.0_f64.to_radians() = 1.0472
 
 === Широта і довгота ===
 Home: 50.450100, 30.523400
@@ -461,7 +521,7 @@ Home: 50.450100, 30.523400
 1 град довготи на широті Home = 70883.0 м
 100 м на північ і 200 м на схід: 50.450998, 30.526222
 Перевірка назад: north=100.00 м, east=200.00 м
-Крок float біля широти 50.45: 0.0000038 град = 0.42 м
+Крок f32 біля широти 50.45: 0.0000038 град = 0.42 м
 </code></pre></div>
 
 <p>Зверни увагу: 100 м на північ змінили широту лише на 0.000898°, а 200 м на схід змінили довготу на 0.002822° — бо на широті Києва градус довготи коротший.</p>
@@ -476,19 +536,14 @@ Home: 50.450100, 30.523400
 </thead>
 <tbody>
 <tr>
-<td>Забути <code>-lm</code></td>
-<td><code>undefined reference to 'cos'</code> при компонуванні</td>
-<td><code>gcc ... example.c -o example -lm</code> (ключ у кінці)</td>
-</tr>
-<tr>
-<td>Не підключити <code>&lt;math.h&gt;</code></td>
-<td>Попередження про неявне оголошення, неправильні результати</td>
-<td><code>#include &lt;math.h&gt;</code></td>
+<td><code>60.0.cos()</code> без типу</td>
+<td><code>can't call method `cos` on ambiguous numeric type `{float}`</code></td>
+<td><code>60.0_f64.cos()</code> або змінна з типом <code>f64</code></td>
 </tr>
 <tr>
 <td>Передати градуси в <code>cos</code></td>
 <td>Повністю хибний результат</td>
-<td><code>cos(deg_to_rad(lat))</code></td>
+<td><code>deg_to_rad(lat).cos()</code> або <code>lat.to_radians().cos()</code></td>
 </tr>
 <tr>
 <td>Забути <code>cos(lat)</code> для довготи</td>
@@ -511,19 +566,27 @@ Home: 50.450100, 30.523400
 <td><code>north = -row * size</code></td>
 </tr>
 <tr>
-<td>Зберігати координати у <code>float</code></td>
+<td><code>-c.row * size</code> для <code>usize</code></td>
+<td><code>cannot apply unary operator `-` to type `usize`</code></td>
+<td><code>-(c.row as f64) * size</code></td>
+</tr>
+<tr>
+<td>Зберігати координати у <code>f32</code></td>
 <td>Похибка до метра і більше</td>
-<td><code>double</code></td>
+<td><code>f64</code></td>
 </tr>
 <tr>
 <td>Ділити на довжину нульового вектора</td>
-<td><code>nan</code> у розрахунках, хаос у керуванні</td>
+<td><code>NaN</code> у розрахунках, хаос у керуванні</td>
 <td>Перевірка <code>len == 0.0</code></td>
 </tr>
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Файл: <code>code/lesson08/exercises.c</code>.</p>
+<p>Файл: <code>code/lesson08/exercises.rs</code>. Тут вектор — проста структура з функціями <code>vec_add</code> тощо; оператори з прикладу можна додати самостійно.</p>
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+</code></pre></div>
+
 <table>
 <thead>
 <tr>
@@ -582,9 +645,9 @@ Home: 50.450100, 30.523400
 <details><summary>Відповідь</summary>√(25 + 144) = √169 = 13.</details>
 
 <ol start="4">
-<li>Програма з <code>cos</code> не збирається: <code>undefined reference to 'cos'</code>. Що забули?</li>
+<li>Рядок <code>let x = 60.0; x.cos()</code> не збирається: <code>can't call method <code>cos</code> on ambiguous numeric type <code>{float}</code></code>. Що не так?</li>
 </ol>
-<details><summary>Відповідь</summary>Ключ <code>-lm</code> у кінці команди збирання — він підключає математичну бібліотеку.</details>
+<details><summary>Відповідь</summary>Компілятор не знає, <code>f32</code> чи <code>f64</code> — метод <code>cos</code> у них різний. Треба вказати тип: <code>let x: f64 = 60.0;</code> або <code>60.0_f64</code>.</details>
 
 <ol start="5">
 <li>Клітинка карти (row = 2, col = 4), клітинка 10 м. На скільки метрів вона від клітинки (0, 0)?</li>
@@ -593,10 +656,10 @@ Home: 50.450100, 30.523400
 
 </section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
 <ul>
-<li>Математика — <code>&lt;math.h&gt;</code> + <code>-lm</code>; свій <code>#define PI</code>, бо <code>M_PI</code> не гарантований.</li>
-<li>Вектор <code>Vec2</code> (x = північ, y = схід): функції <code>vec_add</code>, <code>vec_sub</code>, <code>vec_length</code>, <code>vec_normalize</code>, передаємо за значенням.</li>
+<li>Математика — методи <code>f64</code>: <code>x.sqrt()</code>, <code>a.cos()</code>; π — <code>std::f64::consts::PI</code>.</li>
+<li>Вектор <code>Vec2</code> (x = північ, y = схід), <code>Copy</code>: оператори <code>+</code>, <code>-</code>, <code>*</code> через трейти <code>Add</code>/<code>Sub</code>/<code>Mul</code>, методи <code>length</code>, <code>normalize</code>.</li>
 <li>NED: north, east, down; висота = −down.</li>
-<li>Тригонометрія — у радіанах: <code>deg * PI / 180</code>; координати — у <code>double</code>, друк <code>%.6f</code>.</li>
+<li>Тригонометрія — у радіанах: <code>deg * PI / 180</code> або <code>to_radians()</code>; координати — у <code>f64</code>, друк <code>{:.6}</code>.</li>
 <li>1° широти ≈ 111 320 м; 1° довготи ≈ 111 320 × cos(lat) м; клітинка → метри: <code>north = -row * size</code>, <code>east = col * size</code>.</li>
 </ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="07_filtraciya_syhnaliv.html">← Урок 7. Фільтрація сигналів датчиків</a><a class="next" href="09_vidstan_shvydkist.html">Урок 9. Відстань між точками, швидкість, траєкторія →</a></nav>
   </main>
@@ -605,6 +668,6 @@ Home: 50.450100, 30.523400
 <script>window.LESSON = {"topic": "tema-2", "id": "08", "title": "Урок 8. Вектори та координатні системи, широта і довгота", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"]};</script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/runner.js" defer></script>
-<script src="../assets/widgets/t2-latlon-meters.js" defer></script>
+
 </body>
 </html>

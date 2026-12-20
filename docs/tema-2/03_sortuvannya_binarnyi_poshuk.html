@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 3. Сортування та бінарний пошук · Embedded Dev C</title>
+<title>Урок 3. Сортування та бінарний пошук · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,19 +13,19 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 2. Алгоритми, структури даних і математика</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_shvydkist_o_notaciya.html"><span class="nav-num">1</span><span class="nav-name">Швидкість алгоритму: рахуємо кроки (O-нотація)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_masyvy_poshuk.html"><span class="nav-num">2</span><span class="nav-name">Масиви: пошук, сума, мінімум і максимум</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_sortuvannya_binarnyi_poshuk.html" aria-current="page"><span class="nav-num">3</span><span class="nav-name">Сортування та бінарний пошук</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_stek_cherga_kilcevyi_bufer.html"><span class="nav-num">4</span><span class="nav-name">Стек, черга, кільцевий буфер</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_slovnyky_hesh.html"><span class="nav-num">5</span><span class="nav-name">Словники і хеш-таблиці</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_grafy_bfs.html"><span class="nav-num">6</span><span class="nav-name">Карта як граф, пошук шляху в обхід перешкод (BFS)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_filtraciya_syhnaliv.html"><span class="nav-num">7</span><span class="nav-name">Фільтрація сигналів датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_koordynaty.html"><span class="nav-num">8</span><span class="nav-name">Вектори та координатні системи, широта і довгота</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_vidstan_shvydkist.html"><span class="nav-num">9</span><span class="nav-name">Відстань між точками, швидкість, траєкторія</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_bity.html"><span class="nav-num">10</span><span class="nav-name">Робота з бітами та типи фіксованого розміру</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 2. Алгоритми, структури даних і математика</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_shvydkist_o_notaciya.html"><span class="nav-num">1</span><span class="nav-name">Швидкість алгоритму: рахуємо кроки (O-нотація)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_masyvy_poshuk.html"><span class="nav-num">2</span><span class="nav-name">Масиви: пошук, сума, мінімум і максимум</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_sortuvannya_binarnyi_poshuk.html" aria-current="page"><span class="nav-num">3</span><span class="nav-name">Сортування та бінарний пошук</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_stek_cherga_kilcevyi_bufer.html"><span class="nav-num">4</span><span class="nav-name">Стек, черга, кільцевий буфер</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_slovnyky_hesh.html"><span class="nav-num">5</span><span class="nav-name">Словники і хеш-таблиці</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_grafy_bfs.html"><span class="nav-num">6</span><span class="nav-name">Карта як граф, пошук шляху в обхід перешкод (BFS)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_filtraciya_syhnaliv.html"><span class="nav-num">7</span><span class="nav-name">Фільтрація сигналів датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_koordynaty.html"><span class="nav-num">8</span><span class="nav-name">Вектори та координатні системи, широта і довгота</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_vidstan_shvydkist.html"><span class="nav-num">9</span><span class="nav-name">Відстань між точками, швидкість, траєкторія</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_bity.html"><span class="nav-num">10</span><span class="nav-name">Робота з бітами та типи фіксованого розміру</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
     <p class="crumbs"><a href="index.html">Тема 2. Алгоритми, структури даних і математика</a></p><h1><span class="lesson-num">Урок 3</span> Сортування та бінарний пошук</h1><p class="lesson-meta">Тема 2 · аудиторія 4 год · самостійно 6 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-2-algorytmy/code/lesson03" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-2-algorytmy/03_sortuvannya_binarnyi_poshuk.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
 <li>Сортування бульбашкою і вставками — як воно працює всередині.</li>
-<li><code>qsort</code> — швидке сортування зі стандартної бібліотеки C і функція порівняння.</li>
-<li>Вказівник на функцію: як передати функцію в іншу функцію.</li>
-<li>Бінарний пошук: власний і бібліотечний <code>bsearch</code>, а також <code>lower_bound</code> — «перший, не менший за».</li>
+<li><code>sort_unstable</code> і <code>sort</code> — готове сортування; функція порівняння і <code>Ordering</code>.</li>
+<li>Вказівник на функцію <code>fn(...)</code> і замикання: як передати функцію в іншу функцію.</li>
+<li>Бінарний пошук: власний і бібліотечний <code>binary_search</code>, а також <code>lower_bound</code> — «перший, не менший за» (<code>partition_point</code>).</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
 <p>Лог польоту записаний за часом — він уже відсортований за мітками часу. Питання «що показував барометр на 125-й секунді?» в логу з мільйона записів лінійний пошук розв'язує за мільйон кроків, а бінарний — за 20. А сортування потрібне щоразу, коли треба впорядкувати: точки маршруту за відстанню, дрони за зарядом перед зльотом, показники датчика для обчислення медіани (урок 7).</p>
@@ -42,25 +42,18 @@
 прохід 2:   7  3 19 25 |25 42|  ...і так далі
 </code></pre></div>
 
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">void</span><span class="w"> </span><span class="nf">swap_int</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">tmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="p">;</span>
-<span class="w">    </span><span class="o">*</span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="p">;</span>
-<span class="w">    </span><span class="o">*</span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tmp</span><span class="p">;</span>
-<span class="p">}</span>
-
-<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">pass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">pass</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">pass</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">pass</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="cm">/* кінець уже відсортований */</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">swap_int</span><span class="p">(</span><span class="o">&amp;</span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]);</span><span class="w">        </span><span class="cm">/* поміняти місцями */</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">for</span><span class="w"> </span><span class="n">pass</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">1</span><span class="o">..</span><span class="n">v</span><span class="p">.</span><span class="n">len</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="n">v</span><span class="p">.</span><span class="n">len</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">pass</span><span class="w"> </span><span class="p">{</span><span class="w">     </span><span class="c1">// кінець уже відсортований</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">v</span><span class="p">.</span><span class="n">swap</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">        </span><span class="c1">// поміняти місцями</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 
-<p>У C немає готового <code>swap</code> — пишемо функцію, яка отримує <strong>адреси</strong> двох змінних (тема 1, урок 10). Складність бульбашки — <strong>O(n²)</strong>: цикл у циклі.</p>
+<p>Обмін робить метод зрізу <code>v.swap(i, j)</code> — окрема функція з вказівниками, як у C, не потрібна. Складність бульбашки — <strong>O(n²)</strong>: цикл у циклі.</p>
 <blockquote>
-<p>Чому <code>n</code> має тип <code>int</code>, а не <code>size_t</code>? <code>size_t</code> беззнаковий: для порожнього масиву <code>n - 1</code> дало б не −1, а величезне число 18446744073709551615, і цикл вийшов би за межі. З <code>int</code> вираз <code>0 - 1</code> чесно дає −1, і цикл не виконується жодного разу.</p>
+<p>Чому <code>for pass in 1..v.len()</code>, а не <code>0..v.len() - 1</code>? <code>len()</code> має беззнаковий тип <code>usize</code>: для порожнього зрізу <code>0 - 1</code> не дає −1. У debug-збірці це паніка <code>attempt to subtract with overflow</code>, а в release — величезне число 18446744073709551615. Діапазон <code>1..0</code> просто порожній, і цикл не виконується жодного разу.</p>
 </blockquote>
 <h3 id="вставки-як-карти-в-руці">Вставки: як карти в руці</h3>
 <p>Так сортують карти в руці: беремо наступну карту і вставляємо її серед уже впорядкованих, зсуваючи більші праворуч.</p>
@@ -69,88 +62,83 @@
 [7 19 42] | 3 25        беремо 3 -&gt; зсуваємо 42, 19, 7 -&gt; [3 7 19 42]
 </code></pre></div>
 
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
-<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">current</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">v</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">];</span><span class="w">      </span><span class="cm">/* зсуваємо більший праворуч */</span>
-<span class="w">        </span><span class="n">j</span><span class="o">--</span><span class="p">;</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">1</span><span class="o">..</span><span class="n">v</span><span class="p">.</span><span class="n">len</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// j &gt; 0 перевіряємо ПЕРШИМ</span>
+<span class="w">        </span><span class="n">v</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">];</span><span class="w">                  </span><span class="c1">// зсуваємо більший праворуч</span>
+<span class="w">        </span><span class="n">j</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">v</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current</span><span class="p">;</span><span class="w">           </span><span class="cm">/* вставляємо на звільнене місце */</span>
+<span class="w">    </span><span class="n">v</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current</span><span class="p">;</span><span class="w">                       </span><span class="c1">// вставляємо на звільнене місце</span>
 <span class="p">}</span>
 </code></pre></div>
 
 <p>Теж O(n²) у гіршому разі, але на <strong>майже відсортованих</strong> даних — майже O(n). На мікроконтролері для масивів з 5–20 елементів (наприклад, вікно медіанного фільтра) вставки — чудовий вибір: мало коду, без додаткової пам'яті.</p>
-<h3 id="qsort-бери-готове"><code>qsort</code> — бери готове</h3>
-<p>У <code>&lt;stdlib.h&gt;</code> є <code>qsort</code> — на практиці він працює за <strong>O(n log n)</strong>. Для мільйона елементів це ~20 мільйонів кроків проти трильйона в бульбашки.</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="n">qsort</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span><span class="w"> </span><span class="n">cmp_int_asc</span><span class="p">);</span>
-<span class="cm">/*    |  |  |              '-- функція порівняння: як визначити порядок двох елементів</span>
-<span class="cm">      |  |  '-- розмір ОДНОГО елемента в байтах</span>
-<span class="cm">      |  '-- кількість елементів</span>
-<span class="cm">      '-- адреса початку масиву */</span>
+<h3 id="sort-unstable-і-sort-бери-готове"><code>sort_unstable</code> і <code>sort</code> — бери готове</h3>
+<p>У зрізів є готові методи сортування — на практиці вони працюють за <strong>O(n log n)</strong>. Для мільйона елементів це ~20 мільйонів кроків проти трильйона в бульбашки.</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="n">c</span><span class="p">.</span><span class="n">sort_unstable</span><span class="p">();</span><span class="w">   </span><span class="c1">// за зростанням, без додаткової пам'яті</span>
+<span class="n">c</span><span class="p">.</span><span class="n">sort</span><span class="p">();</span><span class="w">            </span><span class="c1">// так само, але "стабільно" і з тимчасовим буфером у купі</span>
 </code></pre></div>
 
-<p><code>qsort</code> нічого не знає про тип твоїх даних: це можуть бути <code>int</code>, <code>double</code> чи структури <code>Waypoint</code>. Він бачить лише «шматок пам'яті з n елементів по стільки-то байтів». А як порівняти два елементи — каже йому <strong>твоя функція порівняння</strong>.</p>
-<h3 id="функція-порівняння">Функція порівняння</h3>
-<p>Вона завжди має такий вигляд:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="nf">cmp_int_asc</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">pa</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">pb</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">pa</span><span class="p">;</span><span class="w">   </span><span class="cm">/* перетворюємо "вказівник на щось" у "вказівник на int" */</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">pb</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">b</span><span class="p">);</span><span class="w">   </span><span class="cm">/* -1, 0 або 1 */</span>
+<ul>
+<li><strong>Стабільне</strong> сортування (<code>sort</code>) не міняє місцями рівні елементи: якщо два дрони мають однаковий заряд, вони лишаться в тому порядку, в якому були. Для цього йому потрібен тимчасовий буфер у купі.</li>
+<li><strong>Нестабільне</strong> (<code>sort_unstable</code>) рівні елементи може переставити, зате працює на місці і зазвичай швидше. Воно є і в <code>#![no_std]</code> (бібліотека <code>core</code>) — на мікроконтролері без купи бери саме його.</li>
+</ul>
+<p>Сортуються будь-які типи, які вміють порівнюватися (трейт <code>Ord</code>, <a href="../tema-1/14_treity_i_uzahalnennya.html">тема 1, урок 14</a>): цілі, <code>char</code>, <code>&amp;str</code>, кортежі. А от <code>f64</code> — ні: у ньому є <code>NaN</code>, яке не більше і не менше за жодне число. <code>v.sort()</code> для <code>[f64]</code> не збереться:</p>
+<div class="hl"><pre><span></span><code class="language-text">error[E0277]: the trait bound `f64: Ord` is not satisfied
+</code></pre></div>
+
+<p>Для <code>f64</code> пиши <code>v.sort_unstable_by(f64::total_cmp)</code> — «повний» порядок, у якому й <code>NaN</code> має своє місце.</p>
+<h3 id="функція-порівняння-і-ordering">Функція порівняння і <code>Ordering</code></h3>
+<p>Щоб сортувати не «як завжди», а по-своєму, методу <code>sort_by</code> / <code>sort_unstable_by</code> дають <strong>функцію порівняння</strong>. Вона отримує два елементи і повертає <code>std::cmp::Ordering</code> — enum з трьох варіантів:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">cmp</span><span class="p">::</span><span class="n">Ordering</span><span class="p">;</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">cmp_int_asc</span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">i32</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Ordering</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">a</span><span class="p">.</span><span class="n">cmp</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w">        </span><span class="c1">// Ordering::Less, Equal або Greater</span>
 <span class="p">}</span>
 </code></pre></div>
 
 <ul>
-<li><code>const void *</code> — «вказівник на будь-що, що не змінюватимемо». <code>qsort</code> передає адреси елементів, а ми самі знаємо, що там <code>int</code>, і перетворюємо: <code>(const int *)pa</code>.</li>
-<li>Результат: <strong>від'ємне</strong> — <code>a</code> має стояти раніше за <code>b</code>; <strong>0</strong> — рівні; <strong>додатне</strong> — <code>a</code> пізніше.</li>
-<li><code>(a &gt; b) - (a &lt; b)</code> дає рівно −1, 0 або 1. Спокусливе <code>return a - b;</code> небезпечне: для великих чисел (наприклад, <code>INT_MIN</code> і 1) різниця переповнюється і знак стає неправильним.</li>
+<li><code>Less</code> — <code>a</code> має стояти раніше за <code>b</code>; <code>Equal</code> — рівні; <code>Greater</code> — <code>a</code> пізніше.</li>
+<li><code>a.cmp(b)</code> є в кожного типу з <code>Ord</code>. Рахувати знак вручну (<code>a - b</code>, як роблять у C для <code>qsort</code>) не треба — і не треба боятися переповнення.</li>
 </ul>
-<p>Щоб сортувати <strong>за спаданням</strong>, достатньо поміняти аргументи місцями: <code>return cmp_int_asc(pb, pa);</code>.</p>
-<p>Структури сортують так само — порівнюємо потрібне поле:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="nf">cmp_waypoint_by_distance</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">pa</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">pb</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Waypoint</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Waypoint</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">pa</span><span class="p">;</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Waypoint</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Waypoint</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">pb</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="o">-&gt;</span><span class="n">distance_m</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">b</span><span class="o">-&gt;</span><span class="n">distance_m</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="o">-&gt;</span><span class="n">distance_m</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">b</span><span class="o">-&gt;</span><span class="n">distance_m</span><span class="p">);</span>
-<span class="p">}</span>
-<span class="n">qsort</span><span class="p">(</span><span class="n">route</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">route</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span><span class="w"> </span><span class="n">cmp_waypoint_by_distance</span><span class="p">);</span>
+<p>Щоб сортувати <strong>за спаданням</strong>, достатньо поміняти аргументи місцями: <code>b.cmp(a)</code>.</p>
+<p>Структури сортують за потрібним полем — найкоротше через <code>sort_by_key</code>:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="n">route</span><span class="p">.</span><span class="n">sort_unstable_by_key</span><span class="p">(</span><span class="o">|</span><span class="n">w</span><span class="o">|</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">distance_m</span><span class="p">);</span><span class="w">       </span><span class="c1">// за відстанню</span>
+<span class="n">route</span><span class="p">.</span><span class="n">sort_by</span><span class="p">(</span><span class="o">|</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">|</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">distance_m</span><span class="p">.</span><span class="n">cmp</span><span class="p">(</span><span class="o">&amp;</span><span class="n">b</span><span class="p">.</span><span class="n">distance_m</span><span class="p">));</span><span class="w"> </span><span class="c1">// те саме повністю</span>
 </code></pre></div>
 
+<p>Якщо поля рівні і потрібне друге правило — <code>then</code>: <code>b.battery.cmp(&amp;a.battery).then(a.id.cmp(&amp;b.id))</code> — «спершу більший заряд, за рівного — менший id». Це вправа 6.</p>
 <h3 id="вказівник-на-функцію">Вказівник на функцію</h3>
-<p>Коли ми пишемо <code>qsort(..., cmp_int_asc)</code> без дужок, ми передаємо не результат виклику, а <strong>адресу функції</strong>. Функція лежить у пам'яті, як і змінні, і має адресу. Змінну, що зберігає таку адресу, оголошують так:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">cmp</span><span class="p">)(</span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cmp_int_asc</span><span class="p">;</span>
-<span class="cm">/*  ^^^^^ ім'я змінної в дужках із зірочкою</span>
-<span class="cm"> *        далі — типи параметрів, спереду — тип результату */</span>
-
-<span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cmp</span><span class="p">(</span><span class="o">&amp;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">y</span><span class="p">);</span><span class="w">   </span><span class="cm">/* викликаємо функцію через вказівник */</span>
+<p>Коли ми пишемо <code>c.sort_unstable_by(cmp_int_desc)</code> без дужок, ми передаємо не результат виклику, а <strong>саму функцію</strong>. Функція лежить у пам'яті, як і змінні, і має адресу. Змінна, що зберігає таку адресу, має тип <code>fn(параметри) -&gt; результат</code>:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">cmp</span><span class="p">:</span><span class="w"> </span><span class="nc">fn</span><span class="p">(</span><span class="o">&amp;</span><span class="kt">i32</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Ordering</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cmp_int_asc</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cmp</span><span class="p">(</span><span class="o">&amp;</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="mi">9</span><span class="p">);</span><span class="w">   </span><span class="c1">// Ordering::Less - викликаємо функцію через змінну</span>
 </code></pre></div>
 
-<p>Дужки навколо <code>*cmp</code> обов'язкові: без них <code>int *cmp(...)</code> означало б «функція, що повертає <code>int *</code>». Щоб не плутатися, часто дають типу ім'я:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">typedef</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">CompareFn</span><span class="p">)(</span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">);</span>
-<span class="n">CompareFn</span><span class="w"> </span><span class="n">cmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cmp_int_desc</span><span class="p">;</span>
-</code></pre></div>
-
-<p>Вказівники на функції — звичайна справа в embedded: обробники переривань, колбеки драйверів HAL, таблиці команд «код → функція-обробник». <code>qsort</code> — перша зустріч з цією ідеєю.</p>
-<h3 id="бінарний-пошук-гра-більше-менше">Бінарний пошук: гра «більше-менше»</h3><div class="widget" data-widget="t2-sort-visual"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
+<p>Замість окремої функції часто пишуть <strong>замикання</strong> прямо на місці: <code>|a, b| b.cmp(a)</code> (<a href="../tema-1/15_zamykannya_i_iteratory.html">тема 1, урок 15</a>). На відміну від <code>qsort</code> у C, тут немає <code>void *</code> і перетворень типів: компілятор знає, що в зрізі <code>i32</code>, і перевіряє, що функція порівняння приймає саме <code>&amp;i32</code>. А ще він зазвичай <strong>вбудовує</strong> функцію порівняння в код сортування — без виклику через вказівник на кожне порівняння.</p>
+<p>Вказівники на функції — звичайна справа в embedded: обробники переривань, колбеки драйверів, таблиці команд «код → функція-обробник». Сортування — перша зустріч з цією ідеєю.</p>
+<h3 id="бінарний-пошук-гра-більше-менше">Бінарний пошук: гра «більше-менше»</h3>
 <p>Загадали число від 1 до 100. Найкраща стратегія — щоразу називати середину: «50?» — «Більше» — «75?» — «Менше»... Кожна відповідь відкидає <strong>половину</strong> варіантів. Максимум 7 спроб.</p>
-<div class="hl"><pre><span></span><code class="language-text">шукаємо 55:   0  5 10 15 20 25 30 [35] 40 45 50 55 60 65 70 75
-              left=0                mid=7               right=15
-              35 &lt; 55 -&gt; ліву половину відкидаємо
-                                        40 45 50 [55] 60 65 70 75
-                                        left=8   mid=11     right=15
-              55 == 55 -&gt; знайдено за 2 кроки!
+<div class="hl"><pre><span></span><code class="language-text">шукаємо 55:   0  5 10 15 20 25 30 35 [40] 45 50 55 60 65 70 75
+              left=0                  mid=8                right=16 (за кінцем)
+              40 &lt; 55 -&gt; ліву половину відкидаємо
+                                          45 50 55 [60] 65 70 75
+                                          left=9   mid=12
+              60 &gt; 55 -&gt; праву половину відкидаємо ... ще 2 кроки -&gt; 55 знайдено
 </code></pre></div>
 
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="kt">int</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">left</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">right</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">right</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">left</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">   </span><span class="cm">/* середина */</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">target</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">mid</span><span class="p">;</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">target</span><span class="p">)</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">   </span><span class="cm">/* шукане правіше */</span>
-<span class="w">    </span><span class="k">else</span><span class="w">                 </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">  </span><span class="cm">/* шукане лівіше */</span>
+<p>У C бінарний пошук зазвичай пишуть з <strong>закритим</strong> інтервалом <code>[left, right]</code>, де <code>right = n - 1</code> і <code>right = mid - 1</code>. З індексами <code>usize</code> це пастка: для порожнього зрізу або коли <code>mid == 0</code>, <code>0 - 1</code> — паніка переповнення. Тому в Rust шукають у <strong>напіввідкритому</strong> інтервалі <code>[left, right)</code>: <code>right</code> вказує <em>за</em> останнього кандидата і ніколи не стає від'ємним.</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">len</span><span class="p">();</span>
+<span class="k">while</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">right</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">left</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">          </span><span class="c1">// середина</span>
+<span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">mid</span><span class="p">].</span><span class="n">cmp</span><span class="p">(</span><span class="o">&amp;</span><span class="n">target</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Ordering</span><span class="p">::</span><span class="n">Equal</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">mid</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Ordering</span><span class="p">::</span><span class="n">Less</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">         </span><span class="c1">// шукане правіше</span>
+<span class="w">        </span><span class="n">Ordering</span><span class="p">::</span><span class="n">Greater</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="p">,</span><span class="w">         </span><span class="c1">// шукане лівіше (mid уже перевірили)</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
-<span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="nb">None</span>
 </code></pre></div>
 
 <ul>
@@ -158,32 +146,32 @@
 <li><code>left + (right - left) / 2</code> замість <code>(left + right) / 2</code> — захист від переповнення при дуже великих індексах.</li>
 <li>Складність — <strong>O(log n)</strong>.</li>
 </ul>
-<h3 id="bsearch-бінарний-пошук-зі-стандартної-бібліотеки"><code>bsearch</code> — бінарний пошук зі стандартної бібліотеки</h3>
-<p><code>bsearch</code> приймає ті самі аргументи, що й <code>qsort</code>, плюс <strong>адресу шуканого ключа</strong>, і використовує ту саму функцію порівняння:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">45</span><span class="p">;</span>
-<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bsearch</span><span class="p">(</span><span class="o">&amp;</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">times</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">times</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span><span class="w"> </span><span class="n">cmp_int_asc</span><span class="p">);</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">found</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)(</span><span class="n">found</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">times</span><span class="p">);</span><span class="w">   </span><span class="cm">/* різниця вказівників = індекс */</span>
-<span class="p">}</span>
+<h3 id="binary-search-бінарний-пошук-зі-стандартної-бібліотеки"><code>binary_search</code> — бінарний пошук зі стандартної бібліотеки</h3>
+<p>У зрізів є готовий <code>binary_search</code>. Він повертає не <code>Option</code>, а <code>Result&lt;usize, usize&gt;</code>:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="n">times</span><span class="p">.</span><span class="n">binary_search</span><span class="p">(</span><span class="o">&amp;</span><span class="mi">45</span><span class="p">);</span><span class="w">   </span><span class="c1">// Ok(9)  - знайдено на індексі 9</span>
+<span class="n">times</span><span class="p">.</span><span class="n">binary_search</span><span class="p">(</span><span class="o">&amp;</span><span class="mi">33</span><span class="p">);</span><span class="w">   </span><span class="c1">// Err(7) - немає; вставити, щоб зберегти порядок, треба на індекс 7</span>
 </code></pre></div>
 
-<p>Повертає вказівник на знайдений елемент або <code>NULL</code>. Масив має бути відсортований <strong>тією самою</strong> функцією порівняння.</p>
+<p><code>Err(i)</code> — це не просто «не знайдено», а ще й <strong>місце, куди елемент поставити</strong>, щоб масив лишився відсортованим. Є і <code>binary_search_by(|x| ...)</code> та <code>binary_search_by_key</code> — з власною функцією порівняння, як у <code>sort_by</code>. Масив має бути відсортований <strong>тим самим</strong> порядком.</p>
 <h3 id="lower-bound-перший-не-менший-за"><code>lower_bound</code>: «перший, не менший за»</h3>
-<p>Часто треба не «знайти точно 33», а «знайти першу мітку часу, не меншу за 33». <code>bsearch</code> так не вміє — пишемо самі. Хитрість у <strong>напіввідкритому</strong> інтервалі <code>[left, right)</code>: <code>right</code> вказує <em>за</em> останнього кандидата.</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="nf">lower_bound</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w">   </span><span class="cm">/* перший i, де v[i] &gt;= x; або n */</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
-<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">left</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">right</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">right</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">left</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">   </span><span class="cm">/* v[mid] замалий — відповідь правіше */</span>
-<span class="w">        </span><span class="k">else</span><span class="w">            </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="p">;</span><span class="w">      </span><span class="cm">/* v[mid] підходить — але може є і лівіше */</span>
+<p>Часто треба не «знайти точно 33», а «знайти першу мітку часу, не меншу за 33». Це той самий напіввідкритий пошук, тільки без виходу на <code>Equal</code>:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">fn</span><span class="w"> </span><span class="nf">lower_bound</span><span class="p">(</span><span class="n">v</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">i32</span><span class="p">],</span><span class="w"> </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// перший i, де v[i] &gt;= x; або v.len()</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">len</span><span class="p">();</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">right</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">left</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">   </span><span class="c1">// v[mid] замалий - відповідь правіше</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="p">;</span><span class="w">      </span><span class="c1">// v[mid] підходить - але може є і лівіше</span>
+<span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">left</span><span class="p">;</span>
+<span class="w">    </span><span class="n">left</span>
 <span class="p">}</span>
 </code></pre></div>
 
-<p>Якщо результат дорівнює <code>n</code> — такого елемента немає, і читати <code>v[n]</code> не можна. <code>upper_bound</code> (перший <code>&gt; x</code>) відрізняється одним символом: <code>v[mid] &lt;= x</code>. Кількість елементів у діапазоні <code>[from, to]</code> = <code>upper_bound(to) - lower_bound(from)</code> — це ти зробиш у вправах 4–5.</p>
+<p>Якщо результат дорівнює <code>v.len()</code> — такого елемента немає, і <code>v[v.len()]</code> дасть паніку. <code>upper_bound</code> (перший <code>&gt; x</code>) відрізняється одним символом: <code>v[mid] &lt;= x</code>. Кількість елементів у діапазоні <code>[from, to]</code> = <code>upper_bound(to) - lower_bound(from)</code> — це ти зробиш у вправах 4–5.</p>
+<p>У стандартній бібліотеці це <code>partition_point</code>: <code>times.partition_point(|&amp;t| t &lt; 33)</code> повертає перший індекс, де умова перестає виконуватись, — тобто <code>lower_bound(33)</code>.</p>
 <h3 id="що-коли-обирати">Що коли обирати</h3>
 <table>
 <thead>
@@ -196,12 +184,12 @@
 <tbody>
 <tr>
 <td>Відсортувати дані на ноутбуці / RPi</td>
-<td><code>qsort</code></td>
+<td><code>sort</code> / <code>sort_unstable</code></td>
 <td>O(n log n)</td>
 </tr>
 <tr>
 <td>Відсортувати 5–20 елементів на МК</td>
-<td>вставки</td>
+<td>вставки або <code>sort_unstable</code></td>
 <td>O(n²), але n мале</td>
 </tr>
 <tr>
@@ -211,199 +199,182 @@
 </tr>
 <tr>
 <td>Багато разів шукати в одних даних</td>
-<td>один раз <code>qsort</code>, потім <code>bsearch</code> / <code>lower_bound</code></td>
+<td>один раз <code>sort_unstable</code>, потім <code>binary_search</code> / <code>partition_point</code></td>
 <td>O(n log n) + O(log n) на пошук</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>На мікроконтролері <code>qsort</code> з newlib теж є, але він тягне в прошивку зайві кілобайти і на кожне порівняння робить виклик функції через вказівник. Для малих масивів там частіше пишуть вставки.</p>
+<p>На мікроконтролері <code>sort_unstable</code> є в <code>core</code>, без купи. Але він додає в прошивку кілька кілобайтів коду. Для масивів з кількох елементів вставки — менше коду і передбачуваний час.</p>
 </blockquote>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
 <div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-2-algorytmy/code/lesson03
-gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>example.c<span class="w"> </span>-o<span class="w"> </span>example<span class="w"> </span>-lm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
-</code></pre></div><details class="run-example"><summary>Повний код <code>example.c</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-c"><span class="cm">/* Урок 3. Сортування та бінарний пошук</span>
-<span class="cm"> * Збірка: gcc -std=c11 -Wall -Wextra example.c -o example -lm &amp;&amp; ./example</span>
-<span class="cm"> */</span>
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>example.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
+</code></pre></div><details class="run-example"><summary>Повний код <code>example.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Урок 3. Сортування та бінарний пошук.</span>
+<span class="c1">// Збірка: rustc --edition 2024 example.rs &amp;&amp; ./example</span>
 
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span><span class="w"> </span><span class="cm">/* qsort, bsearch */</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">cmp</span><span class="p">::</span><span class="n">Ordering</span><span class="p">;</span>
 
-<span class="cp">#define ARRAY_SIZE(a) ((int)(sizeof(a) / sizeof((a)[0])))</span>
-
-<span class="kt">void</span><span class="w"> </span><span class="nf">print_array</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">label</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s"</span><span class="p">,</span><span class="w"> </span><span class="n">label</span><span class="p">);</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">" %d"</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">print_array</span><span class="p">(</span><span class="n">label</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">i32</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">print!</span><span class="p">(</span><span class="s">"{label}"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">print!</span><span class="p">(</span><span class="s">" {x}"</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">();</span>
 <span class="p">}</span>
 
-<span class="cm">/* Обмін двох int через вказівники */</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">swap_int</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">tmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="p">;</span>
-<span class="w">    </span><span class="o">*</span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="p">;</span>
-<span class="w">    </span><span class="o">*</span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tmp</span><span class="p">;</span>
-<span class="p">}</span>
-
-<span class="cm">/* Сортування бульбашкою: великі числа "спливають" у кінець */</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">bubble_sort</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">swaps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">pass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">pass</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">pass</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">pass</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="n">swap_int</span><span class="p">(</span><span class="o">&amp;</span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]);</span>
-<span class="w">                </span><span class="n">swaps</span><span class="o">++</span><span class="p">;</span>
+<span class="c1">// Сортування бульбашкою: великі числа "спливають" у кінець</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">bubble_sort</span><span class="p">(</span><span class="n">v</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="p">[</span><span class="kt">i32</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">swaps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">pass</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">1</span><span class="o">..</span><span class="n">v</span><span class="p">.</span><span class="n">len</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="n">v</span><span class="p">.</span><span class="n">len</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">pass</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">v</span><span class="p">.</span><span class="n">swap</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">                </span><span class="n">swaps</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"  прохід %d:"</span><span class="p">,</span><span class="w"> </span><span class="n">pass</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
-<span class="w">        </span><span class="n">print_array</span><span class="p">(</span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
+<span class="w">        </span><span class="n">print_array</span><span class="p">(</span><span class="o">&amp;</span><span class="fm">format!</span><span class="p">(</span><span class="s">"  прохід {pass}:"</span><span class="p">),</span><span class="w"> </span><span class="n">v</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  обмінів: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">swaps</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  обмінів: {swaps}"</span><span class="p">);</span>
 <span class="p">}</span>
 
-<span class="cm">/* Сортування вставками: беремо наступну "карту" і вставляємо на своє місце */</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">insertion_sort</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
-<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
-<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">j</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">current</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">v</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">];</span><span class="w"> </span><span class="cm">/* зсуваємо більший елемент праворуч */</span>
-<span class="w">            </span><span class="n">j</span><span class="o">--</span><span class="p">;</span>
+<span class="c1">// Сортування вставками: беремо наступну "карту" і вставляємо на своє місце</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">insertion_sort</span><span class="p">(</span><span class="n">v</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="p">[</span><span class="kt">i32</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">1</span><span class="o">..</span><span class="n">v</span><span class="p">.</span><span class="n">len</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">v</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">];</span><span class="w"> </span><span class="c1">// зсуваємо більший елемент праворуч</span>
+<span class="w">            </span><span class="n">j</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="n">v</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">current</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 
-<span class="cm">/* Функції порівняння для qsort/bsearch.</span>
-<span class="cm"> * Отримують адреси двох елементів як const void* і повертають:</span>
-<span class="cm"> * від'ємне — a раніше за b, 0 — рівні, додатне — a пізніше за b. */</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">cmp_int_asc</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">pa</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">pb</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">pa</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">pb</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">b</span><span class="p">);</span><span class="w"> </span><span class="cm">/* -1, 0 або 1 без ризику переповнення */</span>
+<span class="c1">// Функція порівняння: каже, у якому порядку стоять a і b</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">cmp_int_asc</span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">i32</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Ordering</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">a</span><span class="p">.</span><span class="n">cmp</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="c1">// Less, Equal або Greater</span>
 <span class="p">}</span>
 
-<span class="kt">int</span><span class="w"> </span><span class="nf">cmp_int_desc</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">pa</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">pb</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">cmp_int_asc</span><span class="p">(</span><span class="n">pb</span><span class="p">,</span><span class="w"> </span><span class="n">pa</span><span class="p">);</span><span class="w"> </span><span class="cm">/* поміняли аргументи — отримали спадання */</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">cmp_int_desc</span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">i32</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Ordering</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">b</span><span class="p">.</span><span class="n">cmp</span><span class="p">(</span><span class="n">a</span><span class="p">)</span><span class="w"> </span><span class="c1">// поміняли аргументи - отримали спадання</span>
 <span class="p">}</span>
 
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">name</span><span class="p">[</span><span class="mi">8</span><span class="p">];</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">distance_m</span><span class="p">;</span><span class="w"> </span><span class="cm">/* відстань від точки старту, м */</span>
-<span class="p">}</span><span class="w"> </span><span class="n">Waypoint</span><span class="p">;</span>
-
-<span class="kt">int</span><span class="w"> </span><span class="nf">cmp_waypoint_by_distance</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">pa</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">pb</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Waypoint</span><span class="w"> </span><span class="o">*</span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Waypoint</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">pa</span><span class="p">;</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Waypoint</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Waypoint</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">pb</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="o">-&gt;</span><span class="n">distance_m</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">b</span><span class="o">-&gt;</span><span class="n">distance_m</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="o">-&gt;</span><span class="n">distance_m</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">b</span><span class="o">-&gt;</span><span class="n">distance_m</span><span class="p">);</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Waypoint</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="nb">static</span><span class="w"> </span><span class="kt">str</span><span class="p">,</span>
+<span class="w">    </span><span class="n">distance_m</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="c1">// відстань від точки старту, м</span>
 <span class="p">}</span>
 
-<span class="cm">/* Бінарний пошук: повертає індекс target або -1. Масив МАЄ бути відсортований. */</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">binary_search</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">target</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">left</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">right</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">right</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">left</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
-<span class="w">        </span><span class="n">step</span><span class="o">++</span><span class="p">;</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"  крок %d: left=%d right=%d mid=%d (v[mid]=%d)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">step</span><span class="p">,</span><span class="w"> </span><span class="n">left</span><span class="p">,</span><span class="w"> </span><span class="n">right</span><span class="p">,</span><span class="w"> </span><span class="n">mid</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">mid</span><span class="p">]);</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">target</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">mid</span><span class="p">;</span>
-<span class="w">        </span><span class="p">}</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">target</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="cm">/* шукане правіше */</span>
-<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">            </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="cm">/* шукане лівіше */</span>
+<span class="c1">// Бінарний пошук: індекс target або None. Зріз МАЄ бути відсортований.</span>
+<span class="c1">// Шукаємо в напіввідкритому [left, right): так right ніколи не стає "мінус один".</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">binary_search</span><span class="p">(</span><span class="n">v</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">i32</span><span class="p">],</span><span class="w"> </span><span class="n">target</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">len</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">right</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">left</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">        </span><span class="n">step</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span>
+<span class="w">            </span><span class="s">"  крок {step}: left={left} right={right} mid={mid} (v[mid]={})"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">v</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span>
+<span class="w">        </span><span class="p">);</span>
+<span class="w">        </span><span class="k">match</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">mid</span><span class="p">].</span><span class="n">cmp</span><span class="p">(</span><span class="o">&amp;</span><span class="n">target</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Ordering</span><span class="p">::</span><span class="n">Equal</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">mid</span><span class="p">),</span>
+<span class="w">            </span><span class="n">Ordering</span><span class="p">::</span><span class="n">Less</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="c1">// шукане правіше</span>
+<span class="w">            </span><span class="n">Ordering</span><span class="p">::</span><span class="n">Greater</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="p">,</span><span class="w"> </span><span class="c1">// шукане лівіше</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">    </span><span class="nb">None</span>
 <span class="p">}</span>
 
-<span class="cm">/* Перший індекс, де v[i] &gt;= x; якщо такого немає — n */</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">lower_bound</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="cm">/* шукаємо у напіввідкритому [left, right) */</span>
-<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">left</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">right</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">right</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">left</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
-<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="c1">// Перший індекс, де v[i] &gt;= x; якщо такого немає - v.len()</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">lower_bound</span><span class="p">(</span><span class="n">v</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">i32</span><span class="p">],</span><span class="w"> </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">len</span><span class="p">();</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">right</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">left</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">v</span><span class="p">[</span><span class="n">mid</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mid</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">left</span><span class="p">;</span>
+<span class="w">    </span><span class="n">left</span>
 <span class="p">}</span>
 
-<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== Бульбашка ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">19</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="p">};</span>
-<span class="w">    </span><span class="n">print_array</span><span class="p">(</span><span class="s">"  до:"</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">ARRAY_SIZE</span><span class="p">(</span><span class="n">a</span><span class="p">));</span>
-<span class="w">    </span><span class="n">bubble_sort</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">ARRAY_SIZE</span><span class="p">(</span><span class="n">a</span><span class="p">));</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Бульбашка ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">19</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="p">];</span>
+<span class="w">    </span><span class="n">print_array</span><span class="p">(</span><span class="s">"  до:"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">a</span><span class="p">);</span>
+<span class="w">    </span><span class="n">bubble_sort</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">a</span><span class="p">);</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== Вставки ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">19</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="p">};</span>
-<span class="w">    </span><span class="n">insertion_sort</span><span class="p">(</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">ARRAY_SIZE</span><span class="p">(</span><span class="n">b</span><span class="p">));</span>
-<span class="w">    </span><span class="n">print_array</span><span class="p">(</span><span class="s">"  після:"</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">ARRAY_SIZE</span><span class="p">(</span><span class="n">b</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== Вставки ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">19</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="p">];</span>
+<span class="w">    </span><span class="n">insertion_sort</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
+<span class="w">    </span><span class="n">print_array</span><span class="p">(</span><span class="s">"  після:"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">b</span><span class="p">);</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== qsort ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">c</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">120</span><span class="p">,</span><span class="w"> </span><span class="mi">95</span><span class="p">,</span><span class="w"> </span><span class="mi">118</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">61</span><span class="p">,</span><span class="w"> </span><span class="mi">104</span><span class="p">};</span>
-<span class="w">    </span><span class="n">qsort</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ARRAY_SIZE</span><span class="p">(</span><span class="n">c</span><span class="p">),</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span><span class="w"> </span><span class="n">cmp_int_asc</span><span class="p">);</span>
-<span class="w">    </span><span class="n">print_array</span><span class="p">(</span><span class="s">"  за зростанням:"</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ARRAY_SIZE</span><span class="p">(</span><span class="n">c</span><span class="p">));</span>
-<span class="w">    </span><span class="n">qsort</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ARRAY_SIZE</span><span class="p">(</span><span class="n">c</span><span class="p">),</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">c</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span><span class="w"> </span><span class="n">cmp_int_desc</span><span class="p">);</span>
-<span class="w">    </span><span class="n">print_array</span><span class="p">(</span><span class="s">"  за спаданням:"</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">ARRAY_SIZE</span><span class="p">(</span><span class="n">c</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== Готове сортування ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">120</span><span class="p">,</span><span class="w"> </span><span class="mi">95</span><span class="p">,</span><span class="w"> </span><span class="mi">118</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">61</span><span class="p">,</span><span class="w"> </span><span class="mi">104</span><span class="p">];</span>
+<span class="w">    </span><span class="n">c</span><span class="p">.</span><span class="n">sort_unstable</span><span class="p">();</span>
+<span class="w">    </span><span class="n">print_array</span><span class="p">(</span><span class="s">"  sort_unstable:"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">c</span><span class="p">);</span>
+<span class="w">    </span><span class="n">c</span><span class="p">.</span><span class="n">sort_unstable_by</span><span class="p">(</span><span class="n">cmp_int_desc</span><span class="p">);</span>
+<span class="w">    </span><span class="n">print_array</span><span class="p">(</span><span class="s">"  за спаданням:"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">c</span><span class="p">);</span>
 
-<span class="w">    </span><span class="n">Waypoint</span><span class="w"> </span><span class="n">route</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="s">"WP-A"</span><span class="p">,</span><span class="w"> </span><span class="mi">850</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="s">"WP-B"</span><span class="p">,</span><span class="w"> </span><span class="mi">120</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="s">"WP-C"</span><span class="p">,</span><span class="w"> </span><span class="mi">430</span><span class="p">}};</span>
-<span class="w">    </span><span class="n">qsort</span><span class="p">(</span><span class="n">route</span><span class="p">,</span><span class="w"> </span><span class="n">ARRAY_SIZE</span><span class="p">(</span><span class="n">route</span><span class="p">),</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">route</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span><span class="w"> </span><span class="n">cmp_waypoint_by_distance</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  точки за відстанню:"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">ARRAY_SIZE</span><span class="p">(</span><span class="n">route</span><span class="p">);</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">" %s(%d)"</span><span class="p">,</span><span class="w"> </span><span class="n">route</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">route</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">distance_m</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">route</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="n">Waypoint</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"WP-A"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">distance_m</span><span class="p">:</span><span class="w"> </span><span class="mi">850</span><span class="p">,</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="n">Waypoint</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"WP-B"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">distance_m</span><span class="p">:</span><span class="w"> </span><span class="mi">120</span><span class="p">,</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="n">Waypoint</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"WP-C"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">distance_m</span><span class="p">:</span><span class="w"> </span><span class="mi">430</span><span class="p">,</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">    </span><span class="p">];</span>
+<span class="w">    </span><span class="n">route</span><span class="p">.</span><span class="n">sort_unstable_by_key</span><span class="p">(</span><span class="o">|</span><span class="n">w</span><span class="o">|</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">distance_m</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">print!</span><span class="p">(</span><span class="s">"  точки за відстанню:"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">&amp;</span><span class="n">route</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">print!</span><span class="p">(</span><span class="s">" {}({})"</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">distance_m</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">();</span>
 
-<span class="w">    </span><span class="cm">/* Вказівник на функцію: змінна, яка зберігає адресу функції */</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">cmp</span><span class="p">)(</span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cmp_int_asc</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  cmp(5, 9) = %d, cmp(9, 5) = %d, cmp(5, 5) = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">cmp</span><span class="p">(</span><span class="o">&amp;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">y</span><span class="p">),</span><span class="w"> </span><span class="n">cmp</span><span class="p">(</span><span class="o">&amp;</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="p">),</span>
-<span class="w">           </span><span class="n">cmp</span><span class="p">(</span><span class="o">&amp;</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">x</span><span class="p">));</span>
+<span class="w">    </span><span class="c1">// Вказівник на функцію: змінна, яка зберігає функцію</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">cmp</span><span class="p">:</span><span class="w"> </span><span class="nc">fn</span><span class="p">(</span><span class="o">&amp;</span><span class="kt">i32</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Ordering</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cmp_int_asc</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"  cmp(5, 9) = {:?}, cmp(9, 5) = {:?}, cmp(5, 5) = {:?}"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">cmp</span><span class="p">(</span><span class="o">&amp;</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="mi">9</span><span class="p">),</span>
+<span class="w">        </span><span class="n">cmp</span><span class="p">(</span><span class="o">&amp;</span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="mi">5</span><span class="p">),</span>
+<span class="w">        </span><span class="n">cmp</span><span class="p">(</span><span class="o">&amp;</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="mi">5</span><span class="p">)</span>
+<span class="w">    </span><span class="p">);</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== Бінарний пошук ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">times</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">35</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="mi">45</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="mi">55</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="mi">65</span><span class="p">,</span><span class="w"> </span><span class="mi">70</span><span class="p">,</span><span class="w"> </span><span class="mi">75</span><span class="p">};</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ARRAY_SIZE</span><span class="p">(</span><span class="n">times</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Шукаємо 55 серед %d міток часу:</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">idx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">binary_search</span><span class="p">(</span><span class="n">times</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">55</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  знайдено на індексі %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">idx</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Шукаємо 33:</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">idx2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">binary_search</span><span class="p">(</span><span class="n">times</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">33</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"  результат: %d (не знайдено)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">idx2</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== Бінарний пошук ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">times</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">35</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="mi">45</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="mi">55</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="mi">65</span><span class="p">,</span><span class="w"> </span><span class="mi">70</span><span class="p">,</span><span class="w"> </span><span class="mi">75</span><span class="p">];</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Шукаємо 55 серед {} міток часу:"</span><span class="p">,</span><span class="w"> </span><span class="n">times</span><span class="p">.</span><span class="n">len</span><span class="p">());</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  результат: {:?}"</span><span class="p">,</span><span class="w"> </span><span class="n">binary_search</span><span class="p">(</span><span class="o">&amp;</span><span class="n">times</span><span class="p">,</span><span class="w"> </span><span class="mi">55</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Шукаємо 33:"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  результат: {:?}"</span><span class="p">,</span><span class="w"> </span><span class="n">binary_search</span><span class="p">(</span><span class="o">&amp;</span><span class="n">times</span><span class="p">,</span><span class="w"> </span><span class="mi">33</span><span class="p">));</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== bsearch зі стандартної бібліотеки ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">45</span><span class="p">;</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bsearch</span><span class="p">(</span><span class="o">&amp;</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">times</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">times</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span><span class="w"> </span><span class="n">cmp_int_asc</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">found</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"bsearch(45): індекс %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)(</span><span class="n">found</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">times</span><span class="p">));</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">33</span><span class="p">;</span>
-<span class="w">    </span><span class="n">found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bsearch</span><span class="p">(</span><span class="o">&amp;</span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">times</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">times</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span><span class="w"> </span><span class="n">cmp_int_asc</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"bsearch(33): %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">found</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"NULL (не знайдено)"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"знайдено"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== binary_search зі стандартної бібліотеки ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"times.binary_search(&amp;45) = {:?}"</span><span class="p">,</span><span class="w"> </span><span class="n">times</span><span class="p">.</span><span class="n">binary_search</span><span class="p">(</span><span class="o">&amp;</span><span class="mi">45</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"times.binary_search(&amp;33) = {:?}  &lt;- не знайдено, але вставляти треба на індекс 7"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">times</span><span class="p">.</span><span class="n">binary_search</span><span class="p">(</span><span class="o">&amp;</span><span class="mi">33</span><span class="p">)</span>
+<span class="w">    </span><span class="p">);</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== lower_bound (власний) ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">lb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lower_bound</span><span class="p">(</span><span class="n">times</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">33</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Перша мітка &gt;= 33: %d (індекс %d)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">times</span><span class="p">[</span><span class="n">lb</span><span class="p">],</span><span class="w"> </span><span class="n">lb</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">lb2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lower_bound</span><span class="p">(</span><span class="n">times</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Перша мітка &gt;= 100: індекс %d = n, тобто немає</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">lb2</span><span class="p">);</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== lower_bound ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">lb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lower_bound</span><span class="p">(</span><span class="o">&amp;</span><span class="n">times</span><span class="p">,</span><span class="w"> </span><span class="mi">33</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Перша мітка &gt;= 33: {} (індекс {lb})"</span><span class="p">,</span><span class="w"> </span><span class="n">times</span><span class="p">[</span><span class="n">lb</span><span class="p">]);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"Перша мітка &gt;= 100: індекс {} = len(), тобто немає"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">lower_bound</span><span class="p">(</span><span class="o">&amp;</span><span class="n">times</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"partition_point(|&amp;t| t &lt; 33) = {}"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">times</span><span class="p">.</span><span class="n">partition_point</span><span class="p">(</span><span class="o">|&amp;</span><span class="n">t</span><span class="o">|</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">33</span><span class="p">)</span>
+<span class="w">    </span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 </details>
@@ -420,34 +391,37 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 === Вставки ===
   після: 3 7 19 25 42
 
-=== qsort ===
-  за зростанням: 0 61 95 104 118 120
+=== Готове сортування ===
+  sort_unstable: 0 61 95 104 118 120
   за спаданням: 120 118 104 95 61 0
   точки за відстанню: WP-B(120) WP-C(430) WP-A(850)
-  cmp(5, 9) = -1, cmp(9, 5) = 1, cmp(5, 5) = 0
+  cmp(5, 9) = Less, cmp(9, 5) = Greater, cmp(5, 5) = Equal
 
 === Бінарний пошук ===
 Шукаємо 55 серед 16 міток часу:
-  крок 1: left=0 right=15 mid=7 (v[mid]=35)
-  крок 2: left=8 right=15 mid=11 (v[mid]=55)
-  знайдено на індексі 11
+  крок 1: left=0 right=16 mid=8 (v[mid]=40)
+  крок 2: left=9 right=16 mid=12 (v[mid]=60)
+  крок 3: left=9 right=12 mid=10 (v[mid]=50)
+  крок 4: left=11 right=12 mid=11 (v[mid]=55)
+  результат: Some(11)
 Шукаємо 33:
-  крок 1: left=0 right=15 mid=7 (v[mid]=35)
-  крок 2: left=0 right=6 mid=3 (v[mid]=15)
-  крок 3: left=4 right=6 mid=5 (v[mid]=25)
-  крок 4: left=6 right=6 mid=6 (v[mid]=30)
-  результат: -1 (не знайдено)
+  крок 1: left=0 right=16 mid=8 (v[mid]=40)
+  крок 2: left=0 right=8 mid=4 (v[mid]=20)
+  крок 3: left=5 right=8 mid=6 (v[mid]=30)
+  крок 4: left=7 right=8 mid=7 (v[mid]=35)
+  результат: None
 
-=== bsearch зі стандартної бібліотеки ===
-bsearch(45): індекс 9
-bsearch(33): NULL (не знайдено)
+=== binary_search зі стандартної бібліотеки ===
+times.binary_search(&amp;45) = Ok(9)
+times.binary_search(&amp;33) = Err(7)  &lt;- не знайдено, але вставляти треба на індекс 7
 
-=== lower_bound (власний) ===
+=== lower_bound ===
 Перша мітка &gt;= 33: 35 (індекс 7)
-Перша мітка &gt;= 100: індекс 16 = n, тобто немає
+Перша мітка &gt;= 100: індекс 16 = len(), тобто немає
+partition_point(|&amp;t| t &lt; 33) = 7
 </code></pre></div>
 
-<p>Зверни увагу: прохід 4 бульбашки нічого не змінив — масив був уже відсортований. А бінарний пошук навіть «не знайдено» з'ясував за 4 кроки із 16 елементів.</p>
+<p>Зверни увагу: прохід 4 бульбашки нічого не змінив — масив був уже відсортований. А бінарний пошук навіть «не знайдено» з'ясував за 4 кроки із 16 елементів. <code>Err(7)</code> від <code>binary_search</code> і <code>lower_bound(33) == 7</code> — одна й та сама відповідь.</p>
 </section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
 <table>
 <thead>
@@ -461,12 +435,12 @@ bsearch(33): NULL (не знайдено)
 <tr>
 <td>Бінарний пошук у невідсортованому масиві</td>
 <td>Каже «немає», хоча елемент є</td>
-<td>Спершу <code>qsort</code></td>
+<td>Спершу <code>sort_unstable</code></td>
 </tr>
 <tr>
-<td><code>while (left &lt; right)</code> замість <code>&lt;=</code> у пошуку точного значення</td>
-<td>Не знаходить останнього кандидата</td>
-<td><code>left &lt;= right</code> (для <code>lower_bound</code> з <code>[left, right)</code> — саме <code>&lt;</code>)</td>
+<td>Закритий інтервал <code>right = v.len() - 1</code>, <code>right = mid - 1</code> з <code>usize</code></td>
+<td>Паніка <code>attempt to subtract with overflow</code> на порожньому зрізі або при <code>mid == 0</code></td>
+<td>Напіввідкритий <code>[left, right)</code>: <code>right = v.len()</code>, <code>right = mid</code></td>
 </tr>
 <tr>
 <td><code>left = mid</code> замість <code>mid + 1</code></td>
@@ -474,34 +448,42 @@ bsearch(33): NULL (не знайдено)
 <td>Завжди зсувай межу за <code>mid</code></td>
 </tr>
 <tr>
-<td><code>return a - b;</code> у функції порівняння</td>
-<td>Переповнення на великих числах, неправильний порядок</td>
-<td><code>(a &gt; b) - (a &lt; b)</code></td>
+<td><code>for pass in 0..v.len() - 1</code></td>
+<td>Паніка на порожньому зрізі</td>
+<td><code>1..v.len()</code> або <code>v.len().saturating_sub(1)</code></td>
 </tr>
 <tr>
-<td><code>qsort(v, n, sizeof(v), cmp)</code></td>
-<td><code>sizeof(v)</code> — розмір вказівника або всього масиву, сортування ламає пам'ять</td>
-<td><code>sizeof(v[0])</code> — розмір одного елемента</td>
+<td><code>v.sort()</code> для <code>f64</code></td>
+<td><code>the trait bound `f64: Ord` is not satisfied</code></td>
+<td><code>v.sort_unstable_by(f64::total_cmp)</code></td>
 </tr>
 <tr>
-<td><code>qsort(..., cmp_int_asc())</code> з дужками</td>
-<td>Помилка компіляції: викликаєш функцію замість передати адресу</td>
+<td><code>sort</code> у прошивці без купи</td>
+<td>Не збирається в <code>no_std</code> без <code>alloc</code></td>
+<td><code>sort_unstable</code></td>
+</tr>
+<tr>
+<td><code>c.sort_by(cmp_int_desc())</code> з дужками</td>
+<td>Помилка компіляції: викликаєш функцію замість передати її</td>
 <td>Ім'я без дужок</td>
 </tr>
 <tr>
-<td>Читати <code>v[lower_bound(...)]</code>, не перевіривши <code>!= n</code></td>
-<td>Читання за межами масиву</td>
-<td><code>if (idx &lt; n)</code></td>
+<td>Читати <code>v[lower_bound(...)]</code>, не перевіривши <code>&lt; v.len()</code></td>
+<td>Паніка <code>index out of bounds</code></td>
+<td><code>v.get(idx)</code> або <code>if idx &lt; v.len()</code></td>
 </tr>
 <tr>
-<td>Розіменувати результат <code>bsearch</code> без перевірки</td>
-<td>Падіння на <code>NULL</code></td>
-<td><code>if (found != NULL)</code></td>
+<td><code>binary_search(...).unwrap()</code></td>
+<td>Паніка, коли елемента немає (<code>Err</code>)</td>
+<td><code>match</code> на <code>Ok</code> / <code>Err</code> або <code>.ok()</code></td>
 </tr>
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Файл: <code>code/lesson03/exercises.c</code>.</p>
+<p>Файл: <code>code/lesson03/exercises.rs</code>.</p>
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+</code></pre></div>
+
 <table>
 <thead>
 <tr>
@@ -538,7 +520,7 @@ bsearch(33): NULL (не знайдено)
 </tr>
 <tr>
 <td>6</td>
-<td><code>cmp_takeoff</code> + <code>sort_for_takeoff</code> — дрони за зарядом (спадання), за рівного заряду — за id, через <code>qsort</code></td>
+<td><code>cmp_takeoff</code> + <code>sort_for_takeoff</code> — дрони за зарядом (спадання), за рівного заряду — за id, через <code>sort_by</code></td>
 <td>★★★</td>
 </tr>
 </tbody>
@@ -555,26 +537,31 @@ bsearch(33): NULL (не знайдено)
 <details><summary>Відповідь</summary>Для n = 5 це максимум ~25 порівнянь — мізерно. Зате код маленький, не потребує додаткової пам'яті і передбачуваний за часом.</details>
 
 <ol start="3">
-<li>Чому функція порівняння для <code>qsort</code> приймає <code>const void <em></code>, а не <code>const int </em></code>?</li>
+<li>Чому функція порівняння повертає <code>Ordering</code>, а не число, як у <code>qsort</code>?</li>
 </ol>
-<details><summary>Відповідь</summary><code>qsort</code> один на всі типи: він не знає, що в масиві. Тому передає «вказівник на будь-що», а функція порівняння сама перетворює його на потрібний тип.</details>
+<details><summary>Відповідь</summary><code>Ordering</code> має рівно три значення: <code>Less</code>, <code>Equal</code>, <code>Greater</code>. Немає ризику переповнення, як у <code>return a - b;</code>, і компілятор перевіряє, що <code>match</code> розібрав усі три.</details>
 
 <ol start="4">
 <li>Що поверне власний <code>lower_bound</code> для значення, більшого за всі елементи?</li>
 </ol>
-<details><summary>Відповідь</summary><code>n</code> — індекс «за останнім». Читати <code>v[n]</code> не можна.</details>
+<details><summary>Відповідь</summary><code>v.len()</code> — індекс «за останнім». <code>v[v.len()]</code> — паніка.</details>
 
 <ol start="5">
-<li>Як відсортувати масив <code>int</code> за спаданням через <code>qsort</code>?</li>
+<li>Як відсортувати зріз <code>i32</code> за спаданням?</li>
 </ol>
-<details><summary>Відповідь</summary>Написати функцію порівняння, що повертає протилежний знак, наприклад <code>return cmp_int_asc(pb, pa);</code>, і передати її в <code>qsort</code>.</details>
+<details><summary>Відповідь</summary><code>v.sort_unstable_by(|a, b| b.cmp(a))</code> — поміняти аргументи місцями. Або <code>v.sort_unstable_by_key(|&amp;x| std::cmp::Reverse(x))</code>.</details>
+
+<ol start="6">
+<li>Чим <code>sort</code> відрізняється від <code>sort_unstable</code>?</li>
+</ol>
+<details><summary>Відповідь</summary><code>sort</code> стабільний (рівні елементи лишаються в старому порядку) і використовує тимчасовий буфер у купі. <code>sort_unstable</code> працює на місці, без купи — його беруть у прошивках.</details>
 
 </section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
 <ul>
 <li>Бульбашка і вставки — O(n²), прості, корисні для розуміння і для дуже малих масивів.</li>
-<li><code>qsort(base, n, sizeof(base[0]), cmp)</code> — O(n log n); порядок задає функція порівняння, яку передаємо через вказівник на функцію.</li>
-<li>Функція порівняння повертає від'ємне / 0 / додатне; пиши <code>(a &gt; b) - (a &lt; b)</code>, а не <code>a - b</code>.</li>
-<li>Бінарний пошук — O(log n), але тільки у відсортованому масиві: власний, <code>bsearch</code> (точне значення) або <code>lower_bound</code> (перший <code>&gt;= x</code>).</li>
+<li><code>sort_unstable</code> (без купи) і <code>sort</code> (стабільний) — O(n log n); свій порядок задає функція порівняння в <code>sort_by</code> / <code>sort_by_key</code>.</li>
+<li>Функція порівняння повертає <code>Ordering</code>: <code>a.cmp(b)</code>, спадання — <code>b.cmp(a)</code>, друге правило — <code>.then(...)</code>.</li>
+<li>Бінарний пошук — O(log n), але тільки у відсортованому масиві: власний у <code>[left, right)</code>, <code>binary_search</code> (<code>Ok</code>/<code>Err</code> з місцем вставки) або <code>partition_point</code> (перший <code>&gt;= x</code>).</li>
 </ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="02_masyvy_poshuk.html">← Урок 2. Масиви: пошук, сума, мінімум і максимум</a><a class="next" href="04_stek_cherga_kilcevyi_bufer.html">Урок 4. Стек, черга, кільцевий буфер →</a></nav>
   </main>
   <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
@@ -582,6 +569,6 @@ bsearch(33): NULL (не знайдено)
 <script>window.LESSON = {"topic": "tema-2", "id": "03", "title": "Урок 3. Сортування та бінарний пошук", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"]};</script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/runner.js" defer></script>
-<script src="../assets/widgets/t2-sort-visual.js" defer></script>
+
 </body>
 </html>

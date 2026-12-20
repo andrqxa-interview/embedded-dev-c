@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 4. Стек, черга, кільцевий буфер · Embedded Dev C</title>
+<title>Урок 4. Стек, черга, кільцевий буфер · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,32 +13,33 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 2. Алгоритми, структури даних і математика</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_shvydkist_o_notaciya.html"><span class="nav-num">1</span><span class="nav-name">Швидкість алгоритму: рахуємо кроки (O-нотація)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_masyvy_poshuk.html"><span class="nav-num">2</span><span class="nav-name">Масиви: пошук, сума, мінімум і максимум</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_sortuvannya_binarnyi_poshuk.html"><span class="nav-num">3</span><span class="nav-name">Сортування та бінарний пошук</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_stek_cherga_kilcevyi_bufer.html" aria-current="page"><span class="nav-num">4</span><span class="nav-name">Стек, черга, кільцевий буфер</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_slovnyky_hesh.html"><span class="nav-num">5</span><span class="nav-name">Словники і хеш-таблиці</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_grafy_bfs.html"><span class="nav-num">6</span><span class="nav-name">Карта як граф, пошук шляху в обхід перешкод (BFS)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_filtraciya_syhnaliv.html"><span class="nav-num">7</span><span class="nav-name">Фільтрація сигналів датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_koordynaty.html"><span class="nav-num">8</span><span class="nav-name">Вектори та координатні системи, широта і довгота</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_vidstan_shvydkist.html"><span class="nav-num">9</span><span class="nav-name">Відстань між точками, швидкість, траєкторія</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_bity.html"><span class="nav-num">10</span><span class="nav-name">Робота з бітами та типи фіксованого розміру</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 2. Алгоритми, структури даних і математика</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_shvydkist_o_notaciya.html"><span class="nav-num">1</span><span class="nav-name">Швидкість алгоритму: рахуємо кроки (O-нотація)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_masyvy_poshuk.html"><span class="nav-num">2</span><span class="nav-name">Масиви: пошук, сума, мінімум і максимум</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_sortuvannya_binarnyi_poshuk.html"><span class="nav-num">3</span><span class="nav-name">Сортування та бінарний пошук</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_stek_cherga_kilcevyi_bufer.html" aria-current="page"><span class="nav-num">4</span><span class="nav-name">Стек, черга, кільцевий буфер</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_slovnyky_hesh.html"><span class="nav-num">5</span><span class="nav-name">Словники і хеш-таблиці</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_grafy_bfs.html"><span class="nav-num">6</span><span class="nav-name">Карта як граф, пошук шляху в обхід перешкод (BFS)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_filtraciya_syhnaliv.html"><span class="nav-num">7</span><span class="nav-name">Фільтрація сигналів датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_koordynaty.html"><span class="nav-num">8</span><span class="nav-name">Вектори та координатні системи, широта і довгота</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_vidstan_shvydkist.html"><span class="nav-num">9</span><span class="nav-name">Відстань між точками, швидкість, траєкторія</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_bity.html"><span class="nav-num">10</span><span class="nav-name">Робота з бітами та типи фіксованого розміру</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
     <p class="crumbs"><a href="index.html">Тема 2. Алгоритми, структури даних і математика</a></p><h1><span class="lesson-num">Урок 4</span> Стек, черга, кільцевий буфер</h1><p class="lesson-meta">Тема 2 · аудиторія 5 год · самостійно 7 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-2-algorytmy/code/lesson04" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-2-algorytmy/04_stek_cherga_kilcevyi_bufer.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
 <li>Стек (LIFO): «останній прийшов — перший вийшов» — на масиві з індексом <code>top</code>.</li>
 <li>Черга (FIFO): «перший прийшов — перший вийшов» — на масиві з індексами <code>head</code> і <code>count</code>.</li>
-<li>Кільцевий буфер: історія телеметрії фіксованого розміру без <code>malloc</code>.</li>
+<li>Кільцевий буфер: історія телеметрії фіксованого розміру без купи.</li>
+<li>Узагальнений буфер <code>RingBuffer&lt;T, N&gt;</code> через const generics.</li>
 <li>Буфер прийому байтів UART — як він виглядає в реальній прошивці.</li>
 <li>Чому в embedded уся пам'ять виділяється заздалегідь.</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
-<p>Ці три структури — щоденний інструмент прошивки. <strong>Черга</strong> зберігає команди від наземної станції, щоб виконувати їх по порядку. <strong>Кільцевий буфер</strong> приймає байти з UART (GPS шле дані швидше, ніж ти встигаєш їх розбирати) і зберігає «останні N секунд» телеметрії для фільтрів і чорної скриньки. <strong>Стек</strong> допомагає розбирати вкладені структури (дужки в конфігурації) і відміняти дії. У C готових стеків і черг немає — і це навіть добре: ти пишеш їх самостійно, точно знаєш, скільки пам'яті вони займають, і можеш перенести на мікроконтролер без змін.</p>
+<p>Ці три структури — щоденний інструмент прошивки. <strong>Черга</strong> зберігає команди від наземної станції, щоб виконувати їх по порядку. <strong>Кільцевий буфер</strong> приймає байти з UART (GPS шле дані швидше, ніж ти встигаєш їх розбирати) і зберігає «останні N секунд» телеметрії для фільтрів і чорної скриньки. <strong>Стек</strong> допомагає розбирати вкладені структури (дужки в конфігурації) і відміняти дії. У стандартній бібліотеці Rust є <code>Vec</code> (годиться як стек) і <code>VecDeque</code> (черга), але обидва живуть у купі. На мікроконтролері купи часто немає — тому ми напишемо їх самі на масивах: ти точно знатимеш, скільки пам'яті вони займають, і перенесеш їх на мікроконтролер без змін.</p>
 </section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
 <h3 id="память-на-мікроконтролері-тільки-фіксований-розмір">Пам'ять на мікроконтролері: тільки фіксований розмір</h3>
-<p>З теми 1 ти знаєш <code>malloc</code>/<code>free</code>. На ноутбуці з 16 ГБ це нормально. На STM32F446 всього <strong>128 КБ RAM</strong>, і з динамічною пам'яттю:</p>
+<p>З <a href="../tema-1/10_volodinnya_i_pamyat.html">теми 1</a> ти знаєш купу: <code>Vec</code>, <code>String</code>, <code>Box</code> виділяють пам'ять під час роботи. На ноутбуці з 16 ГБ це нормально. На STM32F446 всього <strong>128 КБ RAM</strong>, і з динамічною пам'яттю:</p>
 <ul>
-<li>пам'ять може закінчитися посеред польоту — <code>malloc</code> поверне <code>NULL</code>;</li>
+<li>пам'ять може закінчитися посеред польоту — <code>Vec::push</code> тоді аварійно зупинить програму;</li>
 <li>після тисяч виділень і звільнень вона «фрагментується» — вільні шматки є, але дрібні;</li>
 <li>час виділення непередбачуваний.</li>
 </ul>
-<p>Тому в прошивках правило: <strong>уся пам'ять виділяється заздалегідь, фіксованого розміру</strong>. Інструмент — звичайний масив усередині <code>struct</code>. Розмір задається <code>#define</code> і відомий ще під час компіляції. Усі структури цього уроку побудовані саме так — без жодного <code>malloc</code>.</p>
+<p>Тому в прошивках правило: <strong>уся пам'ять виділяється заздалегідь, фіксованого розміру</strong>. Інструмент — звичайний масив <code>[T; N]</code> усередині <code>struct</code>. Розмір — константа (<code>const CAP: usize = 8;</code>), відома ще під час компіляції. Усі структури цього уроку побудовані саме так — без жодного <code>Vec</code>.</p>
 <h3 id="стек-стопка-тарілок">Стек: стопка тарілок</h3>
 <p>Тарілку кладуть <strong>зверху</strong> і беруть теж <strong>зверху</strong>. Остання покладена — перша взята. Англійською — <strong>LIFO</strong> (Last In, First Out).</p>
 <div class="hl"><pre><span></span><code class="language-text">push("WP3") -&gt;  | WP3 |  &lt;- items[3], top = 4
@@ -49,42 +50,41 @@
 pop() знімає WP3, потім WP2, ...
 </code></pre></div>
 
-<p>На масиві стек — це масив і одне число <code>top</code>: скільки елементів зараз лежить (і водночас — індекс, куди класти наступний).</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="cp">#define STACK_CAP 8</span>
+<p>На масиві стек — це масив і одне число <code>top</code>: скільки елементів зараз лежить (і водночас — індекс, куди класти наступний). Операції — методи в <code>impl</code> (<a href="../tema-1/09_struktury_i_moduli.html">тема 1, урок 9</a>).</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">const</span><span class="w"> </span><span class="n">STACK_CAP</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
 
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">items</span><span class="p">[</span><span class="n">STACK_CAP</span><span class="p">];</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">top</span><span class="p">;</span><span class="w">               </span><span class="cm">/* 0 — порожній */</span>
-<span class="p">}</span><span class="w"> </span><span class="n">IntStack</span><span class="p">;</span>
-
-<span class="kt">bool</span><span class="w"> </span><span class="nf">stack_push</span><span class="p">(</span><span class="n">IntStack</span><span class="w"> </span><span class="o">*</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="o">-&gt;</span><span class="n">top</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">STACK_CAP</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span><span class="w">      </span><span class="cm">/* повний — повідомляємо, а не пишемо за межі масиву */</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">s</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">[</span><span class="n">s</span><span class="o">-&gt;</span><span class="n">top</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
-<span class="w">    </span><span class="n">s</span><span class="o">-&gt;</span><span class="n">top</span><span class="o">++</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">IntStack</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">items</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">i32</span><span class="p">;</span><span class="w"> </span><span class="n">STACK_CAP</span><span class="p">],</span>
+<span class="w">    </span><span class="n">top</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span><span class="w">               </span><span class="c1">// 0 - порожній</span>
 <span class="p">}</span>
 
-<span class="kt">bool</span><span class="w"> </span><span class="nf">stack_pop</span><span class="p">(</span><span class="n">IntStack</span><span class="w"> </span><span class="o">*</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">*</span><span class="n">out</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="o">-&gt;</span><span class="n">top</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span><span class="w">      </span><span class="cm">/* порожній — нічого віддати */</span>
+<span class="k">impl</span><span class="w"> </span><span class="n">IntStack</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">push</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">top</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">STACK_CAP</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span><span class="w">     </span><span class="c1">// повний - повідомляємо, а не панікуємо</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="bp">self</span><span class="p">.</span><span class="n">top</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">top</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="kc">true</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">s</span><span class="o">-&gt;</span><span class="n">top</span><span class="o">--</span><span class="p">;</span>
-<span class="w">    </span><span class="o">*</span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">[</span><span class="n">s</span><span class="o">-&gt;</span><span class="n">top</span><span class="p">];</span><span class="w">   </span><span class="cm">/* результат — через вихідний параметр */</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">pop</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">i32</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">top</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">None</span><span class="p">;</span><span class="w">      </span><span class="c1">// порожній - нічого віддати</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">top</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="nb">Some</span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="bp">self</span><span class="p">.</span><span class="n">top</span><span class="p">])</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 
 <p>Зверни увагу на стиль, який повторюватиметься в усьому курсі:</p>
 <ul>
-<li>функції отримують <strong>вказівник на структуру</strong> (<code>IntStack *s</code>), бо мають її змінювати;</li>
-<li>результат «вдалося / не вдалося» — через <code>bool</code>, а саме значення — через вихідний параметр <code>int *out</code>;</li>
-<li>кожна функція <strong>перевіряє межі</strong>. У C ніхто не зупинить тебе від запису в <code>items[8]</code> — це затре сусідні змінні, і помилка проявиться зовсім в іншому місці.</li>
+<li>методи, що змінюють структуру, беруть <code>&amp;mut self</code>; ті, що лише читають, — <code>&amp;self</code>;</li>
+<li><code>push</code> повертає <code>bool</code> «влізло / не влізло», <code>pop</code> — <code>Option</code>: значення або <code>None</code>. Вихідних параметрів, як у C (<code>int *out</code>), не треба;</li>
+<li>кожна функція <strong>перевіряє межі</strong> сама. Rust і так не дасть записати в <code>items[8]</code> — буде паніка. Але паніка в польоті — теж аварія, тому повний стек — це звичайна ситуація, про яку повідомляють через <code>false</code>.</li>
 </ul>
-<p>Цикл «зняти все» виходить дуже коротким: <code>while (stack_pop(&amp;s, &amp;v)) { ... }</code>.</p>
+<p>Цикл «зняти все» виходить дуже коротким: <code>while let Some(v) = s.pop() { ... }</code>.</p>
 <p>Приклад: дрон летів HOME → WP1 → WP2 → WP3. Щоб повернутися тим самим шляхом, знімаємо точки зі стека: WP3, WP2, WP1, HOME.</p>
 <h3 id="черга-черга-в-магазині">Черга: черга в магазині</h3>
 <p>Хто перший став — того першим і обслужать. <strong>FIFO</strong> (First In, First Out).</p>
@@ -94,16 +94,16 @@ pop() знімає WP3, потім WP2, ...
 
 <p>Команди від пульта мають виконуватись саме в тому порядку, в якому прийшли: спочатку ARM, потім TAKEOFF. Якби ми взяли стек — дрон спробував би сісти до зльоту.</p>
 <p>Наївна черга на масиві: пишемо в кінець, читаємо з початку, <code>head</code> зсувається вперед. Проблема: <code>head</code> рано чи пізно доходить до кінця масиву, хоча попереду все вже прочитано і вільно. Зсувати всі елементи на початок — O(n). Рішення — <strong>замкнути масив у коло</strong>:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">items</span><span class="p">[</span><span class="n">QUEUE_CAP</span><span class="p">];</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">head</span><span class="p">;</span><span class="w">     </span><span class="cm">/* звідки читати (найстаріший) */</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w">    </span><span class="cm">/* скільки елементів зараз у черзі */</span>
-<span class="p">}</span><span class="w"> </span><span class="n">TaskQueue</span><span class="p">;</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">struct</span><span class="w"> </span><span class="nc">TaskQueue</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">items</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">u32</span><span class="p">;</span><span class="w"> </span><span class="n">QUEUE_CAP</span><span class="p">],</span>
+<span class="w">    </span><span class="n">head</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span><span class="w">   </span><span class="c1">// звідки читати (найстаріший)</span>
+<span class="w">    </span><span class="n">count</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span><span class="w">  </span><span class="c1">// скільки елементів зараз у черзі</span>
+<span class="p">}</span>
 
-<span class="cm">/* куди писати новий елемент */</span>
-<span class="kt">int</span><span class="w"> </span><span class="n">tail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">q</span><span class="o">-&gt;</span><span class="n">count</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">QUEUE_CAP</span><span class="p">;</span>
-<span class="cm">/* після читання зсуваємо голову по колу */</span>
-<span class="n">q</span><span class="o">-&gt;</span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">QUEUE_CAP</span><span class="p">;</span>
+<span class="c1">// куди писати новий елемент</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">tail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">count</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">QUEUE_CAP</span><span class="p">;</span>
+<span class="c1">// після читання зсуваємо голову по колу</span>
+<span class="bp">self</span><span class="p">.</span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">QUEUE_CAP</span><span class="p">;</span>
 </code></pre></div>
 
 <p>Операція <code>%</code> (остача від ділення) робить рух по колу: <code>(head + 1) % 4</code> дає 1, 2, 3, 0, 1, 2, 3, 0... Повна черга — коли <code>count == QUEUE_CAP</code>, порожня — коли <code>count == 0</code>.</p>
@@ -123,18 +123,18 @@ pop() знімає WP3, потім WP2, ...
 </tr>
 <tr>
 <td>Поля</td>
-<td><code>items[]</code>, <code>top</code></td>
-<td><code>items[]</code>, <code>head</code>, <code>count</code></td>
+<td><code>items</code>, <code>top</code></td>
+<td><code>items</code>, <code>head</code>, <code>count</code></td>
 </tr>
 <tr>
 <td>Додати</td>
-<td><code>items[top++]</code></td>
-<td><code>items[(head + count) % CAP]</code>, <code>count++</code></td>
+<td><code>items[top] = v; top += 1</code></td>
+<td><code>items[(head + count) % CAP] = v; count += 1</code></td>
 </tr>
 <tr>
 <td>Забрати</td>
-<td><code>items[--top]</code></td>
-<td><code>items[head]</code>, <code>head = (head + 1) % CAP</code>, <code>count--</code></td>
+<td><code>top -= 1; items[top]</code></td>
+<td><code>items[head]</code>, <code>head = (head + 1) % CAP</code>, <code>count -= 1</code></td>
 </tr>
 <tr>
 <td>Приклад</td>
@@ -154,40 +154,40 @@ pop() знімає WP3, потім WP2, ...
 </code></pre></div>
 
 <p>Так ми завжди маємо <strong>останні N записів</strong> — саме те, що треба для «історії висоти за 4 секунди» або для фільтра (урок 7). Пам'ять — рівно N комірок, назавжди.</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="cp">#define HIST_CAP 4</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">const</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
 
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="n">HIST_CAP</span><span class="p">];</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">head</span><span class="p">;</span><span class="w">    </span><span class="cm">/* куди запишемо наступне значення */</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w">   </span><span class="cm">/* скільки записів зараз є (не більше HIST_CAP) */</span>
-<span class="p">}</span><span class="w"> </span><span class="n">AltHistory</span><span class="p">;</span>
-
-<span class="kt">void</span><span class="w"> </span><span class="nf">hist_push</span><span class="p">(</span><span class="n">AltHistory</span><span class="w"> </span><span class="o">*</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">h</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">[</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">head</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value</span><span class="p">;</span><span class="w">              </span><span class="cm">/* пишемо туди, куди вказує head */</span>
-<span class="w">    </span><span class="n">h</span><span class="o">-&gt;</span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">;</span><span class="w">    </span><span class="cm">/* зсуваємо head по колу */</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">count</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">h</span><span class="o">-&gt;</span><span class="n">count</span><span class="o">++</span><span class="p">;</span><span class="w">                        </span><span class="cm">/* поки не заповнили — розмір росте */</span>
-<span class="w">    </span><span class="p">}</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">AltHistory</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">data</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">i32</span><span class="p">;</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">],</span>
+<span class="w">    </span><span class="n">head</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span><span class="w">   </span><span class="c1">// куди запишемо наступне значення</span>
+<span class="w">    </span><span class="n">count</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span><span class="w">  </span><span class="c1">// скільки записів зараз є (не більше HIST_CAP)</span>
 <span class="p">}</span>
 
-<span class="cm">/* i = 0 — найстаріший запис, i = count - 1 — найновіший */</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">hist_at</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AltHistory</span><span class="w"> </span><span class="o">*</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">oldest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">h</span><span class="o">-&gt;</span><span class="n">count</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">h</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">[(</span><span class="n">oldest</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">];</span>
+<span class="k">impl</span><span class="w"> </span><span class="n">AltHistory</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">push</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">data</span><span class="p">[</span><span class="bp">self</span><span class="p">.</span><span class="n">head</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value</span><span class="p">;</span><span class="w">               </span><span class="c1">// пишемо туди, куди вказує head</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">;</span><span class="w">     </span><span class="c1">// зсуваємо head по колу</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">count</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="bp">self</span><span class="p">.</span><span class="n">count</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">                        </span><span class="c1">// поки не заповнили - розмір росте</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// i = 0 - найстаріший запис, i = count - 1 - найновіший</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">at</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">oldest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">count</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">;</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">data</span><span class="p">[(</span><span class="n">oldest</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 
-<p>Розберемо <code>hist_at</code>. Найстаріший запис стоїть на <code>count</code> позицій «позаду» від <code>head</code>. Щоб не отримати від'ємне число, додаємо <code>HIST_CAP</code> перед відніманням: <code>(head + HIST_CAP - count) % HIST_CAP</code>. У C остача від від'ємного числа теж від'ємна (<code>-2 % 4 == -2</code>), тож без цього доданка індекс вийшов би за межі. Потім від найстарішого відраховуємо <code>i</code> кроків уперед, знову по колу.</p>
+<p>Розберемо <code>at</code>. Найстаріший запис стоїть на <code>count</code> позицій «позаду» від <code>head</code>. Індекси мають тип <code>usize</code>, а він не буває від'ємним: <code>head - count</code> при <code>head &lt; count</code> — це паніка <code>attempt to subtract with overflow</code>. Тому спершу додаємо <code>HIST_CAP</code>, а потім віднімаємо: <code>(head + HIST_CAP - count) % HIST_CAP</code>. (У C тут інша пастка: остача від від'ємного <code>int</code> теж від'ємна, <code>-2 % 4 == -2</code>. Для знакових типів Rust поводиться так само, а «математичну» остачу дає <code>(-2i32).rem_euclid(4) == 2</code>.) Потім від найстарішого відраховуємо <code>i</code> кроків уперед, знову по колу.</p>
 <div class="hl"><pre><span></span><code class="language-text">після push 10..60 (HIST_CAP = 4):   data = [50, 60, 30, 40], head = 2, count = 4
 oldest = (2 + 4 - 4) % 4 = 2    -&gt; data[2] = 30
-hist_at(1) = data[(2 + 1) % 4] = data[3] = 40
-hist_at(3) = data[(2 + 3) % 4] = data[1] = 60  (найновіший)
+at(1) = data[(2 + 1) % 4] = data[3] = 40
+at(3) = data[(2 + 3) % 4] = data[1] = 60  (найновіший)
 </code></pre></div>
 
 <p>Усі операції — <strong>O(1)</strong>: жодних циклів, жодного зсуву елементів.</p>
-<h3 id="два-режими-кільцевого-буфера">Два режими кільцевого буфера</h3><div class="widget" data-widget="t2-ring-buffer"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
+<h3 id="два-режими-кільцевого-буфера">Два режими кільцевого буфера</h3>
 <table>
 <thead>
 <tr>
@@ -211,264 +211,282 @@ hist_at(3) = data[(2 + 3) % 4] = data[1] = 60  (найновіший)
 </table>
 <h3 id="буфер-прийому-uart">Буфер прийому UART</h3>
 <p>UART — послідовний порт, по якому GPS-модуль чи радіомодем шле байти (тема 3). Байти приходять у <strong>перериванні</strong> — коротенькій функції, яку процесор викликає сам, щойно байт прийнято. Там немає часу розбирати повідомлення: байт просто кладуть у кільцевий буфер. А основний цикл прошивки спокійно дістає байти і збирає з них рядки.</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="cp">#define UART_RX_CAP 64</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">const</span><span class="w"> </span><span class="n">UART_RX_CAP</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span><span class="p">;</span>
 
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="n">UART_RX_CAP</span><span class="p">];</span>
-<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">head</span><span class="p">;</span><span class="w">      </span><span class="cm">/* звідки читати */</span>
-<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w">     </span><span class="cm">/* скільки байтів чекає */</span>
-<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">dropped</span><span class="p">;</span><span class="w">   </span><span class="cm">/* скільки байтів загублено */</span>
-<span class="p">}</span><span class="w"> </span><span class="n">UartRx</span><span class="p">;</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">UartRx</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">data</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">u8</span><span class="p">;</span><span class="w"> </span><span class="n">UART_RX_CAP</span><span class="p">],</span>
+<span class="w">    </span><span class="n">head</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span><span class="w">     </span><span class="c1">// звідки читати</span>
+<span class="w">    </span><span class="n">count</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span><span class="w">    </span><span class="c1">// скільки байтів чекає</span>
+<span class="w">    </span><span class="n">dropped</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w">    </span><span class="c1">// скільки байтів загублено</span>
+<span class="p">}</span>
 
-<span class="cm">/* викликається з переривання "прийнято байт" */</span>
-<span class="kt">bool</span><span class="w"> </span><span class="nf">uart_rx_push</span><span class="p">(</span><span class="n">UartRx</span><span class="w"> </span><span class="o">*</span><span class="n">rx</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="kt">byte</span><span class="p">);</span>
-<span class="cm">/* викликається з основного циклу */</span>
-<span class="kt">bool</span><span class="w"> </span><span class="nf">uart_rx_pop</span><span class="p">(</span><span class="n">UartRx</span><span class="w"> </span><span class="o">*</span><span class="n">rx</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">out</span><span class="p">);</span>
+<span class="k">impl</span><span class="w"> </span><span class="n">UartRx</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">push</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">byte</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">..</span><span class="p">.</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// з переривання "прийнято байт"</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">pop</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">u8</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">..</span><span class="p">.</span><span class="w"> </span><span class="p">}</span><span class="w">        </span><span class="c1">// з основного циклу</span>
+<span class="p">}</span>
 </code></pre></div>
 
 <p>Лічильник <code>dropped</code> — дуже корисна звичка: якщо він росте, буфер замалий або основний цикл не встигає. У прикладі буфер навмисно лише на 8 байтів, щоб побачити втрати.</p>
 <blockquote>
-<p>У справжній прошивці до такого буфера додають ще дві речі, про які — в темі 3: слово <code>volatile</code> (дані змінює переривання) і захист від одночасного доступу. А розмір часто беруть степенем двійки (64, 128, 256): тоді <code>% CAP</code> можна замінити швидким <code>&amp; (CAP - 1)</code>.</p>
+<p>У справжній прошивці буфер ділять між перериванням і основним циклом, а Rust не дасть зробити це просто так: спільні змінні між «потоками» вимагають захисту від одночасного доступу (тема 3 — <code>critical_section::Mutex</code>, канали embassy; <a href="../tema-1/17_potoky.html">тема 1, урок 17</a>). Готовий безпечний варіант — <code>heapless::spsc::Queue</code> (один пише, один читає). А розмір часто беруть степенем двійки (64, 128, 256): тоді <code>% CAP</code> можна замінити швидким <code>&amp; (CAP - 1)</code>.</p>
 </blockquote>
 <h3 id="а-якщо-буфер-потрібен-для-різних-типів">А якщо буфер потрібен для різних типів?</h3>
-<p>У C немає шаблонів, тож є два підходи:</p>
-<ol>
-<li><strong>Окремий тип на задачу</strong>: <code>AltHistory</code> для <code>int</code>, <code>UartRx</code> для <code>uint8_t</code>, <code>VoltHistory</code> для <code>float</code>. Трохи повторюється код, зате просто, швидко і компілятор перевіряє типи. Так роблять найчастіше.</li>
-<li><strong>Універсальний буфер</strong>: поле <code>void *data</code>, розмір елемента <code>size_t elem_size</code> і копіювання через <code>memcpy</code>. Так влаштовані деякі бібліотеки, але код складніший, а помилки з типами компілятор вже не ловить.</li>
-</ol>
-<p>У курсі використовуємо перший підхід.</p>
+<p>У C немає шаблонів, і там пишуть окремий буфер на кожен тип або універсальний через <code>void *</code> і <code>memcpy</code>. У Rust є <strong>узагальнення</strong> (<a href="../tema-1/14_treity_i_uzahalnennya.html">тема 1, урок 14</a>), причому не лише за типом, а й за <strong>розміром</strong> — const generics:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">struct</span><span class="w"> </span><span class="nc">Queue</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">N</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">items</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">T</span><span class="p">;</span><span class="w"> </span><span class="n">N</span><span class="p">],</span>
+<span class="w">    </span><span class="n">head</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span>
+<span class="w">    </span><span class="n">count</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="o">&lt;</span><span class="n">T</span><span class="p">:</span><span class="w"> </span><span class="nb">Copy</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">Default</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">N</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Queue</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">new</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Self</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Queue</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">items</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">T</span><span class="p">::</span><span class="n">default</span><span class="p">();</span><span class="w"> </span><span class="n">N</span><span class="p">],</span><span class="w"> </span><span class="n">head</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">count</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// push / pop - як вище, тільки замість QUEUE_CAP пишемо N</span>
+<span class="p">}</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">commands</span><span class="p">:</span><span class="w"> </span><span class="nc">Queue</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Queue</span><span class="p">::</span><span class="n">new</span><span class="p">();</span><span class="w">   </span><span class="c1">// 4 команди</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">uart</span><span class="p">:</span><span class="w"> </span><span class="nc">Queue</span><span class="o">&lt;</span><span class="kt">u8</span><span class="p">,</span><span class="w"> </span><span class="mi">64</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Queue</span><span class="p">::</span><span class="n">new</span><span class="p">();</span><span class="w">        </span><span class="c1">// 64 байти</span>
+</code></pre></div>
+
+<ul>
+<li><code>const N: usize</code> — розмір як параметр типу. <code>Queue&lt;u8, 64&gt;</code> і <code>Queue&lt;u8, 8&gt;</code> — різні типи, і кожен займає рівно стільки пам'яті, скільки треба, ще під час компіляції.</li>
+<li><code>T: Copy + Default</code> — щоб заповнити масив початковими значеннями <code>T::default()</code> і віддавати елементи копією.</li>
+<li>Компілятор генерує окремий код для кожного <code>T</code> і <code>N</code> — так само швидко, як рукописний буфер під один тип, і з повною перевіркою типів.</li>
+</ul>
+<p>Так влаштований крейт <code>heapless</code> (<code>heapless::Vec&lt;T, N&gt;</code>, <code>heapless::Deque&lt;T, N&gt;</code>), яким користуються в прошивках. У прикладі уроку <code>Stack&lt;T, N&gt;</code> і <code>Queue&lt;T, N&gt;</code> — узагальнені, а <code>AltHistory</code> — простий, під <code>i32</code>, щоб формули було легше читати.</p>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
 <div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-2-algorytmy/code/lesson04
-gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>example.c<span class="w"> </span>-o<span class="w"> </span>example<span class="w"> </span>-lm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
-</code></pre></div><details class="run-example"><summary>Повний код <code>example.c</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-c"><span class="cm">/* Урок 4. Стек, черга, кільцевий буфер</span>
-<span class="cm"> * Збірка: gcc -std=c11 -Wall -Wextra example.c -o example -lm &amp;&amp; ./example</span>
-<span class="cm"> */</span>
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>example.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
+</code></pre></div><details class="run-example"><summary>Повний код <code>example.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Урок 4. Стек, черга, кільцевий буфер.</span>
+<span class="c1">// Збірка: rustc --edition 2024 example.rs &amp;&amp; ./example</span>
 
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdbool.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdint.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
-
-<span class="cp">#define NAME_LEN 16</span>
-
-<span class="cm">/* ---------- Стек на масиві: top — кількість елементів і місце наступного ---------- */</span>
-<span class="cp">#define STACK_CAP 8</span>
-
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">items</span><span class="p">[</span><span class="n">STACK_CAP</span><span class="p">][</span><span class="n">NAME_LEN</span><span class="p">];</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">top</span><span class="p">;</span><span class="w"> </span><span class="cm">/* 0 — порожній */</span>
-<span class="p">}</span><span class="w"> </span><span class="n">NameStack</span><span class="p">;</span>
-
-<span class="kt">void</span><span class="w"> </span><span class="nf">stack_init</span><span class="p">(</span><span class="n">NameStack</span><span class="w"> </span><span class="o">*</span><span class="n">s</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">s</span><span class="o">-&gt;</span><span class="n">top</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="c1">// ---------- Стек на масиві: top - кількість елементів і місце наступного ----------</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Stack</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">N</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">items</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">T</span><span class="p">;</span><span class="w"> </span><span class="n">N</span><span class="p">],</span>
+<span class="w">    </span><span class="n">top</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span><span class="w"> </span><span class="c1">// 0 - порожній</span>
 <span class="p">}</span>
 
-<span class="kt">bool</span><span class="w"> </span><span class="nf">stack_push</span><span class="p">(</span><span class="n">NameStack</span><span class="w"> </span><span class="o">*</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">name</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="o">-&gt;</span><span class="n">top</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">STACK_CAP</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span><span class="w"> </span><span class="cm">/* переповнення — кажемо про це, а не пишемо за межі */</span>
+<span class="k">impl</span><span class="o">&lt;</span><span class="n">T</span><span class="p">:</span><span class="w"> </span><span class="nb">Copy</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">Default</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">N</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Stack</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">new</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Self</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Stack</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">items</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">T</span><span class="p">::</span><span class="n">default</span><span class="p">();</span><span class="w"> </span><span class="n">N</span><span class="p">],</span>
+<span class="w">            </span><span class="n">top</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">snprintf</span><span class="p">(</span><span class="n">s</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">[</span><span class="n">s</span><span class="o">-&gt;</span><span class="n">top</span><span class="p">],</span><span class="w"> </span><span class="n">NAME_LEN</span><span class="p">,</span><span class="w"> </span><span class="s">"%s"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
-<span class="w">    </span><span class="n">s</span><span class="o">-&gt;</span><span class="n">top</span><span class="o">++</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
-<span class="p">}</span>
 
-<span class="cm">/* Знімає верхній елемент і копіює його в out. false — якщо стек порожній. */</span>
-<span class="kt">bool</span><span class="w"> </span><span class="nf">stack_pop</span><span class="p">(</span><span class="n">NameStack</span><span class="w"> </span><span class="o">*</span><span class="n">s</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">out</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">s</span><span class="o">-&gt;</span><span class="n">top</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">push</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="nc">T</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">top</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span><span class="w"> </span><span class="c1">// переповнення - кажемо про це, а не пишемо за межі</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="bp">self</span><span class="p">.</span><span class="n">top</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">top</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="kc">true</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">s</span><span class="o">-&gt;</span><span class="n">top</span><span class="o">--</span><span class="p">;</span>
-<span class="w">    </span><span class="n">snprintf</span><span class="p">(</span><span class="n">out</span><span class="p">,</span><span class="w"> </span><span class="n">NAME_LEN</span><span class="p">,</span><span class="w"> </span><span class="s">"%s"</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">[</span><span class="n">s</span><span class="o">-&gt;</span><span class="n">top</span><span class="p">]);</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
-<span class="p">}</span>
 
-<span class="cm">/* ---------- Черга на масиві: head — звідки читати, count — скільки є ---------- */</span>
-<span class="cp">#define QUEUE_CAP 4</span>
-
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">items</span><span class="p">[</span><span class="n">QUEUE_CAP</span><span class="p">][</span><span class="n">NAME_LEN</span><span class="p">];</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">head</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">;</span>
-<span class="p">}</span><span class="w"> </span><span class="n">CommandQueue</span><span class="p">;</span>
-
-<span class="kt">void</span><span class="w"> </span><span class="nf">queue_init</span><span class="p">(</span><span class="n">CommandQueue</span><span class="w"> </span><span class="o">*</span><span class="n">q</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">q</span><span class="o">-&gt;</span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="n">q</span><span class="o">-&gt;</span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="p">}</span>
-
-<span class="kt">bool</span><span class="w"> </span><span class="nf">queue_push</span><span class="p">(</span><span class="n">CommandQueue</span><span class="w"> </span><span class="o">*</span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">cmd</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">QUEUE_CAP</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span><span class="w"> </span><span class="cm">/* повна — нову команду відкидаємо */</span>
+<span class="w">    </span><span class="c1">// Знімає верхній елемент. None - якщо стек порожній.</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">pop</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">top</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">None</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">top</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="nb">Some</span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="bp">self</span><span class="p">.</span><span class="n">top</span><span class="p">])</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">tail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">q</span><span class="o">-&gt;</span><span class="n">count</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">QUEUE_CAP</span><span class="p">;</span><span class="w"> </span><span class="cm">/* перше вільне місце */</span>
-<span class="w">    </span><span class="n">snprintf</span><span class="p">(</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">[</span><span class="n">tail</span><span class="p">],</span><span class="w"> </span><span class="n">NAME_LEN</span><span class="p">,</span><span class="w"> </span><span class="s">"%s"</span><span class="p">,</span><span class="w"> </span><span class="n">cmd</span><span class="p">);</span>
-<span class="w">    </span><span class="n">q</span><span class="o">-&gt;</span><span class="n">count</span><span class="o">++</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
-<span class="p">}</span>
 
-<span class="kt">bool</span><span class="w"> </span><span class="nf">queue_pop</span><span class="p">(</span><span class="n">CommandQueue</span><span class="w"> </span><span class="o">*</span><span class="n">q</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">out</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">snprintf</span><span class="p">(</span><span class="n">out</span><span class="p">,</span><span class="w"> </span><span class="n">NAME_LEN</span><span class="p">,</span><span class="w"> </span><span class="s">"%s"</span><span class="p">,</span><span class="w"> </span><span class="n">q</span><span class="o">-&gt;</span><span class="n">items</span><span class="p">[</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">head</span><span class="p">]);</span>
-<span class="w">    </span><span class="n">q</span><span class="o">-&gt;</span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">q</span><span class="o">-&gt;</span><span class="n">head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">QUEUE_CAP</span><span class="p">;</span>
-<span class="w">    </span><span class="n">q</span><span class="o">-&gt;</span><span class="n">count</span><span class="o">--</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
-<span class="p">}</span>
-
-<span class="cm">/* ---------- Кільцевий буфер із затиранням: історія висоти ---------- */</span>
-<span class="cp">#define HIST_CAP 4</span>
-
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="n">HIST_CAP</span><span class="p">];</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">head</span><span class="p">;</span><span class="w">  </span><span class="cm">/* куди запишемо наступне значення */</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w"> </span><span class="cm">/* скільки записів зараз є (не більше HIST_CAP) */</span>
-<span class="p">}</span><span class="w"> </span><span class="n">AltHistory</span><span class="p">;</span>
-
-<span class="kt">void</span><span class="w"> </span><span class="nf">hist_init</span><span class="p">(</span><span class="n">AltHistory</span><span class="w"> </span><span class="o">*</span><span class="n">h</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">memset</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="o">*</span><span class="n">h</span><span class="p">));</span>
-<span class="p">}</span>
-
-<span class="kt">void</span><span class="w"> </span><span class="nf">hist_push</span><span class="p">(</span><span class="n">AltHistory</span><span class="w"> </span><span class="o">*</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">h</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">[</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">head</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value</span><span class="p">;</span><span class="w">              </span><span class="cm">/* пишемо туди, куди вказує head */</span>
-<span class="w">    </span><span class="n">h</span><span class="o">-&gt;</span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">;</span><span class="w">    </span><span class="cm">/* зсуваємо head по колу */</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">count</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">h</span><span class="o">-&gt;</span><span class="n">count</span><span class="o">++</span><span class="p">;</span><span class="w">                        </span><span class="cm">/* поки не заповнили — розмір росте */</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">peek</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">top</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nb">None</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nb">Some</span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="bp">self</span><span class="p">.</span><span class="n">top</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">])</span>
+<span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 
-<span class="cm">/* i = 0 — найстаріший запис, i = count - 1 — найновіший */</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">hist_at</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AltHistory</span><span class="w"> </span><span class="o">*</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">oldest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">h</span><span class="o">-&gt;</span><span class="n">count</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">h</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">[(</span><span class="n">oldest</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">];</span>
+<span class="c1">// ---------- Черга на масиві: head - звідки читати, count - скільки є ----------</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Queue</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">N</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">items</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">T</span><span class="p">;</span><span class="w"> </span><span class="n">N</span><span class="p">],</span>
+<span class="w">    </span><span class="n">head</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span>
+<span class="w">    </span><span class="n">count</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span>
 <span class="p">}</span>
 
-<span class="kt">int</span><span class="w"> </span><span class="nf">hist_latest</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AltHistory</span><span class="w"> </span><span class="o">*</span><span class="n">h</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">h</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">[(</span><span class="n">h</span><span class="o">-&gt;</span><span class="n">head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">];</span>
+<span class="k">impl</span><span class="o">&lt;</span><span class="n">T</span><span class="p">:</span><span class="w"> </span><span class="nb">Copy</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">Default</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">N</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Queue</span><span class="o">&lt;</span><span class="n">T</span><span class="p">,</span><span class="w"> </span><span class="n">N</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">new</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Self</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Queue</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">items</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="n">T</span><span class="p">::</span><span class="n">default</span><span class="p">();</span><span class="w"> </span><span class="n">N</span><span class="p">],</span>
+<span class="w">            </span><span class="n">head</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="n">count</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">push</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="nc">T</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span><span class="w"> </span><span class="c1">// повна - нове значення відкидаємо</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">tail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">count</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="c1">// перше вільне місце</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="n">tail</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">count</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">pop</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">None</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="bp">self</span><span class="p">.</span><span class="n">head</span><span class="p">];</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">N</span><span class="p">;</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">count</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="nb">Some</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 
-<span class="kt">void</span><span class="w"> </span><span class="nf">hist_print</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">AltHistory</span><span class="w"> </span><span class="o">*</span><span class="n">h</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"["</span><span class="p">);</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">h</span><span class="o">-&gt;</span><span class="n">count</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s%d"</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="n">hist_at</span><span class="p">(</span><span class="n">h</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">));</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"] count=%d%s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="o">-&gt;</span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="o">-&gt;</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">" (повний)"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">""</span><span class="p">);</span>
+<span class="c1">// ---------- Кільцевий буфер із затиранням: історія висоти ----------</span>
+<span class="k">const</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">AltHistory</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">data</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">i32</span><span class="p">;</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">],</span>
+<span class="w">    </span><span class="n">head</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span><span class="w">  </span><span class="c1">// куди запишемо наступне значення</span>
+<span class="w">    </span><span class="n">count</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span><span class="w"> </span><span class="c1">// скільки записів зараз є (не більше HIST_CAP)</span>
 <span class="p">}</span>
 
-<span class="cm">/* ---------- Буфер прийому UART: байти, БЕЗ затирання ---------- */</span>
-<span class="cp">#define UART_RX_CAP 8</span>
-
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">data</span><span class="p">[</span><span class="n">UART_RX_CAP</span><span class="p">];</span>
-<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">head</span><span class="p">;</span><span class="w">    </span><span class="cm">/* звідки читати */</span>
-<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w">   </span><span class="cm">/* скільки байтів чекає */</span>
-<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">dropped</span><span class="p">;</span><span class="w"> </span><span class="cm">/* скільки байтів загублено через переповнення */</span>
-<span class="p">}</span><span class="w"> </span><span class="n">UartRx</span><span class="p">;</span>
-
-<span class="kt">bool</span><span class="w"> </span><span class="nf">uart_rx_push</span><span class="p">(</span><span class="n">UartRx</span><span class="w"> </span><span class="o">*</span><span class="n">rx</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="kt">byte</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rx</span><span class="o">-&gt;</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">UART_RX_CAP</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">rx</span><span class="o">-&gt;</span><span class="n">dropped</span><span class="o">++</span><span class="p">;</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="k">impl</span><span class="w"> </span><span class="n">AltHistory</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">new</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Self</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">AltHistory</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">data</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">],</span>
+<span class="w">            </span><span class="n">head</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="n">count</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">rx</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">[(</span><span class="n">rx</span><span class="o">-&gt;</span><span class="n">head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">rx</span><span class="o">-&gt;</span><span class="n">count</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">UART_RX_CAP</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">byte</span><span class="p">;</span>
-<span class="w">    </span><span class="n">rx</span><span class="o">-&gt;</span><span class="n">count</span><span class="o">++</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">push</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">data</span><span class="p">[</span><span class="bp">self</span><span class="p">.</span><span class="n">head</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value</span><span class="p">;</span><span class="w"> </span><span class="c1">// пишемо туди, куди вказує head</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">;</span><span class="w"> </span><span class="c1">// зсуваємо head по колу</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">count</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="bp">self</span><span class="p">.</span><span class="n">count</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="c1">// поки не заповнили - розмір росте</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// i = 0 - найстаріший запис, i = count - 1 - найновіший</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">at</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">oldest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">count</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">;</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">data</span><span class="p">[(</span><span class="n">oldest</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">latest</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">data</span><span class="p">[(</span><span class="bp">self</span><span class="p">.</span><span class="n">head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">print</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">print!</span><span class="p">(</span><span class="s">"["</span><span class="p">);</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="bp">self</span><span class="p">.</span><span class="n">count</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">print!</span><span class="p">(</span><span class="s">"{}{}"</span><span class="p">,</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">""</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="n">i</span><span class="p">));</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span>
+<span class="w">            </span><span class="s">"] count={}{}"</span><span class="p">,</span>
+<span class="w">            </span><span class="bp">self</span><span class="p">.</span><span class="n">count</span><span class="p">,</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="s">" (повний)"</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="s">""</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 
-<span class="kt">bool</span><span class="w"> </span><span class="nf">uart_rx_pop</span><span class="p">(</span><span class="n">UartRx</span><span class="w"> </span><span class="o">*</span><span class="n">rx</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">out</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rx</span><span class="o">-&gt;</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="o">*</span><span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rx</span><span class="o">-&gt;</span><span class="n">data</span><span class="p">[</span><span class="n">rx</span><span class="o">-&gt;</span><span class="n">head</span><span class="p">];</span>
-<span class="w">    </span><span class="n">rx</span><span class="o">-&gt;</span><span class="n">head</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint16_t</span><span class="p">)((</span><span class="n">rx</span><span class="o">-&gt;</span><span class="n">head</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">UART_RX_CAP</span><span class="p">);</span>
-<span class="w">    </span><span class="n">rx</span><span class="o">-&gt;</span><span class="n">count</span><span class="o">--</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<span class="c1">// ---------- Буфер прийому UART: байти, БЕЗ затирання ----------</span>
+<span class="k">const</span><span class="w"> </span><span class="n">UART_RX_CAP</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">UartRx</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">bytes</span><span class="p">:</span><span class="w"> </span><span class="nc">Queue</span><span class="o">&lt;</span><span class="kt">u8</span><span class="p">,</span><span class="w"> </span><span class="n">UART_RX_CAP</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">dropped</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="c1">// скільки байтів загублено через переповнення</span>
 <span class="p">}</span>
 
-<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">name</span><span class="p">[</span><span class="n">NAME_LEN</span><span class="p">];</span>
+<span class="k">impl</span><span class="w"> </span><span class="n">UartRx</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">push</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">byte</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">bytes</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">byte</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">!</span><span class="n">ok</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="bp">self</span><span class="p">.</span><span class="n">dropped</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">ok</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== Стек: шлях назад (останній прийшов — перший вийшов) ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">NameStack</span><span class="w"> </span><span class="n">crumbs</span><span class="p">;</span>
-<span class="w">    </span><span class="n">stack_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">crumbs</span><span class="p">);</span>
-<span class="w">    </span><span class="n">stack_push</span><span class="p">(</span><span class="o">&amp;</span><span class="n">crumbs</span><span class="p">,</span><span class="w"> </span><span class="s">"HOME"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">stack_push</span><span class="p">(</span><span class="o">&amp;</span><span class="n">crumbs</span><span class="p">,</span><span class="w"> </span><span class="s">"WP1"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">stack_push</span><span class="p">(</span><span class="o">&amp;</span><span class="n">crumbs</span><span class="p">,</span><span class="w"> </span><span class="s">"WP2"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">stack_push</span><span class="p">(</span><span class="o">&amp;</span><span class="n">crumbs</span><span class="p">,</span><span class="w"> </span><span class="s">"WP3"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"На вершині: %s, усього: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">crumbs</span><span class="p">.</span><span class="n">items</span><span class="p">[</span><span class="n">crumbs</span><span class="p">.</span><span class="n">top</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">crumbs</span><span class="p">.</span><span class="n">top</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Повертаємось:"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">stack_pop</span><span class="p">(</span><span class="o">&amp;</span><span class="n">crumbs</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">" %s"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Стек: шлях назад (останній прийшов - перший вийшов) ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">crumbs</span><span class="p">:</span><span class="w"> </span><span class="nc">Stack</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Stack</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">wp</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">[</span><span class="s">"HOME"</span><span class="p">,</span><span class="w"> </span><span class="s">"WP1"</span><span class="p">,</span><span class="w"> </span><span class="s">"WP2"</span><span class="p">,</span><span class="w"> </span><span class="s">"WP3"</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">crumbs</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">wp</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"На вершині: {}, усього: {}"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">crumbs</span><span class="p">.</span><span class="n">peek</span><span class="p">().</span><span class="n">unwrap_or</span><span class="p">(</span><span class="s">"-"</span><span class="p">),</span>
+<span class="w">        </span><span class="n">crumbs</span><span class="p">.</span><span class="n">top</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="fm">print!</span><span class="p">(</span><span class="s">"Повертаємось:"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">crumbs</span><span class="p">.</span><span class="n">pop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">print!</span><span class="p">(</span><span class="s">" {name}"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">();</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== Черга: команди (перший прийшов — перший вийшов) ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">CommandQueue</span><span class="w"> </span><span class="n">commands</span><span class="p">;</span>
-<span class="w">    </span><span class="n">queue_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">commands</span><span class="p">);</span>
-<span class="w">    </span><span class="n">queue_push</span><span class="p">(</span><span class="o">&amp;</span><span class="n">commands</span><span class="p">,</span><span class="w"> </span><span class="s">"ARM"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">queue_push</span><span class="p">(</span><span class="o">&amp;</span><span class="n">commands</span><span class="p">,</span><span class="w"> </span><span class="s">"TAKEOFF 20"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">queue_push</span><span class="p">(</span><span class="o">&amp;</span><span class="n">commands</span><span class="p">,</span><span class="w"> </span><span class="s">"GOTO WP1"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">queue_push</span><span class="p">(</span><span class="o">&amp;</span><span class="n">commands</span><span class="p">,</span><span class="w"> </span><span class="s">"LAND"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"П'ята команда влізла? %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">queue_push</span><span class="p">(</span><span class="o">&amp;</span><span class="n">commands</span><span class="p">,</span><span class="w"> </span><span class="s">"RTL"</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"так"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"ні, черга повна"</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">tick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">queue_pop</span><span class="p">(</span><span class="o">&amp;</span><span class="n">commands</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"  такт %d: виконую %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">tick</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
-<span class="w">        </span><span class="n">tick</span><span class="o">++</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== Черга: команди (перший прийшов - перший вийшов) ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">commands</span><span class="p">:</span><span class="w"> </span><span class="nc">Queue</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Queue</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">cmd</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">[</span><span class="s">"ARM"</span><span class="p">,</span><span class="w"> </span><span class="s">"TAKEOFF 20"</span><span class="p">,</span><span class="w"> </span><span class="s">"GOTO WP1"</span><span class="p">,</span><span class="w"> </span><span class="s">"LAND"</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">commands</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">cmd</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"П'ята команда влізла? {}"</span><span class="p">,</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">commands</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="s">"RTL"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="s">"так"</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="s">"ні, черга повна"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">tick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">commands</span><span class="p">.</span><span class="n">pop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  такт {tick}: виконую {cmd}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">tick</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== Кільцевий буфер: історія висоти, %d останні записи ===</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">HIST_CAP</span><span class="p">);</span>
-<span class="w">    </span><span class="n">AltHistory</span><span class="w"> </span><span class="n">history</span><span class="p">;</span>
-<span class="w">    </span><span class="n">hist_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">history</span><span class="p">);</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">altitudes</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">};</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">hist_push</span><span class="p">(</span><span class="o">&amp;</span><span class="n">history</span><span class="p">,</span><span class="w"> </span><span class="n">altitudes</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"push %d -&gt; "</span><span class="p">,</span><span class="w"> </span><span class="n">altitudes</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
-<span class="w">        </span><span class="n">hist_print</span><span class="p">(</span><span class="o">&amp;</span><span class="n">history</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== Кільцевий буфер: історія висоти, {HIST_CAP} останні записи ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">history</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AltHistory</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">alt</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">[</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="mi">60</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">history</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">alt</span><span class="p">);</span>
+<span class="w">        </span><span class="fm">print!</span><span class="p">(</span><span class="s">"push {alt} -&gt; "</span><span class="p">);</span>
+<span class="w">        </span><span class="n">history</span><span class="p">.</span><span class="n">print</span><span class="p">();</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Найстаріший: %d, найновіший: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">hist_at</span><span class="p">(</span><span class="o">&amp;</span><span class="n">history</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="n">hist_latest</span><span class="p">(</span><span class="o">&amp;</span><span class="n">history</span><span class="p">));</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Сирий масив data: [%d %d %d %d], head=%d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">history</span><span class="p">.</span><span class="n">data</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">history</span><span class="p">.</span><span class="n">data</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span>
-<span class="w">           </span><span class="n">history</span><span class="p">.</span><span class="n">data</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="n">history</span><span class="p">.</span><span class="n">data</span><span class="p">[</span><span class="mi">3</span><span class="p">],</span><span class="w"> </span><span class="n">history</span><span class="p">.</span><span class="n">head</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Пам'ять структури: %d байт (не росте!)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="k">sizeof</span><span class="p">(</span><span class="n">history</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Найстаріший: {}, найновіший: {}"</span><span class="p">,</span><span class="w"> </span><span class="n">history</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="n">history</span><span class="p">.</span><span class="n">latest</span><span class="p">());</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Сирий масив data: {:?}, head={}"</span><span class="p">,</span><span class="w"> </span><span class="n">history</span><span class="p">.</span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">history</span><span class="p">.</span><span class="n">head</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Пам'ять структури: {} байт (не росте!)"</span><span class="p">,</span><span class="w"> </span><span class="n">size_of</span><span class="p">::</span><span class="o">&lt;</span><span class="n">AltHistory</span><span class="o">&gt;</span><span class="p">());</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== Буфер UART на %d байтів без затирання ===</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">UART_RX_CAP</span><span class="p">);</span>
-<span class="w">    </span><span class="n">UartRx</span><span class="w"> </span><span class="n">rx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">incoming</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ALT=120;BAT=87"</span><span class="p">;</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">incoming</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="sc">'\0'</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">uart_rx_push</span><span class="p">(</span><span class="o">&amp;</span><span class="n">rx</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="p">)</span><span class="n">incoming</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">=== Буфер UART на {UART_RX_CAP} байтів без затирання ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">rx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UartRx</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">bytes</span><span class="p">:</span><span class="w"> </span><span class="nc">Queue</span><span class="p">::</span><span class="n">new</span><span class="p">(),</span>
+<span class="w">        </span><span class="n">dropped</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">incoming</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"ALT=120;BAT=87"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">incoming</span><span class="p">.</span><span class="n">bytes</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">rx</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">b</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Прийшло %d байтів, у буфері %d, загублено %u</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">strlen</span><span class="p">(</span><span class="n">incoming</span><span class="p">),</span><span class="w"> </span><span class="n">rx</span><span class="p">.</span><span class="n">count</span><span class="p">,</span>
-<span class="w">           </span><span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">rx</span><span class="p">.</span><span class="n">dropped</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="kt">byte</span><span class="p">;</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Читаємо: "</span><span class="p">);</span>
-<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">uart_rx_pop</span><span class="p">(</span><span class="o">&amp;</span><span class="n">rx</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="kt">byte</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"%c"</span><span class="p">,</span><span class="w"> </span><span class="kt">byte</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"Прийшло {} байтів, у буфері {}, загублено {}"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">incoming</span><span class="p">.</span><span class="n">len</span><span class="p">(),</span>
+<span class="w">        </span><span class="n">rx</span><span class="p">.</span><span class="n">bytes</span><span class="p">.</span><span class="n">count</span><span class="p">,</span>
+<span class="w">        </span><span class="n">rx</span><span class="p">.</span><span class="n">dropped</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="fm">print!</span><span class="p">(</span><span class="s">"Читаємо: "</span><span class="p">);</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rx</span><span class="p">.</span><span class="n">bytes</span><span class="p">.</span><span class="n">pop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">print!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">char</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">();</span>
 <span class="p">}</span>
 </code></pre></div>
 </details>
 
 <p><strong>Що маєш побачити:</strong></p>
-<div class="hl"><pre><span></span><code class="language-text">=== Стек: шлях назад (останній прийшов — перший вийшов) ===
+<div class="hl"><pre><span></span><code class="language-text">=== Стек: шлях назад (останній прийшов - перший вийшов) ===
 На вершині: WP3, усього: 4
 Повертаємось: WP3 WP2 WP1 HOME
 
-=== Черга: команди (перший прийшов — перший вийшов) ===
+=== Черга: команди (перший прийшов - перший вийшов) ===
 П'ята команда влізла? ні, черга повна
   такт 1: виконую ARM
   такт 2: виконую TAKEOFF 20
@@ -483,15 +501,15 @@ push 40 -&gt; [10 20 30 40] count=4 (повний)
 push 50 -&gt; [20 30 40 50] count=4 (повний)
 push 60 -&gt; [30 40 50 60] count=4 (повний)
 Найстаріший: 30, найновіший: 60
-Сирий масив data: [50 60 30 40], head=2
-Пам'ять структури: 24 байт (не росте!)
+Сирий масив data: [50, 60, 30, 40], head=2
+Пам'ять структури: 32 байт (не росте!)
 
 === Буфер UART на 8 байтів без затирання ===
 Прийшло 14 байтів, у буфері 8, загублено 6
 Читаємо: ALT=120;
 </code></pre></div>
 
-<p>Рядок «Сирий масив» показує, як дані реально лежать у пам'яті: 50 і 60 затерли 10 і 20. Розмір структури (4 × 4 байти даних + два <code>int</code>) відомий заздалегідь і не змінюється, скільки б ти не писав. А з UART дійшли лише перші 8 байтів — решта загублена, і лічильник <code>dropped</code> про це чесно повідомляє.</p>
+<p>Рядок «Сирий масив» показує, як дані реально лежать у пам'яті: 50 і 60 затерли 10 і 20. Розмір структури (4 × 4 байти даних + два <code>usize</code> по 8 байтів) відомий заздалегідь і не змінюється, скільки б ти не писав. А з UART дійшли лише перші 8 байтів — решта загублена, і лічильник <code>dropped</code> про це чесно повідомляє.</p>
 </section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
 <table>
 <thead>
@@ -504,13 +522,13 @@ push 60 -&gt; [30 40 50 60] count=4 (повний)
 <tbody>
 <tr>
 <td><code>pop</code> без перевірки «чи порожньо»</td>
-<td>Читання сміття або за межами масиву</td>
-<td>Функція повертає <code>false</code> для порожньої структури</td>
+<td><code>top -= 1</code> при <code>top == 0</code> — паніка переповнення</td>
+<td>Повертай <code>None</code> для порожньої структури</td>
 </tr>
 <tr>
 <td><code>push</code> без перевірки «чи повно»</td>
-<td>Запис за межі масиву, затерті сусідні змінні</td>
-<td><code>if (s-&gt;top == STACK_CAP) return false;</code></td>
+<td>Паніка <code>index out of bounds</code> посеред польоту</td>
+<td><code>if self.top == STACK_CAP { return false; }</code></td>
 </tr>
 <tr>
 <td>Стек там, де потрібна черга</td>
@@ -519,28 +537,31 @@ push 60 -&gt; [30 40 50 60] count=4 (повний)
 </tr>
 <tr>
 <td><code>(head - count) % CAP</code></td>
-<td>Від'ємна остача, індекс за межами</td>
+<td>Паніка <code>attempt to subtract with overflow</code></td>
 <td><code>(head + CAP - count) % CAP</code></td>
 </tr>
 <tr>
 <td>Забути обмежити <code>count</code> до CAP</td>
-<td><code>count</code> росте безмежно, <code>hist_at</code> бреше</td>
-<td><code>if (h-&gt;count &lt; HIST_CAP) h-&gt;count++;</code></td>
+<td><code>count</code> росте безмежно, <code>at</code> бреше</td>
+<td><code>if self.count &lt; HIST_CAP { self.count += 1; }</code></td>
 </tr>
 <tr>
-<td>Структура без ініціалізації (<code>AltHistory h;</code> у функції)</td>
-<td>У <code>head</code> і <code>count</code> сміття</td>
-<td><code>AltHistory h = {0};</code> або функція <code>hist_init</code></td>
+<td><code>Vec</code> / <code>VecDeque</code> для черги команд у прошивці</td>
+<td>Виділення пам'яті в польоті; без алокатора не збереться</td>
+<td>Масив фіксованого розміру або <code>heapless::Deque</code></td>
 </tr>
 <tr>
-<td><code>malloc</code> для кожного нового повідомлення в прошивці</td>
-<td>Фрагментація, <code>NULL</code> посеред польоту</td>
-<td>Фіксований масив у <code>struct</code></td>
+<td><code>[T::default(); N]</code> для типу без <code>Copy</code></td>
+<td><code>the trait bound `T: Copy` is not satisfied</code></td>
+<td>Обмеження <code>T: Copy + Default</code> або <code>core::array::from_fn(|_| T::default())</code></td>
 </tr>
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Файл: <code>code/lesson04/exercises.c</code>.</p>
+<p>Файл: <code>code/lesson04/exercises.rs</code>.</p>
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+</code></pre></div>
+
 <table>
 <thead>
 <tr>
@@ -552,12 +573,12 @@ push 60 -&gt; [30 40 50 60] count=4 (повний)
 <tbody>
 <tr>
 <td>1</td>
-<td><code>stack_push</code>, <code>stack_pop</code> і <code>reverse_route</code> — стек номерів точок і маршрут назад</td>
+<td><code>IntStack::push</code>, <code>IntStack::pop</code> і <code>reverse_route</code> — стек номерів точок і маршрут назад</td>
 <td>★</td>
 </tr>
 <tr>
 <td>2</td>
-<td><code>brackets_balanced</code> — перевірка дужок <code>()[]{}</code> стеком на локальному масиві</td>
+<td><code>brackets_balanced</code> — перевірка дужок <code>()[]{}</code> стеком на локальному масиві <code>[u8; 64]</code></td>
 <td>★★</td>
 </tr>
 <tr>
@@ -567,7 +588,7 @@ push 60 -&gt; [30 40 50 60] count=4 (повний)
 </tr>
 <tr>
 <td>4</td>
-<td><code>hist_push</code> і <code>hist_at</code> — кільцевий буфер із затиранням</td>
+<td><code>AltHistory::push</code> і <code>AltHistory::at</code> — кільцевий буфер із затиранням</td>
 <td>★★★</td>
 </tr>
 <tr>
@@ -577,12 +598,12 @@ push 60 -&gt; [30 40 50 60] count=4 (повний)
 </tr>
 <tr>
 <td>6</td>
-<td><code>uart_rx_push</code> / <code>uart_rx_pop</code> — буфер UART на 8 байтів без затирання</td>
+<td><code>UartRx::push</code> / <code>UartRx::pop</code> — буфер UART на 8 байтів без затирання</td>
 <td>★★★</td>
 </tr>
 </tbody>
 </table>
-<p>Порада: вправа 5 запрацює тільки після вправи 4 — вона використовує твій <code>hist_at</code>.</p>
+<p>Порада: вправа 5 запрацює тільки після вправи 4 — вона використовує твій <code>at</code>.</p>
 </section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
 <ol>
 <li>Пульт надіслав ARM, TAKEOFF, GOTO. Яка структура збереже правильний порядок виконання?</li>
@@ -595,7 +616,7 @@ push 60 -&gt; [30 40 50 60] count=4 (повний)
 <details><summary>Відповідь</summary>6, 7, 8 — запис 5 затерто восьмим.</details>
 
 <ol start="3">
-<li>Чому в прошивці кільцевий буфер роблять на масиві фіксованого розміру, а не через <code>malloc</code>?</li>
+<li>Чому в прошивці кільцевий буфер роблять на масиві фіксованого розміру, а не на <code>Vec</code> чи <code>VecDeque</code>?</li>
 </ol>
 <details><summary>Відповідь</summary>Пам'ять виділяється один раз і назавжди. Немає ризику вичерпати купу чи фрагментувати її посеред польоту, час роботи передбачуваний, а розмір видно ще під час компіляції.</details>
 
@@ -612,8 +633,9 @@ push 60 -&gt; [30 40 50 60] count=4 (повний)
 </section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
 <ul>
 <li>Стек — LIFO: масив + <code>top</code>. Черга — FIFO: масив + <code>head</code> + <code>count</code>, рух по колу через <code>% CAP</code>.</li>
-<li>Функції отримують вказівник на структуру, повертають <code>bool</code>, значення віддають через вихідний параметр і завжди перевіряють межі.</li>
-<li>Кільцевий буфер — <code>struct</code> з масивом фіксованого розміру, <code>head</code> і <code>count</code>; усі операції O(1), без <code>malloc</code>.</li>
+<li>Методи беруть <code>&amp;mut self</code>, <code>push</code> повертає <code>bool</code>, <code>pop</code> — <code>Option</code>; межі перевіряються завжди.</li>
+<li>Кільцевий буфер — <code>struct</code> з масивом фіксованого розміру, <code>head</code> і <code>count</code>; усі операції O(1), без купи.</li>
+<li><code>Queue&lt;T, const N: usize&gt;</code> — один буфер на всі типи й розміри, як у <code>heapless</code>; індекси <code>usize</code> — тому <code>head + CAP - count</code>, а не <code>head - count</code>.</li>
 <li>Із затиранням — для історії і фільтрів; без затирання (з лічильником втрат) — для UART і команд.</li>
 </ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="03_sortuvannya_binarnyi_poshuk.html">← Урок 3. Сортування та бінарний пошук</a><a class="next" href="05_slovnyky_hesh.html">Урок 5. Словники і хеш-таблиці →</a></nav>
   </main>
@@ -622,6 +644,6 @@ push 60 -&gt; [30 40 50 60] count=4 (повний)
 <script>window.LESSON = {"topic": "tema-2", "id": "04", "title": "Урок 4. Стек, черга, кільцевий буфер", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"]};</script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/runner.js" defer></script>
-<script src="../assets/widgets/t2-ring-buffer.js" defer></script>
+
 </body>
 </html>
