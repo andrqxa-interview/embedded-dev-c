@@ -131,7 +131,7 @@ SITL відкриває TCP-порти:
 
 ```
   SERIAL0 ─ TCP 5760 ─ Mission Planner / QGroundControl   (SITL чекає на це підключення!)
-  SERIAL1 ─ TCP 5762 ─ наша програма на C (уроки 3–9)
+  SERIAL1 ─ TCP 5762 ─ наша програма на Rust (уроки 3–9)
   SERIAL2 ─ TCP 5763 ─ друга програма (журнал з проєкту «Реальний дрон», пульт оператора)
 ```
 
@@ -162,7 +162,7 @@ ARDUPILOT_DIR=/opt/ardupilot ./scripts/run_sitl.sh      # ArduPilot в інші�
 | STABILIZE | 0 | Тримає рівень; газ і напрямок — з пульта | ні | ручний політ (у SITL без пульта не злетіти) |
 | ALT_HOLD | 2 | Тримає висоту за барометром | ні | ручний політ |
 | AUTO | 3 | Виконує завантажену місію | так | маршрути з GCS |
-| GUIDED | 4 | Летить туди, куди скаже GCS / програма | так | **наші програми на C** |
+| GUIDED | 4 | Летить туди, куди скаже GCS / програма | так | **наші програми на Rust** |
 | LOITER | 5 | Зависає на місці, тримає позицію за GPS | так | «стоп, чекаємо»; пілот перехоплює керування |
 | RTL | 6 | Набирає висоту RTL_ALT, летить додому, сідає | так | повернення, failsafe |
 | LAND | 9 | Сідає там, де зараз | ні | посадка, failsafe |
@@ -200,7 +200,7 @@ cd tema-4-miltech/code
 SITL: /home/student/ardupilot/build/sitl/bin/arducopter
 Робоча папка: /home/student/sitl-copter (сюди клади scripts/*.lua)
 Дім: 50.4501,30.5234,180,0, speedup: 1
-Підключи Mission Planner / QGC до TCP 127.0.0.1:5760, програму на C — до tcp:127.0.0.1:5762
+Підключи Mission Planner / QGC до TCP 127.0.0.1:5760, програму на Rust — до tcpout:127.0.0.1:5762
 Setting SIM_SPEEDUP=1.000000
 Starting sketch 'ArduCopter'
 bind port 5760 for SERIAL0
@@ -241,15 +241,15 @@ SERIAL1 on TCP port 5762
 
 ## Вправи
 
-Код: `code/exercises/lesson02_exercises.c`. Завдання в SITL — без коду, покажи викладачу.
+Код: `code/lesson02/exercises.rs` (`rustc --edition 2024 exercises.rs && ./exercises`). Завдання в SITL — без коду, покажи викладачу.
 
 | № | Що зробити | Складність |
 |---|---|---|
 | 1 | Встанови SITL і GCS на своєму комп'ютері, запусти `run_sitl.sh`, підключи GCS | ★ |
 | 2 | Ручний політ: GUIDED → ARM → Takeoff 15 м → Fly To Here (3 точки) → LOITER → RTL | ★ |
 | 3 | Запусти SITL з `HOME_LOC` свого міста (координати візьми з карти), переконайся, що дрон там | ★ |
-| 4 | `valid_home` і `parse_home` — розбір рядка `--home` через `strtod` з перевіркою | ★★ |
-| 5 | `home_arg` (через `snprintf`, з перевіркою розміру буфера) і `sitl_tcp_port` для кількох екземплярів SITL | ★★ |
+| 4 | `valid_home` і `parse_home` — розбір рядка `--home` через `split(',')` і `parse::<f64>()`, результат — `Option<HomeLoc>` | ★★ |
+| 5 | `home_arg` (через `format!`) і `sitl_tcp_port` для кількох екземплярів SITL | ★★ |
 | 6 | Запусти `SPEEDUP=5`, виконай RTL з 200 м і порівняй час з `SPEEDUP=1` | ★★ |
 
 ## Перевір себе
@@ -257,8 +257,8 @@ SERIAL1 on TCP port 5762
 1. Чому SITL після старту нічого не робить?
 <details><summary>Відповідь</summary>Він чекає, поки хтось підключиться до SERIAL0 (TCP 5760). Підключи GCS.</details>
 
-2. Який порт для Mission Planner, а який для програми на C, і чому не один?
-<details><summary>Відповідь</summary>GCS — 5760 (SERIAL0), програма на C — 5762 (SERIAL1). Один TCP-порт обслуговує одного клієнта, тому кожному потрібен свій.</details>
+2. Який порт для Mission Planner, а який для програми на Rust, і чому не один?
+<details><summary>Відповідь</summary>GCS — 5760 (SERIAL0), програма на Rust — 5762 (SERIAL1). Один TCP-порт обслуговує одного клієнта, тому кожному потрібен свій.</details>
 
 3. Чим GUIDED відрізняється від AUTO?
 <details><summary>Відповідь</summary>GUIDED — дрон виконує команди, що приходять зараз (від GCS або програми): «лети сюди». AUTO — дрон виконує заздалегідь завантажену місію по пунктах.</details>
@@ -270,6 +270,6 @@ SERIAL1 on TCP port 5762
 
 - ArduPilot SITL — справжній автопілот на ПК; збирається `./waf configure --board sitl && ./waf copter`.
 - Windows — через WSL2 + Mission Planner, macOS і Linux — QGroundControl.
-- SITL: SERIAL0 = TCP 5760 (GCS, на нього SITL чекає), SERIAL1 = TCP 5762 (програма на C).
+- SITL: SERIAL0 = TCP 5760 (GCS, на нього SITL чекає), SERIAL1 = TCP 5762 (програма на Rust).
 - Режими: GUIDED (4) для програм, LOITER (5) — зависнути, RTL (6) — додому, LAND (9) — сісти.
 - Перші 30–60 с ARM не пройде: EKF ще не готовий.
