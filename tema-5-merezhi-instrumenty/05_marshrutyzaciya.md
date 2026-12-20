@@ -116,11 +116,11 @@ Address Translation) на роутері підміняє адресу відп�
 
 ## Запусти приклад
 
-### 1. Longest prefix match на C
+### 1. Longest prefix match на Rust
 
 ```bash
 cd tema-5-merezhi-instrumenty/code/lesson05
-gcc -std=c11 -Wall -Wextra example.c -o example && ./example
+rustc --edition 2024 example.rs && ./example
 ```
 
 **Що маєш побачити:**
@@ -224,19 +224,19 @@ net.ipv4.ip_forward = 1
 
 ## Вправи
 
-Файл: `code/lesson05/exercises.c`.
+Файл: `code/lesson05/exercises.rs`.
 
 | № | Що зробити | Складність |
 |---|---|---|
 | 1 | `route_matches` — чи підходить маршрут для адреси | ★ |
 | 2 | `best_route` — longest prefix match з метрикою | ★★ |
 | 3 | `next_hop` — шлюз або сам адресат | ★ |
-| 4 | `forward_ttl` — зменшити TTL через вказівник, знищити на нулі | ★ |
-| 5 | `trace_path` — шлях пакета через кілька роутерів (масив структур `Router`) з виявленням петлі | ★★★ |
-| 6 | `nat_outbound` / `nat_inbound` — таблиця трансляції NAT туди й назад | ★★ |
+| 4 | `forward_ttl` — зменшити TTL через `&mut u8`, знищити на нулі | ★ |
+| 5 | `trace_path` — шлях пакета через кілька роутерів (`Vec<Router>`) з виявленням петлі | ★★★ |
+| 6 | `Nat::outbound` / `Nat::inbound` — таблиця трансляції NAT туди й назад | ★★ |
 
 ```bash
-gcc -std=c11 -Wall -Wextra exercises.c -o exercises && ./exercises
+rustc --edition 2024 exercises.rs && ./exercises
 ```
 
 Лабораторні вправи (Linux / WSL):

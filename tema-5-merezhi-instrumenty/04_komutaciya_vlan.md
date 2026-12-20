@@ -168,7 +168,7 @@ Trunk-інтерфейс з тегом на кінцевому вузлі (дл�
 
 **Платформи.** Потрібен Linux-ядро: **Linux** або **WSL2** (з `sudo`). На **macOS** network namespaces
 немає — роби лабораторну в Linux-віртуалці (UTM, Multipass, VirtualBox з Ubuntu) або розбери її
-за виводом у цьому уроці (теорію й вправи на C можна робити на macOS як завжди). Деякі ядра
+за виводом у цьому уроці (теорію й вправи на Rust можна робити на macOS як завжди). Деякі ядра
 (частина WSL-збірок, контейнери) не мають VLAN-фільтрації на bridge — тоді є крок `vlan-alt`.
 
 **Безпека:** лабораторна живе тільки у своїх namespaces і не чіпає твій Wi-Fi/Ethernet. Не виконуй
@@ -176,11 +176,11 @@ Trunk-інтерфейс з тегом на кінцевому вузлі (дл�
 
 ## Запусти приклад
 
-### 1. Модель комутатора на C
+### 1. Модель комутатора на Rust
 
 ```bash
 cd tema-5-merezhi-instrumenty/code/lesson04
-gcc -std=c11 -Wall -Wextra example.c -o example && ./example
+rustc --edition 2024 example.rs && ./example
 ```
 
 **Що маєш побачити:**
@@ -280,21 +280,21 @@ sudo ./lab_switch.sh down
 
 ## Вправи
 
-### Код (exercises.c)
+### Код (exercises.rs)
 
-Файл: `code/lesson04/exercises.c`.
+Файл: `code/lesson04/exercises.rs`.
 
 | № | Що зробити | Складність |
 |---|---|---|
-| 1 | `mac_table_learn` / `mac_table_lookup` — MAC-таблиця (масив у структурі) | ★ |
+| 1 | `MacTable::learn` / `MacTable::lookup` — MAC-таблиця (`HashMap` у структурі) | ★ |
 | 2 | `forward` — рішення комутатора: розсилка, точна доставка, відкидання | ★★ |
 | 3 | `parse_vlan_tag` — дістати VID і PCP з тегу 802.1Q | ★★ |
-| 4 | `add_vlan_tag` — вставити тег (новий кадр у вихідний буфер) із перевіркою меж | ★★ |
+| 4 | `add_vlan_tag` — вставити тег (новий кадр у `Vec<u8>`) із перевіркою значень | ★★ |
 | 5 | `strip_vlan_tag` — прибрати тег | ★ |
-| 6 | `egress` — вихід кадру з access- і trunk-порту з native VLAN | ★★★ |
+| 6 | `egress` — вихід кадру з access- і trunk-порту з native VLAN (`enum PortConfig`) | ★★★ |
 
 ```bash
-gcc -std=c11 -Wall -Wextra exercises.c -o exercises && ./exercises
+rustc --edition 2024 exercises.rs && ./exercises
 ```
 
 ### Лабораторна (Linux / WSL)
