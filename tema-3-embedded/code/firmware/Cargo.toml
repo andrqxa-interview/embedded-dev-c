@@ -12,6 +12,7 @@ bench = false
 
 [dependencies]
 embassy-stm32 = { version = "0.6.0", features = ["defmt", "stm32f446re", "unstable-pac", "memory-x", "time-driver-any", "exti"] }
+embedded-hal-nb = "1.0.0"
 
 # Те, що потрібне лише самим прошивкам з examples/
 [dev-dependencies]
