@@ -17,7 +17,7 @@ UART і STM32 (тема 3) — і пишеш програми, які **керу
 |---|---|---|---|
 | 1 | [Архітектура безпілотної системи: автопілот, наземна станція, канал зв'язку](01_arkhitektura.md) | 2 | 3 |
 | 2 | [ArduPilot, симулятор SITL, Mission Planner / QGroundControl](02_ardupilot_sitl_gcs.md) | 4 | 6 |
-| 3 | [MAVLink на C: пакет, MAVLink C library, TCP-клієнт](03_mavlink_c.md) | 3 | 5 |
+| 3 | [MAVLink на Rust: пакет, крейт `mavlink`, TCP-клієнт](03_mavlink.md) | 3 | 5 |
 | 4 | [Телеметрія: позиція, висота, батарея, режими](04_telemetriya.md) | 3 | 5 |
 | 5 | [Керування: режим, ARM, зліт, політ у точку, посадка](05_keruvannya.md) | 4 | 6 |
 | 6 | [Маршрути, геозони, повернення додому (RTL)](06_marshruty_geozony_rtl.md) | 4 | 7 |
@@ -29,7 +29,7 @@ UART і STM32 (тема 3) — і пишеш програми, які **керу
 
 ## Що встановити
 
-Докладно — в [уроці 2](02_ardupilot_sitl_gcs.md) (SITL і наземна станція) і [уроці 3](03_mavlink_c.md) (MAVLink C library).
+Докладно — в [уроці 2](02_ardupilot_sitl_gcs.md) (SITL і наземна станція) і [уроці 3](03_mavlink.md) (крейт `mavlink`).
 
 | Що | Windows | macOS | Linux |
 |---|---|---|---|
