@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 5. Керування потоком виконання (if, switch) · Embedded Dev C</title>
+<title>Урок 5. Керування потоком виконання: if, match, Option · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,42 +13,48 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на C</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на C, компілятор gcc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html" aria-current="page"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання (if, switch)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли (for, while), вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, передача через вказівник, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_vkazivnyky_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Вказівники та пам&#x27;ять: стек і купа</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_make_i_cmake.html"><span class="nav-num">13</span><span class="nav-name">Make і CMake</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на Rust, компілятор rustc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html" aria-current="page"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання: if, match, Option</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли: for, while, loop, вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, посилання, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви, зрізи, вектори і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури, методи, enum і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_volodinnya_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Володіння і позичання: стек, купа, час життя</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_cargo.html"><span class="nav-num">13</span><span class="nav-name">Cargo: проєкти, крейти, тести, інструменти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_treity_i_uzahalnennya.html"><span class="nav-num">14</span><span class="nav-name">Трейти і узагальнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="15"><a href="15_zamykannya_i_iteratory.html"><span class="nav-num">15</span><span class="nav-name">Замикання, ітератори, колекції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="16"><a href="16_chas_zhyttya_i_rozumni_vkazivnyky.html"><span class="nav-num">16</span><span class="nav-name">Час життя і розумні вказівники</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="17"><a href="17_potoky.html"><span class="nav-num">17</span><span class="nav-name">Потоки і спільні дані: Arc, Mutex, атомарні типи, канали</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="18"><a href="18_async.html"><span class="nav-num">18</span><span class="nav-name">async/await: асинхронність без потоків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="19"><a href="19_unsafe_ffi_makrosy.html"><span class="nav-num">19</span><span class="nav-name">unsafe, FFI, макроси і no_std</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
-    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на C</a></p><h1><span class="lesson-num">Урок 5</span> Керування потоком виконання (if, switch)</h1><p class="lesson-meta">Тема 1 · аудиторія 4 год · самостійно 6 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-c/code/lesson05" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-c/05_umovy.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
+    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><h1><span class="lesson-num">Урок 5</span> Керування потоком виконання: if, match, Option</h1><p class="lesson-meta">Тема 1 · аудиторія 4 год · самостійно 6 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-rust/code/lesson05" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-rust/05_umovy.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
 <li>як програма приймає рішення: <code>if</code>, <code>else if</code>, <code>else</code>;</li>
 <li>оператори порівняння <code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>;</li>
 <li>логічні операції "і" <code>&amp;&amp;</code>, "або" <code>||</code>, "не" <code>!</code> і їх скорочене обчислення;</li>
-<li><code>switch</code> для вибору режиму польоту і навіщо <code>break</code>;</li>
-<li>тернарний оператор <code>умова ? a : b</code>;</li>
-<li>типові пастки: <code>=</code> замість <code>==</code>, крапка з комою після <code>if</code>.</li>
+<li><code>if</code> як вираз, що повертає значення (замість тернарного оператора C);</li>
+<li><code>match</code> для вибору режиму польоту: шаблони, діапазони, <code>|</code>, <code>_</code>, вичерпність;</li>
+<li>перше знайомство з <code>enum</code> і <code>Option&lt;T&gt;</code> — "значення або нічого";</li>
+<li><code>if let</code> і <code>let else</code> — короткі форми <code>match</code>.</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
 <p>Уся логіка безпеки дрона — це умови: "якщо заряд нижче 20% — повернутися додому", "якщо
 немає GPS — заборонити режим LOITER", "якщо висота більша за ліміт геозони — знизитися".
 Польотний контролер перевіряє десятки таких умов сотні разів за секунду. Режими польоту
-(STABILIZE, LOITER, RTL, LAND) в ArduPilot і в будь-якій прошивці перемикаються через <code>switch</code>.
-Помилка в одній умові (<code>&lt;</code> замість <code>&lt;=</code>) може коштувати дрона.</p>
+(STABILIZE, LOITER, RTL, LAND) у будь-якій прошивці перемикаються вибором за режимом. Помилка в
+одній умові (<code>&lt;</code> замість <code>&lt;=</code>) може коштувати дрона.</p>
+<p>У C забутий <code>case</code> у <code>switch</code> — тихий баг. У Rust <code>match</code> зобов'язаний обробити <strong>всі</strong> варіанти:
+додав новий режим польоту — компілятор покаже кожне місце, де його ще не обробили.</p>
 </section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
 <h3 id="if-else">if / else</h3>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">battery</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Посадка!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">if</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Посадка!"</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 
-<p>Якщо умова в дужках істинна — виконується блок у фігурних дужках, інакше — пропускається.</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">battery</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"OK</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">battery</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"LOW</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<p>Якщо умова істинна — виконується блок у фігурних дужках, інакше — пропускається. Круглі дужки
+навколо умови не потрібні (компілятор навіть попередить про зайві), а <strong>фігурні — обов'язкові</strong>
+завжди, навіть для одного рядка. Цілий клас багів C ("другий рядок випав з умови") у Rust
+неможливий.</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">if</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">50</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"OK"</span><span class="p">);</span>
+<span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"LOW"</span><span class="p">);</span>
 <span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"CRITICAL</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"CRITICAL"</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 
@@ -65,8 +71,6 @@
                   "LOW"      "CRITICAL"
 </code></pre></div>
 
-<p>Правило курсу: <strong>фігурні дужки завжди</strong>, навіть для одного рядка. Без них легко додати другий
-рядок, який "випадково" опиниться поза умовою.</p>
 <h3 id="порівняння">Порівняння</h3>
 <table>
 <thead>
@@ -80,7 +84,7 @@
 <tr>
 <td><code>==</code></td>
 <td>дорівнює</td>
-<td><code>mode == 3</code></td>
+<td><code>mode == FlightMode::Rtl</code></td>
 </tr>
 <tr>
 <td><code>!=</code></td>
@@ -99,21 +103,15 @@
 </tr>
 </tbody>
 </table>
-<p>Результат порівняння в C — ціле число: 1 (істина) або 0 (хиба). В умові будь-яке ненульове
-значення — істина: <code>if (satellites)</code> означає <code>if (satellites != 0)</code>.</p>
-<p><strong>Пастка №1:</strong> <code>=</code> — присвоєння, <code>==</code> — порівняння.</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">       </span><span class="c1">// ПОМИЛКА: записує 3 в mode, умова завжди істинна</span>
-</code></pre></div>
-
-<p><code>gcc -Wall</code> попередить: <code>suggest parentheses around assignment used as truth value</code>.</p>
-<p><strong>Пастка №2:</strong> крапка з комою після <code>if</code>.</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">battery</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">20</span><span class="p">);</span><span class="w">    </span><span class="c1">// ";" - це порожня інструкція, умова закінчилась тут</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">land</span><span class="p">();</span><span class="w">           </span><span class="c1">// виконається ЗАВЖДИ</span>
-<span class="p">}</span>
-</code></pre></div>
-
-<p><strong>Пастка №3:</strong> дробові через <code>==</code> (урок 4) — тільки з допуском.</p>
+<p>Результат порівняння — <code>bool</code>. Умова в <code>if</code> <strong>має бути <code>bool</code></strong>: <code>if satellites { ... }</code> не
+збереться (<code>expected bool, found integer</code>). Пиши явно: <code>if satellites != 0</code>.</p>
+<p>Пастки C тут не працюють:</p>
+<ul>
+<li><code>if mode = 3 { ... }</code> — помилка компіляції: присвоєння не повертає <code>bool</code>.</li>
+<li><code>if battery &lt; 20; { ... }</code> — синтаксична помилка, а не тихий баг.</li>
+<li>Порівнювати можна лише значення <strong>одного типу</strong>: <code>x_u8 == x_i32</code> не збереться.</li>
+</ul>
+<p>Пастка, що лишається: <strong>дробові через <code>==</code></strong> (урок 4) — тільки з допуском.</p>
 <h3 id="логічні-операції">Логічні операції</h3><div class="widget" data-widget="logic-truth"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
 <table>
 <thead>
@@ -141,140 +139,214 @@
 </tr>
 </tbody>
 </table>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">bool</span><span class="w"> </span><span class="n">gps_ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">satellites</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">armed</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">gps_ok</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">30</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// усе одночасно</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Можна злітати</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">gps_ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">satellites</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="n">armed</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">gps_ok</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">30</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// усе одночасно</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Можна злітати"</span><span class="p">);</span>
 <span class="p">}</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">gps_ok</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">30</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">            </span><span class="c1">// хоча б одна проблема</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Попередження</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="k">if</span><span class="w"> </span><span class="o">!</span><span class="n">gps_ok</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">30</span><span class="w"> </span><span class="p">{</span><span class="w">            </span><span class="c1">// хоча б одна проблема</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Попередження"</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 
 <p><strong>Скорочене обчислення.</strong> <code>&amp;&amp;</code> зупиняється на першому <code>false</code>, <code>||</code> — на першому <code>true</code>. Це
 корисно для захисту:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">count</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// ділення не виконається, якщо count == 0</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">if</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// ділення не виконається, якщо count == 0</span>
 </code></pre></div>
 
 <p><strong>Пріоритет:</strong> <code>!</code> сильніший за <code>&amp;&amp;</code>, а <code>&amp;&amp;</code> сильніший за <code>||</code>. Коли змішуєш <code>&amp;&amp;</code> і <code>||</code> — став
-дужки, навіть якщо пам'ятаєш правила: <code>(a &amp;&amp; b) || c</code>.</p>
-<p><strong>Діапазон</strong> записується двома порівняннями: <code>altitude &gt;= 30 &amp;&amp; altitude &lt;= 120</code>. Запис
-<code>30 &lt;= altitude &lt;= 120</code> компілюється (з попередженням <code>-Wparentheses</code>), але працює неправильно: спершу <code>30 &lt;= altitude</code> дає 0 або 1,
-і потім <code>0 &lt;= 120</code> чи <code>1 &lt;= 120</code> — завжди істина.</p>
-<h3 id="switch">switch</h3><div class="widget" data-widget="mode-switch-sim"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
-<p>Коли змінна порівнюється з кількома <strong>цілими</strong> константами — зручніше <code>switch</code>:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">enum</span><span class="w"> </span><span class="n">FlightMode</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">MODE_STABILIZE</span><span class="p">,</span><span class="w"> </span><span class="n">MODE_LOITER</span><span class="p">,</span><span class="w"> </span><span class="n">MODE_RTL</span><span class="p">,</span><span class="w"> </span><span class="n">MODE_LAND</span><span class="w"> </span><span class="p">};</span>
+дужки: <code>(a &amp;&amp; b) || c</code>.</p>
+<p><strong>Діапазон</strong> записується двома порівняннями: <code>altitude &gt;= 30.0 &amp;&amp; altitude &lt;= 120.0</code>. Або
+методом діапазону: <code>(30.0..=120.0).contains(&amp;altitude)</code>. Запис <code>30 &lt;= alt &lt;= 120</code> не збереться
+(<code>comparison operators cannot be chained</code>) — у C він збирався і працював неправильно.</p>
+<h3 id="if-це-вираз">if — це вираз</h3>
+<p>У Rust майже все є <strong>виразом</strong> — тобто має значення. <code>if</code> теж:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">gps_text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">gps_ok</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"fix"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"немає"</span><span class="w"> </span><span class="p">};</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">night</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="p">};</span>
+</code></pre></div>
 
-<span class="k">enum</span><span class="w"> </span><span class="n">FlightMode</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MODE_RTL</span><span class="p">;</span>
-<span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">mode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="k">case</span><span class="w"> </span><span class="no">MODE_STABILIZE</span><span class="p">:</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"ручне керування</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">break</span><span class="p">;</span>
-<span class="k">case</span><span class="w"> </span><span class="no">MODE_LOITER</span><span class="p">:</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"утримання позиції</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">break</span><span class="p">;</span>
-<span class="k">case</span><span class="w"> </span><span class="no">MODE_RTL</span><span class="p">:</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"повернення додому</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">break</span><span class="p">;</span>
-<span class="k">case</span><span class="w"> </span><span class="no">MODE_LAND</span><span class="p">:</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"посадка</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+<p>Значення гілки — останній вираз у ній <strong>без крапки з комою</strong>. Обидві гілки мають повертати
+значення одного типу. Тернарного оператора <code>умова ? a : b</code> у Rust немає — <code>if</code> робить те саме.</p>
+<h3 id="match">match</h3>
+<p>Коли значення треба порівняти з кількома варіантами — <code>match</code>. Спершу оголосимо <strong>перелічення</strong>
+(<code>enum</code>) режимів польоту:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">enum</span><span class="w"> </span><span class="nc">FlightMode</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Stabilize</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Loiter</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Rtl</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Land</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FlightMode</span><span class="p">::</span><span class="n">Rtl</span><span class="p">;</span>
+<span class="k">match</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">FlightMode</span><span class="p">::</span><span class="n">Stabilize</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"ручне керування"</span><span class="p">),</span>
+<span class="w">    </span><span class="n">FlightMode</span><span class="p">::</span><span class="n">Loiter</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"утримання позиції"</span><span class="p">),</span>
+<span class="w">    </span><span class="n">FlightMode</span><span class="p">::</span><span class="n">Rtl</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"повернення додому"</span><span class="p">),</span>
+<span class="w">    </span><span class="n">FlightMode</span><span class="p">::</span><span class="n">Land</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"посадка"</span><span class="p">),</span>
 <span class="p">}</span>
 </code></pre></div>
 
 <ul>
-<li><code>enum</code> — набір іменованих цілих констант: <code>MODE_STABILIZE</code> = 0, <code>MODE_LOITER</code> = 1 і т.д. Код
-  читається як текст, а не як "магічні" числа. Детально — в <a href="09_struktury_i_moduli.html">уроці 9</a>.</li>
-<li><code>case</code> — мітка: "якщо значення таке — почни звідси".</li>
-<li><code>break</code> — вийти зі <code>switch</code>. <strong>Без <code>break</code> виконання "провалюється" в наступний <code>case</code>!</strong></li>
-<li><code>default:</code> — "у всіх інших випадках" (як останній <code>else</code>).</li>
+<li><code>enum</code> — тип, значення якого може бути <strong>лише одним</strong> із перелічених варіантів. Не число, як
+  у C, а окремий тип: <code>FlightMode</code> не сплутаєш з <code>i32</code>. Детально — в <a href="09_struktury_i_moduli.html">уроці 9</a>.</li>
+<li>Кожна гілка: <code>шаблон =&gt; вираз</code>. Гілки розділяються комами. Для кількох рядків —
+  <code>шаблон =&gt; { ... }</code>.</li>
+<li><strong><code>break</code> не потрібен</strong>: виконується рівно одна гілка, "провалювання" не буває.</li>
+<li><strong>Вичерпність:</strong> якщо забути варіант, програма не збереться:</li>
 </ul>
-<p>"Провалювання" іноді використовують навмисно — кілька значень з однаковою дією:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">command</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="k">case</span><span class="w"> </span><span class="sc">'L'</span><span class="p">:</span>
-<span class="k">case</span><span class="w"> </span><span class="sc">'l'</span><span class="p">:</span><span class="w">                 </span><span class="c1">// і велика, і мала літера</span>
-<span class="w">    </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MODE_LAND</span><span class="p">;</span>
-<span class="w">    </span><span class="k">break</span><span class="p">;</span>
-<span class="k">default</span><span class="o">:</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"невідома команда</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+<div class="hl"><pre><span></span><code class="language-text">error[E0004]: non-exhaustive patterns: `FlightMode::Land` not covered
+</code></pre></div>
+
+<p>Шаблони можуть бути не тільки варіантами <code>enum</code>:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">match</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="mi">50</span><span class="o">..=</span><span class="mi">100</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"OK"</span><span class="p">,</span><span class="w">              </span><span class="c1">// діапазон включно</span>
+<span class="w">    </span><span class="mi">20</span><span class="o">..=</span><span class="mi">49</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"LOW"</span><span class="p">,</span>
+<span class="w">    </span><span class="mi">0</span><span class="o">..=</span><span class="mi">19</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"CRITICAL"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"INVALID"</span><span class="p">,</span><span class="w">                </span><span class="c1">// _ - "усе інше", як default у C</span>
+<span class="p">};</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">match</span><span class="w"> </span><span class="n">command</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="sc">'S'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="sc">'s'</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">FlightMode</span><span class="p">::</span><span class="n">Stabilize</span><span class="p">,</span><span class="w">   </span><span class="c1">// | - кілька варіантів в одній гілці</span>
+<span class="w">    </span><span class="sc">'L'</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="sc">'l'</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">FlightMode</span><span class="p">::</span><span class="n">Loiter</span><span class="p">,</span>
+<span class="w">    </span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">FlightMode</span><span class="p">::</span><span class="n">Land</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="k">match</span><span class="w"> </span><span class="n">altitude_m</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">120</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"вище геозони на {} м"</span><span class="p">,</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">120</span><span class="p">),</span><span class="w">   </span><span class="c1">// "охоронець" (guard)</span>
+<span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"висота {a} м"</span><span class="p">),</span><span class="w">                               </span><span class="c1">// a - нова змінна зі значенням</span>
 <span class="p">}</span>
 </code></pre></div>
 
-<p><code>switch</code> працює тільки з цілими типами (<code>int</code>, <code>char</code>, <code>enum</code>). Рядки (<code>"RTL"</code>) і дробові —
-тільки через <code>if</code>. Плюс <code>enum</code> у <code>switch</code>: <code>gcc -Wall</code> попередить, якщо якийсь режим забули
-обробити (<code>enumeration value 'MODE_LAND' not handled in switch</code>).</p>
-<h3 id="тернарний-оператор">Тернарний оператор</h3>
-<p>Короткий <code>if-else</code>, який повертає значення:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="n">printf</span><span class="p">(</span><span class="s">"GPS: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">gps_ok</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"fix"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"немає"</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="n">limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">night</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+<p><code>match</code> теж вираз: результат гілки можна одразу зберегти в змінну. <code>match</code> працює з цілими,
+символами, рядками (<code>match name { "RTL" =&gt; ..., _ =&gt; ... }</code>), кортежами і структурами — для
+рядків не потрібен ланцюжок <code>if</code> + <code>strcmp</code>, як у C.</p>
+<p>Порівняння кількох значень одразу — через <strong>кортеж</strong> (<code>(a, b)</code>, детально в уроці 7):</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">match</span><span class="w"> </span><span class="p">(</span><span class="n">armed</span><span class="p">,</span><span class="w"> </span><span class="n">gps_ok</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"спершу заармити"</span><span class="p">),</span>
+<span class="w">    </span><span class="p">(</span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"чекаємо GPS"</span><span class="p">),</span>
+<span class="w">    </span><span class="p">(</span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"готові"</span><span class="p">),</span>
+<span class="p">}</span>
 </code></pre></div>
 
-<p>Читається: "умова ? значення_якщо_так : значення_якщо_ні". Використовуй для простих випадків;
-вкладені тернарні оператори важко читати.</p>
+<h3 id="option-значення-або-нічого">Option: значення або нічого</h3>
+<p>У C "немає значення" позначають умовно: <code>-1</code>, <code>0</code>, <code>NULL</code>, <code>NaN</code>. Про це легко забути, і <code>-1</code>
+потрапить у розрахунок відстані. Rust для цього має тип <code>Option&lt;T&gt;</code>:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">enum</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// уже є в стандартній бібліотеці, оголошувати не треба</span>
+<span class="w">    </span><span class="nb">Some</span><span class="p">(</span><span class="n">T</span><span class="p">),</span><span class="w">       </span><span class="c1">// є значення типу T</span>
+<span class="w">    </span><span class="nb">None</span><span class="p">,</span><span class="w">          </span><span class="c1">// значення немає</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">home_distance</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">None</span><span class="p">;</span><span class="w">   </span><span class="c1">// GPS ще не знайшов "дім"</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">last_rssi</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">i32</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="o">-</span><span class="mi">67</span><span class="p">);</span>
+
+<span class="k">match</span><span class="w"> </span><span class="n">home_distance</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nb">Some</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"До дому {d:.0} м"</span><span class="p">),</span><span class="w">   </span><span class="c1">// d - значення "всередині" Some</span>
+<span class="w">    </span><span class="nb">None</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Точка дому не встановлена"</span><span class="p">),</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>Option&lt;f64&gt;</code> — це <strong>інший тип</strong>, ніж <code>f64</code>. Скласти <code>home_distance + 10.0</code> не вийде: компілятор
+змусить спершу перевірити, чи є значення. Так зникає ціла категорія багів "забули перевірити на
+NULL" — Тоні Гоар, автор <code>NULL</code>, назвав його "помилкою на мільярд доларів".</p>
+<p>Ти вже бачив <code>Option</code> в уроці 4: <code>255u8.checked_add(1)</code> повертає <code>None</code>, а <code>'7'.to_digit(10)</code> —
+<code>Some(7)</code>.</p>
+<h3 id="if-let-і-let-else">if let і let else</h3>
+<p>Коли цікавить лише один варіант, повний <code>match</code> громіздкий. Скорочення:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">rssi</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">last_rssi</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"RSSI: {rssi} дБм"</span><span class="p">);</span><span class="w">      </span><span class="c1">// виконається, тільки якщо Some</span>
+<span class="p">}</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">distance</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">home_distance</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"немає точки дому - RTL неможливий"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="p">;</span><span class="w">                             </span><span class="c1">// гілка else ЗОБОВ'ЯЗАНА вийти з функції</span>
+<span class="p">};</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"До дому {distance} м"</span><span class="p">);</span><span class="w">      </span><span class="c1">// тут distance - звичайне f64</span>
+</code></pre></div>
+
+<p><code>let else</code> зручний на початку функції: "якщо даних немає — вийди, а далі працюй зі значенням".
+Корисні методи <code>Option</code>: <code>x.is_some()</code>, <code>x.is_none()</code>, <code>x.unwrap_or(0)</code> — значення або запасне.</p>
+<p>Метод <code>x.unwrap()</code> дістає значення, а якщо там <code>None</code> — <strong>панікує</strong>. У прикладах і тестах він
+зручний, а в коді, що літає, — ні: краще <code>match</code>, <code>if let</code> або <code>unwrap_or</code>.</p>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
-<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-1-c/code/lesson05
-gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>example.c<span class="w"> </span>-o<span class="w"> </span>example<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
-</code></pre></div><details class="run-example"><summary>Повний код <code>example.c</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-c"><span class="cm">/* Урок 5. Умови: передпольотна перевірка і режими польоту.</span>
-<span class="cm">   Збірка: gcc -std=c11 -Wall -Wextra example.c -o example &amp;&amp; ./example */</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdbool.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-1-rust/code/lesson05
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>example.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
+</code></pre></div><details class="run-example"><summary>Повний код <code>example.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Урок 5. Умови: передпольотна перевірка і режими польоту.</span>
+<span class="c1">// Збірка: rustc --edition 2024 example.rs &amp;&amp; ./example</span>
 
-<span class="cm">/* Режими польоту. enum - це набір іменованих цілих констант (детально - в уроці 9) */</span>
-<span class="k">enum</span><span class="w"> </span><span class="n">FlightMode</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">MODE_STABILIZE</span><span class="p">,</span><span class="w"> </span><span class="n">MODE_LOITER</span><span class="p">,</span><span class="w"> </span><span class="n">MODE_RTL</span><span class="p">,</span><span class="w"> </span><span class="n">MODE_LAND</span><span class="w"> </span><span class="p">};</span>
+<span class="c1">// Режими польоту. enum - тип, значення якого - один із перелічених варіантів (детально - в уроці 9)</span>
+<span class="cp">#[allow(dead_code)]</span><span class="w"> </span><span class="c1">// у прикладі використовуємо не всі варіанти</span>
+<span class="cp">#[derive(Debug, Clone, Copy, PartialEq)]</span>
+<span class="k">enum</span><span class="w"> </span><span class="nc">FlightMode</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Stabilize</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Loiter</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Rtl</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Land</span><span class="p">,</span>
+<span class="p">}</span>
 
-<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">45</span><span class="p">;</span><span class="w">         </span><span class="cm">/* заряд, % */</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">satellites</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span><span class="w">       </span><span class="cm">/* кількість супутників GPS */</span>
-<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">armed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span><span class="w">        </span><span class="cm">/* мотори заармлені */</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">altitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">132.0</span><span class="p">;</span><span class="w">  </span><span class="cm">/* висота, м */</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">45</span><span class="p">;</span><span class="w"> </span><span class="c1">// заряд, %</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">satellites</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span><span class="w"> </span><span class="c1">// кількість супутників GPS</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">armed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span><span class="w"> </span><span class="c1">// мотори заармлені</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">altitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">132.0</span><span class="p">;</span><span class="w"> </span><span class="c1">// висота, м</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== Батарея ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">battery</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"Заряд %d%%: OK</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">battery</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">battery</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"Заряд %d%%: LOW - час повертатися</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">battery</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Батарея ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">50</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Заряд {battery}%: OK"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">20</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Заряд {battery}%: LOW - час повертатися"</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"Заряд %d%%: CRITICAL - посадка!</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">battery</span><span class="p">);</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Заряд {battery}%: CRITICAL - посадка!"</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== Готовність до зльоту ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">gps_ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">satellites</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">armed</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">gps_ok</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">30</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"Можна злітати</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Готовність до зльоту ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">gps_ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">satellites</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">armed</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">gps_ok</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">30</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Можна злітати"</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"Зліт заборонено</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Зліт заборонено"</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">gps_ok</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">30</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"Попередження: перевір GPS і батарею</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== Геозона ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">MAX_ALT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">120.0</span><span class="p">;</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">altitude</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">MAX_ALT</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"Висота %.1f м перевищує ліміт %.1f м на %.1f м</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">altitude</span><span class="p">,</span><span class="w"> </span><span class="n">MAX_ALT</span><span class="p">,</span><span class="w"> </span><span class="n">altitude</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">MAX_ALT</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">!</span><span class="n">gps_ok</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">30</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Попередження: перевір GPS і батарею"</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== Режим (switch) ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">enum</span><span class="w"> </span><span class="n">FlightMode</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MODE_RTL</span><span class="p">;</span>
-<span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">mode</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">MODE_STABILIZE</span><span class="p">:</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"STABILIZE: ручне керування</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">break</span><span class="p">;</span>
-<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">MODE_LOITER</span><span class="p">:</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"LOITER: утримання позиції</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">break</span><span class="p">;</span>
-<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">MODE_RTL</span><span class="p">:</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"RTL: повернення додому</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">break</span><span class="p">;</span>
-<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="no">MODE_LAND</span><span class="p">:</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"LAND: посадка</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Геозона ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">MAX_ALT</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">120.0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">altitude</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">MAX_ALT</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Висота {altitude:.1} м перевищує ліміт {MAX_ALT:.1} м на {:.1} м"</span><span class="p">,</span><span class="w"> </span><span class="n">altitude</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">MAX_ALT</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== Тернарний оператор ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"GPS: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">gps_ok</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"fix"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"немає"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Режим (match) ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FlightMode</span><span class="p">::</span><span class="n">Rtl</span><span class="p">;</span>
+<span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">FlightMode</span><span class="p">::</span><span class="n">Stabilize</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"STABILIZE: ручне керування"</span><span class="p">),</span>
+<span class="w">        </span><span class="n">FlightMode</span><span class="p">::</span><span class="n">Loiter</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"LOITER: утримання позиції"</span><span class="p">),</span>
+<span class="w">        </span><span class="n">FlightMode</span><span class="p">::</span><span class="n">Rtl</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"RTL: повернення додому"</span><span class="p">),</span>
+<span class="w">        </span><span class="n">FlightMode</span><span class="p">::</span><span class="n">Land</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"LAND: посадка"</span><span class="p">),</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== if як вираз ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">gps_text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">gps_ok</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"fix"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"немає"</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"GPS: {gps_text}"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== match з діапазонами ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">match</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="mi">50</span><span class="o">..=</span><span class="mi">100</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"OK"</span><span class="p">,</span>
+<span class="w">        </span><span class="mi">20</span><span class="o">..=</span><span class="mi">49</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"LOW"</span><span class="p">,</span>
+<span class="w">        </span><span class="mi">0</span><span class="o">..=</span><span class="mi">19</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"CRITICAL"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"INVALID"</span><span class="p">,</span><span class="w"> </span><span class="c1">// усе інше: від'ємні та &gt; 100</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Рівень заряду: {level}"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Option: значення може бути відсутнім ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">home_distance</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">None</span><span class="p">;</span><span class="w"> </span><span class="c1">// GPS ще не знайшов "дім"</span>
+<span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="n">home_distance</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nb">Some</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"До дому {d:.0} м"</span><span class="p">),</span>
+<span class="w">        </span><span class="nb">None</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Точка дому ще не встановлена"</span><span class="p">),</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">last_rssi</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">i32</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="o">-</span><span class="mi">67</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">rssi</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">last_rssi</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Останній RSSI: {rssi} дБм"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 </details>
@@ -286,14 +358,20 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 Можна злітати
 === Геозона ===
 Висота 132.0 м перевищує ліміт 120.0 м на 12.0 м
-=== Режим (switch) ===
+=== Режим (match) ===
 RTL: повернення додому
-=== Тернарний оператор ===
+=== if як вираз ===
 GPS: fix
+=== match з діапазонами ===
+Рівень заряду: LOW
+=== Option: значення може бути відсутнім ===
+Точка дому ще не встановлена
+Останній RSSI: -67 дБм
 </code></pre></div>
 
-<p>Поекспериментуй: зміни <code>battery</code> на 15 і на 80, <code>satellites</code> на 4, <code>mode</code> на <code>MODE_LAND</code>. Видали
-один <code>break</code> і подивись, що надрукує <code>switch</code>.</p>
+<p>Поекспериментуй: зміни <code>battery</code> на 15 і на 80, <code>satellites</code> на 4, <code>mode</code> на <code>FlightMode::Land</code>,
+<code>home_distance</code> на <code>Some(350.0)</code>. Потім видали одну гілку з <code>match mode</code> і прочитай помилку
+компілятора.</p>
 </section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
 <table>
 <thead>
@@ -305,24 +383,44 @@ GPS: fix
 </thead>
 <tbody>
 <tr>
-<td><code>if (x = 5)</code></td>
-<td>присвоєння, умова завжди істинна</td>
-<td><code>==</code>; збирай з <code>-Wall</code></td>
+<td><code>if x { }</code> для числа <code>x</code></td>
+<td><code>mismatched types: expected bool, found integer</code></td>
+<td><code>if x != 0 { }</code></td>
 </tr>
 <tr>
-<td><code>if (...);</code></td>
-<td>блок виконується завжди</td>
-<td>без <code>;</code> після <code>)</code></td>
+<td>Забута гілка в <code>match</code></td>
+<td><code>non-exhaustive patterns: ... not covered</code></td>
+<td>додай гілку або <code>_ =&gt; ...</code></td>
 </tr>
 <tr>
-<td>Забутий <code>break</code> у <code>switch</code></td>
-<td>виконуються і наступні <code>case</code></td>
-<td><code>break</code> у кінці кожного <code>case</code></td>
+<td><code>_</code> першою гілкою</td>
+<td>наступні гілки ніколи не спрацюють (<code>unreachable pattern</code>)</td>
+<td><code>_</code> — завжди останньою</td>
 </tr>
 <tr>
 <td><code>30 &lt;= alt &lt;= 120</code></td>
-<td>завжди істина</td>
+<td><code>comparison operators cannot be chained</code></td>
 <td><code>alt &gt;= 30 &amp;&amp; alt &lt;= 120</code></td>
+</tr>
+<tr>
+<td>Різні типи в гілках <code>if</code>/<code>match</code></td>
+<td><code>`if` and `else` have incompatible types</code></td>
+<td>обидві гілки — один тип</td>
+</tr>
+<tr>
+<td><code>;</code> після значення в гілці <code>if</code>-виразу</td>
+<td>гілка повертає <code>()</code> замість значення</td>
+<td>останній вираз — без <code>;</code></td>
+</tr>
+<tr>
+<td><code>home_distance + 10.0</code> для <code>Option</code></td>
+<td><code>cannot add `{float}` to `Option&lt;f64&gt;`</code></td>
+<td>спершу <code>match</code> / <code>if let</code> / <code>unwrap_or</code></td>
+</tr>
+<tr>
+<td><code>.unwrap()</code> на <code>None</code></td>
+<td>паніка <code>called Option::unwrap() on a None value</code></td>
+<td><code>match</code>, <code>if let</code>, <code>unwrap_or</code></td>
 </tr>
 <tr>
 <td>Неправильний порядок <code>else if</code></td>
@@ -330,25 +428,15 @@ GPS: fix
 <td>від найвужчої / найбільшої до загальної</td>
 </tr>
 <tr>
-<td><code>switch</code> по рядку</td>
-<td>помилка компіляції</td>
-<td>для рядків — <code>if</code> + <code>strcmp</code> (урок 8)</td>
-</tr>
-<tr>
 <td><code>&lt;</code> замість <code>&lt;=</code> на межі</td>
 <td>значення на межі обробляється неправильно</td>
 <td>перевіряй межові значення тестами</td>
 </tr>
-<tr>
-<td>Без фігурних дужок</td>
-<td>другий рядок "випадає" з умови</td>
-<td><code>{ }</code> завжди</td>
-</tr>
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Файл: <code>code/lesson05/exercises.c</code>.</p>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>exercises.c<span class="w"> </span>-o<span class="w"> </span>exercises<span class="w"> </span>-lm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+<p>Файл: <code>code/lesson05/exercises.rs</code>.</p>
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
 </code></pre></div>
 
 <table>
@@ -372,7 +460,7 @@ GPS: fix
 </tr>
 <tr>
 <td>3</td>
-<td><code>mode_name</code> — назва режиму за символом команди через <code>switch</code></td>
+<td><code>mode_name</code> — назва режиму за символом команди через <code>match</code></td>
 <td>★★</td>
 </tr>
 <tr>
@@ -385,6 +473,21 @@ GPS: fix
 <td><code>max_speed</code> — ліміт швидкості з урахуванням вітру і ночі</td>
 <td>★★★</td>
 </tr>
+<tr>
+<td>6</td>
+<td><code>parse_mode</code> — символ команди в <code>Option&lt;FlightMode&gt;</code></td>
+<td>★★</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>average_charge</code> — середнє або <code>None</code>, якщо вимірювань немає</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>transition_allowed</code> — чи дозволений перехід між режимами (<code>match</code> по парі)</td>
+<td>★★★</td>
+</tr>
 </tbody>
 </table>
 <p>Перевірки навмисно тестують межі (рівно 50%, рівно 20%, вітер рівно 10 м/с). Якщо бачиш <code>[FAIL]</code>
@@ -393,47 +496,48 @@ GPS: fix
 <ol>
 <li>
 <p>Що надрукує код при <code>battery = 60</code>?
-   <code>c
-   if (battery &gt;= 20) { printf("LOW\n"); } else if (battery &gt;= 50) { printf("OK\n"); }</code>
+   <code>rust
+   if battery &gt;= 20 { println!("LOW"); } else if battery &gt;= 50 { println!("OK"); }</code>
  <br />
 <details><summary>Відповідь</summary><code>LOW</code>. Перша умова вже істинна, решта не перевіряються. Умови треба переставити: спершу <code>&gt;= 50</code>.</details></p>
 </li>
 <li>
-<p>Чому <code>if (count != 0 &amp;&amp; total / count &gt; 5)</code> безпечно навіть при <code>count == 0</code>?
+<p>Чому <code>if count != 0 &amp;&amp; total / count &gt; 5</code> безпечно навіть при <code>count == 0</code>?
  <br />
 <details><summary>Відповідь</summary>Скорочене обчислення: якщо перша частина <code>&amp;&amp;</code> хибна, друга (з діленням) не виконується.</details></p>
 </li>
 <li>
-<p>Що буде, якщо в <code>switch</code> забути <code>break</code>?
+<p>Що буде, якщо в <code>match</code> по <code>FlightMode</code> не обробити <code>Land</code>?
  <br />
-<details><summary>Відповідь</summary>Виконання "провалиться" в наступний <code>case</code> і виконає його код теж, аж до найближчого <code>break</code> або кінця <code>switch</code>.</details></p>
+<details><summary>Відповідь</summary>Програма не збереться: <code>non-exhaustive patterns: `FlightMode::Land` not covered</code>. На відміну від <code>switch</code> у C, <code>match</code> зобов'язаний покрити всі варіанти.</details></p>
 </li>
 <li>
-<p>Як записати "висота поза діапазоном 30..120"?
+<p>Чим <code>Option&lt;i32&gt;</code> краще за "магічне" значення <code>-1</code>?
  <br />
-<details><summary>Відповідь</summary><code>altitude &lt; 30 || altitude &gt; 120</code> або <code>!(altitude &gt;= 30 &amp;&amp; altitude &lt;= 120)</code>.</details></p>
+<details><summary>Відповідь</summary><code>-1</code> — звичайне число, його легко випадково використати в розрахунку. <code>Option&lt;i32&gt;</code> — окремий тип: компілятор не дасть використати значення, поки ти не перевіриш, що це <code>Some</code>.</details></p>
 </li>
 <li>
-<p>З якими типами працює <code>switch</code>?
+<p>Як записати "якщо є RSSI — надрукуй його" однією конструкцією?
  <br />
-<details><summary>Відповідь</summary>Тільки з цілими: <code>int</code>, <code>char</code>, <code>enum</code> тощо. Для рядків і дробових — ланцюжок <code>if / else if</code>.</details>
+<details><summary>Відповідь</summary><code>if let Some(rssi) = last_rssi { println!("{rssi}"); }</code></details>
 </p>
 </li>
 </ol>
 </section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
 <ul>
-<li><code>if / else if / else</code> — перша істинна гілка виконується, решта пропускаються; дужки <code>{}</code> завжди.</li>
-<li><code>==</code> — порівняння, <code>=</code> — присвоєння; дробові — з допуском.</li>
+<li><code>if / else if / else</code> — перша істинна гілка; фігурні дужки обов'язкові, умова — тільки <code>bool</code>.</li>
+<li><code>if</code> — вираз: <code>let x = if c { a } else { b };</code> замінює тернарний оператор.</li>
 <li><code>&amp;&amp;</code>, <code>||</code>, <code>!</code> — скорочене обчислення захищає від ділення на нуль.</li>
-<li><code>switch</code> — вибір за цілим значенням (<code>enum</code> режимів); <code>break</code> у кожному <code>case</code>, <code>default</code> для решти.</li>
-<li><code>умова ? a : b</code> — короткий вибір значення.</li>
-</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="04_zminni_i_typy.html">← Урок 4. Змінні та типи даних, переповнення</a><a class="next" href="06_cykly.html">Урок 6. Цикли (for, while), вкладені цикли →</a></nav>
+<li><code>match</code> — вибір за шаблоном: варіанти <code>enum</code>, діапазони <code>1..=9</code>, <code>|</code>, guard <code>if</code>, <code>_</code>; без <code>break</code>;
+  компілятор вимагає обробити всі варіанти.</li>
+<li><code>Option&lt;T&gt;</code> = <code>Some(значення)</code> або <code>None</code>; дістається через <code>match</code>, <code>if let</code>, <code>let else</code>, <code>unwrap_or</code>.</li>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="04_zminni_i_typy.html">← Урок 4. Змінні та типи даних, переповнення</a><a class="next" href="06_cykly.html">Урок 6. Цикли: for, while, loop, вкладені цикли →</a></nav>
   </main>
   <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
 </div>
-<script>window.LESSON = {"topic": "tema-1", "id": "05", "title": "Урок 5. Керування потоком виконання (if, switch)", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"]};</script>
+<script>window.LESSON = {"topic": "tema-1", "id": "05", "title": "Урок 5. Керування потоком виконання: if, match, Option", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]};</script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/runner.js" defer></script>
-<script src="../assets/widgets/logic-truth.js" defer></script><script src="../assets/widgets/mode-switch-sim.js" defer></script>
+<script src="../assets/widgets/logic-truth.js" defer></script>
 </body>
 </html>

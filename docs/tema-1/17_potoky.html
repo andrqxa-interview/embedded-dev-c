@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 17. Потоки і спільні дані: Arc, Mutex, атомарні типи, канали · Embedded Dev Rust</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/code.css">
+<link rel="stylesheet" href="../assets/runner.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">До змісту</a>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
+  <div class="progress-mini" aria-live="polite"></div>
+  <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на Rust, компілятор rustc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання: if, match, Option</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли: for, while, loop, вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, посилання, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви, зрізи, вектори і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури, методи, enum і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_volodinnya_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Володіння і позичання: стек, купа, час життя</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_cargo.html"><span class="nav-num">13</span><span class="nav-name">Cargo: проєкти, крейти, тести, інструменти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_treity_i_uzahalnennya.html"><span class="nav-num">14</span><span class="nav-name">Трейти і узагальнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="15"><a href="15_zamykannya_i_iteratory.html"><span class="nav-num">15</span><span class="nav-name">Замикання, ітератори, колекції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="16"><a href="16_chas_zhyttya_i_rozumni_vkazivnyky.html"><span class="nav-num">16</span><span class="nav-name">Час життя і розумні вказівники</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="17"><a href="17_potoky.html" aria-current="page"><span class="nav-num">17</span><span class="nav-name">Потоки і спільні дані: Arc, Mutex, атомарні типи, канали</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="18"><a href="18_async.html"><span class="nav-num">18</span><span class="nav-name">async/await: асинхронність без потоків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="19"><a href="19_unsafe_ffi_makrosy.html"><span class="nav-num">19</span><span class="nav-name">unsafe, FFI, макроси і no_std</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <main id="main" class="content">
+    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><h1><span class="lesson-num">Урок 17</span> Потоки і спільні дані: Arc, Mutex, атомарні типи, канали</h1><p class="lesson-meta">Тема 1 · аудиторія 4 год · самостійно 6 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-rust/code/lesson17" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-rust/17_potoky.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
+<ul>
+<li>потоки ОС: <code>thread::spawn</code>, <code>join</code>, <code>move</code>; <code>thread::scope</code> — потоки, що позичають дані;</li>
+<li><code>Arc&lt;T&gt;</code> — <code>Rc</code> для потоків; <code>Mutex&lt;T&gt;</code> і <code>RwLock&lt;T&gt;</code> — спільний змінний стан;</li>
+<li>атомарні типи <code>AtomicU32</code>, <code>AtomicBool</code> і <code>Ordering</code>;</li>
+<li>канали <code>mpsc::channel</code> і <code>sync_channel</code> — передача повідомлень між потоками;</li>
+<li>трейти <code>Send</code> і <code>Sync</code>: як компілятор забороняє гонки даних;</li>
+<li>взаємне блокування (deadlock) і як його уникнути;</li>
+<li>як те саме виглядає на мікроконтролері: переривання, критичні секції, RTOS.</li>
+</ul>
+</section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
+<p>Польотний контролер робить кілька справ "одночасно": читає IMU 1000 разів на секунду, крутить
+регулятор стабілізації, приймає команди з радіо, шле телеметрію, пише журнал. На комп'ютері-компаньйоні
+(Raspberry Pi, тема 5) це окремі потоки ОС. На мікроконтролері — переривання і задачі RTOS або embassy
+(<a href="18_async.html">урок 18</a>).</p>
+<p>Найнебезпечніша помилка паралельного коду — <strong>гонка даних</strong> (data race): два потоки одночасно
+пишуть в одну змінну, і результат залежить від випадку. У C такий баг може роками сидіти в
+прошивці і проявитися раз на сто польотів. Rust <strong>не компілює</strong> програму з гонкою даних: правила
+власності й позичання (урок 10) поширюються на потоки. Це називають "безстрашною паралельністю"
+(fearless concurrency).</p>
+</section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
+<h3 id="потоки-spawn-і-join">Потоки: spawn і join</h3>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">thread</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">time</span><span class="p">::</span><span class="n">Duration</span><span class="p">;</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">thread</span><span class="p">::</span><span class="n">spawn</span><span class="p">(</span><span class="o">||</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">thread</span><span class="p">::</span><span class="n">sleep</span><span class="p">(</span><span class="n">Duration</span><span class="p">::</span><span class="n">from_millis</span><span class="p">(</span><span class="mi">20</span><span class="p">));</span>
+<span class="w">    </span><span class="mi">42</span><span class="w">                                    </span><span class="c1">// що повертає замикання - результат потоку</span>
+<span class="p">});</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"головний потік працює далі..."</span><span class="p">);</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">handle</span><span class="p">.</span><span class="n">join</span><span class="p">().</span><span class="n">unwrap</span><span class="p">();</span><span class="w">      </span><span class="c1">// дочекатися завершення; Err - якщо потік запанікував</span>
+</code></pre></div>
+
+<p><code>spawn</code> приймає замикання (урок 15) і запускає його в новому потоці ОС. <code>join</code> чекає завершення.
+Якщо головний потік (<code>main</code>) завершиться, програма закінчиться разом з усіма потоками.</p>
+<p>Потік може жити довше за функцію, що його створила, тому замикання не може <strong>позичати</strong> її
+локальні змінні:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">vec!</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">];</span>
+<span class="n">thread</span><span class="p">::</span><span class="n">spawn</span><span class="p">(</span><span class="o">||</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{v:?}"</span><span class="p">));</span>
+<span class="c1">// ПОМИЛКА: closure may outlive the current function, but it borrows `v`</span>
+<span class="n">thread</span><span class="p">::</span><span class="n">spawn</span><span class="p">(</span><span class="k">move</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{v:?}"</span><span class="p">));</span><span class="w">   </span><span class="c1">// OK: v переміщено в потік</span>
+</code></pre></div>
+
+<h3 id="threadscope-позичати-можна">thread::scope: позичати можна</h3>
+<p>Якщо всі потоки гарантовано закінчаться до виходу з блоку, позичати безпечно. Для цього є
+<code>thread::scope</code>:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">samples</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">..=</span><span class="mi">1000</span><span class="p">).</span><span class="n">collect</span><span class="p">();</span>
+<span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">left</span><span class="p">,</span><span class="w"> </span><span class="n">right</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">samples</span><span class="p">.</span><span class="n">split_at</span><span class="p">(</span><span class="mi">500</span><span class="p">);</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">thread</span><span class="p">::</span><span class="n">scope</span><span class="p">(</span><span class="o">|</span><span class="n">s</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">spawn</span><span class="p">(</span><span class="o">||</span><span class="w"> </span><span class="n">left</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">sum</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="p">());</span><span class="w">     </span><span class="c1">// позичає left - без move і копій</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">spawn</span><span class="p">(</span><span class="o">||</span><span class="w"> </span><span class="n">right</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">sum</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="p">());</span>
+<span class="w">    </span><span class="n">a</span><span class="p">.</span><span class="n">join</span><span class="p">().</span><span class="n">unwrap</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">join</span><span class="p">().</span><span class="n">unwrap</span><span class="p">()</span>
+<span class="p">});</span><span class="w">                                                   </span><span class="c1">// тут усі потоки гарантовано завершені</span>
+</code></pre></div>
+
+<p>Правила позичання діють і тут: два потоки не можуть одночасно мати <code>&amp;mut</code> на одну змінну —
+<code>cannot borrow `c` as mutable more than once at a time</code>.</p>
+<h3 id="arc-і-mutex-спільний-змінний-стан">Arc і Mutex: спільний змінний стан</h3>
+<p>Як дати кільком потокам змінювати одні дані? Два кроки:</p>
+<ol>
+<li><strong>Кілька власників між потоками</strong> — <code>Arc&lt;T&gt;</code> (atomically reference counted). Те саме, що <code>Rc</code>
+   (урок 16), але лічильник атомарний і безпечний для потоків. <code>Rc</code> у потік не пройде.</li>
+<li><strong>Зміна по черзі</strong> — <code>Mutex&lt;T&gt;</code> (mutual exclusion, "взаємне виключення"). Щоб дістатися даних,
+   треба взяти замок <code>lock()</code>; поки його тримає один потік, інші чекають.</li>
+</ol>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">sync</span><span class="p">::{</span><span class="n">Arc</span><span class="p">,</span><span class="w"> </span><span class="n">Mutex</span><span class="p">};</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">telemetry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arc</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">Mutex</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">Telemetry</span><span class="p">::</span><span class="n">default</span><span class="p">()));</span>
+<span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">1</span><span class="o">..=</span><span class="mi">3</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arc</span><span class="p">::</span><span class="n">clone</span><span class="p">(</span><span class="o">&amp;</span><span class="n">telemetry</span><span class="p">);</span><span class="w">           </span><span class="c1">// своя копія Arc для кожного потоку</span>
+<span class="w">    </span><span class="n">thread</span><span class="p">::</span><span class="n">spawn</span><span class="p">(</span><span class="k">move</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">lock</span><span class="p">().</span><span class="n">unwrap</span><span class="p">();</span><span class="w">     </span><span class="c1">// MutexGuard: як &amp;mut Telemetry</span>
+<span class="w">        </span><span class="n">data</span><span class="p">.</span><span class="n">altitude_m</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mf">10.0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">});</span><span class="w">                                       </span><span class="c1">// data зникає - замок знято автоматично</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Головна ідея Rust-овського <code>Mutex</code>: <strong>дані лежать усередині замка</strong>. У C м'ютекс і дані, які він
+захищає, — окремі змінні, і ніщо не заважає забути <code>pthread_mutex_lock</code>. У Rust без <code>lock()</code> до
+даних не дістатися взагалі. А зняти замок забути неможливо: це робить <code>Drop</code> (RAII, урок 10).</p>
+<p><code>lock()</code> повертає <code>Result</code>: <code>Err</code> означає, що інший потік запанікував, тримаючи замок ("отруєний"
+м'ютекс). У навчальному коді — <code>unwrap()</code>.</p>
+<p><code>RwLock&lt;T&gt;</code> — варіант для "багато читають, рідко пишуть": <code>read()</code> можуть тримати кілька потоків
+одночасно, <code>write()</code> — лише один.</p>
+<h3 id="атомарні-типи">Атомарні типи</h3>
+<p>Для одного числа чи прапорця м'ютекс — забагато. <strong>Атомарні</strong> типи змінюються однією неподільною
+інструкцією процесора:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">sync</span><span class="p">::</span><span class="n">atomic</span><span class="p">::{</span><span class="n">AtomicU32</span><span class="p">,</span><span class="w"> </span><span class="n">AtomicBool</span><span class="p">,</span><span class="w"> </span><span class="n">Ordering</span><span class="p">};</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">packets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AtomicU32</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="n">packets</span><span class="p">.</span><span class="n">fetch_add</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Ordering</span><span class="p">::</span><span class="n">Relaxed</span><span class="p">);</span><span class="w">      </span><span class="c1">// +1 атомарно, повертає старе значення</span>
+<span class="n">packets</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="n">Ordering</span><span class="p">::</span><span class="n">Relaxed</span><span class="p">);</span><span class="w">              </span><span class="c1">// прочитати</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">stop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AtomicBool</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="kc">false</span><span class="p">);</span>
+<span class="n">stop</span><span class="p">.</span><span class="n">store</span><span class="p">(</span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">Ordering</span><span class="p">::</span><span class="n">Release</span><span class="p">);</span><span class="w">          </span><span class="c1">// зупинити робочий потік</span>
+<span class="k">while</span><span class="w"> </span><span class="o">!</span><span class="n">stop</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="n">Ordering</span><span class="p">::</span><span class="n">Acquire</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">..</span><span class="p">.</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<p>Зверни увагу: <code>fetch_add</code> викликається через <code>&amp;self</code>, а не <code>&amp;mut self</code> — атомарні типи мають
+внутрішню змінність, як <code>Cell</code> (урок 16), але безпечну для потоків.</p>
+<p><strong><code>Ordering</code></strong> каже процесору і компілятору, які інші операції з пам'яттю не можна переставляти
+навколо цієї:</p>
+<table>
+<thead>
+<tr>
+<th>Ordering</th>
+<th>Коли</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Relaxed</code></td>
+<td>просто лічильник, нічого іншого від нього не залежить</td>
+</tr>
+<tr>
+<td><code>Release</code> (запис) + <code>Acquire</code> (читання)</td>
+<td>прапорець "дані готові": усе, що записано до <code>Release</code>, видно після <code>Acquire</code></td>
+</tr>
+<tr>
+<td><code>SeqCst</code></td>
+<td>найсуворіший; якщо сумніваєшся — бери його</td>
+</tr>
+</tbody>
+</table>
+<p>На Cortex-M ті самі атомарні типи є в <code>core::sync::atomic</code> — так переривання передає прапорець
+основному коду (урок 7: <code>static LINK_ERRORS: AtomicU32</code>). Увага: Cortex-M0 не має атомарних
+<code>fetch_add</code>, лише <code>load</code>/<code>store</code>; там використовують <code>critical_section</code> або крейт <code>portable-atomic</code>.</p>
+<h3 id="канали-передача-повідомлень">Канали: передача повідомлень</h3>
+<p>Замість спільної пам'яті потоки можуть <strong>обмінюватися повідомленнями</strong>. "Не спілкуйтеся через
+спільну пам'ять — діліться пам'яттю через спілкування":</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">sync</span><span class="p">::</span><span class="n">mpsc</span><span class="p">;</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">tx</span><span class="p">,</span><span class="w"> </span><span class="n">rx</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mpsc</span><span class="p">::</span><span class="n">channel</span><span class="p">::</span><span class="o">&lt;</span><span class="p">(</span><span class="o">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="kt">f32</span><span class="p">)</span><span class="o">&gt;</span><span class="p">();</span><span class="w">    </span><span class="c1">// tx - передавач, rx - приймач</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">[(</span><span class="s">"baro"</span><span class="p">,</span><span class="w"> </span><span class="mf">1013.2</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s">"gps"</span><span class="p">,</span><span class="w"> </span><span class="mf">48.1</span><span class="p">)]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">tx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tx</span><span class="p">.</span><span class="n">clone</span><span class="p">();</span><span class="w">                          </span><span class="c1">// mpsc: багато відправників...</span>
+<span class="w">    </span><span class="n">thread</span><span class="p">::</span><span class="n">spawn</span><span class="p">(</span><span class="k">move</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">tx</span><span class="p">.</span><span class="n">send</span><span class="p">((</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">)).</span><span class="n">unwrap</span><span class="p">());</span>
+<span class="p">}</span>
+<span class="nb">drop</span><span class="p">(</span><span class="n">tx</span><span class="p">);</span><span class="w">                                         </span><span class="c1">// ...один отримувач</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">rx</span><span class="p">.</span><span class="n">iter</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">                      </span><span class="c1">// до закриття каналу</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{name}: {v}"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>mpsc</code> = multiple producer, single consumer. <code>send</code> <strong>переміщує</strong> значення в канал — відправник
+більше не має до нього доступу, тож гонки неможливі. <code>rx.recv()</code> чекає одне повідомлення, <code>rx.iter()</code>
+— усі, доки живий хоч один <code>tx</code>. Тому оригінальний <code>tx</code> треба знищити (<code>drop(tx)</code>), інакше цикл
+чекатиме вічно.</p>
+<p><code>mpsc::sync_channel(n)</code> — канал з обмеженою чергою на <code>n</code> повідомлень: якщо отримувач не встигає,
+<code>send</code> чекає. Саме так влаштовані черги в прошивках: пам'ять фіксована, переповнення видно.</p>
+<h3 id="send-і-sync">Send і Sync</h3>
+<p>Як компілятор знає, що <code>Rc</code> у потік не можна, а <code>Arc</code> — можна? Через два трейти-маркери (без
+методів, урок 14), які компілятор виводить сам:</p>
+<ul>
+<li><strong><code>Send</code></strong> — значення можна <strong>передати</strong> в інший потік. Майже все — <code>Send</code>; виняток — <code>Rc</code>
+  (неатомарний лічильник) і сирі вказівники.</li>
+<li><strong><code>Sync</code></strong> — на значення можна <strong>посилатися</strong> з кількох потоків одночасно (<code>&amp;T</code> — <code>Send</code>).
+  <code>Cell</code> і <code>RefCell</code> — не <code>Sync</code> (їхня перевірка не атомарна); <code>Mutex</code>, <code>RwLock</code>, атомарні — <code>Sync</code>.</li>
+</ul>
+<p><code>thread::spawn</code> вимагає <code>F: Send + 'static</code>. Тому:</p>
+<div class="hl"><pre><span></span><code class="language-text">`Rc&lt;i32&gt;` cannot be sent between threads safely
+`RefCell&lt;i32&gt;` cannot be shared between threads safely      (Arc&lt;RefCell&lt;..&gt;&gt; у потоці)
+</code></pre></div>
+
+<p>Запам'ятай пари: <code>Rc</code> ↔ <code>Arc</code>, <code>RefCell</code> ↔ <code>Mutex</code>/<code>RwLock</code>, <code>Cell&lt;u32&gt;</code> ↔ <code>AtomicU32</code>.</p>
+<h3 id="взаємне-блокування">Взаємне блокування</h3>
+<p>Rust забороняє гонки даних, але <strong>не</strong> взаємне блокування (deadlock): потік A тримає замок 1 і чекає
+замок 2, потік B — навпаки. Обидва чекають вічно. Правила:</p>
+<ul>
+<li>тримай замок якомога коротше: візьми, скопіюй потрібне, відпусти (блок <code>{ }</code> або <code>drop(guard)</code>);</li>
+<li>якщо потрібні кілька замків — бери їх завжди в одному порядку;</li>
+<li>не викликай <code>lock()</code> вдруге на тому самому м'ютексі в тому самому потоці;</li>
+<li>не тримай замок під час <code>sleep</code>, <code>recv</code> або виведення.</li>
+</ul>
+<h3 id="а-на-мікроконтролері">А на мікроконтролері?</h3>
+<p>Звичайна прошивка STM32 не має ОС і потоків. Паралельність там — це <strong>переривання</strong>: обробник
+UART може спрацювати посеред будь-якого рядка <code>main</code>. Інструменти Rust ті самі за змістом:</p>
+<table>
+<thead>
+<tr>
+<th>Потоки ОС (цей урок)</th>
+<th>Bare-metal (тема 3)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>thread::spawn</code></td>
+<td>обробник переривання, задача embassy</td>
+</tr>
+<tr>
+<td><code>Mutex&lt;T&gt;</code></td>
+<td><code>critical_section::Mutex&lt;RefCell&lt;T&gt;&gt;</code> — вимкнути переривання на час доступу</td>
+</tr>
+<tr>
+<td><code>AtomicU32</code>, <code>AtomicBool</code></td>
+<td>ті самі, з <code>core::sync::atomic</code></td>
+</tr>
+<tr>
+<td><code>mpsc::sync_channel(n)</code></td>
+<td><code>heapless::spsc::Queue</code>, <code>embassy_sync::channel::Channel</code></td>
+</tr>
+<tr>
+<td><code>Send</code> / <code>Sync</code></td>
+<td>ті самі трейти: <code>static</code> змінна мусить бути <code>Sync</code></td>
+</tr>
+</tbody>
+</table>
+<p>Тобто компілятор так само не дасть обробнику переривання і <code>main</code> одночасно змінювати змінну без
+захисту. У C це перевіряють лише очима на код-рев'ю.</p>
+</section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-1-rust/code/lesson17
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>example.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
+</code></pre></div><details class="run-example"><summary>Повний код <code>example.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Урок 17. Потоки: thread, Arc, Mutex, атомарні типи, канали.</span>
+<span class="c1">// Збірка: rustc --edition 2024 example.rs &amp;&amp; ./example</span>
+
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">sync</span><span class="p">::</span><span class="n">atomic</span><span class="p">::{</span><span class="n">AtomicBool</span><span class="p">,</span><span class="w"> </span><span class="n">AtomicU32</span><span class="p">,</span><span class="w"> </span><span class="n">Ordering</span><span class="p">};</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">sync</span><span class="p">::{</span><span class="n">Arc</span><span class="p">,</span><span class="w"> </span><span class="n">Mutex</span><span class="p">,</span><span class="w"> </span><span class="n">mpsc</span><span class="p">};</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">thread</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">time</span><span class="p">::</span><span class="n">Duration</span><span class="p">;</span>
+
+<span class="cp">#[derive(Debug, Default)]</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Telemetry</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">altitude_m</span><span class="p">:</span><span class="w"> </span><span class="kt">f32</span><span class="p">,</span>
+<span class="w">    </span><span class="n">battery_pct</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== spawn і join ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">thread</span><span class="p">::</span><span class="n">spawn</span><span class="p">(</span><span class="o">||</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">thread</span><span class="p">::</span><span class="n">sleep</span><span class="p">(</span><span class="n">Duration</span><span class="p">::</span><span class="n">from_millis</span><span class="p">(</span><span class="mi">20</span><span class="p">));</span>
+<span class="w">        </span><span class="mi">42</span><span class="w"> </span><span class="c1">// результат потоку</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"головний потік працює далі..."</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"потік повернув {}"</span><span class="p">,</span><span class="w"> </span><span class="n">handle</span><span class="p">.</span><span class="n">join</span><span class="p">().</span><span class="n">unwrap</span><span class="p">());</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== thread::scope: позичити дані без Arc ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">samples</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">..=</span><span class="mi">1000</span><span class="p">).</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">left</span><span class="p">,</span><span class="w"> </span><span class="n">right</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">samples</span><span class="p">.</span><span class="n">split_at</span><span class="p">(</span><span class="n">samples</span><span class="p">.</span><span class="n">len</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">thread</span><span class="p">::</span><span class="n">scope</span><span class="p">(</span><span class="o">|</span><span class="n">s</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">spawn</span><span class="p">(</span><span class="o">||</span><span class="w"> </span><span class="n">left</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">sum</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="p">());</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">spawn</span><span class="p">(</span><span class="o">||</span><span class="w"> </span><span class="n">right</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">sum</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="p">());</span>
+<span class="w">        </span><span class="n">a</span><span class="p">.</span><span class="n">join</span><span class="p">().</span><span class="n">unwrap</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">join</span><span class="p">().</span><span class="n">unwrap</span><span class="p">()</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"сума 1..=1000 у двох потоках: {total}"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Arc&lt;Mutex&gt;: спільна телеметрія ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">telemetry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arc</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">Mutex</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">Telemetry</span><span class="p">::</span><span class="n">default</span><span class="p">()));</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">workers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">1</span><span class="o">..=</span><span class="mi">3</span><span class="k">u8</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arc</span><span class="p">::</span><span class="n">clone</span><span class="p">(</span><span class="o">&amp;</span><span class="n">telemetry</span><span class="p">);</span>
+<span class="w">        </span><span class="n">workers</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">thread</span><span class="p">::</span><span class="n">spawn</span><span class="p">(</span><span class="k">move</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">lock</span><span class="p">().</span><span class="n">unwrap</span><span class="p">();</span><span class="w"> </span><span class="c1">// замок знімається, коли data зникає</span>
+<span class="w">            </span><span class="n">data</span><span class="p">.</span><span class="n">altitude_m</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mf">10.0</span><span class="p">;</span>
+<span class="w">            </span><span class="n">data</span><span class="p">.</span><span class="n">battery_pct</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">workers</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">w</span><span class="p">.</span><span class="n">join</span><span class="p">().</span><span class="n">unwrap</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">telemetry</span><span class="p">.</span><span class="n">lock</span><span class="p">().</span><span class="n">unwrap</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"висота {} м (3 потоки по +10)"</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">altitude_m</span><span class="p">);</span>
+<span class="w">    </span><span class="nb">drop</span><span class="p">(</span><span class="n">t</span><span class="p">);</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== AtomicU32: лічильник без замка ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">packets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AtomicU32</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span><span class="w"> </span><span class="c1">// у scope навіть Arc не потрібен</span>
+<span class="w">    </span><span class="n">thread</span><span class="p">::</span><span class="n">scope</span><span class="p">(</span><span class="o">|</span><span class="n">s</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="mi">4</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">s</span><span class="p">.</span><span class="n">spawn</span><span class="p">(</span><span class="o">||</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">for</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="mi">1000</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">packets</span><span class="p">.</span><span class="n">fetch_add</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Ordering</span><span class="p">::</span><span class="n">Relaxed</span><span class="p">);</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">});</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"пакетів: {}"</span><span class="p">,</span><span class="w"> </span><span class="n">packets</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="n">Ordering</span><span class="p">::</span><span class="n">Relaxed</span><span class="p">));</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Канал: датчики -&gt; контролер ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">tx</span><span class="p">,</span><span class="w"> </span><span class="n">rx</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mpsc</span><span class="p">::</span><span class="n">channel</span><span class="p">::</span><span class="o">&lt;</span><span class="p">(</span><span class="o">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="kt">f32</span><span class="p">)</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">[(</span><span class="s">"baro"</span><span class="p">,</span><span class="w"> </span><span class="mf">1013.2</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s">"gps"</span><span class="p">,</span><span class="w"> </span><span class="mf">48.1</span><span class="p">),</span><span class="w"> </span><span class="p">(</span><span class="s">"imu"</span><span class="p">,</span><span class="w"> </span><span class="mf">0.02</span><span class="p">)]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">tx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tx</span><span class="p">.</span><span class="n">clone</span><span class="p">();</span>
+<span class="w">        </span><span class="n">thread</span><span class="p">::</span><span class="n">spawn</span><span class="p">(</span><span class="k">move</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">tx</span><span class="p">.</span><span class="n">send</span><span class="p">((</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">)).</span><span class="n">unwrap</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="nb">drop</span><span class="p">(</span><span class="n">tx</span><span class="p">);</span><span class="w"> </span><span class="c1">// інакше rx чекатиме ще одного відправника вічно</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">got</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">_</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rx</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">collect</span><span class="p">();</span><span class="w"> </span><span class="c1">// до закриття каналу</span>
+<span class="w">    </span><span class="n">got</span><span class="p">.</span><span class="n">sort_by</span><span class="p">(</span><span class="o">|</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">|</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="mf">0.</span><span class="n">cmp</span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="mi">0</span><span class="p">));</span><span class="w"> </span><span class="c1">// порядок прибуття випадковий</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{got:?}"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== AtomicBool: зупинити потік ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">stop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arc</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">AtomicBool</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="kc">false</span><span class="p">));</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">stop2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arc</span><span class="p">::</span><span class="n">clone</span><span class="p">(</span><span class="o">&amp;</span><span class="n">stop</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">heartbeat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">thread</span><span class="p">::</span><span class="n">spawn</span><span class="p">(</span><span class="k">move</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">beats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="o">!</span><span class="n">stop2</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="n">Ordering</span><span class="p">::</span><span class="n">Acquire</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">beats</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">            </span><span class="n">thread</span><span class="p">::</span><span class="n">sleep</span><span class="p">(</span><span class="n">Duration</span><span class="p">::</span><span class="n">from_millis</span><span class="p">(</span><span class="mi">10</span><span class="p">));</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">beats</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">    </span><span class="n">thread</span><span class="p">::</span><span class="n">sleep</span><span class="p">(</span><span class="n">Duration</span><span class="p">::</span><span class="n">from_millis</span><span class="p">(</span><span class="mi">55</span><span class="p">));</span>
+<span class="w">    </span><span class="n">stop</span><span class="p">.</span><span class="n">store</span><span class="p">(</span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="n">Ordering</span><span class="p">::</span><span class="n">Release</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">beats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">heartbeat</span><span class="p">.</span><span class="n">join</span><span class="p">().</span><span class="n">unwrap</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"heartbeat зупинено, ударів: {}"</span><span class="p">,</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">beats</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"3 або більше"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"менше 3"</span><span class="w"> </span><span class="p">});</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+
+<p><strong>Що маєш побачити:</strong></p>
+<div class="hl"><pre><span></span><code class="language-text">=== spawn і join ===
+головний потік працює далі...
+потік повернув 42
+=== thread::scope: позичити дані без Arc ===
+сума 1..=1000 у двох потоках: 500500
+=== Arc&lt;Mutex&gt;: спільна телеметрія ===
+висота 30 м (3 потоки по +10)
+=== AtomicU32: лічильник без замка ===
+пакетів: 4000
+=== Канал: датчики -&gt; контролер ===
+[("baro", 1013.2), ("gps", 48.1), ("imu", 0.02)]
+=== AtomicBool: зупинити потік ===
+heartbeat зупинено, ударів: 3 або більше
+</code></pre></div>
+
+<p>Повідомлення в канал приходять у випадковому порядку — тому приклад їх сортує. Спробуй прибрати
+сортування і запустити кілька разів. Потім прибери <code>drop(tx);</code> — програма зависне на <code>rx.iter()</code>
+(<code>Ctrl+C</code>, щоб вийти).</p>
+</section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
+<table>
+<thead>
+<tr>
+<th>Помилка</th>
+<th>Що буде</th>
+<th>Як виправити</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>spawn</code> без <code>move</code></td>
+<td><code>closure may outlive the current function, but it borrows `v`</code></td>
+<td><code>move \|\| ...</code> або <code>thread::scope</code></td>
+</tr>
+<tr>
+<td>Один <code>Mutex</code> у кілька потоків без <code>Arc</code></td>
+<td><code>use of moved value: `m`</code></td>
+<td><code>Arc::new(Mutex::new(..))</code> + <code>Arc::clone</code> для кожного потоку</td>
+</tr>
+<tr>
+<td>Два потоки зі <code>&amp;mut</code> в <code>scope</code></td>
+<td><code>cannot borrow `c` as mutable more than once at a time</code></td>
+<td><code>Mutex</code> або атомарний тип</td>
+</tr>
+<tr>
+<td><code>Rc</code> у потоці</td>
+<td><code>Rc&lt;i32&gt;` cannot be sent between threads safely</code></td>
+<td><code>Arc</code></td>
+</tr>
+<tr>
+<td><code>Arc&lt;RefCell&gt;</code> у потоці</td>
+<td><code>RefCell&lt;i32&gt;` cannot be shared between threads safely</code></td>
+<td><code>Arc&lt;Mutex&gt;</code></td>
+</tr>
+<tr>
+<td>Не знищено <code>tx</code></td>
+<td><code>rx.iter()</code> чекає вічно, програма зависає</td>
+<td><code>drop(tx)</code> після клонування</td>
+</tr>
+<tr>
+<td>Замок тримається довго</td>
+<td>інші потоки стоять, можливий deadlock</td>
+<td>візьми, скопіюй, відпусти</td>
+</tr>
+<tr>
+<td>Забули <code>join</code></td>
+<td><code>main</code> завершився, потоки обірвано на півдорозі</td>
+<td><code>join</code> усіх <code>JoinHandle</code> або <code>thread::scope</code></td>
+</tr>
+<tr>
+<td>Розраховувати на порядок потоків</td>
+<td>щоразу інший результат</td>
+<td>порядок — лише через канали, <code>join</code>, сортування</td>
+</tr>
+</tbody>
+</table>
+</section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
+<p>Файл: <code>code/lesson17/exercises.rs</code>.</p>
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Що зробити</th>
+<th>Складність</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>parallel_sum</code> — сума по шматках у <code>thread::scope</code></td>
+<td>★★</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>count_with_mutex</code> — лічильник <code>Arc&lt;Mutex&lt;u32&gt;&gt;</code> з кількох потоків</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>count_with_atomic</code> — те саме з <code>AtomicU32</code> і без <code>Arc</code></td>
+<td>★</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>gather_stats</code> — спільна статистика (кількість, максимум)</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>sensor_averages</code> — потоки-датчики шлють середнє в канал</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>pipeline_sum_of_squares</code> — виробник і споживач через <code>sync_channel(2)</code></td>
+<td>★★</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>worker_loop</code> — робочий цикл до прапорця <code>AtomicBool</code></td>
+<td>★★</td>
+</tr>
+</tbody>
+</table>
+</section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
+<ol>
+<li>
+<p>Чому <code>thread::spawn</code> вимагає <code>move</code>, а <code>thread::scope</code> — ні?
+ <br />
+<details><summary>Відповідь</summary>Потік зі <code>spawn</code> може пережити функцію, тому не може позичати її змінні. <code>scope</code> гарантує, що всі потоки завершаться до виходу з блоку, тож позичання безпечне.</details></p>
+</li>
+<li>
+<p>Навіщо <code>Arc</code>, якщо є <code>Rc</code>?
+ <br />
+<details><summary>Відповідь</summary>Лічильник <code>Rc</code> не атомарний: два потоки, що одночасно роблять clone/drop, зіпсують його. <code>Arc</code> змінює лічильник атомарно, тому він <code>Send</code> і <code>Sync</code>.</details></p>
+</li>
+<li>
+<p>Що станеться з замком, якщо забути його відпустити?
+ <br />
+<details><summary>Відповідь</summary>Забути неможливо: <code>lock()</code> повертає <code>MutexGuard</code>, який знімає замок у <code>Drop</code>, коли виходить з області видимості.</details></p>
+</li>
+<li>
+<p>Коли атомарний тип краще за <code>Mutex</code>?
+ <br />
+<details><summary>Відповідь</summary>Для одного числа або прапорця: лічильник пакетів, "стоп", "дані готові". Атомарні операції не блокують потоки і працюють і в обробниках переривань.</details></p>
+</li>
+<li>
+<p>Чи захищає Rust від взаємного блокування?
+ <br />
+<details><summary>Відповідь</summary>Ні. Він забороняє гонки даних, але deadlock можливий. Тримай замки коротко і бери кілька замків в одному порядку.</details>
+</p>
+</li>
+</ol>
+</section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
+<ul>
+<li><code>thread::spawn(move || ...)</code> + <code>join</code>; <code>thread::scope</code> — потоки, що позичають дані.</li>
+<li>Спільний змінний стан: <code>Arc&lt;Mutex&lt;T&gt;&gt;</code> (або <code>RwLock</code>); дані — всередині замка, замок знімає <code>Drop</code>.</li>
+<li>Атомарні <code>AtomicU32</code>/<code>AtomicBool</code> — для лічильників і прапорців; <code>Ordering::Relaxed</code>, <code>Acquire</code>/<code>Release</code>.</li>
+<li>Канали <code>mpsc</code> переміщують значення між потоками; не забудь <code>drop(tx)</code>.</li>
+<li><code>Send</code>/<code>Sync</code> — компілятор не пропускає гонки даних; пари <code>Rc</code>↔<code>Arc</code>, <code>RefCell</code>↔<code>Mutex</code>, <code>Cell</code>↔<code>Atomic</code>.</li>
+<li>На МК: переривання, <code>critical_section::Mutex</code>, ті самі атомарні типи і черги <code>heapless</code>/<code>embassy-sync</code>.</li>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="16_chas_zhyttya_i_rozumni_vkazivnyky.html">← Урок 16. Час життя і розумні вказівники</a><a class="next" href="18_async.html">Урок 18. async/await: асинхронність без потоків →</a></nav>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
+</div>
+<script>window.LESSON = {"topic": "tema-1", "id": "17", "title": "Урок 17. Потоки і спільні дані: Arc, Mutex, атомарні типи, канали", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]};</script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/runner.js" defer></script>
+
+</body>
+</html>

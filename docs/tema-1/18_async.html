@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 18. async/await: асинхронність без потоків · Embedded Dev Rust</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/code.css">
+<link rel="stylesheet" href="../assets/runner.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">До змісту</a>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
+  <div class="progress-mini" aria-live="polite"></div>
+  <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на Rust, компілятор rustc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання: if, match, Option</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли: for, while, loop, вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, посилання, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви, зрізи, вектори і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури, методи, enum і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_volodinnya_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Володіння і позичання: стек, купа, час життя</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_cargo.html"><span class="nav-num">13</span><span class="nav-name">Cargo: проєкти, крейти, тести, інструменти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_treity_i_uzahalnennya.html"><span class="nav-num">14</span><span class="nav-name">Трейти і узагальнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="15"><a href="15_zamykannya_i_iteratory.html"><span class="nav-num">15</span><span class="nav-name">Замикання, ітератори, колекції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="16"><a href="16_chas_zhyttya_i_rozumni_vkazivnyky.html"><span class="nav-num">16</span><span class="nav-name">Час життя і розумні вказівники</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="17"><a href="17_potoky.html"><span class="nav-num">17</span><span class="nav-name">Потоки і спільні дані: Arc, Mutex, атомарні типи, канали</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="18"><a href="18_async.html" aria-current="page"><span class="nav-num">18</span><span class="nav-name">async/await: асинхронність без потоків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="19"><a href="19_unsafe_ffi_makrosy.html"><span class="nav-num">19</span><span class="nav-name">unsafe, FFI, макроси і no_std</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <main id="main" class="content">
+    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><h1><span class="lesson-num">Урок 18</span> async/await: асинхронність без потоків</h1><p class="lesson-meta">Тема 1 · аудиторія 4 год · самостійно 6 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-rust/code/lesson18" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-rust/18_async.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
+<ul>
+<li>навіщо асинхронність, коли є потоки, і чому вона ідеальна для мікроконтролера;</li>
+<li><code>async fn</code>, <code>.await</code>, <code>async</code>-блоки; футура (<code>Future</code>) ледача;</li>
+<li>трейт <code>Future</code>, метод <code>poll</code>, <code>Poll::Ready</code> / <code>Poll::Pending</code>, <code>Waker</code>;</li>
+<li>виконавець (executor): хто і коли викликає <code>poll</code> — пишемо власний на 15 рядків;</li>
+<li>одночасне виконання: <code>join</code>, <code>select</code>, тайм-аути;</li>
+<li><code>Pin</code> — коротко, на рівні "що це і навіщо";</li>
+<li>embassy на STM32 і tokio на ПК — як цей урок виглядає в реальних проєктах.</li>
+</ul>
+</section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
+<p>Прошивка майже весь час <strong>чекає</strong>: наступного тіку таймера, байта з UART, кінця передачі по SPI,
+відповіді датчика по I2C. У C є два стилі:</p>
+<ul>
+<li><strong>цикл з опитуванням</strong> (<code>while (!uart_ready()) {}</code>) — простий, але процесор зайнятий порожньою
+  роботою і нічого іншого не робить;</li>
+<li><strong>переривання + автомат станів</strong> — ефективно, але логіка розмазана по обробниках, прапорцях і
+  <code>switch (state)</code>, і її важко читати.</li>
+</ul>
+<p>RTOS (FreeRTOS) дає потоки, але кожен потік — це окремий стек на кілька КБ ОЗП, а мікроконтролер
+має 128 КБ на все.</p>
+<p><code>async</code> у Rust поєднує переваги: код пишеться послідовно, як з блокуючими викликами:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">loop</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uart</span><span class="p">.</span><span class="n">read</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">buf</span><span class="p">).</span><span class="k">await</span><span class="p">;</span><span class="w">      </span><span class="c1">// процесор спить, доки не прийдуть байти</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">cmd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parse</span><span class="p">(</span><span class="o">&amp;</span><span class="n">buf</span><span class="p">[</span><span class="o">..</span><span class="n">n</span><span class="p">])</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="n">led</span><span class="p">.</span><span class="n">toggle</span><span class="p">();</span>
+<span class="w">    </span><span class="n">Timer</span><span class="p">::</span><span class="n">after_millis</span><span class="p">(</span><span class="mi">100</span><span class="p">).</span><span class="k">await</span><span class="p">;</span><span class="w">         </span><span class="c1">// спить 100 мс, інші задачі працюють</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>А компілятор перетворює його на той самий автомат станів, який у C пишуть руками. Задачі ділять
+<strong>один стек</strong>; кожна займає в пам'яті лише стільки, скільки їй треба зберегти між <code>.await</code>. Це
+основа фреймворку <strong>embassy</strong>, з яким ми працюватимемо в темі 3.</p>
+</section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
+<h3 id="async-fn-і-await">async fn і .await</h3>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">read_baro</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">delay_ticks</span><span class="p">(</span><span class="mi">2</span><span class="p">).</span><span class="k">await</span><span class="p">;</span><span class="w">      </span><span class="c1">// дочекатися готовності датчика</span>
+<span class="w">    </span><span class="mf">1013.2</span>
+<span class="p">}</span>
+
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">preflight</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="nb">String</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;'</span><span class="nb">static</span><span class="w"> </span><span class="kt">str</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">read_baro</span><span class="p">().</span><span class="k">await</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">lat</span><span class="p">,</span><span class="w"> </span><span class="n">lon</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">read_gps</span><span class="p">().</span><span class="k">await</span><span class="o">?</span><span class="p">;</span><span class="w">     </span><span class="c1">// ? працює як завжди</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="fm">format!</span><span class="p">(</span><span class="s">"тиск {p} гПа, позиція {lat}, {lon}"</span><span class="p">))</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>async fn read_baro() -&gt; f32</code> насправді повертає не <code>f32</code>, а <strong>футуру</strong> — значення типу
+<code>impl Future&lt;Output = f32&gt;</code>, "обіцянку колись дати <code>f32</code>". Тому <code>let x: f32 = read_baro();</code> —
+<code>mismatched types</code>.</p>
+<p><code>.await</code> означає "чекати, доки футура дасть результат, і поступатися процесором іншим, поки
+чекаємо". Писати <code>.await</code> можна лише всередині <code>async fn</code> або <code>async { }</code>-блоку:
+<code>`await` is only allowed inside `async` functions and blocks</code>.</p>
+<h3 id="футура-ледача">Футура ледача</h3>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">fut</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">preflight</span><span class="p">();</span><span class="w">       </span><span class="c1">// тут НІЧОГО не виконалось - лише створено автомат станів</span>
+<span class="n">block_on</span><span class="p">(</span><span class="n">fut</span><span class="p">);</span><span class="w">               </span><span class="c1">// тепер виконується</span>
+</code></pre></div>
+
+<p>Як ітератор (урок 15) нічого не робить без споживача, так і футура нічого не робить, доки її не
+<strong>опитують</strong>. Футура, яку забули дочекатися, — помилка: <code>unused implementer of `Future` that must be used</code>.</p>
+<h3 id="трейт-future-і-poll">Трейт Future і poll</h3>
+<p>Усе тримається на одному трейті (спрощено):</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">trait</span><span class="w"> </span><span class="n">Future</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="nc">Output</span><span class="p">;</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">poll</span><span class="p">(</span><span class="bp">self</span><span class="p">:</span><span class="w"> </span><span class="nc">Pin</span><span class="o">&lt;&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">Self</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">Context</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Poll</span><span class="o">&lt;</span><span class="bp">Self</span><span class="p">::</span><span class="n">Output</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="k">enum</span><span class="w"> </span><span class="nc">Poll</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Ready</span><span class="p">(</span><span class="n">T</span><span class="p">),</span><span class="w">     </span><span class="c1">// готово, ось результат</span>
+<span class="w">    </span><span class="n">Pending</span><span class="p">,</span><span class="w">      </span><span class="c1">// ще ні; я попрошу розбудити мене, коли буде сенс спробувати знову</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Хтось (виконавець) викликає <code>poll</code>. Футура або повертає <code>Ready(значення)</code>, або <code>Pending</code>. У другому
+випадку вона <strong>зобов'язана</strong> подбати, щоб її розбудили: зберегти <code>cx.waker()</code> і викликати
+<code>wake()</code>, коли подія станеться (прийшли байти, спрацював таймер, переривання).</p>
+<p>Найпростіша власна футура — таймер на N "тіків":</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">struct</span><span class="w"> </span><span class="nc">Ticks</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">left</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Future</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">Ticks</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="nc">Output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">();</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">poll</span><span class="p">(</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">:</span><span class="w"> </span><span class="nc">Pin</span><span class="o">&lt;&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">Self</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">Context</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Poll</span><span class="o">&lt;</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">left</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Poll</span><span class="p">::</span><span class="n">Ready</span><span class="p">(())</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="bp">self</span><span class="p">.</span><span class="n">left</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">            </span><span class="n">cx</span><span class="p">.</span><span class="n">waker</span><span class="p">().</span><span class="n">wake_by_ref</span><span class="p">();</span><span class="w">     </span><span class="c1">// "опитай мене ще раз"</span>
+<span class="w">            </span><span class="n">Poll</span><span class="p">::</span><span class="n">Pending</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>На мікроконтролері <code>wake()</code> викликає обробник переривання: таймер дотікав — розбудив задачу,
+що чекала <code>Timer::after(...)</code>.</p>
+<h3 id="що-робить-компілятор-з-async-fn">Що робить компілятор з async fn</h3>
+<p>Компілятор перетворює <code>async fn</code> на enum-автомат станів: кожен <code>.await</code> — окремий стан, а локальні
+змінні, потрібні після <code>.await</code>, — поля цього стану. <code>poll</code> переходить зі стану в стан, доки не
+дійде до кінця. Розмір футури відомий під час компіляції (<code>size_of_val(&amp;fut)</code>), тому embassy
+розміщує задачі в <code>static</code>-пам'яті без купи.</p>
+<h3 id="виконавець">Виконавець</h3>
+<p><strong>Виконавець</strong> (executor) — код, що опитує футури. У стандартній бібліотеці його немає:
+його беруть з крейта (<code>tokio</code>, <code>embassy-executor</code>) або пишуть самі. Найпростіший:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">fn</span><span class="w"> </span><span class="nf">block_on</span><span class="o">&lt;</span><span class="n">F</span><span class="p">:</span><span class="w"> </span><span class="nc">Future</span><span class="o">&gt;</span><span class="p">(</span><span class="n">fut</span><span class="p">:</span><span class="w"> </span><span class="nc">F</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">F</span><span class="p">::</span><span class="n">Output</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">fut</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pin</span><span class="o">!</span><span class="p">(</span><span class="n">fut</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">waker</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Waker</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="n">Arc</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">ThreadWaker</span><span class="p">(</span><span class="n">thread</span><span class="p">::</span><span class="n">current</span><span class="p">())));</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">cx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Context</span><span class="p">::</span><span class="n">from_waker</span><span class="p">(</span><span class="o">&amp;</span><span class="n">waker</span><span class="p">);</span>
+<span class="w">    </span><span class="k">loop</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">match</span><span class="w"> </span><span class="n">fut</span><span class="p">.</span><span class="n">as_mut</span><span class="p">().</span><span class="n">poll</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">cx</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Poll</span><span class="p">::</span><span class="n">Ready</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">v</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Poll</span><span class="p">::</span><span class="n">Pending</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">thread</span><span class="p">::</span><span class="n">park</span><span class="p">(),</span><span class="w">      </span><span class="c1">// спати, доки wake() не викличе unpark()</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>А такий, що крутить кілька задач по колу, — ще простіший:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">fn</span><span class="w"> </span><span class="nf">run_all</span><span class="p">(</span><span class="k">mut</span><span class="w"> </span><span class="n">tasks</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">Pin</span><span class="o">&lt;</span><span class="nb">Box</span><span class="o">&lt;</span><span class="k">dyn</span><span class="w"> </span><span class="n">Future</span><span class="o">&lt;</span><span class="n">Output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="o">&gt;&gt;&gt;&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">cx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Context</span><span class="p">::</span><span class="n">from_waker</span><span class="p">(</span><span class="n">Waker</span><span class="p">::</span><span class="n">noop</span><span class="p">());</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="o">!</span><span class="n">tasks</span><span class="p">.</span><span class="n">is_empty</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">tasks</span><span class="p">.</span><span class="n">retain_mut</span><span class="p">(</span><span class="o">|</span><span class="n">t</span><span class="o">|</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">as_mut</span><span class="p">().</span><span class="n">poll</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">cx</span><span class="p">).</span><span class="n">is_pending</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>embassy-executor</code> влаштований за тим самим принципом, але розумніше: опитує лише ті задачі, які
+розбудили, а коли розбуджених немає — вимикає ядро інструкцією <code>WFE</code> (wait for event) до наступного
+переривання. Тому дрон з embassy споживає менше енергії, ніж з циклом опитування.</p>
+<h3 id="кооперативна-багатозадачність">Кооперативна багатозадачність</h3>
+<p>Задачі виконуються <strong>на одному потоці по черзі</strong>. Перемикання відбувається лише на <code>.await</code>. Звідси
+два наслідки:</p>
+<ul>
+<li><strong>Плюс:</strong> між двома <code>.await</code> задачу ніхто не перерве — гонок даних між задачами одного
+  виконавця немає, тому достатньо <code>Cell</code>/<code>RefCell</code> (урок 16), без <code>Mutex</code>.</li>
+<li><strong>Мінус:</strong> задача, яка довго рахує без <code>.await</code> або викликає блокуючу функцію
+  (<code>thread::sleep</code>, цикл опитування), <strong>зупиняє всі інші</strong>. В async-коді — лише async-очікування:
+  <code>Timer::after(..).await</code> замість <code>sleep</code>.</li>
+</ul>
+<p>Якщо обчислення справді довге, його ділять на частини з <code>yield_now().await</code> між ними (вправа 3)
+або виносять у вищий пріоритет — окремий виконавець на перериванні (тема 3).</p>
+<h3 id="одночасне-виконання-join-і-select">Одночасне виконання: join і select</h3>
+<p><code>.await</code> по черзі — це послідовно: <code>a.await; b.await</code> займе час <code>a</code> + час <code>b</code>. Щоб чекати
+<strong>одночасно</strong>, футури опитують разом:</p>
+<ul>
+<li><strong><code>join(a, b)</code></strong> — дочекатися обох; час — максимум, а не сума. У прикладі написано власний
+  <code>join2</code> через <code>std::future::poll_fn</code>.</li>
+<li><strong><code>select(a, b)</code></strong> — дочекатися <strong>першої</strong>, другу скасувати. Типове застосування — тайм-аут:
+  <code>select(uart.read(&amp;mut buf), Timer::after_millis(500))</code>.</li>
+</ul>
+<p>Скасування в async — це просто "перестати опитувати і знищити футуру". Її <code>Drop</code> (урок 10)
+прибирає за собою: наприклад, драйвер DMA зупиняє передачу.</p>
+<h3 id="pin-коротко">Pin — коротко</h3>
+<p>Автомат станів може містити посилання на власні поля (локальна змінна і посилання на неї через
+<code>.await</code>). Якщо таку футуру перемістити в пам'яті, посилання стане недійсним. <strong><code>Pin&lt;&amp;mut T&gt;</code></strong>
+обіцяє, що значення більше не переміститься. Практично тобі треба знати три речі:</p>
+<ul>
+<li><code>poll</code> приймає <code>self: Pin&lt;&amp;mut Self&gt;</code>;</li>
+<li>щоб опитати футуру самому, закріпи її: <code>let mut f = pin!(fut);</code> (на стеку) або <code>Box::pin(fut)</code> (у купі);</li>
+<li>у прикладному коді з <code>.await</code> думати про <code>Pin</code> не доводиться — це турбота виконавця і бібліотек.</li>
+</ul>
+<h3 id="як-це-виглядає-в-справжньому-проєкті">Як це виглядає в справжньому проєкті</h3>
+<p><strong>Прошивка STM32 з embassy</strong> (тема 3):</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="cp">#[embassy_executor::task]</span>
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">blink</span><span class="p">(</span><span class="k">mut</span><span class="w"> </span><span class="n">led</span><span class="p">:</span><span class="w"> </span><span class="nc">Output</span><span class="o">&lt;'</span><span class="nb">static</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">loop</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">led</span><span class="p">.</span><span class="n">toggle</span><span class="p">();</span>
+<span class="w">        </span><span class="n">Timer</span><span class="p">::</span><span class="n">after_millis</span><span class="p">(</span><span class="mi">500</span><span class="p">).</span><span class="k">await</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="cp">#[embassy_executor::main]</span>
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">spawner</span><span class="p">:</span><span class="w"> </span><span class="nc">Spawner</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">embassy_stm32</span><span class="p">::</span><span class="n">init</span><span class="p">(</span><span class="nb">Default</span><span class="p">::</span><span class="n">default</span><span class="p">());</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">led</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Output</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">PA5</span><span class="p">,</span><span class="w"> </span><span class="n">Level</span><span class="p">::</span><span class="n">Low</span><span class="p">,</span><span class="w"> </span><span class="n">Speed</span><span class="p">::</span><span class="n">Low</span><span class="p">);</span>
+<span class="w">    </span><span class="n">spawner</span><span class="p">.</span><span class="n">spawn</span><span class="p">(</span><span class="n">blink</span><span class="p">(</span><span class="n">led</span><span class="p">)).</span><span class="n">unwrap</span><span class="p">();</span>
+<span class="w">    </span><span class="c1">// тут же інші задачі: IMU, радіо, телеметрія</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><strong>Наземна станція на ПК з tokio</strong> (тема 5): <code>#[tokio::main] async fn main()</code>, <code>tokio::spawn</code>,
+<code>tokio::time::sleep</code>, <code>tokio::net::UdpSocket</code> для MAVLink по UDP. Tokio — багатопотоковий
+виконавець, тому там знову потрібні <code>Arc</code>, <code>Mutex</code> і <code>Send</code> (урок 17).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Потоки (урок 17)</th>
+<th>async</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Хто перемикає</td>
+<td>ОС, будь-коли</td>
+<td>сама задача, на <code>.await</code></td>
+</tr>
+<tr>
+<td>Пам'ять на задачу</td>
+<td>окремий стек, КБ</td>
+<td>лише стан футури, десятки байтів</td>
+</tr>
+<tr>
+<td>Спільні дані</td>
+<td><code>Arc&lt;Mutex&gt;</code>, атомарні</td>
+<td>на одному виконавці — <code>Cell</code>/<code>RefCell</code></td>
+</tr>
+<tr>
+<td>Довгі обчислення</td>
+<td>не заважають іншим</td>
+<td>блокують усіх — розбивай</td>
+</tr>
+<tr>
+<td>На МК без ОС</td>
+<td>ні</td>
+<td>так (embassy)</td>
+</tr>
+</tbody>
+</table>
+</section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-1-rust/code/lesson18
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>example.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
+</code></pre></div><details class="run-example"><summary>Повний код <code>example.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Урок 18. async/await: Future, poll, виконавець (executor), кооперативні задачі.</span>
+<span class="c1">// Без зовнішніх крейтів: крихітний виконавець написано тут же, щоб було видно, як це працює.</span>
+<span class="c1">// Збірка: rustc --edition 2024 example.rs &amp;&amp; ./example</span>
+
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">cell</span><span class="p">::</span><span class="n">Cell</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">future</span><span class="p">::{</span><span class="n">Future</span><span class="p">,</span><span class="w"> </span><span class="n">poll_fn</span><span class="p">};</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">pin</span><span class="p">::{</span><span class="n">Pin</span><span class="p">,</span><span class="w"> </span><span class="n">pin</span><span class="p">};</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">sync</span><span class="p">::</span><span class="n">Arc</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">task</span><span class="p">::{</span><span class="n">Context</span><span class="p">,</span><span class="w"> </span><span class="n">Poll</span><span class="p">,</span><span class="w"> </span><span class="n">Wake</span><span class="p">,</span><span class="w"> </span><span class="n">Waker</span><span class="p">};</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">thread</span><span class="p">::{</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">Thread</span><span class="p">};</span>
+
+<span class="c1">// ---------- Виконавець 1: block_on - виконати одну футуру до кінця ----------</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">ThreadWaker</span><span class="p">(</span><span class="n">Thread</span><span class="p">);</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Wake</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">ThreadWaker</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">wake</span><span class="p">(</span><span class="bp">self</span><span class="p">:</span><span class="w"> </span><span class="nc">Arc</span><span class="o">&lt;</span><span class="bp">Self</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="mf">0.</span><span class="n">unpark</span><span class="p">();</span><span class="w"> </span><span class="c1">// розбудити потік, що чекає в park()</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">block_on</span><span class="o">&lt;</span><span class="n">F</span><span class="p">:</span><span class="w"> </span><span class="nc">Future</span><span class="o">&gt;</span><span class="p">(</span><span class="n">fut</span><span class="p">:</span><span class="w"> </span><span class="nc">F</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">F</span><span class="p">::</span><span class="n">Output</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">fut</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pin</span><span class="o">!</span><span class="p">(</span><span class="n">fut</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">waker</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Waker</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="n">Arc</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">ThreadWaker</span><span class="p">(</span><span class="n">thread</span><span class="p">::</span><span class="n">current</span><span class="p">())));</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">cx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Context</span><span class="p">::</span><span class="n">from_waker</span><span class="p">(</span><span class="o">&amp;</span><span class="n">waker</span><span class="p">);</span>
+<span class="w">    </span><span class="k">loop</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">match</span><span class="w"> </span><span class="n">fut</span><span class="p">.</span><span class="n">as_mut</span><span class="p">().</span><span class="n">poll</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">cx</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Poll</span><span class="p">::</span><span class="n">Ready</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">v</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Poll</span><span class="p">::</span><span class="n">Pending</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">thread</span><span class="p">::</span><span class="n">park</span><span class="p">(),</span><span class="w"> </span><span class="c1">// спати, доки хтось не викличе wake</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// ---------- Виконавець 2: по колу, як у прошивці; один "оберт" = один тік таймера ----------</span>
+<span class="k">type</span><span class="w"> </span><span class="nc">Task</span><span class="o">&lt;'</span><span class="na">a</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pin</span><span class="o">&lt;</span><span class="nb">Box</span><span class="o">&lt;</span><span class="k">dyn</span><span class="w"> </span><span class="n">Future</span><span class="o">&lt;</span><span class="n">Output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="o">'</span><span class="na">a</span><span class="o">&gt;&gt;</span><span class="p">;</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">run_all</span><span class="p">(</span><span class="k">mut</span><span class="w"> </span><span class="n">tasks</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">Task</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">cx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Context</span><span class="p">::</span><span class="n">from_waker</span><span class="p">(</span><span class="n">Waker</span><span class="p">::</span><span class="n">noop</span><span class="p">());</span><span class="w"> </span><span class="c1">// ми й так опитуємо всіх щотіку</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">tick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="o">!</span><span class="n">tasks</span><span class="p">.</span><span class="n">is_empty</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"--- тік {tick}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">tasks</span><span class="p">.</span><span class="n">retain_mut</span><span class="p">(</span><span class="o">|</span><span class="n">t</span><span class="o">|</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">as_mut</span><span class="p">().</span><span class="n">poll</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">cx</span><span class="p">).</span><span class="n">is_pending</span><span class="p">());</span>
+<span class="w">        </span><span class="n">tick</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// ---------- Власна футура: "таймер" на N тіків ----------</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Ticks</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">left</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Future</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">Ticks</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="nc">Output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">();</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">poll</span><span class="p">(</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">:</span><span class="w"> </span><span class="nc">Pin</span><span class="o">&lt;&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">Self</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">Context</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Poll</span><span class="o">&lt;</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">left</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Poll</span><span class="p">::</span><span class="n">Ready</span><span class="p">(())</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="bp">self</span><span class="p">.</span><span class="n">left</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">            </span><span class="n">cx</span><span class="p">.</span><span class="n">waker</span><span class="p">().</span><span class="n">wake_by_ref</span><span class="p">();</span><span class="w"> </span><span class="c1">// "опитай мене ще раз"</span>
+<span class="w">            </span><span class="n">Poll</span><span class="p">::</span><span class="n">Pending</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">delay_ticks</span><span class="p">(</span><span class="n">n</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Ticks</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Ticks</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">left</span><span class="p">:</span><span class="w"> </span><span class="nc">n</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// ---------- async fn ----------</span>
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">read_baro</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">delay_ticks</span><span class="p">(</span><span class="mi">2</span><span class="p">).</span><span class="k">await</span><span class="p">;</span><span class="w"> </span><span class="c1">// імітація: чекаємо готовності датчика</span>
+<span class="w">    </span><span class="mf">1013.2</span>
+<span class="p">}</span>
+
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">read_gps</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">(</span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="kt">f64</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;'</span><span class="nb">static</span><span class="w"> </span><span class="kt">str</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">delay_ticks</span><span class="p">(</span><span class="mi">1</span><span class="p">).</span><span class="k">await</span><span class="p">;</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">((</span><span class="mf">50.4501</span><span class="p">,</span><span class="w"> </span><span class="mf">30.5234</span><span class="p">))</span>
+<span class="p">}</span>
+
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">preflight</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="nb">String</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;'</span><span class="nb">static</span><span class="w"> </span><span class="kt">str</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">read_baro</span><span class="p">().</span><span class="k">await</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">lat</span><span class="p">,</span><span class="w"> </span><span class="n">lon</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">read_gps</span><span class="p">().</span><span class="k">await</span><span class="o">?</span><span class="p">;</span><span class="w"> </span><span class="c1">// ? працює і в async</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="fm">format!</span><span class="p">(</span><span class="s">"тиск {p} гПа, позиція {lat}, {lon}"</span><span class="p">))</span>
+<span class="p">}</span>
+
+<span class="c1">// дві задачі, що працюють "одночасно" на одному потоці</span>
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">imu_task</span><span class="p">(</span><span class="n">reads</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cell</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="mi">4</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">reads</span><span class="p">.</span><span class="n">set</span><span class="p">(</span><span class="n">reads</span><span class="p">.</span><span class="n">get</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  imu: читання #{}"</span><span class="p">,</span><span class="w"> </span><span class="n">reads</span><span class="p">.</span><span class="n">get</span><span class="p">());</span>
+<span class="w">        </span><span class="n">delay_ticks</span><span class="p">(</span><span class="mi">1</span><span class="p">).</span><span class="k">await</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">telemetry_task</span><span class="p">(</span><span class="n">reads</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cell</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="mi">2</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  telemetry: відправлено, imu встиг {} читань"</span><span class="p">,</span><span class="w"> </span><span class="n">reads</span><span class="p">.</span><span class="n">get</span><span class="p">());</span>
+<span class="w">        </span><span class="n">delay_ticks</span><span class="p">(</span><span class="mi">3</span><span class="p">).</span><span class="k">await</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// join: опитувати дві футури по черзі, доки обидві не завершаться</span>
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">join2</span><span class="o">&lt;</span><span class="n">A</span><span class="p">:</span><span class="w"> </span><span class="nc">Future</span><span class="p">,</span><span class="w"> </span><span class="n">B</span><span class="p">:</span><span class="w"> </span><span class="nc">Future</span><span class="o">&gt;</span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="nc">A</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="nc">B</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p">(</span><span class="n">A</span><span class="p">::</span><span class="n">Output</span><span class="p">,</span><span class="w"> </span><span class="n">B</span><span class="p">::</span><span class="n">Output</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="k">mut</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">pin</span><span class="o">!</span><span class="p">(</span><span class="n">a</span><span class="p">),</span><span class="w"> </span><span class="n">pin</span><span class="o">!</span><span class="p">(</span><span class="n">b</span><span class="p">));</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="k">mut</span><span class="w"> </span><span class="n">ra</span><span class="p">,</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">rb</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="nb">None</span><span class="p">,</span><span class="w"> </span><span class="nb">None</span><span class="p">);</span>
+<span class="w">    </span><span class="n">poll_fn</span><span class="p">(</span><span class="o">|</span><span class="n">cx</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">ra</span><span class="p">.</span><span class="n">is_none</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="n">Poll</span><span class="p">::</span><span class="n">Ready</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">as_mut</span><span class="p">().</span><span class="n">poll</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">ra</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">v</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">rb</span><span class="p">.</span><span class="n">is_none</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="n">Poll</span><span class="p">::</span><span class="n">Ready</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">as_mut</span><span class="p">().</span><span class="n">poll</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">rb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">v</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">ra</span><span class="p">.</span><span class="n">is_some</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">rb</span><span class="p">.</span><span class="n">is_some</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Poll</span><span class="p">::</span><span class="n">Ready</span><span class="p">((</span><span class="n">ra</span><span class="p">.</span><span class="n">take</span><span class="p">().</span><span class="n">unwrap</span><span class="p">(),</span><span class="w"> </span><span class="n">rb</span><span class="p">.</span><span class="n">take</span><span class="p">().</span><span class="n">unwrap</span><span class="p">()))</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Poll</span><span class="p">::</span><span class="n">Pending</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">})</span>
+<span class="w">    </span><span class="p">.</span><span class="k">await</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Футура ледача ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">fut</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">preflight</span><span class="p">();</span><span class="w"> </span><span class="c1">// тут НІЧОГО не виконалось</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"футуру створено, запускаємо..."</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{:?}"</span><span class="p">,</span><span class="w"> </span><span class="n">block_on</span><span class="p">(</span><span class="n">fut</span><span class="p">));</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== join2: обидва датчики паралельно ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">block_on</span><span class="p">(</span><span class="n">join2</span><span class="p">(</span><span class="n">read_baro</span><span class="p">(),</span><span class="w"> </span><span class="n">read_gps</span><span class="p">()));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"барометр {p}, GPS {g:?}"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Дві задачі на одному потоці ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">reads</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Cell</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">run_all</span><span class="p">(</span><span class="fm">vec!</span><span class="p">[</span><span class="nb">Box</span><span class="p">::</span><span class="n">pin</span><span class="p">(</span><span class="n">imu_task</span><span class="p">(</span><span class="o">&amp;</span><span class="n">reads</span><span class="p">)),</span><span class="w"> </span><span class="nb">Box</span><span class="p">::</span><span class="n">pin</span><span class="p">(</span><span class="n">telemetry_task</span><span class="p">(</span><span class="o">&amp;</span><span class="n">reads</span><span class="p">))]);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"усі задачі завершено"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+
+<p><strong>Що маєш побачити:</strong></p>
+<div class="hl"><pre><span></span><code class="language-text">=== Футура ледача ===
+футуру створено, запускаємо...
+Ok("тиск 1013.2 гПа, позиція 50.4501, 30.5234")
+=== join2: обидва датчики паралельно ===
+барометр 1013.2, GPS Ok((50.4501, 30.5234))
+=== Дві задачі на одному потоці ===
+--- тік 0
+  imu: читання #1
+  telemetry: відправлено, imu встиг 1 читань
+--- тік 1
+  imu: читання #2
+--- тік 2
+  imu: читання #3
+--- тік 3
+  imu: читання #4
+  telemetry: відправлено, imu встиг 4 читань
+--- тік 4
+--- тік 5
+--- тік 6
+усі задачі завершено
+</code></pre></div>
+
+<p>Дві задачі працюють на одному потоці: <code>imu</code> читає кожен тік, <code>telemetry</code> відправляє кожні 3 тіки.
+Спробуй: у <code>telemetry_task</code> заміни <code>delay_ticks(3).await</code> на <code>std::thread::sleep(Duration::from_secs(1))</code>
+(і додай <code>use std::time::Duration;</code>) — побачиш, що <code>imu</code> теж "застигає" на секунду. Так блокуючий
+виклик зупиняє весь виконавець.</p>
+</section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
+<table>
+<thead>
+<tr>
+<th>Помилка</th>
+<th>Що буде</th>
+<th>Як виправити</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.await</code> у звичайній <code>fn</code></td>
+<td><code>`await` is only allowed inside `async` functions and blocks</code></td>
+<td>зроби функцію <code>async</code> або запусти через виконавець</td>
+</tr>
+<tr>
+<td>Виклик <code>async fn</code> без <code>.await</code></td>
+<td><code>unused implementer of `Future` that must be used</code> — нічого не виконалось</td>
+<td>додай <code>.await</code></td>
+</tr>
+<tr>
+<td><code>let x: u32 = f_async();</code></td>
+<td><code>mismatched types</code> — це футура, а не число</td>
+<td><code>f_async().await</code></td>
+</tr>
+<tr>
+<td><code>thread::sleep</code> або цикл опитування в async</td>
+<td>усі задачі стоять</td>
+<td><code>Timer::after(..).await</code> (embassy), <code>tokio::time::sleep(..).await</code></td>
+</tr>
+<tr>
+<td><code>a.await; b.await;</code> замість join</td>
+<td>удвічі довше</td>
+<td><code>join(a, b).await</code></td>
+</tr>
+<tr>
+<td>Своя футура повертає <code>Pending</code>, не подбавши про <code>wake</code></td>
+<td>задача "засинає" назавжди</td>
+<td>збережи <code>cx.waker()</code> і виклич <code>wake()</code>, коли подія станеться</td>
+</tr>
+<tr>
+<td><code>RefCell::borrow_mut()</code> тримається через <code>.await</code></td>
+<td>паніка <code>already borrowed</code>, коли інша задача візьме те саме</td>
+<td>відпусти позичання до <code>.await</code></td>
+</tr>
+</tbody>
+</table>
+</section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
+<p>Файл: <code>code/lesson18/exercises.rs</code>. Нагорі файлу — готові виконавці <code>run_counting</code> (рахує
+опитування) і <code>run_all</code> (задачі по колу) і таймер <code>Ticks</code>; їх не змінюй.</p>
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Що зробити</th>
+<th>Складність</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>average_alt</code> — дочекатися кількох <code>read_altitude(..).await</code></td>
+<td>★</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>preflight</code> — <code>.await</code> разом з <code>?</code></td>
+<td>★</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>YieldNow</code> — власна футура: <code>Pending</code> один раз, потім <code>Ready</code></td>
+<td>★★</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>blink</code> — кооперативні задачі, що чергуються через <code>yield_now</code></td>
+<td>★★</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>wait_for</code> — чекати прапорця через <code>poll_fn</code></td>
+<td>★★</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>join2</code> — дві футури одночасно</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>with_timeout</code> — тайм-аут на N тіків</td>
+<td>★★★</td>
+</tr>
+</tbody>
+</table>
+</section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
+<ol>
+<li>
+<p>Що повертає <code>async fn read() -&gt; u32</code> і коли виконується її тіло?
+ <br />
+<details><summary>Відповідь</summary>Футуру <code>impl Future&lt;Output = u32&gt;</code>. Тіло виконується лише тоді, коли футуру опитують — через <code>.await</code> або виконавець.</details></p>
+</li>
+<li>
+<p>Що мусить зробити футура, повертаючи <code>Poll::Pending</code>?
+ <br />
+<details><summary>Відповідь</summary>Подбати, щоб її розбудили: зберегти <code>Waker</code> з <code>Context</code> і викликати <code>wake()</code>, коли з'явиться сенс опитати її знову.</details></p>
+</li>
+<li>
+<p>Чому одна задача з <code>std::thread::sleep</code> гальмує всі інші?
+ <br />
+<details><summary>Відповідь</summary>Багатозадачність кооперативна: перемикання лише на <code>.await</code>. <code>sleep</code> блокує потік виконавця, тож ніхто інший не працює.</details></p>
+</li>
+<li>
+<p>Чим <code>join(a, b)</code> відрізняється від <code>a.await; b.await</code>?
+ <br />
+<details><summary>Відповідь</summary><code>join</code> опитує обидві футури разом, тож час — максимум з двох. Послідовні <code>.await</code> — сума.</details></p>
+</li>
+<li>
+<p>Чому async добре підходить для мікроконтролера?
+ <br />
+<details><summary>Відповідь</summary>Задачі не потребують окремих стеків — лише пам'ять під стан футури, розмір якої відомий під час компіляції. Поки всі чекають, ядро спить. Код пишеться послідовно, без ручних автоматів станів.</details>
+</p>
+</li>
+</ol>
+</section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
+<ul>
+<li><code>async fn</code> повертає футуру; вона ледача і виконується, лише коли її опитують (<code>.await</code> або виконавець).</li>
+<li><code>Future::poll</code> → <code>Ready(v)</code> або <code>Pending</code> + обов'язок викликати <code>wake()</code>.</li>
+<li>Виконавець опитує футури; у std його немає — <code>tokio</code> на ПК, <code>embassy-executor</code> на МК.</li>
+<li>Перемикання — лише на <code>.await</code>; блокуючі виклики в async зупиняють усіх.</li>
+<li><code>join</code> — чекати всіх одночасно, <code>select</code> — першого (тайм-аути); <code>pin!</code> — закріпити футуру.</li>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="17_potoky.html">← Урок 17. Потоки і спільні дані: Arc, Mutex, атомарні типи, канали</a><a class="next" href="19_unsafe_ffi_makrosy.html">Урок 19. unsafe, FFI, макроси і no_std →</a></nav>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
+</div>
+<script>window.LESSON = {"topic": "tema-1", "id": "18", "title": "Урок 18. async/await: асинхронність без потоків", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]};</script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/runner.js" defer></script>
+
+</body>
+</html>

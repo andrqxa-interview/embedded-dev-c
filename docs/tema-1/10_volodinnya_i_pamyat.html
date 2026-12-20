@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 10. Володіння і позичання: стек, купа, час життя · Embedded Dev Rust</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/code.css">
+<link rel="stylesheet" href="../assets/runner.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">До змісту</a>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
+  <div class="progress-mini" aria-live="polite"></div>
+  <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на Rust, компілятор rustc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання: if, match, Option</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли: for, while, loop, вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, посилання, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви, зрізи, вектори і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури, методи, enum і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_volodinnya_i_pamyat.html" aria-current="page"><span class="nav-num">10</span><span class="nav-name">Володіння і позичання: стек, купа, час життя</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_cargo.html"><span class="nav-num">13</span><span class="nav-name">Cargo: проєкти, крейти, тести, інструменти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_treity_i_uzahalnennya.html"><span class="nav-num">14</span><span class="nav-name">Трейти і узагальнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="15"><a href="15_zamykannya_i_iteratory.html"><span class="nav-num">15</span><span class="nav-name">Замикання, ітератори, колекції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="16"><a href="16_chas_zhyttya_i_rozumni_vkazivnyky.html"><span class="nav-num">16</span><span class="nav-name">Час життя і розумні вказівники</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="17"><a href="17_potoky.html"><span class="nav-num">17</span><span class="nav-name">Потоки і спільні дані: Arc, Mutex, атомарні типи, канали</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="18"><a href="18_async.html"><span class="nav-num">18</span><span class="nav-name">async/await: асинхронність без потоків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="19"><a href="19_unsafe_ffi_makrosy.html"><span class="nav-num">19</span><span class="nav-name">unsafe, FFI, макроси і no_std</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <main id="main" class="content">
+    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><h1><span class="lesson-num">Урок 10</span> Володіння і позичання: стек, купа, час життя</h1><p class="lesson-meta">Тема 1 · аудиторія 5 год · самостійно 7 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-rust/code/lesson10" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-rust/10_volodinnya_i_pamyat.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
+<ul>
+<li>як влаштована пам'ять програми: код, статичні дані, стек, купа;</li>
+<li><strong>три правила володіння</strong> — головна ідея Rust;</li>
+<li>переміщення (move), копіювання (<code>Copy</code>) і явне клонування (<code>clone</code>);</li>
+<li><strong>правила позичання</strong>: багато <code>&amp;</code> або одне <code>&amp;mut</code>; як компілятор ловить висячі посилання;</li>
+<li>час життя посилань: що означає <code>'a</code> і коли його треба писати;</li>
+<li><code>Box&lt;T&gt;</code> — значення в купі; як росте <code>Vec</code>;</li>
+<li><code>Drop</code> — автоматичне прибирання (RAII), охоронці;</li>
+<li>чому в прошивках уникають купи і що використовують натомість: статичні буфери і пули.</li>
+</ul>
+</section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
+<p>У C усе, що виділив <code>malloc</code>, маєш звільнити сам. Забув — витік пам'яті; звільнив двічі або
+скористався після звільнення — пошкоджена пам'ять і непередбачуване падіння. На мікроконтролері
+з 128 КБ RAM той самий витік за кілька хвилин польоту вичерпає пам'ять. За статистикою Microsoft і
+Google, близько 70% серйозних вразливостей у C/C++ — саме помилки роботи з пам'яттю.</p>
+<p>Rust розв'язує це без збирача сміття (який на МК неприйнятний через паузи): компілятор
+<strong>під час збирання</strong> перевіряє, хто володіє кожним значенням і скільки живе кожне посилання.
+Програма з висячим вказівником просто не збереться. Ціна — треба зрозуміти правила цього уроку.
+Це найважливіший урок теми: на правилах володіння тримається все — від <code>Vec</code> до драйверів, де
+<code>&amp;mut</code> гарантує, що двоє не керують одним мотором одночасно.</p>
+</section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
+<h3 id="память-програми">Пам'ять програми</h3>
+<div class="hl"><pre><span></span><code class="language-text">  старші адреси
+ +----------------------+
+ |        СТЕК          |  локальні змінні і параметри функцій;
+ |   (росте вниз)  |    |  з'являються при виклику, зникають при виході
+ |                 v    |
+ |                      |
+ |                 ^    |
+ |   (росте вгору) |    |
+ |        КУПА (heap)   |  Box, Vec, String: живе, поки є власник
+ +----------------------+
+ |   static, const      |  живуть увесь час роботи програми
+ +----------------------+
+ |   КОД (машинний)     |  на МК - у флеші
+ +----------------------+
+  молодші адреси
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Область</th>
+<th>Що там</th>
+<th>Скільки живе</th>
+<th>Розмір</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Стек</strong></td>
+<td>локальні змінні, параметри, масиви фіксованого розміру</td>
+<td>до виходу з блоку</td>
+<td>малий: ~8 МБ на ПК, кілька КБ на МК</td>
+</tr>
+<tr>
+<td><strong>Купа</strong></td>
+<td>вміст <code>Box</code>, <code>Vec</code>, <code>String</code></td>
+<td>поки живий власник</td>
+<td>уся вільна RAM</td>
+</tr>
+<tr>
+<td><strong>Статична</strong></td>
+<td><code>static</code>, рядкові літерали</td>
+<td>увесь час роботи</td>
+<td>відомий ще при компіляції</td>
+</tr>
+</tbody>
+</table>
+<p>Стек працює як стопка тарілок: виклик функції кладе зверху "кадр" з її змінними, повернення —
+знімає. Він дуже швидкий, але розмір кожної змінної на стеку має бути відомий під час компіляції.
+Купа — для даних, розмір яких стає відомим лише під час роботи (скільки точок у файлі маршруту?).</p>
+<p><code>String</code> — це насправді три числа на стеку (адреса в купі, довжина, місткість), а самі літери — у купі:</p>
+<div class="hl"><pre><span></span><code class="language-text">стек                     купа
+s: +----------+          +---+---+---+---+---+
+   | ptr  ----+---------&gt;| S | K | Y | - | 1 |
+   | len = 5  |          +---+---+---+---+---+
+   | cap = 5  |
+   +----------+
+</code></pre></div>
+
+<h3 id="три-правила-володіння">Три правила володіння</h3>
+<ol>
+<li>У кожного значення є <strong>власник</strong> — змінна, яка ним володіє.</li>
+<li>У кожен момент власник <strong>один</strong>.</li>
+<li>Коли власник виходить з області видимості, значення <strong>знищується</strong> (пам'ять звільняється).</li>
+</ol>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"SKY-1"</span><span class="p">);</span><span class="w">   </span><span class="c1">// s - власник рядка</span>
+<span class="w">    </span><span class="c1">// ... працюємо з s</span>
+<span class="p">}</span><span class="w">   </span><span class="c1">// кінець блоку: s зникає, пам'ять у купі звільняється автоматично</span>
+</code></pre></div>
+
+<p>Ніякого <code>free</code> — компілятор сам вставляє звільнення там, де власник зникає. І рівно один раз:
+подвійного звільнення бути не може, бо власник один.</p>
+<h3 id="переміщення-move">Переміщення (move)</h3>
+<p>Що буде, якщо присвоїти <code>String</code> іншій змінній?</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">s1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"SKY-1"</span><span class="p">);</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">s2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s1</span><span class="p">;</span><span class="w">              </span><span class="c1">// володіння ПЕРЕМІЩУЄТЬСЯ до s2</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{s1} {s2}"</span><span class="p">);</span><span class="w">    </span><span class="c1">// ПОМИЛКА</span>
+</code></pre></div>
+
+<div class="hl"><pre><span></span><code class="language-text">error[E0382]: borrow of moved value: `s1`
+ --&gt; b1.rs:4:16
+  |
+2 |     let s1 = String::from("SKY-1");
+  |         -- move occurs because `s1` has type `String`, which does not implement the `Copy` trait
+3 |     let s2 = s1;
+  |              -- value moved here
+4 |     println!("{s1} {s2}");
+  |                ^^ value borrowed here after move
+  |
+help: consider cloning the value if the performance cost is acceptable
+  |
+3 |     let s2 = s1.clone();
+  |                ++++++++
+</code></pre></div>
+
+<p>Чому так? Якби обидві змінні вказували на ті самі літери в купі, то в кінці блоку обидві спробували
+б їх звільнити — подвійне <code>free</code>. Тому Rust копіює лише три числа зі стека в <code>s2</code>, а <code>s1</code> оголошує
+<strong>недійсною</strong>. Даних у купі ніхто не копіював — це швидко.</p>
+<p>Те саме при передачі у функцію і поверненні з неї:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">fn</span><span class="w"> </span><span class="nf">consume_log</span><span class="p">(</span><span class="n">log</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u16</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// log переходить у володіння функції</span>
+<span class="w">    </span><span class="n">log</span><span class="p">.</span><span class="n">len</span><span class="p">()</span>
+<span class="p">}</span><span class="w">                                          </span><span class="c1">// тут log знищується</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">vec!</span><span class="p">[</span><span class="mi">5200</span><span class="p">,</span><span class="w"> </span><span class="mi">5150</span><span class="p">];</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">consume_log</span><span class="p">(</span><span class="n">log</span><span class="p">);</span><span class="w">    </span><span class="c1">// log переміщено - далі ним користуватися не можна</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">make_callsign</span><span class="p">(</span><span class="n">n</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">format!</span><span class="p">(</span><span class="s">"SKY-{n}"</span><span class="p">)</span><span class="w">       </span><span class="c1">// володіння результатом переходить до викликача</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<h3 id="copy-і-clone">Copy і Clone</h3>
+<p>Числа поводяться інакше:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">120</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w">           </span><span class="c1">// копія: обидві змінні дійсні</span>
+</code></pre></div>
+
+<p>Типи, які повністю лежать на стеку і копіюються простим копіюванням байтів, мають трейт <strong><code>Copy</code></strong>:
+усі цілі й дробові, <code>bool</code>, <code>char</code>, кортежі й масиви з <code>Copy</code>-елементів, посилання <code>&amp;T</code>, і твої
+структури з <code>#[derive(Clone, Copy)]</code> (урок 9). Для них переміщення — це копія.</p>
+<p><code>String</code>, <code>Vec</code>, <code>Box</code> — не <code>Copy</code>, бо володіють пам'яттю в купі. Якщо справді потрібна друга
+незалежна копія даних — <strong>явно</strong> <code>.clone()</code>. Явність тут навмисна: у коді одразу видно, де
+виконується дороге копіювання.</p>
+<h3 id="позичання-і-mut">Позичання: &amp; і &amp;mut</h3>
+<p>Переміщувати значення щоразу, коли функції треба на нього подивитися, незручно. Тому його можна
+<strong>позичити</strong> — дати посилання (урок 7):</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">fn</span><span class="w"> </span><span class="nf">print_log</span><span class="p">(</span><span class="n">log</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">u16</span><span class="p">])</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">log</span><span class="p">.</span><span class="n">len</span><span class="p">());</span><span class="w"> </span><span class="p">}</span><span class="w">    </span><span class="c1">// лише дивиться</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">add_reading</span><span class="p">(</span><span class="n">log</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u16</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">rpm</span><span class="p">:</span><span class="w"> </span><span class="kt">u16</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">log</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">rpm</span><span class="p">);</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// змінює</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="n">add_reading</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">log</span><span class="p">,</span><span class="w"> </span><span class="mi">5200</span><span class="p">);</span>
+<span class="n">print_log</span><span class="p">(</span><span class="o">&amp;</span><span class="n">log</span><span class="p">);</span>
+<span class="n">print_log</span><span class="p">(</span><span class="o">&amp;</span><span class="n">log</span><span class="p">);</span><span class="w">      </span><span class="c1">// позичати можна скільки завгодно разів - власник лишається той самий</span>
+</code></pre></div>
+
+<p>Головне <strong>правило позичання</strong>: у кожен момент можна мати</p>
+<ul>
+<li><strong>або</strong> скільки завгодно спільних посилань <code>&amp;T</code> (усі лише читають),</li>
+<li><strong>або</strong> рівно одне змінюване посилання <code>&amp;mut T</code> (і більше ніхто навіть не читає).</li>
+</ul>
+<p>Аналогія: документ можуть одночасно читати багато людей, але редагувати — лише одна, і поки вона
+редагує, іншим його не дають. Так компілятор унеможливлює ситуацію, коли одна частина програми
+змінює дані, поки інша їх читає.</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w">     </span><span class="c1">// ПОМИЛКА: cannot borrow `x` as mutable more than once at a time</span>
+<span class="o">*</span><span class="n">a</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</code></pre></div>
+
+<p>Класичний баг, який це правило ловить, — "інвалідація ітератора":</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">vec!</span><span class="p">[</span><span class="mi">5200</span><span class="p">,</span><span class="w"> </span><span class="mi">5150</span><span class="p">];</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">log</span><span class="p">[</span><span class="mi">0</span><span class="p">];</span><span class="w">       </span><span class="c1">// посилання всередину вектора</span>
+<span class="n">log</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="mi">5300</span><span class="p">);</span><span class="w">            </span><span class="c1">// push може перевиділити пам'ять - first вказував би в нікуди</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{first}"</span><span class="p">);</span>
+</code></pre></div>
+
+<div class="hl"><pre><span></span><code class="language-text">error[E0502]: cannot borrow `log` as mutable because it is also borrowed as immutable
+ --&gt; b2.rs:4:5
+  |
+3 |     let first = &amp;log[0];
+  |                  --- immutable borrow occurs here
+4 |     log.push(5300);
+  |     ^^^^^^^^^^^^^^ mutable borrow occurs here
+5 |     println!("{first}");
+  |                ----- immutable borrow later used here
+</code></pre></div>
+
+<p>У C такий код збирається і "іноді" падає — саме тоді, коли <code>push</code> перевиділив пам'ять. У Rust —
+не збирається.</p>
+<p>Позичання діє лише до <strong>останнього використання</strong> посилання, а не до кінця блоку. Якщо після
+<code>println!("{first}")</code> посилання <code>first</code> більше не потрібне, наступний <code>log.push(...)</code> уже дозволений.</p>
+<h3 id="висячі-посилання-і-час-життя">Висячі посилання і час життя</h3>
+<p>Посилання не може жити довше за значення, на яке вказує:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">r</span><span class="p">;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"RTL"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">s</span><span class="p">;</span>
+<span class="p">}</span><span class="w">                    </span><span class="c1">// s знищено</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{r}"</span><span class="p">);</span><span class="w">     </span><span class="c1">// r вказувало б на звільнену пам'ять</span>
+</code></pre></div>
+
+<div class="hl"><pre><span></span><code class="language-text">error[E0597]: `s` does not live long enough
+ --&gt; b6.rs:5:13
+  |
+4 |         let s = String::from("RTL");
+  |             - binding `s` declared here
+5 |         r = &amp;s;
+  |             ^^ borrowed value does not live long enough
+6 |     }
+  |     - `s` dropped here while still borrowed
+7 |     println!("{r}");
+  |                - borrow later used here
+</code></pre></div>
+
+<p>Частина компілятора, яка це перевіряє, називається <strong>borrow checker</strong>. Повернути посилання на
+локальну змінну з функції теж не вийде — компілятор порадить повернути саме значення (<code>String</code>).</p>
+<p><strong>Час життя</strong> (lifetime) — це область коду, в якій посилання дійсне. Зазвичай компілятор виводить
+його сам. Але іноді з сигнатури незрозуміло, звідки береться результат:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">fn</span><span class="w"> </span><span class="nf">longest</span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">..</span><span class="p">.</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<div class="hl"><pre><span></span><code class="language-text">error[E0106]: missing lifetime specifier
+  |
+1 | fn longest(a: &amp;str, b: &amp;str) -&gt; &amp;str { ... }
+  |               ----     ----     ^ expected named lifetime parameter
+  |
+  = help: this function's return type contains a borrowed value, but the signature
+          does not say whether it is borrowed from `a` or `b`
+</code></pre></div>
+
+<p>Тоді час життя називають явно — іменем з апострофом:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">fn</span><span class="w"> </span><span class="nf">longest</span><span class="o">&lt;'</span><span class="na">a</span><span class="o">&gt;</span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="na">a</span><span class="w"> </span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="na">a</span><span class="w"> </span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="na">a</span><span class="w"> </span><span class="kt">str</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">len</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">len</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Читається: "для деякого часу життя <code>'a</code>: обидва аргументи живуть щонайменше <code>'a</code>, і результат
+живе <code>'a</code>". Тобто результат не можна використовувати після того, як зник будь-який з аргументів.
+<code>'a</code> нічого не змінює в програмі — лише описує зв'язок, щоб компілятор міг його перевірити.</p>
+<p>Коли параметр-посилання один (<code>fn first_word(s: &amp;str) -&gt; &amp;str</code>) або є <code>&amp;self</code>, компілятор
+виводить час життя сам — тому в більшості функцій <code>'a</code> писати не треба. <code>'static</code> — особливий
+час життя "увесь час роботи програми": його мають рядкові літерали (<code>&amp;'static str</code>) і <code>static</code>.
+Детальніше — <a href="16_chas_zhyttya_i_rozumni_vkazivnyky.html">урок 16</a>.</p>
+<h3 id="box-значення-в-купі">Box: значення в купі</h3>
+<p><code>Box&lt;T&gt;</code> — найпростіший "розумний вказівник": кладе значення в купу і володіє ним.</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">on_heap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Box</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">42</span><span class="k">u32</span><span class="p">);</span><span class="w">   </span><span class="c1">// 4 байти в купі, на стеку - лише адреса</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">on_heap</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">    </span><span class="c1">// 43: розіменування як у посилання</span>
+<span class="p">}</span><span class="w">                                    </span><span class="c1">// Box зник -&gt; пам'ять у купі звільнено</span>
+</code></pre></div>
+
+<p>Навіщо, якщо <code>u32</code> чудово живе на стеку? <code>Box</code> потрібен, коли:</p>
+<ul>
+<li>значення велике, і його не хочеться копіювати при переміщенні (переміщується лише адреса);</li>
+<li>розмір типу невідомий під час компіляції (рекурсивні структури, <code>Box&lt;dyn Trait&gt;</code> — урок 14);</li>
+<li>треба передати володіння даними, не копіюючи їх.</li>
+</ul>
+<p><code>Box</code>, <code>Vec</code>, <code>String</code> — це і є <code>malloc</code>/<code>free</code> з C, тільки звільнення гарантоване.</p>
+<h3 id="як-росте-vec">Як росте Vec</h3>
+<p><code>Vec</code> зберігає <strong>довжину</strong> (скільки елементів) і <strong>місткість</strong> (на скільки виділено місця). Коли
+місце закінчується, <code>push</code> виділяє новий блок, удвічі більший, копіює туди елементи і звільняє
+старий. Тому посилання всередину вектора не можна тримати під час <code>push</code> (див. вище).</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">with_capacity</span><span class="p">(</span><span class="mi">64</span><span class="p">);</span><span class="w">   </span><span class="c1">// одне виділення одразу на 64 елементи</span>
+</code></pre></div>
+
+<p>Якщо кількість елементів відома наперед — <code>with_capacity</code> прибирає зайві перевиділення.</p>
+<h3 id="drop-автоматичне-прибирання">Drop: автоматичне прибирання</h3>
+<p>Коли значення знищується, викликається його <strong><code>Drop</code></strong> — аналог деструктора. Для <code>String</code> і <code>Vec</code>
+він звільняє пам'ять. Але можна написати і свій:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">struct</span><span class="w"> </span><span class="nc">ArmGuard</span><span class="p">;</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="nb">Drop</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">ArmGuard</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">drop</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"мотори роззброєно"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">_guard</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ArmGuard</span><span class="p">;</span><span class="w">    </span><span class="c1">// заармили</span>
+<span class="w">    </span><span class="c1">// ... будь-який код, навіть з раннім return або панікою</span>
+<span class="p">}</span><span class="w">                             </span><span class="c1">// тут гарантовано "мотори роззброєно"</span>
+</code></pre></div>
+
+<p>Цей прийом називається <strong>RAII</strong> (Resource Acquisition Is Initialization — "отримання ресурсу є
+ініціалізацією"): ресурс захоплюється при створенні значення і звільняється при його знищенні.
+Так у Rust закривають файли, звільняють м'ютекси (урок 17), вимикають периферію. Забути "закрити"
+неможливо.</p>
+<ul>
+<li>Змінні знищуються у <strong>зворотному</strong> порядку створення.</li>
+<li><code>drop(x)</code> — знищити раніше кінця блоку (це просто функція, що забирає <code>x</code> у володіння).</li>
+<li>Ім'я <code>_guard</code> з підкресленням тримає значення до кінця блоку. А ім'я <code>_</code> (без нічого) знищує його
+  <strong>одразу</strong> — поширена пастка.</li>
+</ul>
+<p>Витоки пам'яті в безпечному Rust можливі (циклічні <code>Rc</code>, урок 16, або навмисне <code>std::mem::forget</code>),
+але випадково їх не створиш — на відміну від забутого <code>free</code>.</p>
+<h3 id="память-у-прошивці">Пам'ять у прошивці</h3>
+<p>На мікроконтролері з 128 КБ RAM купа — ризик:</p>
+<ul>
+<li><strong>Фрагментація.</strong> Після тисяч виділень і звільнень різного розміру вільна пам'ять розбивається на
+  дрібні шматки. Загалом вільно 10 КБ, а блок на 2 КБ виділити неможливо.</li>
+<li><strong>Непередбачуваність.</strong> Час виділення залежить від стану купи, а в циклі керування на 1 кГц
+  кожна мікросекунда на рахунку.</li>
+<li><strong>Відмова в польоті.</strong> Якщо виділення не вдалося, програма панікує — дрон падає.</li>
+</ul>
+<p>Тому прошивки на Rust часто пишуть у режимі <code>#![no_std]</code> <strong>без купи взагалі</strong>: <code>Box</code>, <code>Vec</code>,
+<code>String</code> там просто недоступні. Натомість:</p>
+<ul>
+<li><strong>Масиви фіксованого розміру</strong> на стеку або в <code>static</code>: <code>[u8; 256]</code> для буфера UART.</li>
+<li><strong>Крейт <code>heapless</code></strong>: <code>heapless::Vec&lt;T, N&gt;</code>, <code>heapless::String&lt;N&gt;</code>, кільцеві черги — ті самі API,
+  але місткість N задана під час компіляції, а переповнення — це <code>Err</code>, а не виділення пам'яті.</li>
+<li><strong>Пули</strong>: масив однакових блоків плюс прапорці "зайнято/вільно" — виділення і звільнення за O(1),
+  без фрагментації (вправа 8).</li>
+</ul>
+<p>Якщо купа все ж потрібна, її виділяють один раз під час старту (<code>alloc</code> з алокатором на кшталт
+<code>embedded-alloc</code>), а в циклі польоту — не чіпають.</p>
+<h3 id="сирі-вказівники">Сирі вказівники</h3>
+<p>Звичайні вказівники C у Rust теж є: <code>*const T</code> і <code>*mut T</code>. Створити їх можна будь-де, а
+<strong>розіменувати — лише в <code>unsafe</code>-блоці</strong>, де програміст бере відповідальність на себе. Вони
+потрібні для регістрів периферії, виклику бібліотек на C і низькорівневих структур даних.
+Детально — <a href="19_unsafe_ffi_makrosy.html">урок 19</a>. У звичайному коді обходимось посиланнями.</p>
+</section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-1-rust/code/lesson10
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>example.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
+</code></pre></div><details class="run-example"><summary>Повний код <code>example.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Урок 10. Володіння, позичання, стек і купа, Box, Drop.</span>
+<span class="c1">// Збірка: rustc --edition 2024 example.rs &amp;&amp; ./example</span>
+
+<span class="c1">// Тип з "деструктором": Drop викликається автоматично, коли значення зникає</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">ArmGuard</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="nb">static</span><span class="w"> </span><span class="kt">str</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="nb">Drop</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">ArmGuard</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">drop</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  drop: {} - мотори роззброєно"</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">name</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">print_log</span><span class="p">(</span><span class="n">log</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">u16</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// лише позичає: читає, але не забирає</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  у журналі {} записів"</span><span class="p">,</span><span class="w"> </span><span class="n">log</span><span class="p">.</span><span class="n">len</span><span class="p">());</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">consume_log</span><span class="p">(</span><span class="n">log</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u16</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// забирає володіння: після виклику log у викликача більше немає</span>
+<span class="w">    </span><span class="n">log</span><span class="p">.</span><span class="n">len</span><span class="p">()</span>
+<span class="p">}</span><span class="w"> </span><span class="c1">// тут log звільняється</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">add_reading</span><span class="p">(</span><span class="n">log</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u16</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">rpm</span><span class="p">:</span><span class="w"> </span><span class="kt">u16</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">log</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">rpm</span><span class="p">);</span><span class="w"> </span><span class="c1">// змінює чуже, але не забирає</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">longest</span><span class="o">&lt;'</span><span class="na">a</span><span class="o">&gt;</span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="na">a</span><span class="w"> </span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="na">a</span><span class="w"> </span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="na">a</span><span class="w"> </span><span class="kt">str</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// результат живе не довше за обидва аргументи</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">len</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">len</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Copy: числа копіюються ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">120</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span><span class="w"> </span><span class="c1">// копія</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"a = {a}, b = {b}"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Move: String переміщується ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">s1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"SKY-1"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">s2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s1</span><span class="p">;</span><span class="w"> </span><span class="c1">// володіння перейшло до s2, s1 більше недійсна</span>
+<span class="w">    </span><span class="c1">// println!("{s1}");    // ПОМИЛКА: borrow of moved value: `s1`</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">s3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s2</span><span class="p">.</span><span class="n">clone</span><span class="p">();</span><span class="w"> </span><span class="c1">// явна копія даних у купі</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"s2 = {s2}, s3 = {s3}"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Позичання ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">log</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u16</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="n">add_reading</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">log</span><span class="p">,</span><span class="w"> </span><span class="mi">5200</span><span class="p">);</span>
+<span class="w">    </span><span class="n">add_reading</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">log</span><span class="p">,</span><span class="w"> </span><span class="mi">5150</span><span class="p">);</span>
+<span class="w">    </span><span class="n">print_log</span><span class="p">(</span><span class="o">&amp;</span><span class="n">log</span><span class="p">);</span>
+<span class="w">    </span><span class="n">print_log</span><span class="p">(</span><span class="o">&amp;</span><span class="n">log</span><span class="p">);</span><span class="w"> </span><span class="c1">// можна позичати скільки завгодно разів</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">consume_log</span><span class="p">(</span><span class="n">log</span><span class="p">);</span><span class="w"> </span><span class="c1">// а тут віддаємо назавжди</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  consume_log повернув {n}"</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">// print_log(&amp;log);  // ПОМИЛКА: borrow of moved value: `log`</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Час життя посилань ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"LOITER"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"RTL"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">longest</span><span class="p">(</span><span class="o">&amp;</span><span class="n">first</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">second</span><span class="p">);</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  довший: {result}"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="c1">// second зникає тут - використовувати result далі вже не можна</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Стек і купа ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">on_stack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">42</span><span class="k">u32</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">on_heap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Box</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">42</span><span class="k">u32</span><span class="p">);</span><span class="w"> </span><span class="c1">// значення в купі, Box - вказівник на нього</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  стек: {:p}"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">on_stack</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  купа: {:p}"</span><span class="p">,</span><span class="w"> </span><span class="n">on_heap</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  розмір Box&lt;u32&gt; = {} байт (лише адреса)"</span><span class="p">,</span><span class="w"> </span><span class="n">size_of</span><span class="p">::</span><span class="o">&lt;</span><span class="nb">Box</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;&gt;</span><span class="p">());</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Vec росте: місткість ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">v</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">last_cap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">capacity</span><span class="p">();</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="mi">20</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">v</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">capacity</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">last_cap</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  len={:2} -&gt; capacity {}"</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">len</span><span class="p">(),</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">capacity</span><span class="p">());</span>
+<span class="w">            </span><span class="n">last_cap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">capacity</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">fixed</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">with_capacity</span><span class="p">(</span><span class="mi">64</span><span class="p">);</span><span class="w"> </span><span class="c1">// одне виділення наперед</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  with_capacity(64): len={}, capacity={}"</span><span class="p">,</span><span class="w"> </span><span class="n">fixed</span><span class="p">.</span><span class="n">len</span><span class="p">(),</span><span class="w"> </span><span class="n">fixed</span><span class="p">.</span><span class="n">capacity</span><span class="p">());</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Drop: прибирання автоматичне ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">_outer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ArmGuard</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"зовнішній"</span><span class="w"> </span><span class="p">};</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">_inner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ArmGuard</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"внутрішній"</span><span class="w"> </span><span class="p">};</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  кінець блоку"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="c1">// знищуються у зворотному порядку створення</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">guard</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ArmGuard</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"явний"</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="nb">drop</span><span class="p">(</span><span class="n">guard</span><span class="p">);</span><span class="w"> </span><span class="c1">// знищити раніше кінця блоку</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"кінець main"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+
+<p><strong>Що маєш побачити</strong> (адреси будуть інші):</p>
+<div class="hl"><pre><span></span><code class="language-text">=== Copy: числа копіюються ===
+a = 120, b = 120
+=== Move: String переміщується ===
+s2 = SKY-1, s3 = SKY-1
+=== Позичання ===
+  у журналі 2 записів
+  у журналі 2 записів
+  consume_log повернув 2
+=== Час життя посилань ===
+  довший: LOITER
+=== Стек і купа ===
+  стек: 0x7fff3b26005c
+  купа: 0x556656639dc0
+  розмір Box&lt;u32&gt; = 8 байт (лише адреса)
+=== Vec росте: місткість ===
+  len= 1 -&gt; capacity 4
+  len= 5 -&gt; capacity 8
+  len= 9 -&gt; capacity 16
+  len=17 -&gt; capacity 32
+  with_capacity(64): len=0, capacity=64
+=== Drop: прибирання автоматичне ===
+  кінець блоку
+  drop: внутрішній - мотори роззброєно
+  drop: зовнішній - мотори роззброєно
+  drop: явний - мотори роззброєно
+кінець main
+</code></pre></div>
+
+<p>Зверни увагу: адреси стека і купи дуже різні — це різні області пам'яті. <code>Vec</code> подвоює місткість.
+Охоронці знищуються у зворотному порядку, а <code>drop(guard)</code> спрацював ще до кінця <code>main</code>.</p>
+<p>Спробуй розкоментувати рядки з <code>// ПОМИЛКА</code> у прикладі і прочитай повідомлення. Перенеси
+<code>println!("  довший: {result}");</code> за межі внутрішнього блоку — що скаже компілятор?</p>
+</section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
+<table>
+<thead>
+<tr>
+<th>Помилка</th>
+<th>Що буде</th>
+<th>Як виправити</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Використати змінну після передачі у функцію</td>
+<td><code>borrow of moved value</code></td>
+<td>передавай <code>&amp;x</code> / <code>&amp;mut x</code>, або <code>.clone()</code>, якщо справді потрібна копія</td>
+</tr>
+<tr>
+<td>Два <code>&amp;mut</code> одночасно</td>
+<td><code>cannot borrow `x` as mutable more than once at a time</code></td>
+<td>обмеж час життя першого (блок), або роби зміни по черзі</td>
+</tr>
+<tr>
+<td><code>&amp;mut</code> поки є <code>&amp;</code></td>
+<td><code>cannot borrow `x` as mutable because it is also borrowed as immutable</code></td>
+<td>закінчи користуватися <code>&amp;</code> до зміни</td>
+</tr>
+<tr>
+<td>Повернути <code>&amp;</code> на локальну змінну</td>
+<td><code>missing lifetime specifier</code> / <code>returns a value referencing data owned by the current function</code></td>
+<td>повертай саме значення (<code>String</code>, <code>Vec</code>)</td>
+</tr>
+<tr>
+<td>Посилання переживає значення</td>
+<td><code>`s` does not live long enough</code></td>
+<td>значення має жити довше за посилання</td>
+</tr>
+<tr>
+<td>Функція з двома <code>&amp;</code> повертає <code>&amp;</code></td>
+<td><code>missing lifetime specifier</code></td>
+<td><code>fn f&lt;'a&gt;(a: &amp;'a T, b: &amp;'a T) -&gt; &amp;'a T</code></td>
+</tr>
+<tr>
+<td><code>.clone()</code> "щоб компілятор відчепився"</td>
+<td>зайві копії, повільно</td>
+<td>спершу спробуй позичити; клонуй свідомо</td>
+</tr>
+<tr>
+<td><code>let _ = Guard::new();</code></td>
+<td>охоронець знищується одразу</td>
+<td><code>let _guard = Guard::new();</code></td>
+</tr>
+<tr>
+<td><code>Vec</code>/<code>Box</code> у прошивці без купи</td>
+<td>не збирається в <code>no_std</code></td>
+<td>масиви, <code>heapless</code>, пули</td>
+</tr>
+</tbody>
+</table>
+</section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
+<p>Файл: <code>code/lesson10/exercises.rs</code>.</p>
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Що зробити</th>
+<th>Складність</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>total_len</code> — сумарна довжина позивних (позичання зрізу)</td>
+<td>★</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>make_callsign</code> — повернути новий <code>String</code> у володіння викликача</td>
+<td>★</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>append_limited</code> — додати в <code>Vec</code> через <code>&amp;mut</code>, але не більше N</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>first_word</code> — повернути зріз усередину аргументу</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>longest</code> — явний час життя <code>'a</code></td>
+<td>★★</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>remove_negative</code> — видалення з <code>Vec</code> на місці</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>ArmGuard</code> — RAII-охоронець з <code>Drop</code></td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>PacketPool</code> — пул буферів без купи: <code>alloc</code>, <code>free</code>, <code>get_mut</code></td>
+<td>★★★</td>
+</tr>
+</tbody>
+</table>
+<p>Додатково (без перевірки) — "битва з borrow checker". Кожен шматок не збирається. Поясни чому і
+виправ, не змінюючи сенсу:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// 1</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">vec!</span><span class="p">[</span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"A"</span><span class="p">)];</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">moved</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">names</span><span class="p">;</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">names</span><span class="p">.</span><span class="n">len</span><span class="p">());</span>
+
+<span class="c1">// 2</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">vec!</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">];</span>
+<span class="k">for</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">&amp;</span><span class="n">v</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">*</span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// 3</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">get_name</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"SKY"</span><span class="p">);</span>
+<span class="w">    </span><span class="o">&amp;</span><span class="n">n</span>
+<span class="p">}</span>
+</code></pre></div>
+
+</section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
+<ol>
+<li>
+<p>Сформулюй три правила володіння.
+ <br />
+<details><summary>Відповідь</summary>У кожного значення є власник; власник у кожен момент один; коли власник виходить з області видимості, значення знищується.</details></p>
+</li>
+<li>
+<p>Чому <code>let b = a;</code> для <code>i32</code> залишає <code>a</code> дійсною, а для <code>String</code> — ні?
+ <br />
+<details><summary>Відповідь</summary><code>i32</code> — <code>Copy</code>: копіюються самі байти. <code>String</code> володіє пам'яттю в купі; якби обидві змінні вказували на неї, пам'ять звільнили б двічі. Тому володіння переміщується, а стара змінна стає недійсною.</details></p>
+</li>
+<li>
+<p>Яке правило позичання і яку помилку C воно прибирає?
+ <br />
+<details><summary>Відповідь</summary>Або багато <code>&amp;</code>, або одне <code>&amp;mut</code> одночасно. Воно прибирає ситуації, коли дані змінюються (наприклад, вектор перевиділяє пам'ять), поки на них дивиться інше посилання — висячі вказівники й гонки даних.</details></p>
+</li>
+<li>
+<p>Що означає <code>fn longest&lt;'a&gt;(a: &amp;'a str, b: &amp;'a str) -&gt; &amp;'a str</code>?
+ <br />
+<details><summary>Відповідь</summary>Результат — посилання, яке живе не довше, ніж обидва аргументи. Компілятор не дасть використати результат після того, як зник будь-який з рядків.</details></p>
+</li>
+<li>
+<p>Чому прошивки уникають купи і що беруть натомість?
+ <br />
+<details><summary>Відповідь</summary>Фрагментація, непередбачуваний час виділення і ризик відмови посеред польоту. Натомість — масиви фіксованого розміру, <code>static</code>-буфери, крейт <code>heapless</code> і пули однакових блоків.</details>
+</p>
+</li>
+</ol>
+</section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
+<ul>
+<li>Стек — локальні змінні, швидко і мало; купа — <code>Box</code>, <code>Vec</code>, <code>String</code>; статична — <code>static</code> і літерали.</li>
+<li>Володіння: один власник; коли власник зникає — значення знищується, <code>free</code> не потрібен.</li>
+<li>Присвоєння і передача у функцію <strong>переміщують</strong> не-<code>Copy</code> значення; копія — явна <code>.clone()</code>.</li>
+<li>Позичання: багато <code>&amp;</code> або одне <code>&amp;mut</code>; посилання не може пережити значення.</li>
+<li>Час життя <code>'a</code> описує зв'язок між посиланнями; найчастіше компілятор виводить його сам.</li>
+<li><code>Drop</code> — автоматичне прибирання (RAII); у прошивках — без купи: масиви, <code>heapless</code>, пули.</li>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="09_struktury_i_moduli.html">← Урок 9. Структури, методи, enum і модулі</a><a class="next" href="11_pomylky_i_vidlagodzhennya.html">Урок 11. Обробка помилок та відлагодження →</a></nav>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
+</div>
+<script>window.LESSON = {"topic": "tema-1", "id": "10", "title": "Урок 10. Володіння і позичання: стек, купа, час життя", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]};</script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/runner.js" defer></script>
+
+</body>
+</html>

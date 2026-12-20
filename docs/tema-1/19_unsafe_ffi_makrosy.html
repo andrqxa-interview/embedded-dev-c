@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 19. unsafe, FFI, макроси і no_std · Embedded Dev Rust</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/code.css">
+<link rel="stylesheet" href="../assets/runner.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">До змісту</a>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
+  <div class="progress-mini" aria-live="polite"></div>
+  <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на Rust, компілятор rustc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання: if, match, Option</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли: for, while, loop, вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, посилання, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви, зрізи, вектори і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури, методи, enum і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_volodinnya_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Володіння і позичання: стек, купа, час життя</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_cargo.html"><span class="nav-num">13</span><span class="nav-name">Cargo: проєкти, крейти, тести, інструменти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_treity_i_uzahalnennya.html"><span class="nav-num">14</span><span class="nav-name">Трейти і узагальнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="15"><a href="15_zamykannya_i_iteratory.html"><span class="nav-num">15</span><span class="nav-name">Замикання, ітератори, колекції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="16"><a href="16_chas_zhyttya_i_rozumni_vkazivnyky.html"><span class="nav-num">16</span><span class="nav-name">Час життя і розумні вказівники</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="17"><a href="17_potoky.html"><span class="nav-num">17</span><span class="nav-name">Потоки і спільні дані: Arc, Mutex, атомарні типи, канали</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="18"><a href="18_async.html"><span class="nav-num">18</span><span class="nav-name">async/await: асинхронність без потоків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="19"><a href="19_unsafe_ffi_makrosy.html" aria-current="page"><span class="nav-num">19</span><span class="nav-name">unsafe, FFI, макроси і no_std</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <main id="main" class="content">
+    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><h1><span class="lesson-num">Урок 19</span> unsafe, FFI, макроси і no_std</h1><p class="lesson-meta">Тема 1 · аудиторія 4 год · самостійно 6 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-rust/code/lesson19" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-rust/19_unsafe_ffi_makrosy.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
+<ul>
+<li>що дозволяє <code>unsafe</code> і чого він <strong>не</strong> вимикає;</li>
+<li>сирі вказівники <code>*const T</code> / <code>*mut T</code>; <code>read_volatile</code> / <code>write_volatile</code> для регістрів периферії;</li>
+<li>безпечна обгортка над <code>unsafe</code> і коментар <code>// SAFETY:</code>;</li>
+<li>FFI: виклик функцій C з Rust і Rust з C, <code>CStr</code>, <code>#[repr(C)]</code>;</li>
+<li>декларативні макроси <code>macro_rules!</code>; процедурні макроси — огляд;</li>
+<li><code>#![no_std]</code>, <code>core</code>, <code>alloc</code>, <code>#[panic_handler]</code> — як виглядає Rust без операційної системи.</li>
+</ul>
+</section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
+<p>Прошивка зрештою мусить записати число за конкретною адресою: <code>0x4002_0014</code> — регістр виходів GPIOA
+на STM32F4. Компілятор не може перевірити, що за цією адресою справді регістр, тому таку операцію
+пишуть в <code>unsafe</code>. Інший приклад — бібліотека на C (драйвер від виробника, CMSIS-DSP, старий код
+польотного контролера), яку треба викликати з Rust.</p>
+<p>Добра новина: у реальних проєктах <code>unsafe</code> пишуть <strong>рідко і в одному місці</strong>. Крейти PAC
+(peripheral access crate, згенеровані з опису мікроконтролера) і HAL уже загортають регістри в
+безпечний API. Твоє завдання — розуміти, що там усередині, і вміти написати власну безпечну
+обгортку, коли її немає.</p>
+</section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
+<h3 id="що-таке-unsafe">Що таке unsafe</h3>
+<p><code>unsafe { }</code> — це не "вимкнути перевірки". Borrow checker, типи, перевірки меж зрізів продовжують
+працювати. <code>unsafe</code> дозволяє рівно п'ять додаткових речей:</p>
+<ol>
+<li>розіменувати сирий вказівник;</li>
+<li>викликати <code>unsafe fn</code> (зокрема функції C);</li>
+<li>читати або змінювати <code>static mut</code>;</li>
+<li>реалізувати <code>unsafe trait</code> (наприклад, <code>Send</code> вручну);</li>
+<li>читати поля <code>union</code>.</li>
+</ol>
+<p>Пишучи <code>unsafe</code>, ти обіцяєш компілятору: "тут виконано умови, які ти не можеш перевірити сам".
+Якщо обіцянка хибна — <strong>невизначена поведінка</strong> (undefined behavior, UB), як у C: програма може
+робити що завгодно, і "працює в мене" нічого не доводить.</p>
+<p>Правило курсу (і більшості команд): кожен блок <code>unsafe</code> має коментар <code>// SAFETY:</code>, що пояснює, чому
+умови виконано. Clippy вміє цього вимагати (<code>clippy::undocumented_unsafe_blocks</code>).</p>
+<h3 id="сирі-вказівники">Сирі вказівники</h3>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">alt</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">120</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">p</span><span class="p">:</span><span class="w"> </span><span class="o">*</span><span class="k">const</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">alt</span><span class="p">;</span><span class="w">         </span><span class="c1">// створити - безпечно</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">unsafe</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="p">};</span><span class="w">            </span><span class="c1">// розіменувати - лише в unsafe</span>
+</code></pre></div>
+
+<p>Без <code>unsafe</code>: <code>dereference of raw pointer is unsafe and requires unsafe block</code>.</p>
+<p>Сирий вказівник — це адреса без гарантій: може бути нульовим, висячим, невирівняним, на чужі дані.
+Для нього немає правил позичання. Методи: <code>p.add(n)</code> (зсув на n елементів), <code>p.is_null()</code>,
+<code>ptr::null()</code>, <code>ptr::read</code>, <code>ptr::write</code>, <code>slice::from_raw_parts(p, len)</code>.</p>
+<h3 id="volatile-регістри-периферії">volatile: регістри периферії</h3>
+<p>Регістр периферії — комірка пам'яті, що "живе своїм життям": читання регістра даних UART забирає
+байт з черги, запис у регістр GPIO вмикає світлодіод. Оптимізатор цього не знає: два записи підряд
+він може об'єднати в один, а читання, результат якого не використано, — викинути. Для регістрів
+так не можна, тому використовують <strong>volatile</strong>-доступ:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">const</span><span class="w"> </span><span class="n">GPIOA_ODR</span><span class="p">:</span><span class="w"> </span><span class="o">*</span><span class="k">mut</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x4002_0014</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="o">*</span><span class="k">mut</span><span class="w"> </span><span class="kt">u32</span><span class="p">;</span>
+
+<span class="c1">// SAFETY: адреса з довідника STM32F4, регістр 32-бітний і вирівняний; доступ лише з цього модуля</span>
+<span class="k">unsafe</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">core</span><span class="p">::</span><span class="n">ptr</span><span class="p">::</span><span class="n">read_volatile</span><span class="p">(</span><span class="n">GPIOA_ODR</span><span class="p">);</span>
+<span class="w">    </span><span class="n">core</span><span class="p">::</span><span class="n">ptr</span><span class="p">::</span><span class="n">write_volatile</span><span class="p">(</span><span class="n">GPIOA_ODR</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">5</span><span class="p">));</span><span class="w">    </span><span class="c1">// увімкнути PA5</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Те саме в C — <code>volatile uint32_t *</code>. У прикладі уроку "регістр" — звичайна змінна на ПК: за
+справжньою адресою 0x4002_0014 на комп'ютері програма впала б.</p>
+<p>Так виглядає те саме через PAC і HAL — і так ти писатимеш у темі 3:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="n">dp</span><span class="p">.</span><span class="n">GPIOA</span><span class="p">.</span><span class="n">odr</span><span class="p">().</span><span class="n">modify</span><span class="p">(</span><span class="o">|</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="o">|</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">odr5</span><span class="p">().</span><span class="n">set_bit</span><span class="p">());</span><span class="w">    </span><span class="c1">// PAC: безпечно, поля названі</span>
+<span class="n">led</span><span class="p">.</span><span class="n">set_high</span><span class="p">();</span><span class="w">                                       </span><span class="c1">// HAL: трейт OutputPin (урок 14)</span>
+</code></pre></div>
+
+<h3 id="безпечна-обгортка">Безпечна обгортка</h3>
+<p>Головний прийом: <code>unsafe</code> <strong>усередині</strong> функції, а сама функція безпечна, бо перевіряє все, що треба,
+перед <code>unsafe</code>-блоком:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">fn</span><span class="w"> </span><span class="nf">split_mut</span><span class="p">(</span><span class="n">buf</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="p">[</span><span class="kt">u8</span><span class="p">],</span><span class="w"> </span><span class="n">mid</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="p">[</span><span class="kt">u8</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="p">[</span><span class="kt">u8</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">assert!</span><span class="p">(</span><span class="n">mid</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">buf</span><span class="p">.</span><span class="n">len</span><span class="p">());</span><span class="w">                    </span><span class="c1">// на цій перевірці тримається безпечність</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buf</span><span class="p">.</span><span class="n">len</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buf</span><span class="p">.</span><span class="n">as_mut_ptr</span><span class="p">();</span>
+<span class="w">    </span><span class="c1">// SAFETY: [0, mid) і [mid, len) не перетинаються і лежать у межах buf</span>
+<span class="w">    </span><span class="k">unsafe</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">(</span><span class="n">std</span><span class="p">::</span><span class="n">slice</span><span class="p">::</span><span class="n">from_raw_parts_mut</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">mid</span><span class="p">),</span>
+<span class="w">         </span><span class="n">std</span><span class="p">::</span><span class="n">slice</span><span class="p">::</span><span class="n">from_raw_parts_mut</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">mid</span><span class="p">),</span><span class="w"> </span><span class="n">len</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">mid</span><span class="p">))</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Borrow checker не знає, що дві половини не перетинаються, і не дав би двох <code>&amp;mut</code> з одного буфера.
+Ми знаємо — і обіцяємо це в <code>unsafe</code>. Так влаштовано <code>split_at_mut</code> у стандартній бібліотеці,
+<code>Vec</code>, <code>RefCell</code> і майже весь <code>std</code>: unsafe-ядро, безпечний інтерфейс.</p>
+<p>Якщо безпечність залежить від того, хто викликає, функцію саму роблять <code>unsafe fn</code> і пишуть
+розділ документації <code># Safety</code> з умовами. Виклик — лише в <code>unsafe</code>:
+<code>call to unsafe function `f` is unsafe and requires unsafe block</code>.</p>
+<h3 id="static-mut">static mut</h3>
+<p>Глобальна змінна, яку можна змінювати, — <code>static mut</code>. У редакції 2024 навіть створення посилання
+на неї — помилка: <code>creating a shared reference to mutable static</code>. Причина: будь-який доступ до
+<code>static mut</code> з переривання і з <code>main</code> одночасно — гонка даних. Замість <code>static mut</code> використовуй:</p>
+<ul>
+<li><code>static X: AtomicU32</code> — лічильники, прапорці (уроки 7, 17);</li>
+<li><code>static X: critical_section::Mutex&lt;RefCell&lt;T&gt;&gt;</code> — складніші дані на МК (тема 3);</li>
+<li><code>static X: Mutex&lt;T&gt;</code> — на ПК.</li>
+</ul>
+<h3 id="ffi-rust-і-c">FFI: Rust і C</h3>
+<p><strong>Виклик C з Rust.</strong> Оголошуємо функції в блоці <code>unsafe extern "C"</code> (у редакції 2024 слово <code>unsafe</code>
+обов'язкове: <code>extern blocks must be unsafe</code>) — компілятор не може перевірити, що сигнатура
+збігається з реальною:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">ffi</span><span class="p">::{</span><span class="n">CStr</span><span class="p">,</span><span class="w"> </span><span class="n">c_char</span><span class="p">};</span>
+
+<span class="k">unsafe</span><span class="w"> </span><span class="k">extern</span><span class="w"> </span><span class="s">"C"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">abs</span><span class="p">(</span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">i32</span><span class="p">;</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">strlen</span><span class="p">(</span><span class="n">s</span><span class="p">:</span><span class="w"> </span><span class="o">*</span><span class="k">const</span><span class="w"> </span><span class="n">c_char</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">usize</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="s">"DRONE-7"</span><span class="p">;</span><span class="w">                          </span><span class="c1">// літерал C-рядка: з нулем у кінці</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">unsafe</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">strlen</span><span class="p">(</span><span class="n">name</span><span class="p">.</span><span class="n">as_ptr</span><span class="p">())</span><span class="w"> </span><span class="p">};</span><span class="w">       </span><span class="c1">// 7</span>
+</code></pre></div>
+
+<p>Функції <code>libc</code> лінкуються автоматично. Для власної бібліотеки C додають <code>#[link(name = "назва")]</code>
+або налаштовують збірку в <code>build.rs</code> (крейт <code>cc</code> компілює <code>.c</code>-файли разом з проєктом).</p>
+<p><strong>Типи на межі.</strong> <code>i32</code> ↔ <code>int32_t</code>, <code>u8</code> ↔ <code>uint8_t</code>, <code>f32</code> ↔ <code>float</code>, <code>*const c_char</code> ↔ <code>const char*</code>.
+Рядки Rust (<code>&amp;str</code>) не мають нуля в кінці — для C їх перетворюють у <code>CString</code>/<code>&amp;CStr</code>. Структури,
+що передаються в C, позначають <code>#[repr(C)]</code> — тоді поля лежать у пам'яті в порядку оголошення з
+вирівнюванням як у C (звичайну структуру Rust компілятор може переставити).</p>
+<p><strong>Виклик Rust з C:</strong></p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="cp">#[unsafe(no_mangle)]</span><span class="w">                          </span><span class="c1">// зберегти ім'я в об'єктному файлі як є</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">extern</span><span class="w"> </span><span class="s">"C"</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">drone_battery_percent</span><span class="p">(</span><span class="n">millivolts</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u8</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">..</span><span class="p">.</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<div class="hl"><pre><span></span><code class="language-c"><span class="c1">// у C-коді</span>
+<span class="kt">uint8_t</span><span class="w"> </span><span class="nf">drone_battery_percent</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">millivolts</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Так поступово переписують C-прошивку на Rust: модуль за модулем, з C-інтерфейсом між ними.
+<code>bindgen</code> генерує Rust-оголошення з <code>.h</code>-файлів, <code>cbindgen</code> — навпаки.</p>
+<h3 id="макроси-macro-rules">Макроси macro_rules!</h3>
+<p><code>println!</code>, <code>vec!</code>, <code>format!</code>, <code>assert_eq!</code> — макроси: код, що генерує код під час компіляції. Їх
+пишуть через <code>macro_rules!</code> — набір правил "шаблон =&gt; підстановка":</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="fm">macro_rules!</span><span class="w"> </span><span class="n">max_of</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="cp">$x</span><span class="p">:</span><span class="nc">expr</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cp">$x</span><span class="w"> </span><span class="p">};</span><span class="w">                          </span><span class="c1">// один аргумент</span>
+<span class="w">    </span><span class="p">(</span><span class="cp">$x</span><span class="p">:</span><span class="nc">expr</span><span class="p">,</span><span class="w"> </span><span class="cp">$($rest</span><span class="p">:</span><span class="nc">expr</span><span class="p">),</span><span class="o">+</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{{</span><span class="w">             </span><span class="c1">// перший і ще хоча б один</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="cp">$x</span><span class="p">;</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">max_of</span><span class="o">!</span><span class="p">(</span><span class="cp">$($rest</span><span class="p">),</span><span class="o">+</span><span class="p">);</span><span class="w">              </span><span class="c1">// рекурсія</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}};</span>
+<span class="p">}</span>
+
+<span class="n">max_of</span><span class="o">!</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">)</span><span class="w">     </span><span class="c1">// 17</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Фрагмент</th>
+<th>Що збігається</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$x:expr</code></td>
+<td>вираз: <code>2 + 2</code>, <code>f(x)</code></td>
+</tr>
+<tr>
+<td><code>$n:ident</code></td>
+<td>ідентифікатор: <code>baro</code>, <code>GPIOA_ODR</code></td>
+</tr>
+<tr>
+<td><code>$t:ty</code></td>
+<td>тип: <code>u32</code>, <code>Vec&lt;u8&gt;</code></td>
+</tr>
+<tr>
+<td><code>$l:literal</code></td>
+<td>літерал: <code>42</code>, <code>"текст"</code></td>
+</tr>
+<tr>
+<td><code>$($x:expr),*</code></td>
+<td>нуль або більше через кому; <code>+</code> — один або більше</td>
+</tr>
+<tr>
+<td><code>$(,)?</code></td>
+<td>необов'язкова кома в кінці</td>
+</tr>
+</tbody>
+</table>
+<p><code>stringify!($name)</code> перетворює ідентифікатор у рядок; <code>concat!</code>, <code>env!</code>, <code>include_bytes!</code>,
+<code>line!</code> — інші вбудовані макроси.</p>
+<p>Коли макрос, а коли функція? Функція — завжди, коли можна. Макрос — коли потрібна змінна кількість
+аргументів, генерування оголошень (<code>const</code>, <code>struct</code>, <code>impl</code> для багатьох типів) або щось, що має
+статися під час компіляції. Макроси важче читати і відлагоджувати.</p>
+<p><strong>Процедурні макроси</strong> — програми на Rust, що отримують код як потік токенів і повертають новий.
+Три види: <code>#[derive(Debug)]</code>, атрибути (<code>#[embassy_executor::main]</code>, <code>#[tokio::main]</code>, <code>#[test]</code>) і
+функціональні (<code>sqlx::query!</code>). Пишуть їх в окремому крейті з крейтами <code>syn</code> і <code>quote</code>; у курсі ми
+їх лише використовуємо.</p>
+<h3 id="no-std-rust-без-операційної-системи">no_std: Rust без операційної системи</h3>
+<p>Стандартна бібліотека має три рівні:</p>
+<table>
+<thead>
+<tr>
+<th>Крейт</th>
+<th>Що дає</th>
+<th>Потрібно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core</code></td>
+<td>типи, <code>Option</code>, <code>Result</code>, ітератори, <code>fmt</code>, атомарні, <code>Cell</code>/<code>RefCell</code>, зрізи, <code>str</code></td>
+<td>нічого</td>
+</tr>
+<tr>
+<td><code>alloc</code></td>
+<td><code>Box</code>, <code>Vec</code>, <code>String</code>, <code>Rc</code>, <code>Arc</code></td>
+<td>розподільник пам'яті (купа)</td>
+</tr>
+<tr>
+<td><code>std</code></td>
+<td>файли, потоки, мережа, <code>println!</code>, <code>HashMap</code>, час</td>
+<td>операційна система</td>
+</tr>
+</tbody>
+</table>
+<p><code>#![no_std]</code> на початку крейта каже "лише <code>core</code>". Так пишуть прошивки і бібліотеки для них.
+У файлі <code>code/lesson19/nostd_lib.rs</code> — приклад: буфер фіксованого розміру з <code>write!</code> і атомарний
+лічильник пакетів, без жодного виділення пам'яті.</p>
+<p>Програма для мікроконтролера (не бібліотека) додатково потребує:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="cp">#![no_std]</span>
+<span class="cp">#![no_main]</span><span class="w">                     </span><span class="c1">// немає звичайного main: точку входу дає cortex-m-rt / embassy</span>
+
+<span class="k">use</span><span class="w"> </span><span class="n">panic_halt</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">_</span><span class="p">;</span><span class="w">            </span><span class="c1">// що робити при паніці: зупинитися (або panic-probe, defmt)</span>
+
+<span class="cp">#[cortex_m_rt::entry]</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="o">!</span><span class="w"> </span><span class="p">{</span><span class="w">                </span><span class="c1">// ніколи не повертається (урок 6)</span>
+<span class="w">    </span><span class="k">loop</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Без обробника паніки програма <code>no_std</code> не збереться: компілятор мусить знати, що робити, коли
+<code>unwrap()</code> знайде <code>None</code>. Обробник — функція з атрибутом <code>#[panic_handler]</code>; зазвичай її дає крейт
+(<code>panic-halt</code>, <code>panic-probe</code>). Усе це — з першого заняття теми 3.</p>
+</section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-1-rust/code/lesson19
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>example.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
+</code></pre></div><details class="run-example"><summary>Повний код <code>example.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Урок 19. unsafe, сирі вказівники, volatile, FFI, макроси.</span>
+<span class="c1">// Збірка: rustc --edition 2024 example.rs &amp;&amp; ./example</span>
+
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">ffi</span><span class="p">::{</span><span class="n">CStr</span><span class="p">,</span><span class="w"> </span><span class="n">c_char</span><span class="p">};</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">ptr</span><span class="p">;</span>
+
+<span class="c1">// ---------- Імітація регістра периферії (на STM32 це була б адреса 0x4002_0014) ----------</span>
+<span class="k">const</span><span class="w"> </span><span class="n">ODR_PIN5</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">5</span><span class="p">;</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">gpio_set</span><span class="p">(</span><span class="n">reg</span><span class="p">:</span><span class="w"> </span><span class="o">*</span><span class="k">mut</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">mask</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// SAFETY: reg вказує на живе вирівняне u32 (перевіряє той, хто викликає, - див. main)</span>
+<span class="w">    </span><span class="k">unsafe</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ptr</span><span class="p">::</span><span class="n">read_volatile</span><span class="p">(</span><span class="n">reg</span><span class="p">);</span>
+<span class="w">        </span><span class="n">ptr</span><span class="p">::</span><span class="n">write_volatile</span><span class="p">(</span><span class="n">reg</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">mask</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// ---------- Безпечна обгортка над unsafe ----------</span>
+<span class="sd">/// Поділити буфер на дві частини, які можна змінювати одночасно.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">split_mut</span><span class="p">(</span><span class="n">buf</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="p">[</span><span class="kt">u8</span><span class="p">],</span><span class="w"> </span><span class="n">mid</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="p">[</span><span class="kt">u8</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="p">[</span><span class="kt">u8</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">assert!</span><span class="p">(</span><span class="n">mid</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">buf</span><span class="p">.</span><span class="n">len</span><span class="p">());</span><span class="w"> </span><span class="c1">// перевірка, на якій тримається безпечність</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buf</span><span class="p">.</span><span class="n">len</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buf</span><span class="p">.</span><span class="n">as_mut_ptr</span><span class="p">();</span>
+<span class="w">    </span><span class="c1">// SAFETY: [0, mid) і [mid, len) не перетинаються і лежать у межах buf</span>
+<span class="w">    </span><span class="k">unsafe</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="p">::</span><span class="n">slice</span><span class="p">::</span><span class="n">from_raw_parts_mut</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">mid</span><span class="p">),</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">slice</span><span class="p">::</span><span class="n">from_raw_parts_mut</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">add</span><span class="p">(</span><span class="n">mid</span><span class="p">),</span><span class="w"> </span><span class="n">len</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">mid</span><span class="p">))</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// ---------- FFI: функції стандартної бібліотеки C ----------</span>
+<span class="k">unsafe</span><span class="w"> </span><span class="k">extern</span><span class="w"> </span><span class="s">"C"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">abs</span><span class="p">(</span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">i32</span><span class="p">;</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">strlen</span><span class="p">(</span><span class="n">s</span><span class="p">:</span><span class="w"> </span><span class="o">*</span><span class="k">const</span><span class="w"> </span><span class="n">c_char</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">usize</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="c1">// Функція, яку можна викликати з C: extern "C" + незмінне ім'я в об'єктному файлі</span>
+<span class="cp">#[unsafe(no_mangle)]</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">extern</span><span class="w"> </span><span class="s">"C"</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">drone_battery_percent</span><span class="p">(</span><span class="n">millivolts</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u8</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="n">millivolts</span><span class="p">.</span><span class="n">saturating_sub</span><span class="p">(</span><span class="mi">14_000</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2_800</span><span class="p">).</span><span class="n">min</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">u8</span>
+<span class="p">}</span>
+
+<span class="c1">// ---------- Макроси ----------</span>
+<span class="fm">macro_rules!</span><span class="w"> </span><span class="n">max_of</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="cp">$x</span><span class="p">:</span><span class="nc">expr</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cp">$x</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="p">(</span><span class="cp">$x</span><span class="p">:</span><span class="nc">expr</span><span class="p">,</span><span class="w"> </span><span class="cp">$($rest</span><span class="p">:</span><span class="nc">expr</span><span class="p">),</span><span class="o">+</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="cp">$x</span><span class="p">;</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">max_of</span><span class="o">!</span><span class="p">(</span><span class="cp">$($rest</span><span class="p">),</span><span class="o">+</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}};</span>
+<span class="p">}</span>
+
+<span class="fm">macro_rules!</span><span class="w"> </span><span class="n">registers</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="cp">$($name</span><span class="p">:</span><span class="nc">ident</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="cp">$addr</span><span class="p">:</span><span class="nc">expr</span><span class="p">),</span><span class="o">*</span><span class="w"> </span><span class="cp">$(,</span><span class="p">)</span><span class="o">?</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="cp">$(#[allow(dead_code)]</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="cp">$name</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="cp">$addr</span><span class="p">;)</span><span class="o">*</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">REGISTER_NAMES</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[(</span><span class="o">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="kt">u32</span><span class="p">)]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="p">[</span><span class="cp">$(</span><span class="p">(</span><span class="fm">stringify!</span><span class="p">(</span><span class="cp">$name</span><span class="p">),</span><span class="w"> </span><span class="cp">$addr</span><span class="p">)),</span><span class="o">*</span><span class="p">];</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="p">}</span>
+
+<span class="n">registers</span><span class="o">!</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">GPIOA_MODER</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x4002_0000</span><span class="p">,</span>
+<span class="w">    </span><span class="n">GPIOA_ODR</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x4002_0014</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Сирі вказівники ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">alt</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">120</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">p</span><span class="p">:</span><span class="w"> </span><span class="o">*</span><span class="k">const</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">alt</span><span class="p">;</span><span class="w"> </span><span class="c1">// створити сирий вказівник - безпечно</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">unsafe</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="p">};</span><span class="w"> </span><span class="c1">// розіменувати - лише в unsafe</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"через вказівник: {v}, адреса {p:p}"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== volatile-запис у </span><span class="se">\"</span><span class="s">регістр</span><span class="se">\"</span><span class="s"> ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">odr</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">gpio_set</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">odr</span><span class="p">,</span><span class="w"> </span><span class="n">ODR_PIN5</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"ODR = {odr:#010b} (pin 5 увімкнено)"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Безпечна обгортка ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="k">u8</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">];</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">head</span><span class="p">,</span><span class="w"> </span><span class="n">tail</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">split_mut</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="w">    </span><span class="n">head</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xAA</span><span class="p">;</span>
+<span class="w">    </span><span class="n">tail</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xBB</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{buf:x?}"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== FFI: виклик C ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="s">"DRONE-7"</span><span class="p">;</span><span class="w"> </span><span class="c1">// C-рядок з нулем у кінці</span>
+<span class="w">    </span><span class="k">unsafe</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"abs(-42) = {}"</span><span class="p">,</span><span class="w"> </span><span class="n">abs</span><span class="p">(</span><span class="o">-</span><span class="mi">42</span><span class="p">));</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"strlen(</span><span class="se">\"</span><span class="s">DRONE-7</span><span class="se">\"</span><span class="s">) = {}"</span><span class="p">,</span><span class="w"> </span><span class="n">strlen</span><span class="p">(</span><span class="n">name</span><span class="p">.</span><span class="n">as_ptr</span><span class="p">()));</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">back</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">CStr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"назад у Rust: {:?}"</span><span class="p">,</span><span class="w"> </span><span class="n">back</span><span class="p">.</span><span class="n">to_str</span><span class="p">());</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"drone_battery_percent(15400) = {}"</span><span class="p">,</span><span class="w"> </span><span class="n">drone_battery_percent</span><span class="p">(</span><span class="mi">15_400</span><span class="p">));</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Макроси ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"max_of!(3, 17, 9) = {}"</span><span class="p">,</span><span class="w"> </span><span class="n">max_of</span><span class="o">!</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"max_of!(2.5) = {}"</span><span class="p">,</span><span class="w"> </span><span class="n">max_of</span><span class="o">!</span><span class="p">(</span><span class="mf">2.5</span><span class="p">));</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">addr</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">REGISTER_NAMES</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{name} = {addr:#010x}"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"GPIOA_ODR як константа: {GPIOA_ODR:#x}"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+
+<p><strong>Що маєш побачити</strong> (адреса буде іншою):</p>
+<div class="hl"><pre><span></span><code class="language-text">=== Сирі вказівники ===
+через вказівник: 120, адреса 0x7ffdcee40224
+=== volatile-запис у "регістр" ===
+ODR = 0b00100000 (pin 5 увімкнено)
+=== Безпечна обгортка ===
+[aa, 2, bb, 4, 5, 6]
+=== FFI: виклик C ===
+abs(-42) = 42
+strlen("DRONE-7") = 7
+назад у Rust: Ok("DRONE-7")
+drone_battery_percent(15400) = 50
+=== Макроси ===
+max_of!(3, 17, 9) = 17
+max_of!(2.5) = 2.5
+GPIOA_MODER = 0x40020000
+GPIOA_ODR = 0x40020014
+GPIOA_ODR як константа: 0x40020014
+</code></pre></div>
+
+<p>Бібліотека без <code>std</code>:</p>
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>--crate-type<span class="o">=</span>lib<span class="w"> </span>nostd_lib.rs<span class="w">        </span><span class="c1"># створить libnostd_lib.rlib</span>
+</code></pre></div>
+
+<p>Якщо встановлено ціль для STM32 (<code>rustup target add thumbv7em-none-eabihf</code>), збери її для
+мікроконтролера:</p>
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>--crate-type<span class="o">=</span>lib<span class="w"> </span>--target<span class="w"> </span>thumbv7em-none-eabihf<span class="w"> </span>-O<span class="w"> </span>nostd_lib.rs
+</code></pre></div>
+
+<p>Спробуй: додай у <code>nostd_lib.rs</code> рядок <code>let v = Vec::&lt;u8&gt;::new();</code> у будь-яку функцію і подивись на
+помилку — <code>Vec</code> у <code>no_std</code> недоступний.</p>
+</section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
+<table>
+<thead>
+<tr>
+<th>Помилка</th>
+<th>Що буде</th>
+<th>Як виправити</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>*p</code> без <code>unsafe</code></td>
+<td><code>dereference of raw pointer is unsafe and requires unsafe block</code></td>
+<td><code>unsafe { *p }</code> + <code>// SAFETY:</code></td>
+</tr>
+<tr>
+<td><code>extern "C" { ... }</code></td>
+<td><code>extern blocks must be unsafe</code></td>
+<td><code>unsafe extern "C" { ... }</code></td>
+</tr>
+<tr>
+<td>Виклик функції C без <code>unsafe</code></td>
+<td><code>call to unsafe function `abs` is unsafe and requires unsafe block</code></td>
+<td>загорни у безпечну функцію з <code>unsafe</code>-блоком</td>
+</tr>
+<tr>
+<td><code>static mut</code> і <code>&amp;X</code></td>
+<td><code>creating a shared reference to mutable static</code></td>
+<td><code>AtomicU32</code>, <code>Mutex</code>, <code>critical_section::Mutex</code></td>
+</tr>
+<tr>
+<td>Звичайне читання регістра</td>
+<td>оптимізатор викидає або об'єднує доступи</td>
+<td><code>read_volatile</code> / <code>write_volatile</code> або PAC</td>
+</tr>
+<tr>
+<td><code>&amp;str</code> у C-функцію</td>
+<td>C читає до випадкового нуля за межами рядка</td>
+<td><code>CString::new(s)?</code> або літерал <code>c"..."</code></td>
+</tr>
+<tr>
+<td>Структура в C без <code>#[repr(C)]</code></td>
+<td>поля в іншому порядку, сміття в C</td>
+<td><code>#[repr(C)]</code></td>
+</tr>
+<tr>
+<td><code>unsafe</code> без пояснення</td>
+<td>через рік ніхто не знає, чому це коректно</td>
+<td>коментар <code>// SAFETY:</code></td>
+</tr>
+<tr>
+<td>Макрос там, де вистачить функції</td>
+<td>важко читати, погані повідомлення про помилки</td>
+<td>функція або узагальнення (урок 14)</td>
+</tr>
+</tbody>
+</table>
+</section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
+<p>Файл: <code>code/lesson19/exercises.rs</code>.</p>
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Що зробити</th>
+<th>Складність</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>sum_raw</code> — сума через сирий вказівник</td>
+<td>★</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>set_bits</code>, <code>clear_bits</code>, <code>read_field</code>, <code>write_field</code> — бітові поля регістра через volatile</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>halves_mut</code> — безпечна обгортка з <code>from_raw_parts_mut</code> і коментарем <code>// SAFETY:</code></td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>c_labs</code>, <code>c_strlen</code> — оголосити функції C і загорнути їх</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Макрос <code>clamp_all!</code> — змінна кількість аргументів</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Макрос <code>i2c_devices!</code> — <code>ident</code>, <code>stringify!</code></td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>parse_header</code> — розбір заголовка пакета з байтів <strong>без</strong> <code>unsafe</code></td>
+<td>★★</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Збери <code>nostd_lib.rs</code> для <code>thumbv7em-none-eabihf</code> (потрібен <code>rustup target add</code>)</td>
+<td>★</td>
+</tr>
+</tbody>
+</table>
+<p>Вправа 7 — найважливіша для практики: у C заголовок пакета часто читають кастом
+<code>(struct header *)buf</code>, що ламається на вирівнюванні і порядку байтів. У Rust те саме робиться
+безпечно через <code>from_le_bytes</code>, і <code>unsafe</code> не потрібен.</p>
+</section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
+<ol>
+<li>
+<p>Чи вимикає <code>unsafe</code> перевірки borrow checker?
+ <br />
+<details><summary>Відповідь</summary>Ні. Він лише дозволяє п'ять додаткових операцій: розіменування сирих вказівників, виклик <code>unsafe fn</code>, доступ до <code>static mut</code>, реалізацію <code>unsafe trait</code>, читання <code>union</code>. Решта перевірок працює.</details></p>
+</li>
+<li>
+<p>Навіщо <code>read_volatile</code> / <code>write_volatile</code>?
+ <br />
+<details><summary>Відповідь</summary>Щоб компілятор не викидав, не об'єднував і не переставляв доступи до регістрів периферії: кожне читання і запис там має побічний ефект.</details></p>
+</li>
+<li>
+<p>Що таке безпечна обгортка?
+ <br />
+<details><summary>Відповідь</summary>Безпечна функція, усередині якої є <code>unsafe</code>, але вона сама перевіряє всі умови (межі, неперетинання), тож жоден виклик ззовні не може спричинити невизначену поведінку.</details></p>
+</li>
+<li>
+<p>Навіщо <code>#[repr(C)]</code>?
+ <br />
+<details><summary>Відповідь</summary>Гарантує розташування полів структури в пам'яті як у C (порядок оголошення, вирівнювання C). Потрібно для передачі структур через FFI.</details></p>
+</li>
+<li>
+<p>Що недоступне в <code>#![no_std]</code> і що потрібно програмі без ОС?
+ <br />
+<details><summary>Відповідь</summary>Недоступні <code>std</code> (файли, потоки, <code>println!</code>) і без розподільника — <code>alloc</code> (<code>Vec</code>, <code>String</code>, <code>Box</code>). Програмі потрібні точка входу (<code>#![no_main]</code> + <code>cortex-m-rt</code> або embassy) і обробник паніки.</details>
+</p>
+</li>
+</ol>
+</section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
+<ul>
+<li><code>unsafe</code> дозволяє п'ять операцій і перекладає відповідальність на тебе; кожен блок — з <code>// SAFETY:</code>.</li>
+<li>Регістри — через <code>read_volatile</code>/<code>write_volatile</code>, а краще через PAC/HAL.</li>
+<li>Головний прийом — безпечна обгортка: перевірки, потім маленький <code>unsafe</code>-блок.</li>
+<li>FFI: <code>unsafe extern "C"</code>, <code>CStr</code>/<code>c"..."</code>, <code>#[repr(C)]</code>, <code>#[unsafe(no_mangle)] extern "C" fn</code>.</li>
+<li><code>macro_rules!</code> — коли функції не вистачає; процедурні макроси — <code>derive</code>, атрибути.</li>
+<li><code>#![no_std]</code>: лише <code>core</code> (+ <code>alloc</code> з купою); програмі — <code>#![no_main]</code> і <code>#[panic_handler]</code>.</li>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="18_async.html">← Урок 18. async/await: асинхронність без потоків</a><span></span></nav>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
+</div>
+<script>window.LESSON = {"topic": "tema-1", "id": "19", "title": "Урок 19. unsafe, FFI, макроси і no_std", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]};</script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/runner.js" defer></script>
+
+</body>
+</html>

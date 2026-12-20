@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 3. Перша програма на C, компілятор gcc, читання помилок · Embedded Dev C</title>
+<title>Урок 3. Перша програма на Rust, компілятор rustc, читання помилок · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,35 +13,31 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на C</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html" aria-current="page"><span class="nav-num">3</span><span class="nav-name">Перша програма на C, компілятор gcc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання (if, switch)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли (for, while), вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, передача через вказівник, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_vkazivnyky_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Вказівники та пам&#x27;ять: стек і купа</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_make_i_cmake.html"><span class="nav-num">13</span><span class="nav-name">Make і CMake</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html" aria-current="page"><span class="nav-num">3</span><span class="nav-name">Перша програма на Rust, компілятор rustc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання: if, match, Option</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли: for, while, loop, вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, посилання, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви, зрізи, вектори і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури, методи, enum і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_volodinnya_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Володіння і позичання: стек, купа, час життя</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_cargo.html"><span class="nav-num">13</span><span class="nav-name">Cargo: проєкти, крейти, тести, інструменти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_treity_i_uzahalnennya.html"><span class="nav-num">14</span><span class="nav-name">Трейти і узагальнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="15"><a href="15_zamykannya_i_iteratory.html"><span class="nav-num">15</span><span class="nav-name">Замикання, ітератори, колекції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="16"><a href="16_chas_zhyttya_i_rozumni_vkazivnyky.html"><span class="nav-num">16</span><span class="nav-name">Час життя і розумні вказівники</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="17"><a href="17_potoky.html"><span class="nav-num">17</span><span class="nav-name">Потоки і спільні дані: Arc, Mutex, атомарні типи, канали</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="18"><a href="18_async.html"><span class="nav-num">18</span><span class="nav-name">async/await: асинхронність без потоків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="19"><a href="19_unsafe_ffi_makrosy.html"><span class="nav-num">19</span><span class="nav-name">unsafe, FFI, макроси і no_std</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
-    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на C</a></p><h1><span class="lesson-num">Урок 3</span> Перша програма на C, компілятор gcc, читання помилок</h1><p class="lesson-meta">Тема 1 · аудиторія 4 год · самостійно 5 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-c/code/lesson03" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-c/03_persha_programa.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
+    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><h1><span class="lesson-num">Урок 3</span> Перша програма на Rust, компілятор rustc, читання помилок</h1><p class="lesson-meta">Тема 1 · аудиторія 4 год · самостійно 5 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-rust/code/lesson03" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-rust/03_persha_programa.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
-<li>з яких частин складається найпростіша програма на C;</li>
-<li>як виводити текст і числа в консоль через <code>printf</code> і його формати <code>%d</code>, <code>%f</code>, <code>%s</code>;</li>
-<li>що робить компілятор <code>gcc</code> і навіщо ключі <code>-std=c11 -Wall -Wextra</code>;</li>
-<li>як читати повідомлення про помилки і попередження <code>gcc</code> (і чим відрізняється <code>clang</code>);</li>
+<li>з яких частин складається найпростіша програма на Rust;</li>
+<li>як виводити текст і числа в консоль через <code>println!</code> і його заповнювачі <code>{}</code>, <code>{:.1}</code>;</li>
+<li>що робить компілятор <code>rustc</code> і навіщо ключ <code>--edition 2024</code>;</li>
+<li>як читати повідомлення про помилки і попередження <code>rustc</code>;</li>
 <li>чим відрізняються помилки компіляції, лінкування і помилки під час роботи.</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
 <p>Прошивку для мікроконтролера не можна "спробувати і подивитись" так само легко, як програму
 на ПК: кожна перевірка — це збірка, прошивка, тест на стенді. Тому вміння швидко зрозуміти
-повідомлення компілятора економить години. А попередження (warnings) часто вказують на
-реальні баги: наприклад, змінна без початкового значення може дати випадкову висоту в
-телеметрії. У хороших командах код з попередженнями взагалі не приймають (ключ <code>-Werror</code>).</p>
+повідомлення компілятора економить години. Компілятор Rust суворіший за компілятор C: те, що в C
+було б лише попередженням (змінна без початкового значення дає випадкову висоту в телеметрії),
+у Rust — помилка, і програма просто не збереться. Це добре: баг знайдено на столі, а не в повітрі.</p>
 </section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
 <h3 id="найпростіша-програма">Найпростіша програма</h3>
-<div class="hl"><pre><span></span><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
-
-<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Привіт, дроне!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Привіт, дроне!"</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 
@@ -55,107 +51,104 @@
 </thead>
 <tbody>
 <tr>
-<td><code>#include &lt;stdio.h&gt;</code></td>
-<td>підключити заголовок стандартного введення-виведення (там оголошено <code>printf</code>)</td>
-</tr>
-<tr>
-<td><code>int main(void)</code></td>
-<td>функція <code>main</code> — точка входу; <code>int</code> — вона повертає ціле число; <code>void</code> — не приймає параметрів</td>
+<td><code>fn main()</code></td>
+<td>функція <code>main</code> — точка входу; <code>fn</code> — "function"; порожні дужки — не приймає параметрів</td>
 </tr>
 <tr>
 <td><code>{</code> ... <code>}</code></td>
 <td>фігурні дужки — початок і кінець тіла функції</td>
 </tr>
 <tr>
-<td><code>printf("...");</code></td>
-<td>надрукувати текст у консоль</td>
+<td><code>println!("...");</code></td>
+<td>надрукувати текст у консоль і перейти на новий рядок</td>
 </tr>
 <tr>
-<td><code>\n</code></td>
-<td>спецсимвол "новий рядок"</td>
-</tr>
-<tr>
-<td><code>return 0;</code></td>
-<td>завершити <code>main</code> і повернути 0 = "успіх"</td>
+<td><code>!</code> після <code>println</code></td>
+<td>це <strong>макрос</strong>, а не звичайна функція: компілятор розгортає його в код ще до перекладу</td>
 </tr>
 </tbody>
 </table>
 <p>Кожна <strong>інструкція</strong> (команда) закінчується крапкою з комою <code>;</code> — як крапка в кінці речення.
 Без неї компілятор не знає, де закінчилась команда.</p>
-<p>Назва <code>stdio.h</code> — це "standard input/output header", заголовок стандартної бібліотеки. Файли
-з розширенням <code>.h</code> містять <strong>оголошення</strong>: "існує функція <code>printf</code>, ось як її викликати". Сам
-код <code>printf</code> лежить у бібліотеці, яку додає лінкер (урок 1).</p>
-<h3 id="printf-друк-тексту-і-чисел">printf: друк тексту і чисел</h3>
-<p><code>printf</code> (print formatted — "друкувати з форматуванням") приймає <strong>рядок формату</strong> і значення.
-У рядку формату місця для значень позначені символом <code>%</code>:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="n">printf</span><span class="p">(</span><span class="s">"Моторів: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span><span class="w">                  </span><span class="c1">// Моторів: 4</span>
-<span class="n">printf</span><span class="p">(</span><span class="s">"Час, с: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">60</span><span class="p">);</span><span class="w">             </span><span class="c1">// Час, с: 1500</span>
-<span class="n">printf</span><span class="p">(</span><span class="s">"Напруга: %.1f В</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="mf">15.4</span><span class="p">);</span><span class="w">           </span><span class="c1">// Напруга: 15.4 В</span>
-<span class="n">printf</span><span class="p">(</span><span class="s">"Позивний: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="s">"SKY-1"</span><span class="p">);</span><span class="w">           </span><span class="c1">// Позивний: SKY-1</span>
-<span class="n">printf</span><span class="p">(</span><span class="s">"Висота %d м, заряд %d%%</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="mi">35</span><span class="p">,</span><span class="w"> </span><span class="mi">87</span><span class="p">);</span><span class="w"> </span><span class="c1">// Висота 35 м, заряд 87%</span>
+<p>Зверни увагу, чого тут <strong>немає</strong>: <code>#include</code> і <code>return 0</code>. <code>println!</code> доступний завжди — він
+частина стандартної бібліотеки <code>std</code>, яку Rust підключає автоматично. А якщо <code>main</code> дійшла до
+кінця без аварії, програма сама повертає системі код 0.</p>
+<h3 id="println-друк-тексту-і-чисел">println!: друк тексту і чисел</h3>
+<p><code>println!</code> приймає <strong>рядок формату</strong> і значення. Місця для значень у рядку формату позначені
+фігурними дужками <code>{}</code>:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="fm">println!</span><span class="p">(</span><span class="s">"Моторів: {}"</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span><span class="w">                    </span><span class="c1">// Моторів: 4</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"Час, с: {}"</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">60</span><span class="p">);</span><span class="w">               </span><span class="c1">// Час, с: 1500</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"Напруга: {:.1} В"</span><span class="p">,</span><span class="w"> </span><span class="mf">15.4</span><span class="p">);</span><span class="w">            </span><span class="c1">// Напруга: 15.4 В</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"Позивний: {}"</span><span class="p">,</span><span class="w"> </span><span class="s">"SKY-1"</span><span class="p">);</span><span class="w">             </span><span class="c1">// Позивний: SKY-1</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"Висота {} м, заряд {}%"</span><span class="p">,</span><span class="w"> </span><span class="mi">35</span><span class="p">,</span><span class="w"> </span><span class="mi">87</span><span class="p">);</span><span class="w">    </span><span class="c1">// Висота 35 м, заряд 87%</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">altitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">35</span><span class="p">;</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"Висота {altitude} м"</span><span class="p">);</span><span class="w">               </span><span class="c1">// ім'я змінної прямо в дужках</span>
 </code></pre></div>
 
 <table>
 <thead>
 <tr>
-<th>Формат</th>
+<th>Заповнювач</th>
 <th>Для чого</th>
 <th>Приклад</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>%d</code></td>
-<td>ціле число</td>
-<td><code>printf("%d", 42)</code> -&gt; <code>42</code></td>
+<td><code>{}</code></td>
+<td>будь-яке "звичайне" значення: число, рядок, символ</td>
+<td><code>println!("{}", 42)</code> -&gt; <code>42</code></td>
 </tr>
 <tr>
-<td><code>%f</code></td>
-<td>дробове число (6 знаків після коми)</td>
-<td><code>printf("%f", 3.5)</code> -&gt; <code>3.500000</code></td>
-</tr>
-<tr>
-<td><code>%.2f</code></td>
+<td><code>{:.2}</code></td>
 <td>дробове, 2 знаки після коми</td>
-<td><code>printf("%.2f", 3.14159)</code> -&gt; <code>3.14</code></td>
+<td><code>println!("{:.2}", 3.14159)</code> -&gt; <code>3.14</code></td>
 </tr>
 <tr>
-<td><code>%s</code></td>
-<td>рядок тексту</td>
-<td><code>printf("%s", "GPS")</code> -&gt; <code>GPS</code></td>
+<td><code>{:5}</code></td>
+<td>ширина 5 символів (вирівнювання в таблицях)</td>
+<td><code>println!("[{:5}]", 42)</code> -&gt; <code>[   42]</code></td>
 </tr>
 <tr>
-<td><code>%c</code></td>
-<td>один символ</td>
-<td><code>printf("%c", 'L')</code> -&gt; <code>L</code></td>
+<td><code>{name}</code></td>
+<td>значення змінної <code>name</code></td>
+<td><code>println!("{name}")</code></td>
 </tr>
 <tr>
-<td><code>%%</code></td>
-<td>сам знак <code>%</code></td>
-<td><code>printf("100%%")</code> -&gt; <code>100%</code></td>
+<td><code>{:?}</code></td>
+<td>налагоджувальний вивід (для масивів, структур)</td>
+<td><code>println!("{:?}", [1, 2])</code> -&gt; <code>[1, 2]</code></td>
+</tr>
+<tr>
+<td><code>{{</code> і <code>}}</code></td>
+<td>самі фігурні дужки</td>
+<td><code>println!("{{}}")</code> -&gt; <code>{}</code></td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>Текст у <strong>подвійних лапках</strong> <code>"..."</code> — рядок; друкується як є, крім <code>%</code> і <code>\</code>.</li>
-<li>Числа і вирази (<code>25 * 60</code>) спершу обчислюються, потім друкується результат.</li>
-<li>Кількість і типи значень мають <strong>збігатися</strong> з форматами. Компілятор з <code>-Wall</code> це перевіряє.</li>
-<li>Повний список форматів — в <a href="04_zminni_i_typy.html">уроці 4</a> і в <code>man 3 printf</code>.</li>
+<li>Тип значення вгадувати не треба: на відміну від <code>printf</code> у C, <code>{}</code> друкує і ціле, і дробове, і
+  рядок. Знак <code>%</code> у Rust звичайний символ, екранувати його не треба.</li>
+<li>Кількість <code>{}</code> і значень має <strong>збігатися</strong>. Компілятор перевіряє це і не збере програму з помилкою.</li>
+<li><code>print!</code> — те саме, але без переходу на новий рядок. <code>eprintln!</code> — друк у потік помилок.</li>
 </ul>
 <p>Спецсимволи в рядках: <code>\n</code> — новий рядок, <code>\t</code> — табуляція, <code>\"</code> — лапки всередині рядка,
 <code>\\</code> — сам зворотний слеш.</p>
 <h3 id="коментарі">Коментарі</h3>
 <p>Коментар — текст для людей, компілятор його ігнорує.</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="cm">/* багаторядковий</span>
-<span class="cm">   коментар - класичний стиль C */</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// однорядковий коментар - до кінця рядка (основний стиль у Rust)</span>
 
-<span class="c1">// однорядковий коментар - до кінця рядка (з'явився в C99)</span>
+<span class="cm">/* багаторядковий</span>
+<span class="cm">   коментар - використовується рідко */</span>
+
+<span class="sd">/// документаційний коментар - описує функцію під ним, з нього cargo doc робить довідку</span>
 </code></pre></div>
 
-<p>Пиши коментарі, які пояснюють <strong>навіщо</strong>, а не <strong>що</strong>: <code>/* чекаємо, поки GPS знайде супутники */</code>
-корисніше, ніж <code>/* цикл */</code>.</p>
-<h3 id="компілятор-gcc-і-його-ключі">Компілятор gcc і його ключі</h3>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>example.c<span class="w"> </span>-o<span class="w"> </span>example
+<p>Пиши коментарі, які пояснюють <strong>навіщо</strong>, а не <strong>що</strong>: <code>// чекаємо, поки GPS знайде супутники</code>
+корисніше, ніж <code>// цикл</code>.</p>
+<h3 id="компілятор-rustc-і-його-ключі">Компілятор rustc і його ключі</h3>
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>example.rs
 </code></pre></div>
 
 <table>
@@ -167,143 +160,175 @@
 </thead>
 <tbody>
 <tr>
-<td><code>-std=c11</code></td>
-<td>стандарт мови. Без нього різні версії компілятора поводяться по-різному</td>
-</tr>
-<tr>
-<td><code>-Wall</code></td>
-<td>увімкнути основні попередження ("warnings all" — насправді не всі)</td>
-</tr>
-<tr>
-<td><code>-Wextra</code></td>
-<td>ще додаткові попередження</td>
+<td><code>--edition 2024</code></td>
+<td>редакція мови. Без ключа <code>rustc</code> бере стару редакцію 2015</td>
 </tr>
 <tr>
 <td><code>-o example</code></td>
-<td>ім'я вихідного файлу; без нього файл буде називатися <code>a.out</code></td>
+<td>ім'я вихідного файлу; без нього — ім'я <code>.rs</code>-файлу без розширення</td>
 </tr>
 <tr>
-<td><code>-lm</code></td>
-<td>підключити математичну бібліотеку (<code>sqrt</code>, <code>sin</code>...), з уроку 4</td>
+<td><code>-O</code></td>
+<td>оптимізація (як <code>-O2</code> у C): програма швидша, збирається довше</td>
 </tr>
 <tr>
-<td><code>-Werror</code></td>
-<td>(опційно) вважати попередження помилками — так роблять у реальних проєктах</td>
+<td><code>-g</code></td>
+<td>додати відлагоджувальну інформацію для <code>gdb</code> (урок 11)</td>
+</tr>
+<tr>
+<td><code>-D warnings</code></td>
+<td>вважати попередження помилками — так роблять у реальних проєктах</td>
 </tr>
 </tbody>
 </table>
-<p><code>clang</code> приймає ті самі ключі: <code>clang -std=c11 -Wall -Wextra example.c -o example</code>. На macOS
-команда <code>gcc</code> насправді запускає <code>clang</code> — тексти повідомлень трохи інші, але зміст той самий.</p>
+<p>Окремих ключів для попереджень (як <code>-Wall -Wextra</code> у C) не треба: <code>rustc</code> показує їх сам. А
+ще суворіші перевірки стилю й типових помилок дає лінтер <code>clippy</code> — з ним познайомимось у
+<a href="13_cargo.html">уроці 13</a>, коли перейдемо на <code>cargo</code>.</p>
 <h3 id="три-види-помилок">Три види помилок</h3>
 <div class="hl"><pre><span></span><code class="language-text">текст програми --&gt; [компіляція] --&gt; [лінкування] --&gt; програма --&gt; [запуск]
                        |                 |                            |
-                 помилки синтаксису  "undefined reference"     програма падає або
-                 'x' undeclared                                видає неправильний
-                                                                результат
+                 помилки синтаксису,  "undefined symbol"        panic (аварійна
+                 типів, володіння                               зупинка) або
+                                                                неправильний результат
 </code></pre></div>
 
 <ol>
-<li><strong>Помилки компіляції</strong> — порушені правила мови: забута <code>;</code>, невідоме ім'я, невідповідність типів.
-   Виконуваний файл не створюється.</li>
-<li><strong>Помилки лінкування</strong> — функцію оголосили, але її тіла ніде немає.</li>
-<li><strong>Помилки виконання (runtime)</strong> — програма зібралась, але працює неправильно. Їх ловити
-   найважче, про це — <a href="11_pomylky_i_vidlagodzhennya.html">урок 11</a>.</li>
+<li><strong>Помилки компіляції</strong> — порушені правила мови: забута <code>;</code>, невідоме ім'я, невідповідність
+   типів, змінна без значення. Виконуваний файл не створюється. У Rust сюди потрапляє набагато
+   більше багів, ніж у C, — і це головна перевага мови.</li>
+<li><strong>Помилки лінкування</strong> — функцію оголосили, але її коду ніде немає. У чистому Rust майже не
+   трапляються, зате бувають, коли підключаєш бібліотеку на C (урок 10).</li>
+<li><strong>Помилки виконання (runtime)</strong> — програма зібралась, але працює неправильно або
+   <strong>панікує</strong> (<code>panic</code>): аварійно зупиняється з повідомленням, наприклад, при діленні на нуль
+   чи виході за межі масиву. Про це — <a href="11_pomylky_i_vidlagodzhennya.html">урок 11</a>.</li>
 </ol>
-<h3 id="як-читати-повідомлення-gcc">Як читати повідомлення gcc</h3><div class="widget" data-widget="gcc-error-decoder"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
+<h3 id="як-читати-повідомлення-rustc">Як читати повідомлення rustc</h3>
 <p>Формат завжди однаковий:</p>
-<div class="hl"><pre><span></span><code class="language-text">файл:рядок:колонка: тип: опис
+<div class="hl"><pre><span></span><code class="language-text">error[код]: опис
+ --&gt; файл:рядок:колонка
+  |
+N |     сам рядок коду
+  |     ^^^^ що саме не так
 </code></pre></div>
 
-<p>Нижче — справжні повідомлення <code>gcc 13</code> (Ubuntu 24.04). Номери рядків — з маленьких тестових файлів.</p>
+<p>Нижче — справжні повідомлення <code>rustc</code>. Номери рядків — з маленьких тестових файлів.</p>
 <p><strong>Приклад 1. Забута крапка з комою.</strong></p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Дрон готовий</span><span class="se">\n</span><span class="s">"</span><span class="p">)</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Дрон готовий"</span><span class="p">)</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Заряд: {battery}"</span><span class="p">);</span>
 </code></pre></div>
 
-<div class="hl"><pre><span></span><code class="language-text">e1.c: In function 'main':
-e1.c:5:29: error: expected ';' before 'return'
-    5 |     printf("Дрон готовий\n")
-      |                             ^
-      |                             ;
-    6 |     return 0;
-      |     ~~~~~~
+<div class="hl"><pre><span></span><code class="language-text">error: expected `;`, found `println`
+ --&gt; e1.rs:3:29
+  |
+3 |     println!("Дрон готовий")
+  |                             ^ help: add `;` here
+4 |     println!("Заряд: {battery}");
+  |     ------- unexpected token
 </code></pre></div>
 
-<p>Читаємо: файл <code>e1.c</code>, рядок 5, колонка 29, <strong>error</strong> (помилка), "очікувалась <code>;</code> перед
-<code>return</code>". Стрілочка <code>^</code> показує місце, а рядком нижче компілятор навіть підказує, що вставити.
-Зверни увагу: помилка часто знаходиться <strong>в кінці попереднього рядка</strong>, а не там, де компілятор
-"спіткнувся".</p>
-<p><code>clang</code> пише те саме інакше: <code>e1.c:5:40: error: expected ';' after expression</code>. Колонка 40,
-а не 29, бо <code>clang</code> рахує байти, а українська літера в UTF-8 займає 2 байти. Зміст однаковий.</p>
+<p>Читаємо: <strong>error</strong> (помилка), "очікувалась <code>;</code>, а знайдено <code>println</code>". Файл <code>e1.rs</code>, рядок 3,
+колонка 29. Стрілочка <code>^</code> показує місце, а <code>help:</code> прямо каже, що зробити. Зверни увагу: помилка
+знаходиться <strong>в кінці попереднього рядка</strong>, а компілятор "спіткнувся" вже на наступному.
+Колонка рахується в символах, тому українські літери на неї не впливають.</p>
 <p><strong>Приклад 2. Помилка в імені.</strong></p>
-<div class="hl"><pre><span></span><code class="language-text">e2.c: In function 'main':
-e2.c:6:20: error: 'altitud' undeclared (first use in this function); did you mean 'altitude'?
-    6 |     printf("%d\n", altitud);
-      |                    ^~~~~~~
-      |                    altitude
-e2.c:6:20: note: each undeclared identifier is reported only once for each function it appears in
-e2.c:5:9: warning: unused variable 'altitude' [-Wunused-variable]
+<div class="hl"><pre><span></span><code class="language-text">error[E0425]: cannot find value `altitud` in this scope
+ --&gt; e2.rs:3:20
+  |
+3 |     println!("{}", altitud);
+  |                    ^^^^^^^ not found in this scope
+  |
+help: a local variable with a similar name exists
+  |
+3 |     println!("{}", altitude);
+  |                           +
 </code></pre></div>
 
-<p>"<code>altitud</code> не оголошено" (undeclared) — ми помилились у назві. Компілятор питає: "можливо, ти мав на
-увазі <code>altitude</code>?". Останнє повідомлення — наслідок першого: справжня змінна <code>altitude</code> тепер "не
-використовується". <strong>Виправляй першу помилку першою</strong> — часто решта зникає разом з нею.</p>
-<p><strong>Приклад 3. Забули <code>#include</code>.</strong></p>
-<div class="hl"><pre><span></span><code class="language-text">e3.c: In function 'main':
-e3.c:3:5: warning: implicit declaration of function 'printf' [-Wimplicit-function-declaration]
-    3 |     printf("Привіт\n");
-      |     ^~~~~~
-e3.c:1:1: note: include '&lt;stdio.h&gt;' or provide a declaration of 'printf'
-  +++ |+#include &lt;stdio.h&gt;
+<p>"Не можу знайти значення <code>altitud</code>". <code>help</code> пропонує схоже ім'я і навіть показує, яку літеру
+дописати (<code>+</code>). Код <code>E0425</code> можна розшифрувати командою <code>rustc --explain E0425</code> — там пояснення
+з прикладами. <strong>Виправляй першу помилку першою</strong> — часто решта зникає разом з нею.</p>
+<p><strong>Приклад 3. Помилка в імені макросу.</strong></p>
+<div class="hl"><pre><span></span><code class="language-text">error: cannot find macro `printn` in this scope
+ --&gt; e3.rs:2:5
+  |
+2 |     printn!("Привіт");
+  |     ^^^^^^
+  |
+help: a macro with a similar name exists
+  |
+2 -     printn!("Привіт");
+2 +     print!("Привіт");
 </code></pre></div>
 
-<p><code>note</code> — примітка з підказкою: "підключи <code>&lt;stdio.h&gt;</code>". Увага: <code>gcc</code> тут видає лише <strong>warning</strong>,
-і програма навіть збереться. Не ігноруй це! <code>clang</code> суворіший і в режимі C11 видає <strong>error</strong>:
-<code>call to undeclared library function 'printf'</code>. Виклик функції без оголошення — часте
-джерело багів, тому ми завжди збираємо з <code>-Wall -Wextra</code> і виправляємо всі попередження.</p>
+<p>Блок <code>help</code> з рядками <code>-</code> і <code>+</code> — готове виправлення: "прибери цей рядок, напиши такий".</p>
 <p><strong>Приклад 4. Не закрита фігурна дужка.</strong></p>
-<div class="hl"><pre><span></span><code class="language-text">e4.c: In function 'main':
-e4.c:6:5: error: expected declaration or statement at end of input
-    6 |     return 0;
-      |     ^~~~~~
+<div class="hl"><pre><span></span><code class="language-text">error: this file contains an unclosed delimiter
+ --&gt; e4.rs:2:25
+  |
+1 | fn main() {
+  |           - unclosed delimiter
+2 |     println!("Привіт");
+  |                        ^
 </code></pre></div>
 
-<p>"Файл закінчився (end of input), а очікувалось продовження" — бракує <code>}</code> наприкінці функції.</p>
-<p><strong>Приклад 5. Попередження: змінна без значення.</strong></p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">speed</span><span class="p">;</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">speed</span><span class="p">);</span>
+<p>"Файл містить незакритий роздільник" — і компілятор показує, яка саме <code>{</code> лишилась без пари.</p>
+<p><strong>Приклад 5. Змінна без значення.</strong></p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">speed</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{speed}"</span><span class="p">);</span>
 </code></pre></div>
 
-<div class="hl"><pre><span></span><code class="language-text">e5.c:6:5: warning: 'speed' is used uninitialized [-Wuninitialized]
-    6 |     printf("%d\n", speed);
-      |     ^~~~~~~~~~~~~~~~~~~~~
-e5.c:5:9: note: 'speed' was declared here
+<div class="hl"><pre><span></span><code class="language-text">error[E0381]: used binding `speed` isn't initialized
+ --&gt; e5.rs:3:16
+  |
+2 |     let speed: i32;
+  |         ----- binding declared here but left uninitialized
+3 |     println!("{speed}");
+  |                ^^^^^ `speed` used here but it isn't initialized
 </code></pre></div>
 
-<p>Це <strong>warning</strong>, не error: програма збереться, але надрукує випадкове число ("сміття" з
-пам'яті). Для дрона це може бути "швидкість 31 742 м/с". Попередження — це баги, які ще не
-стались. У квадратних дужках — назва попередження, її можна загуглити.</p>
-<p><strong>Приклад 6. Формат не відповідає типу.</strong></p>
-<div class="hl"><pre><span></span><code class="language-text">e7.c:6:21: warning: format '%s' expects argument of type 'char *', but argument 2 has type 'int' [-Wformat=]
-    6 |     printf("Заряд: %s\n", battery);
-      |                    ~^     ~~~~~~~
-      |                     |     |
-      |                     |     int
-      |                     char *
-      |                    %d
+<p>У C це було б лише попередження, і програма надрукувала б випадкове "сміття" з пам'яті — для
+дрона це може бути "швидкість 31 742 м/с". У Rust це <strong>error</strong>: прочитати неініціалізовану
+змінну неможливо в принципі.</p>
+<p><strong>Приклад 6. Кількість значень не відповідає формату.</strong></p>
+<div class="hl"><pre><span></span><code class="language-text">error: 2 positional arguments in format string, but there is 1 argument
+ --&gt; e6.rs:3:22
+  |
+3 |     println!("Заряд: {} {}", battery);
+  |                      ^^ ^^   -------
 </code></pre></div>
 
-<p>У рядку формату <code>%s</code> (рядок), а передали ціле число. Компілятор навіть підказує правильний
-формат: <code>%d</code>. Без виправлення програма, найімовірніше, впаде під час запуску.</p>
-<p><strong>Приклад 7. Помилка лінкування.</strong></p>
-<div class="hl"><pre><span></span><code class="language-text">/usr/bin/ld: /tmp/cciHXVqf.o: in function `main':
-e6.c:(.text+0x9): undefined reference to `print_status'
-collect2: error: ld returned 1 exit status
+<p>Два місця <code>{}</code>, а значення одне. Компілятор перевіряє рядок формату ще до запуску.</p>
+<p><strong>Приклад 7. Невідповідність типів.</strong></p>
+<div class="hl"><pre><span></span><code class="language-text">error[E0308]: mismatched types
+ --&gt; e7.rs:2:24
+  |
+2 |     let voltage: i32 = 15.4;
+  |                  ---   ^^^^ expected `i32`, found floating-point number
+  |                  |
+  |                  expected due to this
 </code></pre></div>
 
-<p><code>ld</code> — це лінкер. "Невизначене посилання на <code>print_status</code>": функцію оголосили
-(<code>void print_status(void);</code>) і викликали, але її тіло (код) ніде не написали або забули додати
-файл <code>.c</code> до збірки.</p>
+<p>Змінну оголосили цілою (<code>i32</code>, урок 4), а записуємо дробове. Rust ніколи не перетворює типи
+мовчки — так у C губляться дробові частини напруги і з'являються дивні баги.</p>
+<p><strong>Приклад 8. Попередження: змінна не використовується.</strong></p>
+<div class="hl"><pre><span></span><code class="language-text">warning: unused variable: `altitude`
+ --&gt; e8.rs:2:9
+  |
+2 |     let altitude = 35;
+  |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_altitude`
+</code></pre></div>
+
+<p>Це <strong>warning</strong>, не error: програма збереться. Але попередження — це баги, які ще не стались:
+можливо, ти порахував висоту і забув її передати далі.</p>
+<p><strong>Приклад 9. Помилка лінкування.</strong> Трапляється, коли оголошуєш функцію з бібліотеки на C, а
+бібліотеку не підключаєш:</p>
+<div class="hl"><pre><span></span><code class="language-text">error: linking with `cc` failed: exit status: 1
+  = note:  "cc" "-m64" ... (довгий список аргументів лінкера)
+  = note: rust-lld: error: undefined symbol: print_status
+          &gt;&gt;&gt; referenced by e9.ef4e0189c2df80be-cgu.0
+</code></pre></div>
+
+<p>Довгий список аргументів пропускай — важливий рядок <code>undefined symbol: print_status</code>: "функцію
+оголосили і викликали, але її коду лінкер ніде не знайшов".</p>
 <h3 id="шпаргалка-типових-повідомлень">Шпаргалка типових повідомлень</h3>
 <table>
 <thead>
@@ -314,62 +339,63 @@ collect2: error: ld returned 1 exit status
 </thead>
 <tbody>
 <tr>
-<td><code>expected ';' before ...</code></td>
+<td><code>expected `;`, found ...</code></td>
 <td>забута <code>;</code> у кінці попереднього рядка</td>
 </tr>
 <tr>
-<td><code>'x' undeclared</code></td>
+<td><code>cannot find value `x` in this scope</code></td>
 <td>помилка в імені або змінну не оголосили</td>
 </tr>
 <tr>
-<td><code>implicit declaration of function</code></td>
-<td>забутий <code>#include</code> або помилка в імені функції</td>
+<td><code>cannot find macro `x`</code> / <code>cannot find function</code></td>
+<td>помилка в імені макросу чи функції</td>
 </tr>
 <tr>
-<td><code>expected declaration or statement at end of input</code></td>
-<td>не закрита <code>{</code></td>
+<td><code>this file contains an unclosed delimiter</code></td>
+<td>не закрита <code>{</code>, <code>(</code> або <code>[</code></td>
 </tr>
 <tr>
-<td><code>missing terminating " character</code></td>
+<td><code>unterminated double quote string</code></td>
 <td>не закриті лапки</td>
 </tr>
 <tr>
-<td><code>format '%d' expects argument of type ...</code></td>
-<td>формат <code>printf</code> не відповідає типу значення</td>
+<td><code>mismatched types</code></td>
+<td>тип значення не відповідає очікуваному</td>
 </tr>
 <tr>
-<td><code>undefined reference to ...</code></td>
-<td>функція без тіла / файл не додано до збірки</td>
+<td><code>N positional arguments in format string, but there is M argument</code></td>
+<td>кількість <code>{}</code> не збігається зі значеннями</td>
+</tr>
+<tr>
+<td><code>used binding ... isn't initialized</code></td>
+<td>змінна без початкового значення</td>
+</tr>
+<tr>
+<td><code>undefined symbol</code> (помилка лінкування)</td>
+<td>функція з бібліотеки C без самої бібліотеки</td>
 </tr>
 <tr>
 <td><code>warning: unused variable</code></td>
 <td>оголосив змінну і не використав</td>
 </tr>
-<tr>
-<td><code>warning: ... is used uninitialized</code></td>
-<td>змінна без початкового значення</td>
-</tr>
 </tbody>
 </table>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
-<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-1-c/code/lesson03
-gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>example.c<span class="w"> </span>-o<span class="w"> </span>example<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
-</code></pre></div><details class="run-example"><summary>Повний код <code>example.c</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-c"><span class="cm">/* Урок 3. Перша програма: передпольотна перевірка.</span>
-<span class="cm">   Збірка: gcc -std=c11 -Wall -Wextra example.c -o example &amp;&amp; ./example */</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-1-rust/code/lesson03
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>example.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
+</code></pre></div><details class="run-example"><summary>Повний код <code>example.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Урок 3. Перша програма: передпольотна перевірка.</span>
+<span class="c1">// Збірка: rustc --edition 2024 example.rs &amp;&amp; ./example</span>
 
-<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Передпольотна перевірка</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"-----------------------</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Моторів: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span><span class="w">                       </span><span class="cm">/* %d - місце для цілого числа */</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Висота зльоту, м: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Час польоту, с: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">60</span><span class="p">);</span><span class="w">          </span><span class="cm">/* спершу 25 * 60, потім друк */</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Заряд після польоту, %%: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">72</span><span class="p">);</span><span class="w"> </span><span class="cm">/* %% друкує сам знак % */</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Напруга батареї, В: %.1f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="mf">15.4</span><span class="p">);</span><span class="w">       </span><span class="cm">/* %.1f - дробове, 1 знак після коми */</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Позивний: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="s">"SKY-1"</span><span class="p">);</span><span class="w">                </span><span class="cm">/* %s - рядок тексту */</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Перевірку завершено</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Передпольотна перевірка"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"-----------------------"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Моторів: {}"</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span><span class="w"> </span><span class="c1">// {} - місце для значення</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Висота зльоту, м: {}"</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Час польоту, с: {}"</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">60</span><span class="p">);</span><span class="w"> </span><span class="c1">// спершу 25 * 60, потім друк</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Заряд після польоту, %: {}"</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">72</span><span class="p">);</span><span class="w"> </span><span class="c1">// % у Rust - звичайний символ</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Напруга батареї, В: {:.1}"</span><span class="p">,</span><span class="w"> </span><span class="mf">15.4</span><span class="p">);</span><span class="w"> </span><span class="c1">// {:.1} - дробове, 1 знак після коми</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Позивний: {}"</span><span class="p">,</span><span class="w"> </span><span class="s">"SKY-1"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Перевірку завершено"</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 </details>
@@ -388,10 +414,10 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 
 <p>А тепер <strong>зламай програму навмисно</strong>, щоб побачити помилки на власні очі:</p>
 <ol>
-<li>Видали <code>;</code> після будь-якого <code>printf</code>. Збери. Знайди рядок і колонку в повідомленні.</li>
-<li>Напиши <code>prinft</code> замість <code>printf</code>.</li>
-<li>Видали рядок <code>#include &lt;stdio.h&gt;</code>. Збери спершу <code>gcc</code>, потім <code>clang</code> — порівняй.</li>
-<li>Заміни <code>%d</code> на <code>%s</code> у рядку з моторами.</li>
+<li>Видали <code>;</code> після будь-якого <code>println!</code>. Збери. Знайди рядок і колонку в повідомленні.</li>
+<li>Напиши <code>prinltn!</code> замість <code>println!</code>.</li>
+<li>Прибери <code>!</code> після <code>println</code>. Прочитай, що каже компілятор і що пропонує <code>help</code>.</li>
+<li>Додай зайве <code>{}</code> у рядок з моторами.</li>
 <li>Видали останню <code>}</code>.</li>
 </ol>
 <p>Після кожного експерименту поверни як було.</p>
@@ -407,33 +433,33 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 <tbody>
 <tr>
 <td>Забута <code>;</code></td>
-<td><code>expected ';' before ...</code></td>
+<td><code>expected `;`, found ...</code></td>
 <td>постав <code>;</code> у кінці попереднього рядка</td>
 </tr>
 <tr>
 <td><code>“</code> замість <code>"</code> (типографські лапки з Word/Telegram)</td>
-<td><code>stray '\342' in program</code></td>
+<td><code>unknown start of token: \u{201c}</code></td>
 <td>пиши код тільки в редакторі коду, лапки — звичайні <code>"</code></td>
 </tr>
 <tr>
-<td><code>Printf</code>, <code>Main</code></td>
-<td><code>implicit declaration</code> / <code>undefined reference to 'main'</code></td>
-<td>C розрізняє великі і малі літери</td>
+<td><code>Println!</code>, <code>Main</code></td>
+<td><code>cannot find macro</code> / <code>main function not found</code></td>
+<td>Rust розрізняє великі і малі літери</td>
 </tr>
 <tr>
-<td><code>printf("%d", 15.4)</code></td>
-<td>друкується дурниця</td>
-<td>формат має відповідати типу: <code>%f</code> для дробових</td>
+<td><code>println</code> без <code>!</code></td>
+<td><code>cannot find function `println` in this scope</code></td>
+<td>макроси викликаються зі знаком <code>!</code></td>
 </tr>
 <tr>
-<td>Забутий <code>\n</code> у кінці</td>
+<td><code>print!</code> замість <code>println!</code></td>
 <td>наступний вивід "приклеюється" до рядка</td>
-<td>закінчуй рядки <code>\n</code></td>
+<td>для окремих рядків — <code>println!</code></td>
 </tr>
 <tr>
-<td>Ігнорувати warnings</td>
-<td>дивні баги під час роботи</td>
-<td>збирай з <code>-Wall -Wextra</code>, виправляй усі попередження</td>
+<td>Забутий <code>--edition 2024</code></td>
+<td>дивні помилки на сучасному коді</td>
+<td>завжди вказуй редакцію</td>
 </tr>
 <tr>
 <td>Читати помилки з кінця списку</td>
@@ -443,11 +469,11 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Файл: <code>code/lesson03/exercises.c</code>. У ньому кілька <strong>функцій</strong> — маленьких "підпрограм", які
-повертають результат через <code>return</code> (як <code>main</code> повертає 0). Детально функції розберемо в
-<a href="07_funkciyi.html">уроці 7</a>, а зараз тобі треба лише замінити заглушку <code>return 0;</code>,
-<code>return "";</code> або <code>return ' ';</code> на правильне значення, наприклад <code>return minutes * 60;</code>.</p>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>exercises.c<span class="w"> </span>-o<span class="w"> </span>exercises<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+<p>Файл: <code>code/lesson03/exercises.rs</code>. У ньому кілька <strong>функцій</strong> — маленьких "підпрограм", які
+повертають результат. Детально функції розберемо в <a href="07_funkciyi.html">уроці 7</a>, а зараз тобі треба
+лише замінити заглушку (<code>0</code>, <code>""</code> або <code>' '</code> в кінці функції) на правильне значення, наприклад
+<code>minutes * 60</code>.</p>
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
 </code></pre></div>
 
 <table>
@@ -491,19 +517,19 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 </tr>
 <tr>
 <td>7</td>
-<td><code>format_for_int</code> — правильний формат <code>printf</code> для цілого числа</td>
+<td><code>placeholder_for_one_decimal</code> — заповнювач для дробового з 1 знаком після коми</td>
 <td>★★★</td>
 </tr>
 </tbody>
 </table>
-<p>Додатково (без перевірки): напиши з нуля файл <code>hello.c</code>, який друкує твоє ім'я і назву
-твого майбутнього дрона в двох рядках, а в третьому — його вагу в грамах через <code>%d</code>. Збери і запусти.</p>
+<p>Додатково (без перевірки): напиши з нуля файл <code>hello.rs</code>, який друкує твоє ім'я і назву
+твого майбутнього дрона в двох рядках, а в третьому — його вагу в грамах. Збери і запусти.</p>
 </section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
 <ol>
 <li>
 <p>Що станеться, якщо в програмі немає функції <code>main</code>?
  <br />
-<details><summary>Відповідь</summary>Помилка лінкування: <code>undefined reference to `main'</code>. Програмі немає з чого почати виконання.</details></p>
+<details><summary>Відповідь</summary>Помилка компіляції: <code>error[E0601]: `main` function not found in crate</code>. Програмі немає з чого почати виконання.</details></p>
 </li>
 <li>
 <p>Чим <code>error</code> відрізняється від <code>warning</code>?
@@ -511,36 +537,36 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 <details><summary>Відповідь</summary>З помилкою (error) програма не збирається. З попередженням (warning) збирається, але код підозрілий і часто містить баг.</details></p>
 </li>
 <li>
-<p>Що означає <code>main.c:12:7</code> у повідомленні?
+<p>Що означає <code>--&gt; main.rs:12:7</code> у повідомленні?
  <br />
-<details><summary>Відповідь</summary>Файл <code>main.c</code>, рядок 12, колонка (позиція символу) 7.</details></p>
+<details><summary>Відповідь</summary>Файл <code>main.rs</code>, рядок 12, колонка (позиція символу) 7.</details></p>
 </li>
 <li>
 <p>Як надрукувати дробове число з двома знаками після коми і знак відсотка?
  <br />
-<details><summary>Відповідь</summary><code>printf("%.2f%%\n", value);</code> — <code>%.2f</code> для числа, <code>%%</code> для знака <code>%</code>.</details></p>
+<details><summary>Відповідь</summary><code>println!("{:.2}%", value);</code> — <code>{:.2}</code> для числа, а <code>%</code> у Rust пишеться як є.</details></p>
 </li>
 <li>
-<p>Що означає <code>undefined reference</code>?
+<p>Чому <code>println!</code> пишеться зі знаком оклику?
  <br />
-<details><summary>Відповідь</summary>Це помилка лінкера: функцію оголошено й викликано, але її реалізацію (тіло) не знайдено.</details>
+<details><summary>Відповідь</summary>Це макрос: компілятор розгортає його в код і заодно перевіряє рядок формату — кількість <code>{}</code> і значень.</details>
 </p>
 </li>
 </ol>
 </section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
 <ul>
-<li>Програма = <code>#include</code> + функція <code>main</code> + інструкції, що закінчуються <code>;</code>.</li>
-<li><code>printf("формат", значення...)</code>: <code>%d</code> — ціле, <code>%.1f</code> — дробове, <code>%s</code> — рядок, <code>%%</code> — знак <code>%</code>.</li>
-<li>Збирай завжди з <code>-std=c11 -Wall -Wextra</code> і виправляй усі попередження.</li>
-<li>Повідомлення компілятора: <code>файл:рядок:колонка: тип: опис</code>; виправляй першу помилку першою.</li>
-<li>Помилки бувають компіляції, лінкування (<code>undefined reference</code>) і виконання.</li>
+<li>Програма = функція <code>fn main() { ... }</code> + інструкції, що закінчуються <code>;</code>. <code>#include</code> і <code>return 0</code> не потрібні.</li>
+<li><code>println!("формат", значення...)</code>: <code>{}</code> — будь-яке значення, <code>{:.1}</code> — дробове з 1 знаком, <code>{name}</code> — змінна.</li>
+<li>Збирай з <code>rustc --edition 2024</code> і виправляй усі попередження.</li>
+<li>Повідомлення компілятора: <code>error[код]: опис</code> + <code>--&gt; файл:рядок:колонка</code>; читай <code>help:</code>, виправляй першу помилку першою.</li>
+<li>Помилки бувають компіляції, лінкування (<code>undefined symbol</code>) і виконання (<code>panic</code>).</li>
 </ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="02_linux_i_terminal.html">← Урок 2. Linux і термінал</a><a class="next" href="04_zminni_i_typy.html">Урок 4. Змінні та типи даних, переповнення →</a></nav>
   </main>
   <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
 </div>
-<script>window.LESSON = {"topic": "tema-1", "id": "03", "title": "Урок 3. Перша програма на C, компілятор gcc, читання помилок", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"]};</script>
+<script>window.LESSON = {"topic": "tema-1", "id": "03", "title": "Урок 3. Перша програма на Rust, компілятор rustc, читання помилок", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]};</script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/runner.js" defer></script>
-<script src="../assets/widgets/gcc-error-decoder.js" defer></script>
+
 </body>
 </html>

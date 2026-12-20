@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 2. Linux і термінал · Embedded Dev C</title>
+<title>Урок 2. Linux і термінал · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,21 +13,21 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на C</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html" aria-current="page"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на C, компілятор gcc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання (if, switch)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли (for, while), вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, передача через вказівник, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_vkazivnyky_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Вказівники та пам&#x27;ять: стек і купа</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_make_i_cmake.html"><span class="nav-num">13</span><span class="nav-name">Make і CMake</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html" aria-current="page"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на Rust, компілятор rustc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання: if, match, Option</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли: for, while, loop, вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, посилання, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви, зрізи, вектори і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури, методи, enum і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_volodinnya_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Володіння і позичання: стек, купа, час життя</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_cargo.html"><span class="nav-num">13</span><span class="nav-name">Cargo: проєкти, крейти, тести, інструменти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_treity_i_uzahalnennya.html"><span class="nav-num">14</span><span class="nav-name">Трейти і узагальнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="15"><a href="15_zamykannya_i_iteratory.html"><span class="nav-num">15</span><span class="nav-name">Замикання, ітератори, колекції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="16"><a href="16_chas_zhyttya_i_rozumni_vkazivnyky.html"><span class="nav-num">16</span><span class="nav-name">Час життя і розумні вказівники</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="17"><a href="17_potoky.html"><span class="nav-num">17</span><span class="nav-name">Потоки і спільні дані: Arc, Mutex, атомарні типи, канали</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="18"><a href="18_async.html"><span class="nav-num">18</span><span class="nav-name">async/await: асинхронність без потоків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="19"><a href="19_unsafe_ffi_makrosy.html"><span class="nav-num">19</span><span class="nav-name">unsafe, FFI, макроси і no_std</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
-    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на C</a></p><h1><span class="lesson-num">Урок 2</span> Linux і термінал</h1><p class="lesson-meta">Тема 1 · аудиторія 4 год · самостійно 6 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-c/code/lesson02" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-c/02_linux_i_terminal.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
+    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><h1><span class="lesson-num">Урок 2</span> Linux і термінал</h1><p class="lesson-meta">Тема 1 · аудиторія 4 год · самостійно 6 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-rust/code/lesson02" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-rust/02_linux_i_terminal.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
 <li>що таке термінал і навіщо він розробнику;</li>
 <li>як встановити робоче середовище на Windows (WSL Ubuntu), macOS і Linux:
-  <code>gcc</code>, <code>clang</code>, <code>make</code>, <code>cmake</code>, <code>gdb</code>, <code>git</code>;</li>
+  <code>rustup</code>, <code>rustc</code>, <code>cargo</code>, <code>gdb</code>, <code>git</code>;</li>
 <li>базові команди: <code>pwd</code>, <code>ls</code>, <code>cd</code>, <code>mkdir</code>, <code>cp</code>, <code>mv</code>, <code>rm</code>, <code>cat</code>, <code>nano</code>, <code>grep</code>, <code>man</code>;</li>
 <li>як влаштовані шляхи до файлів і де в WSL лежить диск <code>C:</code>;</li>
-<li>як програма на C отримує аргументи командного рядка (<code>argc</code>, <code>argv</code>).</li>
+<li>як програма на Rust отримує аргументи командного рядка (<code>std::env::args</code>).</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
 <p>Майже всі інструменти embedded-розробника — компілятор, прошивальник, симулятор ArduPilot SITL,
@@ -51,8 +51,9 @@ Git — працюють з терміналу. Бортовий комп'юте
 </code></pre></div>
 
 <h3 id="встановлення-середовища">Встановлення середовища</h3>
-<p>Нам потрібні: компілятори C (<code>gcc</code> і <code>clang</code>), <code>make</code> і <code>cmake</code> (системи збірки,
-<a href="13_make_i_cmake.html">урок 13</a>), відлагоджувач <code>gdb</code> (<a href="11_pomylky_i_vidlagodzhennya.html">урок 11</a>),
+<p>Нам потрібні: <strong>rustup</strong> (встановлювач Rust: дає компілятор <code>rustc</code>, менеджер проєктів <code>cargo</code>,
+форматувальник <code>rustfmt</code> і лінтер <code>clippy</code>), системний лінкер і бібліотека C (Rust використовує
+їх для збирання програм під Linux), відлагоджувач <code>gdb</code> (<a href="11_pomylky_i_vidlagodzhennya.html">урок 11</a>),
 <code>git</code> (<a href="12_git.html">урок 12</a>) і редактор коду VS Code.</p>
 <p><strong>Windows (через WSL).</strong> WSL (Windows Subsystem for Linux) — справжній Linux усередині Windows.
 Відкрий PowerShell <strong>від імені адміністратора</strong> і виконай:</p>
@@ -63,67 +64,63 @@ Git — працюють з терміналу. Бортовий комп'юте
 користувача (латиницею, малими літерами) і пароль. Пароль під час введення не відображається
 — це нормально. Далі в терміналі Ubuntu:</p>
 <div class="hl"><pre><span></span><code class="language-bash">sudo<span class="w"> </span>apt<span class="w"> </span>update
-sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>build-essential<span class="w"> </span>clang<span class="w"> </span>gdb<span class="w"> </span>cmake<span class="w"> </span>git<span class="w"> </span>valgrind
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>build-essential<span class="w"> </span>gdb<span class="w"> </span>git<span class="w"> </span>curl
+curl<span class="w"> </span>--proto<span class="w"> </span><span class="s1">'=https'</span><span class="w"> </span>--tlsv1.2<span class="w"> </span>-sSf<span class="w"> </span>https://sh.rustup.rs<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
 </code></pre></div>
 
+<p>Встановлювач rustup спитає про варіант встановлення — натисни <code>Enter</code> (стандартний). Після цього
+<strong>закрий і знову відкрий термінал</strong>, щоб команди <code>rustc</code> і <code>cargo</code> з'явились у <code>PATH</code>.</p>
 <table>
 <thead>
 <tr>
-<th>Пакет</th>
-<th>Що в ньому</th>
+<th>Що</th>
+<th>Навіщо</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>build-essential</code></td>
-<td><code>gcc</code>, <code>make</code>, стандартна бібліотека C і заголовки (<code>stdio.h</code> тощо)</td>
-</tr>
-<tr>
-<td><code>clang</code></td>
-<td>другий компілятор C — інші, часто зрозуміліші повідомлення про помилки</td>
+<td>лінкер <code>cc</code> і стандартна бібліотека C — без них <code>rustc</code> не зможе склеїти програму</td>
 </tr>
 <tr>
 <td><code>gdb</code></td>
-<td>відлагоджувач</td>
-</tr>
-<tr>
-<td><code>cmake</code></td>
-<td>генератор систем збірки</td>
+<td>відлагоджувач (Rust постачає обгортку <code>rust-gdb</code>, яка гарно показує типи Rust)</td>
 </tr>
 <tr>
 <td><code>git</code></td>
 <td>контроль версій</td>
 </tr>
 <tr>
-<td><code>valgrind</code></td>
-<td>пошук витоків пам'яті (урок 11)</td>
+<td><code>curl</code></td>
+<td>завантажити встановлювач rustup</td>
+</tr>
+<tr>
+<td><code>rustup</code></td>
+<td>ставить і оновлює Rust: <code>rustc</code>, <code>cargo</code>, <code>rustfmt</code>, <code>clippy</code>, цілі для крос-компіляції</td>
 </tr>
 </tbody>
 </table>
-<p><code>sudo</code> означає "виконати від імені адміністратора" — система попросить твій пароль Ubuntu.</p>
-<p><strong>Linux (Ubuntu / Debian).</strong> Ті самі дві команди <code>apt</code>, що й для WSL.</p>
-<p><strong>macOS.</strong> Відкрий програму "Термінал" і встанови інструменти розробника Apple (там є
-компілятор <code>clang</code>, який також відгукується на ім'я <code>gcc</code>, <code>make</code> і відлагоджувач <code>lldb</code>):</p>
+<p><code>sudo</code> означає "виконати від імені адміністратора" — система попросить твій пароль Ubuntu.
+Сам Rust ставиться <strong>без</strong> <code>sudo</code> — у твою домашню папку (<code>~/.cargo</code> і <code>~/.rustup</code>).</p>
+<p><strong>Linux (Ubuntu / Debian).</strong> Ті самі команди, що й для WSL. Не став Rust через <code>apt install rustc</code>:
+у пакетах Ubuntu він зазвичай застарілий, а rustup завжди дає свіжу версію.</p>
+<p><strong>macOS.</strong> Відкрий програму "Термінал" і встанови інструменти розробника Apple (там є лінкер,
+<code>clang</code>, <code>make</code> і відлагоджувач <code>lldb</code>), а потім rustup:</p>
 <div class="hl"><pre><span></span><code class="language-bash">xcode-select<span class="w"> </span>--install
+curl<span class="w"> </span>--proto<span class="w"> </span><span class="s1">'=https'</span><span class="w"> </span>--tlsv1.2<span class="w"> </span>-sSf<span class="w"> </span>https://sh.rustup.rs<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
 </code></pre></div>
 
-<p>Потім встанови менеджер пакетів Homebrew (команда з сайту brew.sh) і через нього решту:</p>
-<div class="hl"><pre><span></span><code class="language-bash">/bin/bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"</span><span class="k">$(</span>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh<span class="k">)</span><span class="s2">"</span>
-brew<span class="w"> </span>install<span class="w"> </span>cmake<span class="w"> </span>git
-</code></pre></div>
-
-<p>На macOS замість <code>gdb</code> використовуємо <code>lldb</code> (таблиця відповідностей — в уроці 11), а <code>valgrind</code>
-не працює — його заміняють санітайзери.</p>
+<p>На macOS замість <code>gdb</code> використовуємо <code>rust-lldb</code> (таблиця відповідностей — в уроці 11).</p>
 <p><strong>Перевір, що все встановилось</strong> (на будь-якій системі):</p>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>--version
-clang<span class="w"> </span>--version
-make<span class="w"> </span>--version
-cmake<span class="w"> </span>--version
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--version
+cargo<span class="w"> </span>--version
+gdb<span class="w"> </span>--version
 git<span class="w"> </span>--version
 </code></pre></div>
 
-<p>Кожна команда має надрукувати номер версії, наприклад <code>gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0</code>.
-Якщо бачиш <code>command not found</code> — пакет не встановився.</p>
+<p>Кожна команда має надрукувати номер версії, наприклад <code>rustc 1.92.0 (ded5c06cf 2025-12-08)</code>.
+Якщо бачиш <code>command not found</code> — пакет не встановився, або ти не перевідкрив термінал після rustup.
+Оновити Rust пізніше: <code>rustup update</code>.</p>
 <p><strong>VS Code.</strong> Завантаж з code.visualstudio.com і встанови розширення:</p>
 <table>
 <thead>
@@ -134,12 +131,12 @@ git<span class="w"> </span>--version
 </thead>
 <tbody>
 <tr>
-<td>C/C++ (Microsoft)</td>
-<td>підсвітка, підказки, відлагодження</td>
+<td>rust-analyzer</td>
+<td>підсвітка, підказки, типи змінних прямо в коді, помилки до компіляції</td>
 </tr>
 <tr>
-<td>CMake Tools</td>
-<td>робота з CMake (<a href="13_make_i_cmake.html">урок 13</a>)</td>
+<td>CodeLLDB</td>
+<td>відлагодження Rust-програм у редакторі</td>
 </tr>
 <tr>
 <td>WSL (тільки Windows)</td>
@@ -155,10 +152,11 @@ git<span class="w"> </span>--version
 <div class="hl"><pre><span></span><code class="language-text">/                      корінь
 ├── home/
 │   └── oleh/          твоя домашня папка, скорочено ~
+│       ├── .cargo/bin/ rustc, cargo (поставив rustup)
 │       ├── embedded-dev-c/
 │       └── notes.txt
 ├── usr/bin/           програми (gcc, git...)
-├── usr/include/       заголовки C: stdio.h, stdint.h...
+├── usr/include/       заголовки C (знадобляться для FFI)
 ├── etc/               налаштування системи
 └── mnt/
     └── c/             у WSL: диск C: Windows
@@ -238,7 +236,7 @@ git<span class="w"> </span>--version
 <tr>
 <td><code>grep</code></td>
 <td>знайти рядки з текстом</td>
-<td><code>grep ERROR flight.log</code>, <code>grep -rn "main" *.c</code></td>
+<td><code>grep ERROR flight.log</code>, <code>grep -rn "main" *.rs</code></td>
 </tr>
 <tr>
 <td><code>man</code></td>
@@ -248,8 +246,9 @@ git<span class="w"> </span>--version
 </tbody>
 </table>
 <p>У <code>nano</code>: зберегти — <code>Ctrl+O</code>, потім <code>Enter</code>; вийти — <code>Ctrl+X</code>.</p>
-<p><code>man 3 printf</code> — довідка по <strong>функції C</strong> <code>printf</code> (розділ 3 — бібліотека C). Так само можна
-подивитись <code>man 3 strlen</code>, <code>man 3 malloc</code> — знадобиться в наступних уроках.</p>
+<p>Для Rust аналог <code>man</code> — офлайн-документація: <code>rustup doc --std</code> відкриває в браузері
+довідку стандартної бібліотеки (наприклад, <code>std::env::args</code>), а <code>rustup doc --book</code> — книгу
+"The Rust Programming Language". Пояснення до будь-якої помилки компілятора: <code>rustc --explain E0308</code>.</p>
 <h3 id="корисні-прийоми">Корисні прийоми</h3>
 <ul>
 <li><strong>Tab</strong> — автодоповнення: набери <code>cd emb</code> і натисни Tab, термінал допише назву.</li>
@@ -257,22 +256,22 @@ git<span class="w"> </span>--version
 <li><strong>Ctrl+C</strong> — перервати програму, що зависла (наприклад, нескінченний цикл).</li>
 <li><code>clear</code> або <strong>Ctrl+L</strong> — очистити екран.</li>
 <li><code>history</code> — список останніх команд.</li>
-<li><code>*</code> — "будь-що": <code>ls *.c</code> покаже всі файли з розширенням <code>.c</code>.</li>
+<li><code>*</code> — "будь-що": <code>ls *.rs</code> покаже всі файли з розширенням <code>.rs</code>.</li>
 <li><code>&gt;</code> — записати вивід у файл: <code>./example &gt; out.txt</code>.</li>
 <li><code>|</code> (конвеєр) — передати вивід однієї команди іншій: <code>cat flight.log | grep GPS</code>.</li>
 <li><code>echo $?</code> — код повернення останньої команди (0 = успіх).</li>
 </ul>
-<h3 id="аргументи-командного-рядка-в-c">Аргументи командного рядка в C</h3>
-<p>Коли ти пишеш <code>grep ERROR flight.log</code>, програма <code>grep</code> (до речі, написана на C) отримує два
-аргументи: <code>ERROR</code> і <code>flight.log</code>. Твої програми теж можуть їх отримувати — через параметри
-функції <code>main</code>:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
+<h3 id="аргументи-командного-рядка-в-rust">Аргументи командного рядка в Rust</h3>
+<p>Коли ти пишеш <code>grep ERROR flight.log</code>, програма <code>grep</code> отримує два аргументи: <code>ERROR</code> і
+<code>flight.log</code>. Твої програми теж можуть їх отримувати — через функцію <code>std::env::args()</code>:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">args</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">env</span><span class="p">::</span><span class="n">args</span><span class="p">().</span><span class="n">collect</span><span class="p">();</span>
 </code></pre></div>
 
 <ul>
-<li><code>argc</code> (argument count) — кількість слів у команді <strong>разом з іменем програми</strong>;</li>
-<li><code>argv</code> (argument values) — самі слова: <code>argv[0]</code> — ім'я програми, <code>argv[1]</code> — перший аргумент.
-  Запис <code>char *argv[]</code> означає "масив рядків"; що таке <code>*</code> і масиви, розберемо в уроках 7–8.</li>
+<li><code>std::env::args()</code> видає слова команди по одному, <strong>разом з іменем програми</strong>;</li>
+<li><code>.collect()</code> складає їх у <code>Vec&lt;String&gt;</code> — список рядків (що таке <code>Vec</code> і <code>String</code>, розберемо
+  в уроці 8);</li>
+<li><code>args.len()</code> — кількість слів, <code>args[0]</code> — ім'я програми, <code>args[1]</code> — перший аргумент.</li>
 </ul>
 <p>Для команди <code>./example telemetry.csv --verbose</code>:</p>
 <table>
@@ -284,32 +283,35 @@ git<span class="w"> </span>--version
 </thead>
 <tbody>
 <tr>
-<td><code>argc</code></td>
+<td><code>args.len()</code></td>
 <td>3</td>
 </tr>
 <tr>
-<td><code>argv[0]</code></td>
+<td><code>args[0]</code></td>
 <td><code>"./example"</code></td>
 </tr>
 <tr>
-<td><code>argv[1]</code></td>
+<td><code>args[1]</code></td>
 <td><code>"telemetry.csv"</code></td>
 </tr>
 <tr>
-<td><code>argv[2]</code></td>
+<td><code>args[2]</code></td>
 <td><code>"--verbose"</code></td>
 </tr>
 </tbody>
 </table>
-<p>Рядок друкується через <code>printf("%s", argv[1])</code>, а порівнюється функцією <code>strcmp</code>: вона повертає 0,
-якщо рядки однакові. Порівнювати рядки через <code>==</code> у C <strong>не можна</strong> — чому, дізнаєшся в уроці 8.</p>
+<p>Рядок друкується через <code>println!("{}", args[1])</code>, а порівнюється звичайним <code>==</code>:
+<code>args[2] == "--verbose"</code>. Якщо ж звернутися до <code>args[1]</code>, коли аргументів немає, програма не
+прочитає сміття з пам'яті, а одразу зупиниться з повідомленням <code>index out of bounds</code> — це
+перша зустріч із безпекою пам'яті Rust. Акуратніше — <code>args.get(1)</code>, яке повертає "або значення,
+або нічого" (<code>Option</code>, урок 5).</p>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
 <p>Спершу отримай файли курсу (якщо ще ні — викладач дасть посилання; про <code>git clone</code> детально в
 <a href="12_git.html">уроці 12</a>):</p>
 <div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>~
 git<span class="w"> </span>clone<span class="w"> </span>&lt;посилання-на-репозиторій-курсу&gt;<span class="w"> </span>embedded-dev-c
-<span class="nb">cd</span><span class="w"> </span>embedded-dev-c/tema-1-c/code/lesson02
-gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>example.c<span class="w"> </span>-o<span class="w"> </span>example
+<span class="nb">cd</span><span class="w"> </span>embedded-dev-c/tema-1-rust/code/lesson02
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>example.rs
 ./example<span class="w"> </span>telemetry.csv<span class="w"> </span>--verbose
 </code></pre></div>
 
@@ -335,7 +337,8 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 </code></pre></div>
 
 <p>Код <code>1</code> означає "щось пішло не так" — так програми повідомляють про помилку скриптам і
-іншим програмам. Саме так <code>make</code> розуміє, що компіляція провалилась, і зупиняється.</p>
+іншим програмам. Саме так <code>cargo</code> чи скрипт збірки розуміють, що крок провалився, і зупиняються.
+У Rust код повернення задають через <code>std::process::exit(1)</code>.</p>
 </section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
 <table>
 <thead>
@@ -382,14 +385,19 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 <td><code>mkdir -p</code> створює всі проміжні папки</td>
 </tr>
 <tr>
-<td><code>fatal error: stdio.h: No such file or directory</code></td>
-<td>не встановлено заголовки C</td>
+<td><code>error: linker</code>cc<code>not found</code></td>
+<td>не встановлено лінкер</td>
 <td><code>sudo apt install build-essential</code></td>
 </tr>
 <tr>
-<td>Звертання до <code>argv[1]</code>, коли аргументів немає</td>
-<td>програма падає</td>
-<td>спершу перевір <code>argc</code></td>
+<td><code>rustc: command not found</code> одразу після rustup</td>
+<td>термінал не бачить <code>~/.cargo/bin</code></td>
+<td>перевідкрий термінал або виконай <code>source ~/.cargo/env</code></td>
+</tr>
+<tr>
+<td>Звертання до <code>args[1]</code>, коли аргументів немає</td>
+<td><code>index out of bounds</code>, програма зупиняється</td>
+<td>спершу перевір <code>args.len()</code> або бери <code>args.get(1)</code></td>
 </tr>
 </tbody>
 </table>
@@ -437,18 +445,18 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 </tr>
 <tr>
 <td>7</td>
-<td>Знайди, в якому файлі системи оголошено <code>printf</code>: <code>grep -n "printf" /usr/include/stdio.h \| head</code></td>
+<td>Знайди всі місця, де в уроках курсу згадано <code>cargo</code>: <code>grep -rn cargo ~/embedded-dev-c/tema-1-rust/*.md \| head</code></td>
 <td>★★</td>
 </tr>
 <tr>
 <td>8</td>
-<td>Відкрий <code>man grep</code>, знайди, що робить ключ <code>-n</code>, і застосуй до <code>flight.log</code>. Потім відкрий <code>man 3 strcmp</code> і прочитай розділ RETURN VALUE</td>
+<td>Відкрий <code>man grep</code>, знайди, що робить ключ <code>-n</code>, і застосуй до <code>flight.log</code>. Потім виконай <code>rustc --explain E0425</code> і прочитай, що означає ця помилка</td>
 <td>★★★</td>
 </tr>
 </tbody>
 </table>
-<h3 id="тест-exercisesc">Тест (exercises.c)</h3>
-<p>Файл: <code>code/lesson02/exercises.c</code>. Впиши в лапки правильні команди — програма перевірить.</p>
+<h3 id="тест-exercisesrs">Тест (exercises.rs)</h3>
+<p>Файл: <code>code/lesson02/exercises.rs</code>. Впиши в лапки правильні команди — програма перевірить.</p>
 <table>
 <thead>
 <tr>
@@ -485,7 +493,7 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 </tr>
 <tr>
 <td>6</td>
-<td>Встановити <code>build-essential</code></td>
+<td>Встановити <code>build-essential</code> (лінкер для Rust)</td>
 <td>★★</td>
 </tr>
 <tr>
@@ -495,12 +503,12 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 </tr>
 <tr>
 <td>8</td>
-<td><code>argc</code> і <code>argv[2]</code> для заданої команди</td>
+<td><code>args.len()</code> і <code>args[2]</code> для заданої команди</td>
 <td>★★★</td>
 </tr>
 </tbody>
 </table>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>exercises.c<span class="w"> </span>-o<span class="w"> </span>exercises<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
 </code></pre></div>
 
 </section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
@@ -521,30 +529,30 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 <details><summary>Відповідь</summary>Доступ до файлів Windows з WSL повільний — компіляція і Git працюватимуть у рази довше.</details></p>
 </li>
 <li>
-<p>Для команди <code>./prog a b</code> чому дорівнюють <code>argc</code> і <code>argv[1]</code>?
+<p>Для команди <code>./prog a b</code> чому дорівнюють <code>args.len()</code> і <code>args[1]</code>?
  <br />
-<details><summary>Відповідь</summary><code>argc</code> = 3 (ім'я програми + 2 аргументи), <code>argv[1]</code> = <code>"a"</code>.</details></p>
+<details><summary>Відповідь</summary><code>args.len()</code> = 3 (ім'я програми + 2 аргументи), <code>args[1]</code> = <code>"a"</code>.</details></p>
 </li>
 <li>
-<p>Що встановлює пакет <code>build-essential</code>?
+<p>Навіщо Rust-у пакет <code>build-essential</code>, якщо компілятор ставить rustup?
  <br />
-<details><summary>Відповідь</summary>Компілятор <code>gcc</code>, <code>make</code>, стандартну бібліотеку C і її заголовки — мінімум, щоб збирати програми на C.</details>
+<details><summary>Відповідь</summary>Там лінкер <code>cc</code> і системна бібліотека C. <code>rustc</code> перекладає код сам, але склеює готову програму системним лінкером.</details>
 </p>
 </li>
 </ol>
 </section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
 <ul>
 <li>Термінал — основний інструмент розробника: компілятори, Git і прошивальники працюють з нього.</li>
-<li>Windows: <code>wsl --install -d Ubuntu</code>, потім <code>sudo apt install -y build-essential clang gdb cmake git valgrind</code>;
-  macOS: <code>xcode-select --install</code> + Homebrew (<code>brew install cmake git</code>).</li>
+<li>Windows: <code>wsl --install -d Ubuntu</code>, потім <code>sudo apt install -y build-essential gdb git curl</code> і rustup
+  (<code>curl ... https://sh.rustup.rs | sh</code>); macOS: <code>xcode-select --install</code> + rustup.</li>
 <li>Основні команди: <code>pwd</code>, <code>ls</code>, <code>cd</code>, <code>mkdir -p</code>, <code>cp</code>, <code>mv</code>, <code>rm</code>, <code>cat</code>, <code>nano</code>, <code>grep</code>, <code>man</code>.</li>
 <li>Шляхи: <code>/</code> — корінь, <code>~</code> — дім, <code>..</code> — вище; диск <code>C:</code> у WSL — <code>/mnt/c</code>.</li>
-<li>Програма на C отримує аргументи через <code>main(int argc, char *argv[])</code>; <code>argv[0]</code> — ім'я програми.</li>
-</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="01_yak_pracyuye_kompyuter.html">← Урок 1. Як працює комп&#x27;ютер і програма</a><a class="next" href="03_persha_programa.html">Урок 3. Перша програма на C, компілятор gcc, читання помилок →</a></nav>
+<li>Програма на Rust отримує аргументи через <code>std::env::args()</code>; перший елемент — ім'я програми.</li>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="01_yak_pracyuye_kompyuter.html">← Урок 1. Як працює комп&#x27;ютер і програма</a><a class="next" href="03_persha_programa.html">Урок 3. Перша програма на Rust, компілятор rustc, читання помилок →</a></nav>
   </main>
   <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
 </div>
-<script>window.LESSON = {"topic": "tema-1", "id": "02", "title": "Урок 2. Linux і термінал", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"]};</script>
+<script>window.LESSON = {"topic": "tema-1", "id": "02", "title": "Урок 2. Linux і термінал", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]};</script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/runner.js" defer></script>
 <script src="../assets/widgets/terminal-sim.js" defer></script>

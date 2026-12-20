@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 9. Структури і модулі · Embedded Dev C</title>
+<title>Урок 9. Структури, методи, enum і модулі · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,291 +13,491 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на C</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на C, компілятор gcc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання (if, switch)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли (for, while), вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, передача через вказівник, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html" aria-current="page"><span class="nav-num">9</span><span class="nav-name">Структури і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_vkazivnyky_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Вказівники та пам&#x27;ять: стек і купа</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_make_i_cmake.html"><span class="nav-num">13</span><span class="nav-name">Make і CMake</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на Rust, компілятор rustc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання: if, match, Option</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли: for, while, loop, вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, посилання, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви, зрізи, вектори і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html" aria-current="page"><span class="nav-num">9</span><span class="nav-name">Структури, методи, enum і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_volodinnya_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Володіння і позичання: стек, купа, час життя</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_cargo.html"><span class="nav-num">13</span><span class="nav-name">Cargo: проєкти, крейти, тести, інструменти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_treity_i_uzahalnennya.html"><span class="nav-num">14</span><span class="nav-name">Трейти і узагальнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="15"><a href="15_zamykannya_i_iteratory.html"><span class="nav-num">15</span><span class="nav-name">Замикання, ітератори, колекції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="16"><a href="16_chas_zhyttya_i_rozumni_vkazivnyky.html"><span class="nav-num">16</span><span class="nav-name">Час життя і розумні вказівники</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="17"><a href="17_potoky.html"><span class="nav-num">17</span><span class="nav-name">Потоки і спільні дані: Arc, Mutex, атомарні типи, канали</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="18"><a href="18_async.html"><span class="nav-num">18</span><span class="nav-name">async/await: асинхронність без потоків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="19"><a href="19_unsafe_ffi_makrosy.html"><span class="nav-num">19</span><span class="nav-name">unsafe, FFI, макроси і no_std</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
-    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на C</a></p><h1><span class="lesson-num">Урок 9</span> Структури і модулі</h1><p class="lesson-meta">Тема 1 · аудиторія 5 год · самостійно 7 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-c/code/lesson09" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-c/09_struktury_i_moduli.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
+    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><h1><span class="lesson-num">Урок 9</span> Структури, методи, enum і модулі</h1><p class="lesson-meta">Тема 1 · аудиторія 5 год · самостійно 7 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-rust/code/lesson09" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-rust/09_struktury_i_moduli.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
 <li><code>struct</code> — як зібрати кілька значень в один тип (пакет телеметрії, точка маршруту);</li>
-<li><code>typedef</code>, вкладені структури, масив структур, доступ через <code>.</code> і <code>-&gt;</code>;</li>
-<li><code>enum</code> — іменовані константи для режимів і кодів;</li>
-<li><code>union</code> — коротко: кілька поглядів на ті самі байти;</li>
-<li>"об'єкт" у стилі C: <code>struct</code> + функції <code>battery_init</code>, <code>battery_percent</code>;</li>
-<li>модуль = заголовок <code>.h</code> (з include guards) + реалізація <code>.c</code>; <code>static</code> для приватних функцій;</li>
-<li>чому в C немає класів і як великі проєкти обходяться без них.</li>
+<li>вкладені структури, масив структур, оновлення <code>..other</code>, кортежні структури і newtype;</li>
+<li>методи: блок <code>impl</code>, <code>&amp;self</code>, <code>&amp;mut self</code>, асоційовані функції на кшталт <code>new</code>;</li>
+<li><code>#[derive(...)]</code>: <code>Debug</code>, <code>Clone</code>, <code>Copy</code>, <code>PartialEq</code>, <code>Default</code>;</li>
+<li><code>enum</code> з даними — "або те, або інше" з різним вмістом; розбір через <code>match</code>;</li>
+<li>байти числа замість <code>union</code>: <code>to_le_bytes</code>, <code>from_le_bytes</code>;</li>
+<li>модулі: <code>mod</code>, <code>pub</code>, файли модулів, <code>use</code>; приватність за замовчуванням.</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
 <p>Пакет телеметрії — це не одне число, а набір: час, координати, висота, заряд, режим. Передавати
 їх у функції восьмома окремими параметрами незручно і небезпечно (легко переплутати порядок).
-Структура збирає їх в одне ціле. Повідомлення протоколу MAVLink у бібліотеці на C — це структури
-(<code>mavlink_heartbeat_t</code>, <code>mavlink_gps_raw_int_t</code>), а драйвери STM32 HAL описують кожен пристрій
-структурою (<code>UART_HandleTypeDef</code>, <code>I2C_HandleTypeDef</code>) і набором функцій до неї. Модулі (<code>.h</code> +
-<code>.c</code>) — це спосіб розкласти прошивку на частини: драйвер барометра, фільтр, протокол.</p>
+Структура збирає їх в одне ціле. Повідомлення MAVLink у крейті <code>mavlink</code> — це структури
+(<code>HEARTBEAT_DATA</code>, <code>GPS_RAW_INT_DATA</code>), а все повідомлення — <code>enum</code> з варіантом на кожен тип.
+Драйвери Rust embedded описують кожен пристрій структурою з методами: <code>uart.write(...)</code>,
+<code>led.toggle()</code>. Модулі розкладають прошивку на частини: драйвер барометра, фільтр, протокол.</p>
 </section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
-<h3 id="struct">struct</h3><div class="widget" data-widget="struct-layout"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">struct</span><span class="w"> </span><span class="nc">GeoPoint</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">lat</span><span class="p">;</span><span class="w">   </span><span class="c1">// широта, градуси</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">lon</span><span class="p">;</span><span class="w">   </span><span class="c1">// довгота, градуси</span>
-<span class="p">};</span>
+<h3 id="struct">struct</h3>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">struct</span><span class="w"> </span><span class="nc">GeoPoint</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">lat</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w">   </span><span class="c1">// широта, градуси</span>
+<span class="w">    </span><span class="n">lon</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w">   </span><span class="c1">// довгота, градуси</span>
+<span class="p">}</span>
 
-<span class="k">struct</span><span class="w"> </span><span class="nc">GeoPoint</span><span class="w"> </span><span class="n">home</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mf">50.4501</span><span class="p">,</span><span class="w"> </span><span class="mf">30.5234</span><span class="p">};</span>
-<span class="n">printf</span><span class="p">(</span><span class="s">"%.4f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">home</span><span class="p">.</span><span class="n">lat</span><span class="p">);</span><span class="w">   </span><span class="c1">// доступ до поля - через крапку</span>
-<span class="n">home</span><span class="p">.</span><span class="n">lon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">30.5300</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">home</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GeoPoint</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lat</span><span class="p">:</span><span class="w"> </span><span class="mf">50.4501</span><span class="p">,</span><span class="w"> </span><span class="n">lon</span><span class="p">:</span><span class="w"> </span><span class="mf">30.5234</span><span class="w"> </span><span class="p">};</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{:.4}"</span><span class="p">,</span><span class="w"> </span><span class="n">home</span><span class="p">.</span><span class="n">lat</span><span class="p">);</span><span class="w">   </span><span class="c1">// доступ до поля - через крапку</span>
+<span class="n">home</span><span class="p">.</span><span class="n">lon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">30.5300</span><span class="p">;</span><span class="w">            </span><span class="c1">// змінювати - лише якщо змінна mut</span>
 </code></pre></div>
 
 <p><strong>Структура</strong> — новий тип, що складається з <strong>полів</strong> різних типів. Аналогія: бланк польотного
 журналу з графами "час", "координати", "висота" — кожен запис заповнює ті самі графи.</p>
-<h3 id="typedef">typedef</h3>
-<p>Писати щоразу <code>struct GeoPoint</code> довго. <code>typedef</code> дає типу коротке ім'я:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">lat</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">lon</span><span class="p">;</span>
-<span class="p">}</span><span class="w"> </span><span class="n">GeoPoint</span><span class="p">;</span>
-
-<span class="n">GeoPoint</span><span class="w"> </span><span class="n">home</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mf">50.4501</span><span class="p">,</span><span class="w"> </span><span class="mf">30.5234</span><span class="p">};</span>
-</code></pre></div>
-
-<p>Так у C зазвичай і пишуть. Імена типів — <code>ВеликоюЛітерою</code> (<code>GeoPoint</code>, <code>Battery</code>), щоб відрізняти
-від змінних.</p>
-<p>Ініціалізація з іменами полів (C99) — читається краще і не залежить від порядку полів:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="n">GeoPoint</span><span class="w"> </span><span class="n">wp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{.</span><span class="n">lat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">50.4520</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">lon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">30.5260</span><span class="p">};</span>
+<ul>
+<li>Імена типів — <code>CamelCase</code> (<code>GeoPoint</code>, <code>Battery</code>), полів — <code>snake_case</code>.</li>
+<li>Створюючи значення, треба заповнити <strong>всі</strong> поля — "забутого" поля зі сміттям бути не може.</li>
+<li>Поля задаються іменами, порядок не важливий. Якщо змінна називається як поле — скорочення:
+  <code>GeoPoint { lat, lon }</code> замість <code>GeoPoint { lat: lat, lon: lon }</code>.</li>
+<li><code>mut</code> стосується всієї змінної: не можна зробити змінюваним лише одне поле.</li>
+</ul>
+<p><strong>Оновлення з іншої структури</strong> — взяти всі поля, крім перелічених:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">next</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Telemetry</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">altitude</span><span class="p">:</span><span class="w"> </span><span class="mf">42.0</span><span class="p">,</span><span class="w"> </span><span class="o">..</span><span class="n">t</span><span class="w"> </span><span class="p">};</span><span class="w">   </span><span class="c1">// решта полів - з t</span>
 </code></pre></div>
 
 <h3 id="вкладені-структури-і-масив-структур">Вкладені структури і масив структур</h3>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">time_ms</span><span class="p">;</span>
-<span class="w">    </span><span class="n">GeoPoint</span><span class="w"> </span><span class="n">position</span><span class="p">;</span><span class="w">     </span><span class="c1">// структура всередині структури</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">altitude</span><span class="p">;</span>
-<span class="w">    </span><span class="n">FlightMode</span><span class="w"> </span><span class="n">mode</span><span class="p">;</span>
-<span class="p">}</span><span class="w"> </span><span class="n">Telemetry</span><span class="p">;</span>
-
-<span class="n">Telemetry</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="mf">50.45010</span><span class="p">,</span><span class="w"> </span><span class="mf">30.52340</span><span class="p">},</span><span class="w"> </span><span class="mf">35.5f</span><span class="p">,</span><span class="w"> </span><span class="n">MODE_LOITER</span><span class="p">};</span>
-<span class="n">printf</span><span class="p">(</span><span class="s">"%.5f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">position</span><span class="p">.</span><span class="n">lat</span><span class="p">);</span><span class="w">    </span><span class="c1">// крапка за крапкою</span>
-
-<span class="n">GeoPoint</span><span class="w"> </span><span class="n">route</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="mf">50.4501</span><span class="p">,</span><span class="w"> </span><span class="mf">30.5234</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mf">50.4520</span><span class="p">,</span><span class="w"> </span><span class="mf">30.5260</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mf">50.4535</span><span class="p">,</span><span class="w"> </span><span class="mf">30.5301</span><span class="p">}};</span>
-<span class="n">printf</span><span class="p">(</span><span class="s">"%.4f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">route</span><span class="p">[</span><span class="mi">1</span><span class="p">].</span><span class="n">lon</span><span class="p">);</span><span class="w">      </span><span class="c1">// елемент масиву, потім поле</span>
-</code></pre></div>
-
-<p>Структури можна присвоювати цілком (<code>GeoPoint a = b;</code> — копіюються всі поля), але не можна
-порівнювати через <code>==</code> — тільки поле за полем.</p>
-<h3 id="структура-у-функції-значення-чи-вказівник">Структура у функції: значення чи вказівник</h3>
-<p>Структура, як і <code>int</code>, передається <strong>за значенням</strong> — копіюється вся. Для маленьких (дві
-координати) це нормально. Для великих — і щоб функція могла змінити структуру — передають
-вказівник:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">void</span><span class="w"> </span><span class="nf">print_telemetry</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Telemetry</span><span class="w"> </span><span class="o">*</span><span class="n">t</span><span class="p">)</span><span class="w">    </span><span class="c1">// const: тільки читаємо</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"alt=%.1f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="o">-&gt;</span><span class="n">altitude</span><span class="p">);</span><span class="w">      </span><span class="c1">// -&gt; для доступу через вказівник</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">struct</span><span class="w"> </span><span class="nc">Telemetry</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">time_ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
+<span class="w">    </span><span class="n">position</span><span class="p">:</span><span class="w"> </span><span class="nc">GeoPoint</span><span class="p">,</span><span class="w">     </span><span class="c1">// структура всередині структури</span>
+<span class="w">    </span><span class="n">altitude</span><span class="p">:</span><span class="w"> </span><span class="kt">f32</span><span class="p">,</span>
+<span class="w">    </span><span class="n">mode</span><span class="p">:</span><span class="w"> </span><span class="nc">FlightMode</span><span class="p">,</span>
 <span class="p">}</span>
 
-<span class="n">print_telemetry</span><span class="p">(</span><span class="o">&amp;</span><span class="n">t</span><span class="p">);</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{:.5}"</span><span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">position</span><span class="p">.</span><span class="n">lat</span><span class="p">);</span><span class="w">    </span><span class="c1">// крапка за крапкою</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">route</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="n">GeoPoint</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lat</span><span class="p">:</span><span class="w"> </span><span class="mf">50.4501</span><span class="p">,</span><span class="w"> </span><span class="n">lon</span><span class="p">:</span><span class="w"> </span><span class="mf">30.5234</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="n">GeoPoint</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lat</span><span class="p">:</span><span class="w"> </span><span class="mf">50.4520</span><span class="p">,</span><span class="w"> </span><span class="n">lon</span><span class="p">:</span><span class="w"> </span><span class="mf">30.5260</span><span class="w"> </span><span class="p">},</span>
+<span class="p">];</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{:.4}"</span><span class="p">,</span><span class="w"> </span><span class="n">route</span><span class="p">[</span><span class="mi">1</span><span class="p">].</span><span class="n">lon</span><span class="p">);</span><span class="w">      </span><span class="c1">// елемент масиву, потім поле</span>
 </code></pre></div>
 
-<p><code>t-&gt;altitude</code> — скорочення для <code>(*t).altitude</code>: "поле <code>altitude</code> структури, на яку вказує <code>t</code>".
-Правило: змінна-структура — крапка <code>.</code>, вказівник на структуру — стрілка <code>-&gt;</code>.</p>
-<p><code>sizeof(Telemetry)</code> може бути більшим за суму розмірів полів: компілятор додає порожні байти
-(<strong>вирівнювання</strong>), щоб процесору було зручно читати поля. У нашому прикладі поля займають
-4 + 16 + 4 + 4 = 28 байтів, а <code>sizeof</code> дає 32.</p>
-<h3 id="enum">enum</h3>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">MODE_STABILIZE</span><span class="p">,</span><span class="w">   </span><span class="c1">// 0</span>
-<span class="w">    </span><span class="n">MODE_LOITER</span><span class="p">,</span><span class="w">      </span><span class="c1">// 1</span>
-<span class="w">    </span><span class="n">MODE_RTL</span><span class="p">,</span><span class="w">         </span><span class="c1">// 2</span>
-<span class="w">    </span><span class="n">MODE_LAND</span><span class="w">         </span><span class="c1">// 3</span>
-<span class="p">}</span><span class="w"> </span><span class="n">FlightMode</span><span class="p">;</span>
-
-<span class="n">FlightMode</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MODE_RTL</span><span class="p">;</span>
+<p><code>size_of::&lt;Telemetry&gt;()</code> може бути більшим за суму полів: компілятор додає порожні байти
+(<strong>вирівнювання</strong>), щоб процесору було зручно читати поля. На відміну від C, Rust ще й має право
+<strong>переставляти поля</strong> для економії місця. Коли точний порядок у пам'яті важливий (обмін зі
+структурою C, регістри), над структурою пишуть <code>#[repr(C)]</code> — урок 19.</p>
+<h3 id="кортежні-структури-і-newtype">Кортежні структури і newtype</h3>
+<p>Структура може мати поля без імен — тоді вони нумеруються, як у кортежі:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">struct</span><span class="w"> </span><span class="nc">Rgb</span><span class="p">(</span><span class="kt">u8</span><span class="p">,</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span><span class="w"> </span><span class="kt">u8</span><span class="p">);</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">red</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Rgb</span><span class="p">(</span><span class="mi">255</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">red</span><span class="p">.</span><span class="mi">0</span><span class="p">);</span>
 </code></pre></div>
 
-<p><code>enum</code> — набір іменованих цілих констант. Можна задати значення явно: <code>MODE_RTL = 6</code> (саме такий
-номер RTL має в ArduCopter). Константи <code>enum</code> прийнято писати <code>ВЕЛИКИМИ</code> зі спільним префіксом.
-Ідеально працює зі <code>switch</code> (урок 5): компілятор попередить, якщо якийсь режим не оброблено.</p>
-<h3 id="union-коротко">union — коротко</h3>
-<p><code>union</code> схожий на <code>struct</code>, але всі поля лежать в <strong>одних і тих самих байтах</strong>. Розмір — як у
-найбільшого поля. У кожен момент "справжнє" лише одне поле.</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">typedef</span><span class="w"> </span><span class="k">union</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">bytes</span><span class="p">[</span><span class="mi">4</span><span class="p">];</span>
-<span class="p">}</span><span class="w"> </span><span class="n">FloatBytes</span><span class="p">;</span>
+<p>Особливо корисний випадок — структура з одним полем, <strong>newtype</strong> ("новий тип"):</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">struct</span><span class="w"> </span><span class="nc">Meters</span><span class="p">(</span><span class="kt">f64</span><span class="p">);</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Feet</span><span class="p">(</span><span class="kt">f64</span><span class="p">);</span>
 
-<span class="n">FloatBytes</span><span class="w"> </span><span class="n">fb</span><span class="p">;</span>
-<span class="n">fb</span><span class="p">.</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">15.4f</span><span class="p">;</span>
-<span class="c1">// fb.bytes[0..3] - ті самі 4 байти, з яких складається float</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">set_altitude</span><span class="p">(</span><span class="n">alt</span><span class="p">:</span><span class="w"> </span><span class="nc">Meters</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">}</span>
+
+<span class="n">set_altitude</span><span class="p">(</span><span class="n">Meters</span><span class="p">(</span><span class="mf">120.0</span><span class="p">));</span><span class="w">   </span><span class="c1">// OK</span>
+<span class="n">set_altitude</span><span class="p">(</span><span class="n">Feet</span><span class="p">(</span><span class="mf">400.0</span><span class="p">));</span><span class="w">     </span><span class="c1">// ПОМИЛКА: expected `Meters`, found `Feet`</span>
 </code></pre></div>
 
-<p>В embedded <code>union</code> використовують, щоб подивитися на число як на байти (для передачі по
-UART) або щоб зберегти "або те, або інше" повідомлення в одному буфері. Новачкам він потрібен
-рідко — достатньо знати, що це таке.</p>
-<h3 id="обєкт-у-c-struct-функції">"Об'єкт" у C: struct + функції</h3>
-<p>У C++, Java, Python є <strong>класи</strong>: дані і функції, що з ними працюють, записані разом. У C класів
-немає. Натомість використовують простий і дуже поширений прийом:</p>
-<ol>
-<li>дані — у <code>struct</code>;</li>
-<li>функції, що працюють з цими даними, приймають <strong>вказівник на структуру першим параметром</strong>
-   і мають спільний префікс у назві.</li>
-</ol>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">cells</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">capacity_mah</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">used_mah</span><span class="p">;</span>
-<span class="p">}</span><span class="w"> </span><span class="n">Battery</span><span class="p">;</span>
+<p>Усередині — те саме <code>f64</code>, у пам'яті newtype не займає жодного зайвого байта. Але сплутати
+одиниці тепер неможливо. Зонд NASA Mars Climate Orbiter у 1999 році розбився саме через плутанину
+фунт-секунд і ньютон-секунд між двома командами.</p>
+<h3 id="методи-impl">Методи: impl</h3>
+<p>Функції, що працюють з типом, записують у блок <code>impl</code> ("implementation"):</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">impl</span><span class="w"> </span><span class="n">Battery</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">new</span><span class="p">(</span><span class="n">cells</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span><span class="w"> </span><span class="n">capacity_mah</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Self</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// асоційована функція: немає self</span>
+<span class="w">        </span><span class="bp">Self</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cells</span><span class="p">,</span><span class="w"> </span><span class="n">capacity_mah</span><span class="p">,</span><span class="w"> </span><span class="n">used_mah</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
 
-<span class="kt">void</span><span class="w"> </span><span class="nf">battery_init</span><span class="p">(</span><span class="n">Battery</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">cells</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">capacity_mah</span><span class="p">);</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">battery_consume</span><span class="p">(</span><span class="n">Battery</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">mah</span><span class="p">);</span>
-<span class="kt">int</span><span class="w">  </span><span class="nf">battery_percent</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Battery</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="p">);</span><span class="w">    </span><span class="c1">// const: функція лише читає</span>
-<span class="kt">bool</span><span class="w"> </span><span class="nf">battery_is_low</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Battery</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="p">);</span>
-</code></pre></div>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">percent</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">{</span><span class="w">                       </span><span class="c1">// метод: читає self</span>
+<span class="w">        </span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">capacity_mah</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">used_mah</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">capacity_mah</span>
+<span class="w">    </span><span class="p">}</span>
 
-<p>Використання:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="n">Battery</span><span class="w"> </span><span class="n">pack</span><span class="p">;</span>
-<span class="n">battery_init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">pack</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5000</span><span class="p">);</span><span class="w">       </span><span class="c1">// "конструктор": привести в початковий стан</span>
-<span class="n">battery_consume</span><span class="p">(</span><span class="o">&amp;</span><span class="n">pack</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">);</span>
-<span class="n">printf</span><span class="p">(</span><span class="s">"%d%%</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">battery_percent</span><span class="p">(</span><span class="o">&amp;</span><span class="n">pack</span><span class="p">));</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">consume</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">mah</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                </span><span class="c1">// метод: змінює self</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">used_mah</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">mah</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">pack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Battery</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5000</span><span class="p">);</span><span class="w">   </span><span class="c1">// виклик асоційованої функції - через ::</span>
+<span class="n">pack</span><span class="p">.</span><span class="n">consume</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span><span class="w">                     </span><span class="c1">// виклик методу - через крапку</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{}%"</span><span class="p">,</span><span class="w"> </span><span class="n">pack</span><span class="p">.</span><span class="n">percent</span><span class="p">());</span>
 </code></pre></div>
 
 <table>
 <thead>
 <tr>
+<th>Перший параметр</th>
+<th>Означає</th>
+<th>Аналог у C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>немає <code>self</code></td>
+<td>асоційована функція, викликається <code>Type::f()</code></td>
+<td><code>battery_init(...)</code></td>
+</tr>
+<tr>
+<td><code>&amp;self</code></td>
+<td>метод читає значення</td>
+<td><code>int battery_percent(const Battery *b)</code></td>
+</tr>
+<tr>
+<td><code>&amp;mut self</code></td>
+<td>метод змінює значення</td>
+<td><code>void battery_consume(Battery *b, ...)</code></td>
+</tr>
+<tr>
+<td><code>self</code></td>
+<td>метод <strong>забирає</strong> значення собі (урок 10)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>Self</code> (з великої) — скорочення для імені типу всередині <code>impl</code>.</li>
+<li><code>self.поле</code> — доступ до полів. Окремого <code>-&gt;</code>, як у C, немає: крапка працює і для значень, і для
+  посилань — Rust сам "розіменовує".</li>
+<li>Конструкторів у мові немає; <code>new</code> — лише домовленість про ім'я звичайної функції.</li>
+<li>При виклику <code>pack.consume(1000)</code> Rust сам бере <code>&amp;mut pack</code>. Тому змінна <code>pack</code> має бути <code>mut</code>.</li>
+</ul>
+<table>
+<thead>
+<tr>
 <th>Ідея з ООП</th>
-<th>Як у C</th>
+<th>Як у Rust</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>клас <code>Battery</code></td>
-<td><code>typedef struct { ... } Battery;</code></td>
+<td><code>struct Battery { ... }</code> + <code>impl Battery { ... }</code></td>
 </tr>
 <tr>
 <td>метод <code>pack.percent()</code></td>
-<td>функція <code>battery_percent(&amp;pack)</code></td>
+<td><code>fn percent(&amp;self)</code> — і викликається так само</td>
 </tr>
 <tr>
 <td>конструктор</td>
-<td>функція <code>battery_init(&amp;pack, ...)</code></td>
+<td><code>fn new(...) -&gt; Self</code> (домовленість)</td>
 </tr>
 <tr>
-<td>приватні методи</td>
-<td><code>static</code>-функції в <code>.c</code> (див. нижче)</td>
+<td>приватні поля і методи</td>
+<td>усе приватне за замовчуванням, публічне — <code>pub</code></td>
 </tr>
 <tr>
 <td><code>this</code></td>
-<td>перший параметр <code>Battery *b</code></td>
+<td><code>self</code></td>
+</tr>
+<tr>
+<td>спадкування</td>
+<td><strong>немає</strong>; замість нього — трейти (<a href="14_treity_i_uzahalnennya.html">урок 14</a>) і композиція</td>
 </tr>
 </tbody>
 </table>
-<p>Саме так написані STM32 HAL (<code>HAL_UART_Transmit(&amp;huart2, ...)</code>), FreeRTOS, ядро Linux. Правило:
-не чіпай поля структури напряму з інших частин програми — користуйся функціями модуля. Тоді,
-змінивши устрій структури, ти зміниш лише один файл.</p>
-<h3 id="модуль-h-c">Модуль: .h + .c</h3>
-<p>Коли функцій багато, їх виносять в окремий <strong>модуль</strong> — пару файлів:</p>
+<h3 id="derive-готові-можливості">derive: готові можливості</h3>
+<p>Деякі можливості компілятор вміє дописати сам:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="cp">#[derive(Debug, Clone, Copy, PartialEq, Default)]</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">GeoPoint</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">lat</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span>
+<span class="w">    </span><span class="n">lon</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span>
+<span class="p">}</span>
+</code></pre></div>
+
 <table>
 <thead>
 <tr>
-<th>Файл</th>
-<th>Що містить</th>
-<th>Аналогія</th>
+<th>derive</th>
+<th>Що дає</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>battery.h</code> (заголовок)</td>
-<td>тип <code>Battery</code> і <strong>прототипи</strong> функцій — публічний інтерфейс</td>
-<td>зміст книги</td>
+<td><code>Debug</code></td>
+<td>друк через <code>{:?}</code>: <code>GeoPoint { lat: 50.45, lon: 30.52 }</code>; <code>{:#?}</code> — гарно з відступами</td>
 </tr>
 <tr>
-<td><code>battery.c</code> (реалізація)</td>
-<td><strong>тіла</strong> функцій і приватні допоміжні функції</td>
-<td>самі розділи</td>
+<td><code>Clone</code></td>
+<td>метод <code>.clone()</code> — явна копія</td>
+</tr>
+<tr>
+<td><code>Copy</code></td>
+<td>значення копіюється автоматично при присвоєнні й передачі (як числа)</td>
+</tr>
+<tr>
+<td><code>PartialEq</code></td>
+<td>порівняння <code>==</code> і <code>!=</code> (у C структури порівнювали поле за полем)</td>
+</tr>
+<tr>
+<td><code>Default</code></td>
+<td><code>GeoPoint::default()</code> — усі поля нульові / порожні</td>
 </tr>
 </tbody>
 </table>
-<div class="hl"><pre><span></span><code class="language-c"><span class="cm">/* battery.h */</span>
-<span class="cp">#ifndef BATTERY_H          </span><span class="c1">// include guard: якщо BATTERY_H ще не визначено...</span>
-<span class="cp">#define BATTERY_H          </span><span class="c1">// ...визначити і включити вміст</span>
-
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdbool.h&gt;</span>
-
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">cells</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">capacity_mah</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">used_mah</span><span class="p">;</span>
-<span class="p">}</span><span class="w"> </span><span class="n">Battery</span><span class="p">;</span>
-
-<span class="kt">void</span><span class="w"> </span><span class="nf">battery_init</span><span class="p">(</span><span class="n">Battery</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">cells</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">capacity_mah</span><span class="p">);</span>
-<span class="kt">int</span><span class="w"> </span><span class="nf">battery_percent</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Battery</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="p">);</span>
-
-<span class="cp">#endif </span><span class="cm">/* BATTERY_H */</span><span class="cp">     </span><span class="c1">// при повторному #include вміст буде пропущено</span>
-</code></pre></div>
-
-<div class="hl"><pre><span></span><code class="language-c"><span class="cm">/* battery.c */</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">"battery.h"</span><span class="w">       </span><span class="c1">// свій заголовок - у лапках</span>
-
-<span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">clamp</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">low</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">high</span><span class="p">)</span><span class="w">   </span><span class="c1">// static: видно ЛИШЕ в battery.c</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="p">...</span>
+<p><code>Copy</code> можна лише для типів, усі поля яких теж <code>Copy</code> (числа, <code>bool</code>, <code>char</code>, інші <code>Copy</code>-структури).
+<code>String</code> чи <code>Vec</code> — не <code>Copy</code>. Чому — в уроці 10. Насправді <code>derive</code> — це <strong>трейти</strong> ("уміння" типу),
+про них <a href="14_treity_i_uzahalnennya.html">урок 14</a>.</p>
+<h3 id="enum-з-даними">enum з даними</h3>
+<p>В уроці 5 <code>enum</code> був простим переліком. Але варіанти можуть <strong>нести дані</strong> — і кожен свої:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">enum</span><span class="w"> </span><span class="nc">Command</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Takeoff</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">altitude</span><span class="p">:</span><span class="w"> </span><span class="kt">f32</span><span class="w"> </span><span class="p">},</span><span class="w">   </span><span class="c1">// з іменованими полями</span>
+<span class="w">    </span><span class="n">Goto</span><span class="p">(</span><span class="n">GeoPoint</span><span class="p">),</span><span class="w">              </span><span class="c1">// з одним значенням</span>
+<span class="w">    </span><span class="n">Loiter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">seconds</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="n">Land</span><span class="p">,</span><span class="w">                        </span><span class="c1">// без даних</span>
 <span class="p">}</span>
 
-<span class="kt">int</span><span class="w"> </span><span class="nf">battery_percent</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Battery</span><span class="w"> </span><span class="o">*</span><span class="n">b</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="p">...</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">clamp</span><span class="p">(</span><span class="n">left</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">b</span><span class="o">-&gt;</span><span class="n">capacity_mah</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">mission</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="n">Command</span><span class="p">::</span><span class="n">Takeoff</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">altitude</span><span class="p">:</span><span class="w"> </span><span class="mf">30.0</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="n">Command</span><span class="p">::</span><span class="n">Goto</span><span class="p">(</span><span class="n">GeoPoint</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lat</span><span class="p">:</span><span class="w"> </span><span class="mf">50.452</span><span class="p">,</span><span class="w"> </span><span class="n">lon</span><span class="p">:</span><span class="w"> </span><span class="mf">30.526</span><span class="w"> </span><span class="p">}),</span>
+<span class="w">    </span><span class="n">Command</span><span class="p">::</span><span class="n">Land</span><span class="p">,</span>
+<span class="p">];</span>
+
+<span class="k">for</span><span class="w"> </span><span class="n">cmd</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mission</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="n">cmd</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Command</span><span class="p">::</span><span class="n">Takeoff</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">altitude</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"зліт на {altitude} м"</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Command</span><span class="p">::</span><span class="n">Goto</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"до {:.3}, {:.3}"</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">lat</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">lon</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Command</span><span class="p">::</span><span class="n">Loiter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">seconds</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"висіти {seconds} с"</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Command</span><span class="p">::</span><span class="n">Land</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"посадка"</span><span class="p">),</span>
+<span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 
-<div class="hl"><pre><span></span><code class="language-c"><span class="cm">/* example.c */</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span><span class="w">         </span><span class="c1">// стандартний - у кутових дужках</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">"battery.h"</span><span class="w">       </span><span class="c1">// тепер example.c знає тип Battery і функції battery_...</span>
+<p>Такий тип називають <strong>сумою типів</strong> (sum type): значення — це <strong>рівно один</strong> з варіантів, і <code>match</code>
+не дасть забути жоден. У C для цього пишуть <code>struct</code> з полем-міткою <code>type</code> і <code>union</code> з даними — і
+сподіваються, що ніхто не прочитає поле не того варіанта. <code>Option&lt;T&gt;</code> з уроку 5 — саме такий
+<code>enum</code>: <code>Some(T)</code> з даними і <code>None</code> без.</p>
+<p>Перевірити варіант без розбору — макрос <code>matches!</code>: <code>matches!(cmd, Command::Goto(_) | Command::Rtl)</code>.</p>
+<p>У <code>enum</code> теж можна писати <code>impl</code> з методами — як у структури.</p>
+<h3 id="байти-числа-замість-union">Байти числа замість union</h3>
+<p>У C, щоб подивитися на <code>float</code> як на 4 байти (для передачі по UART), використовують <code>union</code>. У
+Rust <code>union</code> теж є, але читати його можна лише в <code>unsafe</code> — бо компілятор не знає, яке поле
+"справжнє". Для перетворення числа в байти є безпечні методи:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">15.4</span><span class="k">f32</span><span class="p">.</span><span class="n">to_le_bytes</span><span class="p">();</span><span class="w">         </span><span class="c1">// [0x66, 0x66, 0x76, 0x41]</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">back</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">f32</span><span class="p">::</span><span class="n">from_le_bytes</span><span class="p">(</span><span class="n">bytes</span><span class="p">);</span><span class="w">      </span><span class="c1">// 15.4</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">crc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">u16</span><span class="p">::</span><span class="n">from_be_bytes</span><span class="p">([</span><span class="mh">0x12</span><span class="p">,</span><span class="w"> </span><span class="mh">0x34</span><span class="p">]);</span><span class="w"> </span><span class="c1">// 0x1234</span>
 </code></pre></div>
 
+<p><code>le</code> — little-endian (молодший байт першим, як у ПК і STM32), <code>be</code> — big-endian (як у мережевих
+протоколах). Детально — тема 2.</p>
+<h3 id="модулі">Модулі</h3>
+<p>Коли коду багато, його ділять на <strong>модулі</strong>. Модуль — простір імен з власною приватністю.
+Можна оголосити його прямо у файлі:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">mod</span><span class="w"> </span><span class="nn">geo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Point</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">pub</span><span class="w"> </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="k">pub</span><span class="w"> </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">distance</span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Point</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Point</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">square</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">x</span><span class="p">).</span><span class="n">sqrt</span><span class="p">()</span><span class="w">   </span><span class="c1">// спрощено</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">square</span><span class="p">(</span><span class="n">v</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// приватна: поза модулем не видно</span>
+<span class="p">}</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">geo</span><span class="p">::</span><span class="n">Point</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="w"> </span><span class="p">};</span><span class="w">   </span><span class="c1">// шлях: модуль::ім'я</span>
+</code></pre></div>
+
+<p>А частіше — в окремому файлі. Рядок <code>mod battery;</code> означає "модуль <code>battery</code> лежить у файлі
+<code>battery.rs</code> поруч":</p>
+<div class="hl"><pre><span></span><code class="language-text">code/lesson09/
+├── example.rs      mod battery;  use battery::Battery;
+└── battery.rs      pub struct Battery { ... }  impl Battery { pub fn new ... }
+</code></pre></div>
+
+<div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// battery.rs</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Battery</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">cells</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span><span class="w">          </span><span class="c1">// поле без pub - приватне</span>
+<span class="w">    </span><span class="n">capacity_mah</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
+<span class="w">    </span><span class="n">used_mah</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Battery</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">new</span><span class="p">(</span><span class="n">cells</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span><span class="w"> </span><span class="n">capacity_mah</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Self</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">..</span><span class="p">.</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">percent</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">..</span><span class="p">.</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">clamp</span><span class="p">(</span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">low</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">high</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">..</span><span class="p">.</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1">// приватна функція модуля</span>
+</code></pre></div>
+
+<div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// example.rs</span>
+<span class="k">mod</span><span class="w"> </span><span class="nn">battery</span><span class="p">;</span><span class="w">               </span><span class="c1">// підключити файл battery.rs як модуль</span>
+<span class="k">use</span><span class="w"> </span><span class="n">battery</span><span class="p">::</span><span class="n">Battery</span><span class="p">;</span><span class="w">      </span><span class="c1">// скорочення: тепер можна писати просто Battery</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">pack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Battery</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5000</span><span class="p">);</span>
+<span class="c1">// pack.used_mah = 0;      // ПОМИЛКА: field `used_mah` of struct `Battery` is private</span>
+<span class="c1">// battery::clamp(1, 0, 2); // ПОМИЛКА: function `clamp` is private</span>
+</code></pre></div>
+
+<p>Головні правила:</p>
 <ul>
-<li><strong>Include guards</strong> (<code>#ifndef / #define / #endif</code>) захищають від повторного включення: якщо два
-  заголовки підключають <code>battery.h</code>, без них компілятор побачить тип <code>Battery</code> двічі і видасть
-  помилку <code>redefinition</code>. Альтернатива — <code>#pragma once</code> (не стандарт, але підтримується всіма
-  компіляторами); у курсі використовуємо стандартні guards.</li>
-<li><code>static</code> перед <strong>функцією</strong> або глобальною змінною у <code>.c</code> означає "приватна, видно лише в цьому
-  файлі". Це аналог приватних методів класу: інші файли не можуть викликати <code>clamp</code>, а в різних
-  модулях можуть бути свої <code>clamp</code> без конфлікту імен.</li>
-<li>У <code>.h</code> — тільки оголошення, типи, <code>#define</code>. Тіла функцій — у <code>.c</code>, інакше при підключенні
-  заголовка у два <code>.c</code> лінкер скаже <code>multiple definition</code>.</li>
+<li><strong>Усе приватне за замовчуванням.</strong> Відкрити назовні — <code>pub</code> перед <code>fn</code>, <code>struct</code>, полем, <code>mod</code>.
+  Це протилежність C, де все видно, а приховують через <code>static</code>.</li>
+<li>Приватні поля змушують інші частини програми працювати через методи. Змінив устрій структури —
+  змінюєш лише один модуль.</li>
+<li><code>use шлях::Ім'я;</code> — скорочує шлях. <code>use</code> нічого не "включає", як <code>#include</code>, — лише дає коротке ім'я.</li>
+<li>Заголовкових файлів немає, include guards теж: компілятор сам бачить усі модулі, і подвійного
+  визначення не буває.</li>
+<li>Збирати треба лише головний файл: <code>rustc example.rs</code> сам знайде <code>battery.rs</code> за рядком <code>mod</code>.</li>
 </ul>
-<p>Збирати потрібно <strong>всі</strong> <code>.c</code> файли разом:</p>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>example.c<span class="w"> </span>battery.c<span class="w"> </span>-o<span class="w"> </span>example
-</code></pre></div>
-
-<p>Кожен <code>.c</code> компілюється окремо, а лінкер з'єднує результати (урок 1). Якщо забути <code>battery.c</code>,
-буде помилка лінкування <code>undefined reference to 'battery_init'</code>. Коли файлів десятки,
-збирати їх руками незручно — для цього Make і CMake (<a href="13_make_i_cmake.html">урок 13</a>).</p>
+<p>Модуль <code>battery</code> з підмодулями кладуть у папку: <code>battery/mod.rs</code> або <code>battery.rs</code> + папка <code>battery/</code>.
+Як організувати великий проєкт з бібліотекою і тестами — <a href="13_cargo.html">урок 13</a>.</p>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
-<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-1-c/code/lesson09
-gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>example.c<span class="w"> </span>battery.c<span class="w"> </span>-o<span class="w"> </span>example<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-1-rust/code/lesson09
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>example.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
+</code></pre></div><details class="run-example"><summary>Повний код <code>example.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Урок 9. Структури, методи, enum з даними, модулі.</span>
+<span class="c1">// Збірка: rustc --edition 2024 example.rs &amp;&amp; ./example</span>
+<span class="c1">// (rustc сам знайде battery.rs поруч - через рядок "mod battery;")</span>
+
+<span class="k">mod</span><span class="w"> </span><span class="nn">battery</span><span class="p">;</span><span class="w"> </span><span class="c1">// підключити модуль з файлу battery.rs</span>
+<span class="k">use</span><span class="w"> </span><span class="n">battery</span><span class="p">::</span><span class="n">Battery</span><span class="p">;</span>
+
+<span class="cp">#[derive(Debug, Clone, Copy, PartialEq)]</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">GeoPoint</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">lat</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="c1">// широта, градуси</span>
+<span class="w">    </span><span class="n">lon</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="c1">// довгота, градуси</span>
+<span class="p">}</span>
+
+<span class="cp">#[allow(dead_code)]</span><span class="w"> </span><span class="c1">// у прикладі використовуємо не всі режими</span>
+<span class="cp">#[derive(Debug, Clone, Copy, PartialEq)]</span>
+<span class="k">enum</span><span class="w"> </span><span class="nc">FlightMode</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Stabilize</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Loiter</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Rtl</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Land</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">FlightMode</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="nb">static</span><span class="w"> </span><span class="kt">str</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">match</span><span class="w"> </span><span class="bp">self</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">FlightMode</span><span class="p">::</span><span class="n">Stabilize</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"STABILIZE"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">FlightMode</span><span class="p">::</span><span class="n">Loiter</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"LOITER"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">FlightMode</span><span class="p">::</span><span class="n">Rtl</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"RTL"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">FlightMode</span><span class="p">::</span><span class="n">Land</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"LAND"</span><span class="p">,</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="cp">#[derive(Debug, Clone, Copy)]</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Telemetry</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">time_ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
+<span class="w">    </span><span class="n">position</span><span class="p">:</span><span class="w"> </span><span class="nc">GeoPoint</span><span class="p">,</span><span class="w"> </span><span class="c1">// структура всередині структури</span>
+<span class="w">    </span><span class="n">altitude</span><span class="p">:</span><span class="w"> </span><span class="kt">f32</span><span class="p">,</span>
+<span class="w">    </span><span class="n">mode</span><span class="p">:</span><span class="w"> </span><span class="nc">FlightMode</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Telemetry</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">print</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span>
+<span class="w">            </span><span class="s">"t={} мс  {:.5}, {:.5}  alt={:.1} м  {}"</span><span class="p">,</span>
+<span class="w">            </span><span class="bp">self</span><span class="p">.</span><span class="n">time_ms</span><span class="p">,</span>
+<span class="w">            </span><span class="bp">self</span><span class="p">.</span><span class="n">position</span><span class="p">.</span><span class="n">lat</span><span class="p">,</span>
+<span class="w">            </span><span class="bp">self</span><span class="p">.</span><span class="n">position</span><span class="p">.</span><span class="n">lon</span><span class="p">,</span>
+<span class="w">            </span><span class="bp">self</span><span class="p">.</span><span class="n">altitude</span><span class="p">,</span>
+<span class="w">            </span><span class="bp">self</span><span class="p">.</span><span class="n">mode</span><span class="p">.</span><span class="n">name</span><span class="p">()</span>
+<span class="w">        </span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// enum, варіанти якого несуть різні дані</span>
+<span class="cp">#[derive(Debug)]</span>
+<span class="k">enum</span><span class="w"> </span><span class="nc">Command</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Takeoff</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">altitude</span><span class="p">:</span><span class="w"> </span><span class="kt">f32</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="n">Goto</span><span class="p">(</span><span class="n">GeoPoint</span><span class="p">),</span>
+<span class="w">    </span><span class="n">Land</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="c1">// "Новий тип" над f32: висоту в метрах не сплутаєш з напругою</span>
+<span class="cp">#[derive(Debug, Clone, Copy)]</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Meters</span><span class="p">(</span><span class="kt">f32</span><span class="p">);</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== struct ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Telemetry</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">time_ms</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span>
+<span class="w">        </span><span class="n">position</span><span class="p">:</span><span class="w"> </span><span class="nc">GeoPoint</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lat</span><span class="p">:</span><span class="w"> </span><span class="mf">50.45010</span><span class="p">,</span><span class="w"> </span><span class="n">lon</span><span class="p">:</span><span class="w"> </span><span class="mf">30.52340</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">altitude</span><span class="p">:</span><span class="w"> </span><span class="mf">35.5</span><span class="p">,</span>
+<span class="w">        </span><span class="n">mode</span><span class="p">:</span><span class="w"> </span><span class="nc">FlightMode</span><span class="p">::</span><span class="n">Loiter</span><span class="p">,</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">print</span><span class="p">();</span>
+<span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">altitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">42.0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FlightMode</span><span class="p">::</span><span class="n">Rtl</span><span class="p">;</span>
+<span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">print</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"size_of::&lt;Telemetry&gt;() = {} байт"</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">mem</span><span class="p">::</span><span class="n">size_of</span><span class="p">::</span><span class="o">&lt;</span><span class="n">Telemetry</span><span class="o">&gt;</span><span class="p">());</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== масив структур: маршрут ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">route</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="n">GeoPoint</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lat</span><span class="p">:</span><span class="w"> </span><span class="mf">50.4501</span><span class="p">,</span><span class="w"> </span><span class="n">lon</span><span class="p">:</span><span class="w"> </span><span class="mf">30.5234</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">GeoPoint</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lat</span><span class="p">:</span><span class="w"> </span><span class="mf">50.4520</span><span class="p">,</span><span class="w"> </span><span class="n">lon</span><span class="p">:</span><span class="w"> </span><span class="mf">30.5260</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">GeoPoint</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">lat</span><span class="p">:</span><span class="w"> </span><span class="mf">50.4535</span><span class="p">,</span><span class="w"> </span><span class="n">lon</span><span class="p">:</span><span class="w"> </span><span class="mf">30.5301</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">];</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">wp</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">route</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">enumerate</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"WP{}: {:.4}, {:.4}"</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">wp</span><span class="p">.</span><span class="n">lat</span><span class="p">,</span><span class="w"> </span><span class="n">wp</span><span class="p">.</span><span class="n">lon</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== модуль battery ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">pack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Battery</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5000</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"старт: {}% ({}S)"</span><span class="p">,</span><span class="w"> </span><span class="n">pack</span><span class="p">.</span><span class="n">percent</span><span class="p">(),</span><span class="w"> </span><span class="n">pack</span><span class="p">.</span><span class="n">cells</span><span class="p">());</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">minute</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">1</span><span class="o">..=</span><span class="mi">4</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">pack</span><span class="p">.</span><span class="n">consume</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span>
+<span class="w">        </span><span class="fm">print!</span><span class="p">(</span><span class="s">"хв {minute}: {}%"</span><span class="p">,</span><span class="w"> </span><span class="n">pack</span><span class="p">.</span><span class="n">percent</span><span class="p">());</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">pack</span><span class="p">.</span><span class="n">is_low</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">print!</span><span class="p">(</span><span class="s">" - LOW, повертаємося"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== enum з даними ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">mission</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="n">Command</span><span class="p">::</span><span class="n">Takeoff</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">altitude</span><span class="p">:</span><span class="w"> </span><span class="mf">30.0</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">Command</span><span class="p">::</span><span class="n">Goto</span><span class="p">(</span><span class="n">route</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span>
+<span class="w">        </span><span class="n">Command</span><span class="p">::</span><span class="n">Land</span><span class="p">,</span>
+<span class="w">    </span><span class="p">];</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">cmd</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mission</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">match</span><span class="w"> </span><span class="n">cmd</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Command</span><span class="p">::</span><span class="n">Takeoff</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">altitude</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"зліт на {altitude} м"</span><span class="p">),</span>
+<span class="w">            </span><span class="n">Command</span><span class="p">::</span><span class="n">Goto</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"летимо до {:.4}, {:.4}"</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">lat</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">lon</span><span class="p">),</span>
+<span class="w">            </span><span class="n">Command</span><span class="p">::</span><span class="n">Land</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"посадка"</span><span class="p">),</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{:?}"</span><span class="p">,</span><span class="w"> </span><span class="n">mission</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== newtype і байти ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">alt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Meters</span><span class="p">(</span><span class="mf">35.5</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"висота {} м"</span><span class="p">,</span><span class="w"> </span><span class="n">alt</span><span class="p">.</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"15.4f32 у байтах (little-endian): {:02x?}"</span><span class="p">,</span><span class="w"> </span><span class="mf">15.4</span><span class="k">f32</span><span class="p">.</span><span class="n">to_le_bytes</span><span class="p">());</span>
+<span class="p">}</span>
 </code></pre></div>
+</details>
 
 <p><strong>Що маєш побачити:</strong></p>
 <div class="hl"><pre><span></span><code class="language-text">=== struct ===
 t=1000 мс  50.45010, 30.52340  alt=35.5 м  LOITER
 t=1000 мс  50.45010, 30.52340  alt=42.0 м  RTL
-sizeof(Telemetry) = 32 байт
+size_of::&lt;Telemetry&gt;() = 32 байт
 === масив структур: маршрут ===
 WP1: 50.4501, 30.5234
 WP2: 50.4520, 30.5260
 WP3: 50.4535, 30.5301
 === модуль battery ===
-старт: 100%
+старт: 100% (4S)
 хв 1: 80%
 хв 2: 60%
 хв 3: 40%
 хв 4: 20% - LOW, повертаємося
-=== union ===
-15.4f у байтах: 66 66 76 41
+=== enum з даними ===
+зліт на 30 м
+летимо до 50.4520, 30.5260
+посадка
+Takeoff { altitude: 30.0 }
+=== newtype і байти ===
+висота 35.5 м
+15.4f32 у байтах (little-endian): [66, 66, 76, 41]
 </code></pre></div>
 
-<p>Останній рядок: <code>float</code> 15.4 зберігається як 4 байти <code>0x41766666</code>; процесор ПК (і STM32) кладе
-молодший байт першим, тому в пам'яті вони йдуть у зворотному порядку (little-endian, тема 2).</p>
-<p>Спробуй: у <code>example.c</code> викликати <code>clamp(5, 0, 3)</code> — і побачиш, що <code>static</code>-функцію з іншого файлу
-не видно.</p>
+<p>Останній рядок: <code>f32</code> 15.4 зберігається як 4 байти <code>0x41766666</code>; процесор ПК (і STM32) кладе
+молодший байт першим, тому <code>to_le_bytes</code> дає їх у зворотному порядку.</p>
+<p>Спробуй: в <code>example.rs</code> написати <code>pack.used_mah = 0;</code> або викликати <code>battery::clamp(5, 0, 3)</code> —
+і прочитай, що компілятор каже про приватність. Прибери <code>Copy</code> з <code>derive</code> у <code>GeoPoint</code> і подивись,
+де програма перестане збиратися (підказка до уроку 10).</p>
 </section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
 <table>
 <thead>
@@ -309,55 +509,55 @@ WP3: 50.4535, 30.5301
 </thead>
 <tbody>
 <tr>
-<td><code>p.altitude</code> для вказівника <code>p</code></td>
-<td><code>request for member ... in something not a structure</code></td>
-<td><code>p-&gt;altitude</code></td>
+<td>Не всі поля при створенні</td>
+<td><code>missing field `altitude` in initializer</code></td>
+<td>заповни всі або <code>..Default::default()</code></td>
 </tr>
 <tr>
-<td><code>s-&gt;altitude</code> для змінної-структури</td>
-<td><code>invalid type argument of '-&gt;'</code></td>
-<td><code>s.altitude</code></td>
+<td>Метод змінює поле, а параметр <code>&amp;self</code></td>
+<td><code>cannot assign to `self.x`, which is behind a `&amp;` reference</code></td>
+<td><code>&amp;mut self</code></td>
 </tr>
 <tr>
-<td>Забута <code>;</code> після <code>}</code> структури</td>
-<td>дивні помилки в наступному рядку</td>
-<td><code>typedef struct { ... } Name;</code></td>
+<td>Виклик методу з <code>&amp;mut self</code> на незмінній змінній</td>
+<td><code>cannot borrow `pack` as mutable</code></td>
+<td><code>let mut pack</code></td>
 </tr>
 <tr>
-<td><code>if (a == b)</code> для структур</td>
-<td>помилка компіляції</td>
-<td>порівнюй поля</td>
+<td><code>Battery.new(...)</code></td>
+<td>помилка</td>
+<td>асоційовані функції — через <code>::</code>: <code>Battery::new(...)</code></td>
 </tr>
 <tr>
-<td>Велика структура за значенням</td>
-<td>зайве копіювання, повільно на МК</td>
-<td><code>const Type *</code></td>
+<td><code>{:?}</code> для своєї структури</td>
+<td><code>doesn't implement `Debug`</code></td>
+<td><code>#[derive(Debug)]</code></td>
 </tr>
 <tr>
-<td>Немає include guards</td>
-<td><code>redefinition of 'Battery'</code></td>
-<td><code>#ifndef X_H / #define X_H / #endif</code></td>
+<td><code>a == b</code> для структур</td>
+<td><code>binary operation `==` cannot be applied</code></td>
+<td><code>#[derive(PartialEq)]</code></td>
 </tr>
 <tr>
-<td>Тіло функції в <code>.h</code></td>
-<td><code>multiple definition of ...</code></td>
-<td>у <code>.h</code> прототип, тіло в <code>.c</code></td>
+<td>Доступ до приватного поля з іншого модуля</td>
+<td><code>field `x` of struct `T` is private</code></td>
+<td>метод або <code>pub</code> на полі</td>
 </tr>
 <tr>
-<td>Забули <code>.c</code> у команді збірки</td>
-<td><code>undefined reference to ...</code></td>
-<td><code>gcc example.c battery.c ...</code></td>
+<td><code>mod battery;</code> без файлу <code>battery.rs</code></td>
+<td><code>file not found for module `battery`</code></td>
+<td>поклади файл поруч або виправ ім'я</td>
 </tr>
 <tr>
-<td>Структуру не ініціалізовано</td>
-<td>сміття в полях</td>
-<td><code>battery_init(&amp;b, ...)</code> або <code>= {0}</code></td>
+<td>Забутий варіант <code>enum</code> у <code>match</code></td>
+<td><code>non-exhaustive patterns</code></td>
+<td>обробити або <code>_ =&gt;</code></td>
 </tr>
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Файл: <code>code/lesson09/exercises.c</code>.</p>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>exercises.c<span class="w"> </span>-o<span class="w"> </span>exercises<span class="w"> </span>-lm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+<p>Файл: <code>code/lesson09/exercises.rs</code>.</p>
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
 </code></pre></div>
 
 <table>
@@ -371,76 +571,87 @@ WP3: 50.4535, 30.5301
 <tbody>
 <tr>
 <td>1</td>
-<td><code>point_distance</code> — відстань між двома <code>Point2D</code></td>
+<td><code>Point2D::distance</code> — відстань між двома точками</td>
 <td>★</td>
 </tr>
 <tr>
 <td>2</td>
-<td><code>packet_is_valid</code> — перевірка меж полів пакета телеметрії (через <code>-&gt;</code>)</td>
+<td><code>TelemetryPacket::is_valid</code> — перевірка меж полів пакета</td>
 <td>★</td>
 </tr>
 <tr>
 <td>3</td>
-<td><code>flight_mode_name</code> — назва режиму з <code>enum</code></td>
+<td><code>FlightMode::from_mavlink</code> — режим за номером MAVLink або <code>None</code></td>
 <td>★</td>
 </tr>
 <tr>
 <td>4</td>
-<td>"Об'єкт" <code>FlightStats</code>: <code>stats_init</code>, <code>stats_add</code>, <code>stats_average</code>, <code>stats_max</code></td>
+<td><code>FlightStats</code>: <code>new</code>, <code>add</code>, <code>average</code>, <code>max</code> (з <code>Option</code>)</td>
 <td>★★</td>
 </tr>
 <tr>
 <td>5</td>
-<td><code>Route</code> — масив точок у структурі: <code>route_add</code> (з перевіркою місця), <code>route_length</code></td>
+<td><code>Route</code> — масив точок фіксованого розміру: <code>add</code> з <code>Result</code>, <code>points</code>, <code>length</code></td>
 <td>★★★</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>Command</code> — <code>enum</code> з даними: <code>needs_gps</code>, <code>fixed_duration_s</code></td>
+<td>★★</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>Feet::to_meters</code> — newtype для одиниць</td>
+<td>★★</td>
 </tr>
 </tbody>
 </table>
-<p>Додатково (без перевірки): винеси <code>Point2D</code> і <code>point_distance</code> в модуль <code>geo.h</code> / <code>geo.c</code> з include
-guards і збери <code>exercises.c</code> разом з <code>geo.c</code>.</p>
+<p>Додатково (без перевірки): винеси <code>Point2D</code> в модуль <code>geo.rs</code> поруч із <code>exercises.rs</code>, зроби потрібне
+<code>pub</code> і підключи через <code>mod geo; use geo::Point2D;</code>.</p>
 </section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
 <ol>
 <li>
-<p>Чим <code>.</code> відрізняється від <code>-&gt;</code>?
+<p>Чим <code>&amp;self</code> відрізняється від <code>&amp;mut self</code> у методі?
  <br />
-<details><summary>Відповідь</summary><code>.</code> — доступ до поля змінної-структури. <code>-&gt;</code> — доступ до поля через вказівник на структуру (<code>p-&gt;x</code> = <code>(*p).x</code>).</details></p>
+<details><summary>Відповідь</summary><code>&amp;self</code> — метод лише читає значення. <code>&amp;mut self</code> — може змінювати поля; викликати його можна тільки на <code>mut</code>-змінній.</details></p>
 </li>
 <li>
-<p>Як у C зробити "клас" <code>Motor</code> з "методами"?
+<p>Як у Rust зробити "клас" <code>Motor</code> з "методами"?
  <br />
-<details><summary>Відповідь</summary><code>typedef struct { ... } Motor;</code> і функції з префіксом, що приймають вказівник першим параметром: <code>motor_init(Motor *m, ...)</code>, <code>motor_set_throttle(Motor *m, float t)</code>, <code>motor_rpm(const Motor *m)</code>.</details></p>
+<details><summary>Відповідь</summary><code>struct Motor { ... }</code> і <code>impl Motor { fn new(...) -&gt; Self; fn set_throttle(&amp;mut self, t: f32); fn rpm(&amp;self) -&gt; u32; }</code>. Поля приватні, доступ — через методи.</details></p>
 </li>
 <li>
-<p>Навіщо include guards?
+<p>Чим <code>enum</code> з даними кращий за C-шну пару <code>type</code> + <code>union</code>?
  <br />
-<details><summary>Відповідь</summary>Щоб вміст заголовка потрапив у файл лише один раз, навіть якщо його підключено кілька разів (напряму і через інші заголовки). Інакше — помилки повторного визначення типів.</details></p>
+<details><summary>Відповідь</summary>Значення завжди рівно одного варіанта, і дані доступні лише через <code>match</code> на цей варіант. Прочитати "чужі" дані або забути варіант неможливо — компілятор перевіряє.</details></p>
 </li>
 <li>
-<p>Що означає <code>static</code> перед функцією в <code>.c</code>-файлі?
+<p>Що означає відсутність <code>pub</code> у полі структури?
  <br />
-<details><summary>Відповідь</summary>Функція приватна для цього файлу: її не видно і не можна викликати з інших <code>.c</code>. Це захищає внутрішні деталі модуля і уникає конфліктів імен.</details></p>
+<details><summary>Відповідь</summary>Поле приватне для модуля, де оголошено структуру: інші модулі не можуть ні читати, ні змінювати його напряму — лише через публічні методи.</details></p>
 </li>
 <li>
-<p>Що кладуть у <code>.h</code>, а що в <code>.c</code>?
+<p>Навіщо newtype <code>struct Meters(f64)</code>, якщо можна просто <code>f64</code>?
  <br />
-<details><summary>Відповідь</summary>У <code>.h</code> — типи (<code>struct</code>, <code>enum</code>), прототипи публічних функцій, <code>#define</code>-константи. У <code>.c</code> — тіла функцій і приватні (<code>static</code>) функції та змінні.</details>
+<details><summary>Відповідь</summary>Щоб компілятор не дав сплутати одиниці: функція, що чекає <code>Meters</code>, не прийме <code>Feet</code> чи напругу. У пам'яті це те саме <code>f64</code>, тож ціни немає.</details>
 </p>
 </li>
 </ol>
 </section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
 <ul>
-<li><code>typedef struct { ... } Name;</code> — свій тип з полів; доступ <code>.</code> (змінна) і <code>-&gt;</code> (вказівник).</li>
-<li>Великі структури передавай як <code>const Name *</code>; змінювати — через <code>Name *</code>.</li>
-<li><code>enum</code> — іменовані константи для режимів і кодів; <code>union</code> — кілька поглядів на ті самі байти.</li>
-<li>Класів у C немає: "об'єкт" = <code>struct</code> + функції <code>module_action(Module *m, ...)</code>.</li>
-<li>Модуль = <code>.h</code> (типи, прототипи, include guards) + <code>.c</code> (тіла, <code>static</code>-приватні функції); збирай усі <code>.c</code> разом.</li>
-</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="08_masyvy_i_ryadky.html">← Урок 8. Масиви і рядки</a><a class="next" href="10_vkazivnyky_i_pamyat.html">Урок 10. Вказівники та пам&#x27;ять: стек і купа →</a></nav>
+<li><code>struct Name { поле: тип }</code> — свій тип; усі поля заповнюються при створенні; <code>..other</code> — решта з іншого значення.</li>
+<li>Методи — у <code>impl</code>: <code>&amp;self</code> читає, <code>&amp;mut self</code> змінює, без <code>self</code> — асоційована функція (<code>Type::new</code>).</li>
+<li><code>#[derive(Debug, Clone, Copy, PartialEq, Default)]</code> — готові можливості від компілятора.</li>
+<li><code>enum</code> з даними — "рівно один варіант зі своїм вмістом"; розбір через <code>match</code>.</li>
+<li>Newtype <code>struct Meters(f64)</code> — безпека одиниць без витрат; байти числа — <code>to_le_bytes</code>.</li>
+<li>Модулі: <code>mod name;</code> (файл <code>name.rs</code>), усе приватне за замовчуванням, відкривається <code>pub</code>, <code>use</code> — коротке ім'я.</li>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="08_masyvy_i_ryadky.html">← Урок 8. Масиви, зрізи, вектори і рядки</a><a class="next" href="10_volodinnya_i_pamyat.html">Урок 10. Володіння і позичання: стек, купа, час життя →</a></nav>
   </main>
   <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
 </div>
-<script>window.LESSON = {"topic": "tema-1", "id": "09", "title": "Урок 9. Структури і модулі", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"]};</script>
+<script>window.LESSON = {"topic": "tema-1", "id": "09", "title": "Урок 9. Структури, методи, enum і модулі", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]};</script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/runner.js" defer></script>
-<script src="../assets/widgets/struct-layout.js" defer></script>
+
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 8. Масиви і рядки · Embedded Dev C</title>
+<title>Урок 8. Масиви, зрізи, вектори і рядки · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,39 +13,39 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на C</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на C, компілятор gcc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання (if, switch)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли (for, while), вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, передача через вказівник, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html" aria-current="page"><span class="nav-num">8</span><span class="nav-name">Масиви і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_vkazivnyky_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Вказівники та пам&#x27;ять: стек і купа</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_make_i_cmake.html"><span class="nav-num">13</span><span class="nav-name">Make і CMake</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на Rust, компілятор rustc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання: if, match, Option</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли: for, while, loop, вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, посилання, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html" aria-current="page"><span class="nav-num">8</span><span class="nav-name">Масиви, зрізи, вектори і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури, методи, enum і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_volodinnya_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Володіння і позичання: стек, купа, час життя</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_cargo.html"><span class="nav-num">13</span><span class="nav-name">Cargo: проєкти, крейти, тести, інструменти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_treity_i_uzahalnennya.html"><span class="nav-num">14</span><span class="nav-name">Трейти і узагальнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="15"><a href="15_zamykannya_i_iteratory.html"><span class="nav-num">15</span><span class="nav-name">Замикання, ітератори, колекції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="16"><a href="16_chas_zhyttya_i_rozumni_vkazivnyky.html"><span class="nav-num">16</span><span class="nav-name">Час життя і розумні вказівники</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="17"><a href="17_potoky.html"><span class="nav-num">17</span><span class="nav-name">Потоки і спільні дані: Arc, Mutex, атомарні типи, канали</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="18"><a href="18_async.html"><span class="nav-num">18</span><span class="nav-name">async/await: асинхронність без потоків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="19"><a href="19_unsafe_ffi_makrosy.html"><span class="nav-num">19</span><span class="nav-name">unsafe, FFI, макроси і no_std</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
-    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на C</a></p><h1><span class="lesson-num">Урок 8</span> Масиви і рядки</h1><p class="lesson-meta">Тема 1 · аудиторія 5 год · самостійно 7 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-c/code/lesson08" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-c/08_masyvy_i_ryadky.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
+    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><h1><span class="lesson-num">Урок 8</span> Масиви, зрізи, вектори і рядки</h1><p class="lesson-meta">Тема 1 · аудиторія 5 год · самостійно 7 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-rust/code/lesson08" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-rust/08_masyvy_i_ryadky.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
-<li>масиви: оголошення, індекси, обхід у циклі, <code>sizeof</code> масиву;</li>
+<li>масиви <code>[T; N]</code>: оголошення, індекси, обхід, перевірка меж;</li>
 <li>двовимірні масиви (маршрут, сітка);</li>
-<li>як передати масив у функцію (і чому розмір — окремим параметром);</li>
-<li>рядки в C: масив <code>char</code>, що закінчується символом <code>'\0'</code>;</li>
-<li>функції <code>&lt;string.h&gt;</code>: <code>strlen</code>, <code>strcmp</code>, <code>strncpy</code>, <code>strncat</code>; <code>snprintf</code>;</li>
-<li>перетворення рядка в число: <code>strtol</code>, <code>strtod</code>;</li>
-<li>переповнення буфера — найнебезпечніша помилка C, і як її уникати.</li>
+<li><strong>зрізи</strong> <code>&amp;[T]</code> — "вид" на частину масиву, який знає свою довжину;</li>
+<li><code>Vec&lt;T&gt;</code> — масив, що росте (і чому в прошивках ним користуються обережно);</li>
+<li>рядки: <code>&amp;str</code> і <code>String</code>, UTF-8, байти проти символів;</li>
+<li>збирання рядка: <code>format!</code>, <code>write!</code>; розбір: <code>split</code>, <code>trim</code>, <code>parse</code>;</li>
+<li>чому переповнення буфера — головна небезпека C — у безпечному Rust неможливе.</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
 <p>Напруги 4 банок батареї, оберти 4 моторів, 10 точок маршруту, буфер на 64 байти для пакета з
 UART — усе це масиви. Текстові протоколи (NMEA від GPS-модуля: <code>$GPGGA,123519,4807.038,N,...</code>,
 команди налаштування, логи) — це рядки, які треба розбирати і збирати. На мікроконтролері
-немає зручних "рядків, що самі ростуть": ти працюєш з буфером фіксованого розміру і сам
-стежиш, щоб не записати за його межі. Переповнення буфера — причина величезної кількості
-вразливостей і збоїв у реальному C-коді.</p>
+часто немає "рядків, що самі ростуть": ти працюєш з буфером фіксованого розміру. У C
+переповнення такого буфера — причина величезної кількості вразливостей і збоїв. У Rust кожен
+доступ до масиву перевіряється, і "довгий пакет з радіоканалу" не зможе тихо зіпсувати пам'ять.</p>
 </section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
 <h3 id="масив">Масив</h3>
-<p><strong>Масив</strong> — кілька змінних одного типу, що лежать у пам'яті підряд і мають одне ім'я.
-До елемента звертаються за <strong>індексом</strong> — номером, що починається з <strong>0</strong>.</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">double</span><span class="w"> </span><span class="n">cells</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mf">4.12</span><span class="p">,</span><span class="w"> </span><span class="mf">4.08</span><span class="p">,</span><span class="w"> </span><span class="mf">3.71</span><span class="p">,</span><span class="w"> </span><span class="mf">4.10</span><span class="p">};</span>
+<p><strong>Масив</strong> — кілька значень одного типу, що лежать у пам'яті підряд. До елемента звертаються за
+<strong>індексом</strong> — номером, що починається з <strong>0</strong>. Тип масиву записується як <code>[тип; розмір]</code>.</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">cells</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">f64</span><span class="p">;</span><span class="w"> </span><span class="mi">4</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">4.12</span><span class="p">,</span><span class="w"> </span><span class="mf">4.08</span><span class="p">,</span><span class="w"> </span><span class="mf">3.71</span><span class="p">,</span><span class="w"> </span><span class="mf">4.10</span><span class="p">];</span>
 
-<span class="n">printf</span><span class="p">(</span><span class="s">"%.2f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">cells</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span><span class="w">   </span><span class="c1">// 4.12 - перший</span>
-<span class="n">printf</span><span class="p">(</span><span class="s">"%.2f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">cells</span><span class="p">[</span><span class="mi">3</span><span class="p">]);</span><span class="w">   </span><span class="c1">// 4.10 - останній (індекс = розмір - 1)</span>
-<span class="n">cells</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3.95</span><span class="p">;</span><span class="w">              </span><span class="c1">// змінити третій</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{:.2}"</span><span class="p">,</span><span class="w"> </span><span class="n">cells</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span><span class="w">   </span><span class="c1">// 4.12 - перший</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{:.2}"</span><span class="p">,</span><span class="w"> </span><span class="n">cells</span><span class="p">[</span><span class="mi">3</span><span class="p">]);</span><span class="w">   </span><span class="c1">// 4.10 - останній (індекс = розмір - 1)</span>
+<span class="n">cells</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">3.95</span><span class="p">;</span><span class="w">               </span><span class="c1">// змінити третій (масив має бути mut)</span>
 </code></pre></div>
 
 <div class="hl"><pre><span></span><code class="language-text">індекс:    [0]    [1]    [2]    [3]
@@ -55,256 +55,284 @@ cells:   | 4.12 | 4.08 | 3.71 | 4.10 |    4 x 8 байтів = 32 байти п�
 </code></pre></div>
 
 <ul>
-<li>Розмір масиву задається <strong>константою</strong> при оголошенні: <code>int rpm[4];</code>, <code>char buf[64];</code>, або
-  <code>#define CELL_COUNT 4</code> і <code>double cells[CELL_COUNT];</code>. Змінити розмір потім не можна.</li>
-<li><code>int a[5] = {0};</code> — усі елементи нулі. <code>int a[5] = {1, 2};</code> — решта нулі.</li>
-<li><code>int a[] = {1, 2, 3};</code> — розмір (3) компілятор порахує сам.</li>
-<li>Масив без ініціалізації (локальний) містить сміття.</li>
-<li>Кількість елементів: <code>sizeof(a) / sizeof(a[0])</code> — працює лише там, де оголошено масив.</li>
+<li>Розмір — частина типу і має бути відомий під час компіляції: <code>[u16; 4]</code>, <code>[u8; 64]</code>,
+  або <code>const CELL_COUNT: usize = 4;</code> і <code>[f64; CELL_COUNT]</code>. Змінити розмір потім не можна.</li>
+<li><code>[0u8; 64]</code> — 64 нулі. Неініціалізованого масиву, як і змінної, бути не може.</li>
+<li><code>cells.len()</code> — кількість елементів; працює завжди і всюди.</li>
+<li>Індекс має тип <code>usize</code>.</li>
 </ul>
 <p>Обхід:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">CELL_COUNT</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"банка %zu: %.2f В</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">cells</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">for</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">cells</span><span class="w"> </span><span class="p">{</span><span class="w">                          </span><span class="c1">// кожне значення</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{v:.2} В"</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">cells</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">enumerate</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">  </span><span class="c1">// з індексом</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"банка {}: {v:.2} В"</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 
-<p><code>size_t</code> — беззнаковий тип для розмірів і індексів (друк <code>%zu</code>).</p>
-<p><strong>Вихід за межі.</strong> C <strong>не перевіряє</strong> індекси. <code>cells[4]</code> або <code>cells[-1]</code> компілюються, але
-читають чи псують чужу пам'ять — іншу змінну, адресу повернення з функції. Це невизначена
-поведінка: програма може "працювати", видавати дивні числа або впасти. Санітайзер з уроку 11
-ловить такі помилки.</p>
+<p><strong>Вихід за межі.</strong> Rust <strong>перевіряє</strong> кожен індекс. <code>cells[4]</code> для масиву з 4 елементів — це
+паніка, а не тихе читання чужої пам'яті, як у C:</p>
+<div class="hl"><pre><span></span><code class="language-text">thread 'main' panicked at example.rs:1:75:
+index out of bounds: the len is 3 but the index is 5
+</code></pre></div>
+
+<p>Якщо індекс може бути неправильним (наприклад, прийшов з радіоканалу), використовуй
+<code>cells.get(i)</code> — він повертає <code>Option</code>: <code>Some(&amp;значення)</code> або <code>None</code>.</p>
+<p>А чи не сповільнює перевірка програму? Майже ні: у циклах <code>for v in cells</code> перевірок немає
+взагалі, а там, де компілятор бачить, що індекс завжди в межах, він їх прибирає.</p>
 <h3 id="двовимірний-масив">Двовимірний масив</h3>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">route</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span><span class="w">      </span><span class="c1">// точка 0: x, y</span>
-<span class="w">    </span><span class="p">{</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span><span class="w">    </span><span class="c1">// точка 1</span>
-<span class="w">    </span><span class="p">{</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">},</span><span class="w">   </span><span class="c1">// точка 2</span>
-<span class="p">};</span>
-<span class="n">printf</span><span class="p">(</span><span class="s">"%d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">route</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">1</span><span class="p">]);</span><span class="w">   </span><span class="c1">// 50: рядок 2, стовпець 1</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">route</span><span class="p">:</span><span class="w"> </span><span class="p">[[</span><span class="kt">i32</span><span class="p">;</span><span class="w"> </span><span class="mi">2</span><span class="p">];</span><span class="w"> </span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w">      </span><span class="c1">// точка 0: x, y</span>
+<span class="w">    </span><span class="p">[</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w">    </span><span class="c1">// точка 1</span>
+<span class="w">    </span><span class="p">[</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">],</span><span class="w">   </span><span class="c1">// точка 2</span>
+<span class="p">];</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">route</span><span class="p">[</span><span class="mi">2</span><span class="p">][</span><span class="mi">1</span><span class="p">]);</span><span class="w">   </span><span class="c1">// 50: рядок 2, стовпець 1</span>
 </code></pre></div>
 
-<p>У пам'яті це 6 чисел підряд, рядок за рядком. Обходять вкладеними циклами (урок 6). Для
-точок маршруту зручніше масив структур — <a href="09_struktury_i_moduli.html">урок 9</a>.</p>
-<h3 id="масив-у-функції">Масив у функції</h3>
-<p>Коли масив передають у функцію, копіюється не весь масив, а лише <strong>адреса першого елемента</strong>.
-Тому:</p>
-<ol>
-<li>функція не знає розміру — його передають окремим параметром;</li>
-<li>функція працює з оригіналом — може змінити елементи (захист — <code>const</code>).</li>
-</ol>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">double</span><span class="w"> </span><span class="nf">average</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">values</span><span class="p">[],</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">count</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<p>Тип читається зсередини назовні: "3 елементи, кожен — масив з 2 <code>i32</code>". У пам'яті це 6 чисел
+підряд. Для точок маршруту зручніше масив структур — <a href="09_struktury_i_moduli.html">урок 9</a>.</p>
+<h3 id="зріз-t">Зріз: &amp;[T]</h3>
+<p>У C масив, переданий у функцію, перетворюється на голу адресу — і розмір треба передавати окремо.
+У Rust для цього є <strong>зріз</strong> (slice) <code>&amp;[T]</code>: посилання на ділянку масиву <strong>разом з її довжиною</strong>.</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">fn</span><span class="w"> </span><span class="nf">average</span><span class="p">(</span><span class="n">values</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">f64</span><span class="p">])</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">values</span><span class="p">.</span><span class="n">is_empty</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">None</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">values</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">values</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">v</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">count</span><span class="p">;</span>
+<span class="w">    </span><span class="nb">Some</span><span class="p">(</span><span class="n">sum</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">values</span><span class="p">.</span><span class="n">len</span><span class="p">()</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span>
 <span class="p">}</span>
 
-<span class="kt">double</span><span class="w"> </span><span class="n">avg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">average</span><span class="p">(</span><span class="n">cells</span><span class="p">,</span><span class="w"> </span><span class="n">CELL_COUNT</span><span class="p">);</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">cells</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">4.12</span><span class="p">,</span><span class="w"> </span><span class="mf">4.08</span><span class="p">,</span><span class="w"> </span><span class="mf">3.71</span><span class="p">,</span><span class="w"> </span><span class="mf">4.10</span><span class="p">];</span>
+<span class="n">average</span><span class="p">(</span><span class="o">&amp;</span><span class="n">cells</span><span class="p">);</span><span class="w">         </span><span class="c1">// весь масив як зріз</span>
+<span class="n">average</span><span class="p">(</span><span class="o">&amp;</span><span class="n">cells</span><span class="p">[</span><span class="mi">2</span><span class="o">..</span><span class="p">]);</span><span class="w">    </span><span class="c1">// лише банки 3 і 4</span>
+<span class="n">average</span><span class="p">(</span><span class="o">&amp;</span><span class="n">cells</span><span class="p">[</span><span class="o">..</span><span class="mi">2</span><span class="p">]);</span><span class="w">    </span><span class="c1">// лише банки 1 і 2</span>
 </code></pre></div>
 
-<p><code>const double values[]</code> — те саме, що <code>const double *values</code> (вказівник, урок 10). Усередині
-функції <code>sizeof(values)</code> дасть розмір вказівника (8), а не масиву — тому розмір передаємо.</p>
-<p>Повернути масив з функції через <code>return</code> не можна. Замість цього функція заповнює масив, який
-їй передали (<code>void fill(int out[], size_t count)</code>), і повертає, скільки елементів записала.</p>
-<h3 id="рядки-в-c">Рядки в C</h3><div class="widget" data-widget="string-buffer"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
-<p>У C немає окремого типу "рядок". Рядок — це <strong>масив <code>char</code>, що закінчується нульовим символом
-<code>'\0'</code></strong> (байт зі значенням 0). Функції дізнаються, де кінець рядка, саме по <code>'\0'</code>.</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">char</span><span class="w"> </span><span class="n">callsign</span><span class="p">[</span><span class="mi">16</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"SKY"</span><span class="p">;</span>
-</code></pre></div>
-
-<div class="hl"><pre><span></span><code class="language-text">індекс:  [0] [1] [2] [3]  [4]  ...  [15]
-        +---+---+---+----+----+----+----+
-        | S | K | Y | \0 | \0 | .. | \0 |     масив на 16 байтів, рядок займає 3 + '\0'
-        +---+---+---+----+----+----+----+
+<div class="hl"><pre><span></span><code class="language-text">cells:   [4.12][4.08][3.71][4.10]
+                      ^
+&amp;cells[2..]  =  (адреса ----+, довжина 2)   &lt;- "товсте" посилання: 16 байтів
 </code></pre></div>
 
 <ul>
-<li>Для рядка з N символів потрібно <strong>N + 1</strong> байт.</li>
-<li><code>"SKY"</code> у подвійних лапках — рядковий літерал, у кінці якого <code>'\0'</code> додається автоматично.</li>
-<li><code>'S'</code> в одинарних — один символ (число 83).</li>
-<li><code>const char *mode = "LOITER";</code> — вказівник на рядок-літерал. Літерал змінювати не можна.</li>
+<li><code>&amp;[T]</code> — зріз на читання, <code>&amp;mut [T]</code> — на зміну (функція заповнює буфер викликача).</li>
+<li>Діапазони ті самі, що в <code>for</code>: <code>[1..3]</code>, <code>[..2]</code>, <code>[2..]</code>, <code>[..]</code>.</li>
+<li>Одна функція з <code>&amp;[f64]</code> приймає і масив будь-якого розміру, і частину масиву, і <code>Vec</code>.</li>
 </ul>
-<h3 id="stringh">string.h</h3>
-<div class="hl"><pre><span></span><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+<p>Повернути масив з функції можна (<code>-&gt; [u8; 4]</code>) — він скопіюється. Але для великих буферів у
+прошивках, як і в C, функція заповнює буфер, який їй дали:
+<code>fn read_packet(buf: &amp;mut [u8]) -&gt; usize</code> — і повертає, скільки байтів записала.</p>
+<p>Корисні методи зрізів: <code>len()</code>, <code>is_empty()</code>, <code>first()</code>, <code>last()</code>, <code>contains(&amp;x)</code>, <code>iter()</code>,
+<code>sort()</code>, <code>fill(0)</code>, <code>copy_from_slice(&amp;other)</code>.</p>
+<h3 id="vec-масив-що-росте">Vec: масив, що росте</h3>
+<p><code>Vec&lt;T&gt;</code> (вектор) — масив, розмір якого змінюється під час роботи. Елементи лежать у <strong>купі</strong>
+(heap) — області пам'яті, яку програма виділяє на ходу (детально — урок 10).</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">log</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u16</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="n">log</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="mi">1200</span><span class="p">);</span><span class="w">              </span><span class="c1">// додати в кінець</span>
+<span class="n">log</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="mi">1350</span><span class="p">);</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">vec!</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">];</span><span class="w">       </span><span class="c1">// макрос vec! - вектор з початковими значеннями</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">log</span><span class="p">.</span><span class="n">len</span><span class="p">());</span><span class="w">   </span><span class="c1">// 2</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">log</span><span class="p">.</span><span class="n">pop</span><span class="p">();</span><span class="w">        </span><span class="c1">// Some(1350) - забрати останній</span>
 </code></pre></div>
 
+<p><code>&amp;Vec&lt;T&gt;</code> автоматично перетворюється на <code>&amp;[T]</code>, тому функції приймають зрізи, а не <code>&amp;Vec</code>.</p>
+<p>У прошивках купи часто немає зовсім (<code>no_std</code> без алокатора), а якщо є — виділення пам'яті
+може не вдатися посеред польоту. Тому там використовують масиви фіксованого розміру або
+<code>heapless::Vec&lt;T, N&gt;</code> — вектор з крейту <code>heapless</code> з максимальною місткістю N, що живе на стеку.
+Його <code>push</code> повертає помилку, коли місце закінчилось, замість виділення пам'яті.</p>
+<h3 id="рядки-str-і-string">Рядки: &amp;str і String</h3>
+<p>У Rust два основних рядкових типи:</p>
 <table>
 <thead>
 <tr>
-<th>Функція</th>
-<th>Що робить</th>
-<th>Приклад</th>
+<th>Тип</th>
+<th>Що це</th>
+<th>Аналогія</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>strlen(s)</code></td>
-<td>довжина без <code>'\0'</code></td>
-<td><code>strlen("SKY")</code> = 3</td>
+<td><code>&amp;str</code></td>
+<td>позичений шматок тексту (зріз рядка): адреса + довжина</td>
+<td>ксерокопія сторінки — читати можна</td>
 </tr>
 <tr>
-<td><code>strcmp(a, b)</code></td>
-<td>порівняння: 0 — рівні, &lt;0 — <code>a</code> раніше за абеткою, &gt;0 — пізніше</td>
-<td><code>strcmp(mode, "RTL") == 0</code></td>
-</tr>
-<tr>
-<td><code>strncmp(a, b, n)</code></td>
-<td>порівняти перші n символів</td>
-<td><code>strncmp(line, "$GPGGA", 6) == 0</code></td>
-</tr>
-<tr>
-<td><code>strncpy(dst, src, n)</code></td>
-<td>скопіювати не більше n символів</td>
-<td>див. нижче</td>
-</tr>
-<tr>
-<td><code>strncat(dst, src, n)</code></td>
-<td>дописати не більше n символів у кінець</td>
-<td><code>strncat(buf, "-7", ...)</code></td>
-</tr>
-<tr>
-<td><code>strchr(s, c)</code></td>
-<td>знайти символ, повертає вказівник або <code>NULL</code></td>
-<td><code>strchr(line, ',')</code></td>
+<td><code>String</code></td>
+<td>власний рядок у купі, може рости і змінюватись</td>
+<td>свій зошит — пиши що хочеш</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Рядки не можна порівнювати через <code>==</code></strong> і присвоювати через <code>=</code>:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"RTL"</span><span class="p">)</span><span class="w">          </span><span class="c1">// НЕПРАВИЛЬНО: порівнюються АДРЕСИ, а не текст</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">strcmp</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span><span class="w"> </span><span class="s">"RTL"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w">   </span><span class="c1">// правильно</span>
-
-<span class="kt">char</span><span class="w"> </span><span class="n">name</span><span class="p">[</span><span class="mi">16</span><span class="p">];</span>
-<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"SKY"</span><span class="p">;</span><span class="w">               </span><span class="c1">// помилка компіляції</span>
-<span class="n">strncpy</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="s">"SKY"</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">   </span><span class="c1">// правильно (див. пастку нижче)</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">mode</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"LOITER"</span><span class="p">;</span><span class="w">              </span><span class="c1">// літерал - &amp;str, текст зашитий у програму</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">callsign</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="s">"SKY"</span><span class="p">);</span><span class="w"> </span><span class="c1">// власний рядок</span>
+<span class="n">callsign</span><span class="p">.</span><span class="n">push_str</span><span class="p">(</span><span class="s">"-7"</span><span class="p">);</span><span class="w">                </span><span class="c1">// дописати: "SKY-7"</span>
+<span class="n">callsign</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="sc">'!'</span><span class="p">);</span><span class="w">                     </span><span class="c1">// дописати символ</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">view</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">callsign</span><span class="p">;</span><span class="w">             </span><span class="c1">// позичити String як &amp;str</span>
 </code></pre></div>
 
-<p><strong>Пастка <code>strncpy</code>:</strong> якщо рядок-джерело довший за n, <code>strncpy</code> копіює n символів і <strong>не ставить
-<code>'\0'</code></strong>. Безпечний шаблон:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="n">strncpy</span><span class="p">(</span><span class="n">dst</span><span class="p">,</span><span class="w"> </span><span class="n">src</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">dst</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
-<span class="n">dst</span><span class="p">[</span><span class="k">sizeof</span><span class="p">(</span><span class="n">dst</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'\0'</span><span class="p">;</span><span class="w">        </span><span class="c1">// гарантуємо кінець рядка</span>
-</code></pre></div>
-
-<p>Функції <code>strcpy</code> і <code>strcat</code> (без <code>n</code>) не знають розміру буфера — уникай їх, якщо не впевнений,
-що рядок влазить. А <code>gets</code> настільки небезпечна, що її видалили зі стандарту.</p>
-<h3 id="snprintf-зібрати-рядок">snprintf: зібрати рядок</h3>
-<p><code>snprintf</code> працює як <code>printf</code>, але пише в буфер і <strong>ніколи не виходить за його межі</strong>:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">char</span><span class="w"> </span><span class="n">line</span><span class="p">[</span><span class="mi">64</span><span class="p">];</span>
-<span class="kt">int</span><span class="w"> </span><span class="n">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">snprintf</span><span class="p">(</span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">line</span><span class="p">),</span><span class="w"> </span><span class="s">"ALT=%.1f;BAT=%d;GPS=%d"</span><span class="p">,</span><span class="w"> </span><span class="mf">120.5</span><span class="p">,</span><span class="w"> </span><span class="mi">87</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
-<span class="c1">// line = "ALT=120.5;BAT=87;GPS=1", len = 22</span>
-</code></pre></div>
-
-<p>Повертає кількість символів, яку <strong>хотів</strong> записати. Якщо <code>len &gt;= sizeof(line)</code> — рядок обрізано
-(але <code>'\0'</code> в кінці є завжди). Це головний інструмент формування телеметрії і логів у C.</p>
-<h3 id="strtol-і-strtod-рядок-у-число">strtol і strtod: рядок у число</h3>
-<div class="hl"><pre><span></span><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
-
-<span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
-<span class="kt">long</span><span class="w"> </span><span class="n">mah</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strtol</span><span class="p">(</span><span class="s">"1450 мА·год"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">end</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span><span class="w">   </span><span class="c1">// 1450; end вказує на " мА·год"</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">alt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strtod</span><span class="p">(</span><span class="s">"35.75"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">end</span><span class="p">);</span><span class="w">             </span><span class="c1">// 35.75; end вказує на '\0'</span>
-</code></pre></div>
-
+<p>Функції, які лише читають текст, приймають <code>&amp;str</code> — тоді їм можна дати і літерал, і <code>String</code>.</p>
 <ul>
-<li><code>strtol(текст, &amp;end, основа)</code> — ціле (<code>10</code> — десяткова система, <code>16</code> — шістнадцяткова);</li>
-<li><code>strtod(текст, &amp;end)</code> — дробове;</li>
-<li>через <code>end</code> функція повідомляє, де закінчилось число.</li>
+<li>Рядки порівнюються звичайним <code>==</code>: <code>if mode == "RTL"</code>. Жодного <code>strcmp</code>.</li>
+<li>Немає завершального <code>'\0'</code>: рядок знає свою довжину.</li>
+<li><code>s.len()</code> — довжина <strong>в байтах</strong>. <code>s.is_empty()</code> — чи порожній.</li>
 </ul>
-<p>Перевірка, що рядок — <strong>рівно</strong> число:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
-<span class="kt">long</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strtol</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">end</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">end</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">text</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* жодної цифри */</span><span class="w"> </span><span class="p">}</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">end</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="sc">'\0'</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* після числа є сміття: "8x" */</span><span class="w"> </span><span class="p">}</span>
+<h3 id="utf-8-байти-і-символи">UTF-8: байти і символи</h3>
+<p>Рядки Rust завжди в кодуванні <strong>UTF-8</strong>: латинська літера займає 1 байт, кирилична — 2, емодзі — 4.</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">word</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Дрон"</span><span class="p">;</span>
+<span class="n">word</span><span class="p">.</span><span class="n">len</span><span class="p">();</span><span class="w">               </span><span class="c1">// 8 - байтів</span>
+<span class="n">word</span><span class="p">.</span><span class="n">chars</span><span class="p">().</span><span class="n">count</span><span class="p">();</span><span class="w">     </span><span class="c1">// 4 - символів</span>
 </code></pre></div>
 
-<p>Функція <code>atoi("8x")</code> поверне 8 і ніяк не повідомить про помилку — для даних з датчиків і
-радіоканалу використовуй <code>strtol</code>.</p>
+<p>Тому <code>s[0]</code> для рядка <strong>не збирається</strong> (<code>the type str cannot be indexed by {integer}</code>): "нульовий
+байт" не обов'язково цілий символ. Варіанти:</p>
+<ul>
+<li><code>s.chars()</code> — ітератор по символах (<code>char</code>);</li>
+<li><code>s.bytes()</code> — ітератор по байтах (<code>u8</code>) — для протоколів на кшталт NMEA, де все ASCII;</li>
+<li><code>s.as_bytes()</code> — увесь рядок як <code>&amp;[u8]</code>;</li>
+<li>зріз <code>&amp;s[0..3]</code> — працює, але за межею символу панікує:
+  <code>byte index 3 is not a char boundary; it is inside 'р'</code>.</li>
+</ul>
+<p>Для бінарних протоколів (MAVLink, пакети датчиків) використовують не <code>String</code>, а <code>&amp;[u8]</code> і
+байтові літерали: <code>b"SKY"</code> має тип <code>&amp;[u8; 3]</code>.</p>
+<h3 id="збирання-рядка-format-і-write">Збирання рядка: format! і write!</h3>
+<p><code>format!</code> працює як <code>println!</code>, але повертає <code>String</code>:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span><span class="s">"ALT={:.1};BAT={};GPS={}"</span><span class="p">,</span><span class="w"> </span><span class="mf">120.5</span><span class="p">,</span><span class="w"> </span><span class="mi">87</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="c1">// line = "ALT=120.5;BAT=87;GPS=1"</span>
+</code></pre></div>
+
+<p><code>write!</code> дописує в уже існуючий рядок (або в будь-який "приймач тексту" — буфер, UART):</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">fmt</span><span class="p">::</span><span class="n">Write</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">report</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="fm">write!</span><span class="p">(</span><span class="n">report</span><span class="p">,</span><span class="w"> </span><span class="s">"mode={}"</span><span class="p">,</span><span class="w"> </span><span class="s">"RTL"</span><span class="p">).</span><span class="n">unwrap</span><span class="p">();</span>
+</code></pre></div>
+
+<p>У прошивці <code>write!</code> пише прямо в UART чи в <code>heapless::String&lt;64&gt;</code> — рядок фіксованої
+місткості. Якщо текст не влазить, <code>write!</code> поверне помилку, а не вийде за межі буфера, як
+<code>sprintf</code> у C.</p>
+<h3 id="розбір-рядків">Розбір рядків</h3>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">nmea</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"$GPGGA,123519,4807.038,N"</span><span class="p">;</span>
+<span class="k">for</span><span class="w"> </span><span class="n">field</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">nmea</span><span class="p">.</span><span class="n">split</span><span class="p">(</span><span class="sc">','</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">       </span><span class="c1">// поля між комами</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{field}"</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">third</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nmea</span><span class="p">.</span><span class="n">split</span><span class="p">(</span><span class="sc">','</span><span class="p">).</span><span class="n">nth</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span><span class="w">  </span><span class="c1">// Some("4807.038")</span>
+
+<span class="s">" 35.75 "</span><span class="p">.</span><span class="n">trim</span><span class="p">();</span><span class="w">                    </span><span class="c1">// "35.75" - без пробілів по краях</span>
+<span class="n">nmea</span><span class="p">.</span><span class="n">starts_with</span><span class="p">(</span><span class="s">"$GPGGA"</span><span class="p">);</span><span class="w">          </span><span class="c1">// true</span>
+<span class="n">nmea</span><span class="p">.</span><span class="n">find</span><span class="p">(</span><span class="sc">','</span><span class="p">);</span><span class="w">                      </span><span class="c1">// Some(6) - байтовий індекс першої коми</span>
+</code></pre></div>
+
+<p><code>split</code> нічого не копіює: кожне поле — <code>&amp;str</code>, що вказує всередину вихідного рядка.</p>
+<p><strong>Рядок у число</strong> — метод <code>parse</code>:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">mah</span><span class="p">:</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"1450"</span><span class="p">.</span><span class="n">parse</span><span class="p">();</span><span class="w">       </span><span class="c1">// Ok(1450)</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">bad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"14x0"</span><span class="p">.</span><span class="n">parse</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="p">();</span><span class="w">                </span><span class="c1">// Err(ParseIntError { kind: InvalidDigit })</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">alt</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"35.75"</span><span class="p">.</span><span class="n">parse</span><span class="p">().</span><span class="n">unwrap_or</span><span class="p">(</span><span class="mf">0.0</span><span class="p">);</span><span class="w">  </span><span class="c1">// 35.75, при помилці - 0.0</span>
+</code></pre></div>
+
+<p><code>parse</code> повертає <code>Result</code> — "або значення (<code>Ok</code>), або помилка (<code>Err</code>)". Він суворий: <code>"8x"</code>, <code>""</code>,
+<code>" 8"</code> — помилки, а <code>"300"</code> для <code>u8</code> — помилка переповнення. Тобто перевірки, які в C треба писати
+вручну через <code>strtol</code> і <code>end</code>, тут уже вбудовані. <code>parse::&lt;u32&gt;()</code> — запис "турбофіш" <code>::&lt;тип&gt;</code>,
+коли тип результату не зрозумілий з контексту. <code>.ok()</code> перетворює <code>Result</code> в <code>Option</code>.</p>
 <h3 id="переповнення-буфера">Переповнення буфера</h3>
 <div class="hl"><pre><span></span><code class="language-c"><span class="kt">char</span><span class="w"> </span><span class="n">callsign</span><span class="p">[</span><span class="mi">8</span><span class="p">];</span>
-<span class="n">strcpy</span><span class="p">(</span><span class="n">callsign</span><span class="p">,</span><span class="w"> </span><span class="s">"SKY-RECON-01"</span><span class="p">);</span><span class="w">   </span><span class="c1">// 13 байтів у масив на 8!</span>
+<span class="n">strcpy</span><span class="p">(</span><span class="n">callsign</span><span class="p">,</span><span class="w"> </span><span class="s">"SKY-RECON-01"</span><span class="p">);</span><span class="w">   </span><span class="c1">// C: 13 байтів у масив на 8 - тихо псує пам'ять</span>
 </code></pre></div>
 
-<p>Зайві байти лягають на сусідню пам'ять: іншу змінну, адресу повернення з функції. Результат —
-від "дивних значень" до падіння програми або виконання чужого коду (так працюють багато атак).
-На дроні це може статися через довгий пакет з радіоканалу, який хтось надіслав навмисно.</p>
-<p>Правила:
-- завжди знай розмір буфера і передавай його у функції (<code>sizeof(buf)</code>);
-- використовуй функції з обмеженням: <code>snprintf</code>, <code>strncpy</code> + <code>'\0'</code>, <code>strncat</code>;
-- перевіряй довжину вхідних даних <strong>до</strong> копіювання;
-- збирай з санітайзерами (урок 11).</p>
+<p>У безпечному Rust такий код не написати: будь-який запис іде через індекс або зріз з перевіркою,
+а копіювання зрізів різної довжини панікує:</p>
+<div class="hl"><pre><span></span><code class="language-text">copy_from_slice: source slice length (5) does not match destination slice length (3)
+</code></pre></div>
+
+<p>Паніка — теж аварія, тому для даних ззовні правило те саме, що й у C: <strong>перевіряй довжину до
+копіювання</strong> або копіюй рівно стільки, скільки влізе (<code>let n = dst.len().min(src.len());</code>). Різниця
+в тому, що помилка в Rust дає передбачувану зупинку з номером рядка, а не виконання чужого коду.</p>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
-<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-1-c/code/lesson08
-gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>example.c<span class="w"> </span>-o<span class="w"> </span>example<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
-</code></pre></div><details class="run-example"><summary>Повний код <code>example.c</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-c"><span class="cm">/* Урок 8. Масиви і рядки: банки батареї, маршрут, рядок телеметрії.</span>
-<span class="cm">   Збірка: gcc -std=c11 -Wall -Wextra example.c -o example &amp;&amp; ./example */</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-1-rust/code/lesson08
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>example.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
+</code></pre></div><details class="run-example"><summary>Повний код <code>example.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Урок 8. Масиви, зрізи, вектори і рядки.</span>
+<span class="c1">// Збірка: rustc --edition 2024 example.rs &amp;&amp; ./example</span>
 
-<span class="cp">#define CELL_COUNT 4</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">fmt</span><span class="p">::</span><span class="n">Write</span><span class="p">;</span><span class="w"> </span><span class="c1">// дає write! для запису у String</span>
 
-<span class="cm">/* Масив у функцію передається як адреса першого елемента, тому розмір - окремим параметром */</span>
-<span class="kt">double</span><span class="w"> </span><span class="nf">average</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">values</span><span class="p">[],</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">count</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="k">const</span><span class="w"> </span><span class="n">CELL_COUNT</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+
+<span class="c1">// Зріз &amp;[f64] знає свою довжину - окремий параметр count не потрібен</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">average</span><span class="p">(</span><span class="n">values</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">f64</span><span class="p">])</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">values</span><span class="p">.</span><span class="n">is_empty</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">None</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">values</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">values</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">v</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">count</span><span class="p">;</span>
+<span class="w">    </span><span class="nb">Some</span><span class="p">(</span><span class="n">sum</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">values</span><span class="p">.</span><span class="n">len</span><span class="p">()</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span>
 <span class="p">}</span>
 
-<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== Масив ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">cells</span><span class="p">[</span><span class="n">CELL_COUNT</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mf">4.12</span><span class="p">,</span><span class="w"> </span><span class="mf">4.08</span><span class="p">,</span><span class="w"> </span><span class="mf">3.71</span><span class="p">,</span><span class="w"> </span><span class="mf">4.10</span><span class="p">};</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">CELL_COUNT</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"банка %zu: %.2f В</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">cells</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Масив ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">cells</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">f64</span><span class="p">;</span><span class="w"> </span><span class="n">CELL_COUNT</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">4.12</span><span class="p">,</span><span class="w"> </span><span class="mf">4.08</span><span class="p">,</span><span class="w"> </span><span class="mf">3.71</span><span class="p">,</span><span class="w"> </span><span class="mf">4.10</span><span class="p">];</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">cells</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">enumerate</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"банка {}: {v:.2} В"</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"середня: %.3f В</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">average</span><span class="p">(</span><span class="n">cells</span><span class="p">,</span><span class="w"> </span><span class="n">CELL_COUNT</span><span class="p">));</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"sizeof(cells) = %zu байт, елементів: %zu</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">cells</span><span class="p">),</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">cells</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">cells</span><span class="p">[</span><span class="mi">0</span><span class="p">]));</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">avg</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">average</span><span class="p">(</span><span class="o">&amp;</span><span class="n">cells</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"середня: {avg:.3} В"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"size_of_val(&amp;cells) = {} байт, елементів: {}"</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">mem</span><span class="p">::</span><span class="n">size_of_val</span><span class="p">(</span><span class="o">&amp;</span><span class="n">cells</span><span class="p">),</span><span class="w"> </span><span class="n">cells</span><span class="p">.</span><span class="n">len</span><span class="p">());</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"get(7) = {:?} (немає такого елемента)"</span><span class="p">,</span><span class="w"> </span><span class="n">cells</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="mi">7</span><span class="p">));</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== Двовимірний масив: маршрут (x, y) ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">route</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">}};</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"точка %d: x=%d y=%d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">route</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">route</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">1</span><span class="p">]);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Зріз: частина масиву ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">last_two</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">cells</span><span class="p">[</span><span class="mi">2</span><span class="o">..</span><span class="p">];</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"банки 3..4: {last_two:?}, середня {:.3}"</span><span class="p">,</span><span class="w"> </span><span class="n">average</span><span class="p">(</span><span class="n">last_two</span><span class="p">).</span><span class="n">unwrap_or</span><span class="p">(</span><span class="mf">0.0</span><span class="p">));</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Двовимірний масив: маршрут (x, y) ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">route</span><span class="p">:</span><span class="w"> </span><span class="p">[[</span><span class="kt">i32</span><span class="p">;</span><span class="w"> </span><span class="mi">2</span><span class="p">];</span><span class="w"> </span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">]];</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">route</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">enumerate</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"точка {i}: x={} y={}"</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span>
 <span class="w">    </span><span class="p">}</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== Рядки ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">callsign</span><span class="p">[</span><span class="mi">16</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"SKY"</span><span class="p">;</span><span class="w">             </span><span class="cm">/* решта байтів заповнена '\0' */</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"позивний </span><span class="se">\"</span><span class="s">%s</span><span class="se">\"</span><span class="s">, довжина %zu, розмір масиву %zu</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">callsign</span><span class="p">,</span><span class="w"> </span><span class="n">strlen</span><span class="p">(</span><span class="n">callsign</span><span class="p">),</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">callsign</span><span class="p">));</span>
-<span class="w">    </span><span class="n">strncat</span><span class="p">(</span><span class="n">callsign</span><span class="p">,</span><span class="w"> </span><span class="s">"-7"</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">callsign</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">strlen</span><span class="p">(</span><span class="n">callsign</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"після strncat: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">callsign</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"strcmp(</span><span class="se">\"</span><span class="s">SKY-7</span><span class="se">\"</span><span class="s">) == 0? %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">strcmp</span><span class="p">(</span><span class="n">callsign</span><span class="p">,</span><span class="w"> </span><span class="s">"SKY-7"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"так"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"ні"</span><span class="p">);</span>
-
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== snprintf: збираємо рядок телеметрії ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">line</span><span class="p">[</span><span class="mi">64</span><span class="p">];</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">snprintf</span><span class="p">(</span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">line</span><span class="p">),</span><span class="w"> </span><span class="s">"ALT=%.1f;BAT=%d;GPS=%d"</span><span class="p">,</span><span class="w"> </span><span class="mf">120.5</span><span class="p">,</span><span class="w"> </span><span class="mi">87</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"%s (%d символів)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="n">len</span><span class="p">);</span>
-
-<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">small</span><span class="p">[</span><span class="mi">8</span><span class="p">];</span>
-<span class="w">    </span><span class="n">len</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">snprintf</span><span class="p">(</span><span class="n">small</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">small</span><span class="p">),</span><span class="w"> </span><span class="s">"%s"</span><span class="p">,</span><span class="w"> </span><span class="n">line</span><span class="p">);</span><span class="w">   </span><span class="cm">/* line не влазить у 8 байтів */</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"у буфер на 8: </span><span class="se">\"</span><span class="s">%s</span><span class="se">\"</span><span class="s">, а треба було %d символів</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">small</span><span class="p">,</span><span class="w"> </span><span class="n">len</span><span class="p">);</span>
-
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== strtol і strtod: рядок -&gt; число ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"1450 мА·год"</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">long</span><span class="w"> </span><span class="n">mah</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strtol</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">end</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span><span class="w">     </span><span class="cm">/* end покаже, де закінчилось число */</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"число %ld, далі текст: </span><span class="se">\"</span><span class="s">%s</span><span class="se">\"\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">mah</span><span class="p">,</span><span class="w"> </span><span class="n">end</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">alt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strtod</span><span class="p">(</span><span class="s">"35.75"</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"висота %.2f м</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">alt</span><span class="p">);</span>
-
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== Символи рядка ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">nmea</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"$GPGGA"</span><span class="p">;</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">nmea</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="sc">'\0'</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"[%zu]='%c'(%d) "</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">nmea</span><span class="p">[</span><span class="n">i</span><span class="p">],</span><span class="w"> </span><span class="n">nmea</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Vec: масив, що росте ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">log</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u16</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">rpm</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="p">[</span><span class="mi">1200</span><span class="p">,</span><span class="w"> </span><span class="mi">1350</span><span class="p">,</span><span class="w"> </span><span class="mi">1410</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">log</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">rpm</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{} записів: {log:?}, останній {:?}"</span><span class="p">,</span><span class="w"> </span><span class="n">log</span><span class="p">.</span><span class="n">len</span><span class="p">(),</span><span class="w"> </span><span class="n">log</span><span class="p">.</span><span class="n">last</span><span class="p">());</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Рядки: &amp;str і String ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">base</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"SKY"</span><span class="p">;</span><span class="w"> </span><span class="c1">// позичений текст (тут - зашитий у програму)</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">callsign</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="n">base</span><span class="p">);</span><span class="w"> </span><span class="c1">// власний рядок у купі, можна змінювати</span>
+<span class="w">    </span><span class="n">callsign</span><span class="p">.</span><span class="n">push_str</span><span class="p">(</span><span class="s">"-7"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"позивний </span><span class="se">\"</span><span class="s">{callsign}</span><span class="se">\"</span><span class="s">, довжина {} байт"</span><span class="p">,</span><span class="w"> </span><span class="n">callsign</span><span class="p">.</span><span class="n">len</span><span class="p">());</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"== </span><span class="se">\"</span><span class="s">SKY-7</span><span class="se">\"</span><span class="s">? {}"</span><span class="p">,</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">callsign</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"SKY-7"</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"так"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"ні"</span><span class="w"> </span><span class="p">});</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== format! і write!: збираємо рядок телеметрії ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span><span class="s">"ALT={:.1};BAT={};GPS={}"</span><span class="p">,</span><span class="w"> </span><span class="mf">120.5</span><span class="p">,</span><span class="w"> </span><span class="mi">87</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{line} ({} символів)"</span><span class="p">,</span><span class="w"> </span><span class="n">line</span><span class="p">.</span><span class="n">len</span><span class="p">());</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">report</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">write!</span><span class="p">(</span><span class="n">report</span><span class="p">,</span><span class="w"> </span><span class="s">"mode={}"</span><span class="p">,</span><span class="w"> </span><span class="s">"RTL"</span><span class="p">).</span><span class="n">unwrap</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{report}"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== parse: рядок -&gt; число ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">mah</span><span class="p">:</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"1450"</span><span class="p">.</span><span class="n">parse</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">bad</span><span class="p">:</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"14x0"</span><span class="p">.</span><span class="n">parse</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\"</span><span class="s">1450</span><span class="se">\"</span><span class="s"> -&gt; {mah:?}"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\"</span><span class="s">14x0</span><span class="se">\"</span><span class="s"> -&gt; {bad:?}"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">alt</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">" 35.75 "</span><span class="p">.</span><span class="n">trim</span><span class="p">().</span><span class="n">parse</span><span class="p">().</span><span class="n">unwrap_or</span><span class="p">(</span><span class="mf">0.0</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"висота {alt} м"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Розбір NMEA через split ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">nmea</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"$GPGGA,123519,4807.038,N,01131.000,E,1,08"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">field</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">nmea</span><span class="p">.</span><span class="n">split</span><span class="p">(</span><span class="sc">','</span><span class="p">).</span><span class="n">enumerate</span><span class="p">().</span><span class="n">take</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"поле {i}: {field}"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== UTF-8: байти проти символів ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">word</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Дрон"</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\"</span><span class="s">{word}</span><span class="se">\"</span><span class="s">: {} байт, {} символи"</span><span class="p">,</span><span class="w"> </span><span class="n">word</span><span class="p">.</span><span class="n">len</span><span class="p">(),</span><span class="w"> </span><span class="n">word</span><span class="p">.</span><span class="n">chars</span><span class="p">().</span><span class="n">count</span><span class="p">());</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s">"$GPG"</span><span class="p">.</span><span class="n">bytes</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">print!</span><span class="p">(</span><span class="s">"{}({b}) "</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">char</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">();</span>
 <span class="p">}</span>
 </code></pre></div>
 </details>
@@ -316,28 +344,42 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 банка 3: 3.71 В
 банка 4: 4.10 В
 середня: 4.002 В
-sizeof(cells) = 32 байт, елементів: 4
+size_of_val(&amp;cells) = 32 байт, елементів: 4
+get(7) = None (немає такого елемента)
+=== Зріз: частина масиву ===
+банки 3..4: [3.71, 4.1], середня 3.905
 === Двовимірний масив: маршрут (x, y) ===
 точка 0: x=0 y=0
 точка 1: x=100 y=0
 точка 2: x=100 y=50
-=== Рядки ===
-позивний "SKY", довжина 3, розмір масиву 16
-після strncat: SKY-7
-strcmp("SKY-7") == 0? так
-=== snprintf: збираємо рядок телеметрії ===
+=== Vec: масив, що росте ===
+3 записів: [1200, 1350, 1410], останній Some(1410)
+=== Рядки: &amp;str і String ===
+позивний "SKY-7", довжина 5 байт
+== "SKY-7"? так
+=== format! і write!: збираємо рядок телеметрії ===
 ALT=120.5;BAT=87;GPS=1 (22 символів)
-у буфер на 8: "ALT=120", а треба було 22 символів
-=== strtol і strtod: рядок -&gt; число ===
-число 1450, далі текст: " мА·год"
+mode=RTL
+=== parse: рядок -&gt; число ===
+"1450" -&gt; Ok(1450)
+"14x0" -&gt; Err(ParseIntError { kind: InvalidDigit })
 висота 35.75 м
-=== Символи рядка ===
-[0]='$'(36) [1]='G'(71) [2]='P'(80) [3]='G'(71) [4]='G'(71) [5]='A'(65)
+=== Розбір NMEA через split ===
+поле 0: $GPGGA
+поле 1: 123519
+поле 2: 4807.038
+поле 3: N
+=== UTF-8: байти проти символів ===
+"Дрон": 8 байт, 4 символи
+$(36) G(71) P(80) G(71)
 </code></pre></div>
 
-<p>Зверни увагу: у буфер на 8 байтів <code>snprintf</code> записав лише 7 символів + <code>'\0'</code> і не вийшов за
-межі, а повернене число 22 підказує, що місця було замало. Останній рядок показує, що символ —
-це число: <code>'$'</code> = 36, <code>'G'</code> = 71.</p>
+<p>Зверни увагу: <code>average</code> отримала і весь масив, і його частину — без окремого параметра довжини.
+<code>get(7)</code> не впав, а повернув <code>None</code>. Слово "Дрон" займає 8 байтів, бо кожна кирилична літера в
+UTF-8 — 2 байти. Останній рядок показує, що байт — це число: <code>$</code> = 36, <code>G</code> = 71.</p>
+<p>Спробуй: заміни <code>cells.get(7)</code> на <code>cells[7]</code>. Компілятор помітить вихід за межі ще під час
+збирання (<code>this operation will panic at runtime</code>). Тепер заміни 7 на змінну, яку компілятор не
+може передбачити, і подивись на паніку під час роботи.</p>
 </section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
 <table>
 <thead>
@@ -349,55 +391,60 @@ ALT=120.5;BAT=87;GPS=1 (22 символів)
 </thead>
 <tbody>
 <tr>
-<td><code>for (i = 0; i &lt;= N; i++)</code></td>
-<td>вихід за межі масиву</td>
-<td><code>i &lt; N</code></td>
+<td><code>arr[arr.len()]</code></td>
+<td>паніка <code>index out of bounds</code></td>
+<td>останній — <code>arr.len() - 1</code>; краще <code>for x in arr</code> або <code>arr.last()</code></td>
 </tr>
 <tr>
-<td><code>sizeof(arr)</code> усередині функції</td>
-<td>розмір вказівника (8), а не масиву</td>
-<td>передавай розмір параметром</td>
+<td>Індекс з радіоканалу без перевірки</td>
+<td>паніка в польоті</td>
+<td><code>arr.get(i)</code> + обробка <code>None</code></td>
 </tr>
 <tr>
-<td><code>char s[3] = "SKY";</code></td>
-<td>немає місця для <code>'\0'</code></td>
-<td>розмір N + 1: <code>char s[4]</code></td>
+<td>Функція приймає <code>&amp;Vec&lt;T&gt;</code> чи <code>[T; 4]</code></td>
+<td>не приймає частину масиву чи масив іншого розміру</td>
+<td>приймай зріз <code>&amp;[T]</code></td>
 </tr>
 <tr>
-<td><code>if (s == "RTL")</code></td>
-<td>порівнюються адреси, майже завжди хиба</td>
-<td><code>strcmp(s, "RTL") == 0</code></td>
+<td><code>s[0]</code> для рядка</td>
+<td><code>the type `str` cannot be indexed by `{integer}`</code></td>
+<td><code>s.chars().next()</code>, <code>s.as_bytes()[0]</code></td>
 </tr>
 <tr>
-<td><code>s = "SKY";</code> для масиву</td>
-<td>помилка компіляції</td>
-<td><code>strncpy</code> / <code>snprintf</code></td>
+<td><code>&amp;s[..3]</code> для кирилиці</td>
+<td>паніка <code>is not a char boundary</code></td>
+<td><code>s.chars().take(n)</code></td>
 </tr>
 <tr>
-<td><code>strncpy</code> без ручного <code>'\0'</code></td>
-<td>рядок без кінця, сміття у виводі</td>
-<td><code>dst[size - 1] = '\0';</code></td>
+<td><code>s.len()</code> як кількість символів</td>
+<td>для кирилиці вдвічі більше</td>
+<td><code>s.chars().count()</code></td>
 </tr>
 <tr>
-<td><code>strcpy</code> / <code>sprintf</code> / <code>strcat</code> з даними ззовні</td>
-<td>переповнення буфера</td>
-<td><code>snprintf</code>, <code>strncat</code> з розміром</td>
+<td><code>let s: String = "SKY";</code></td>
+<td><code>mismatched types: expected `String`, found `&amp;str`</code></td>
+<td><code>String::from("SKY")</code> або <code>"SKY".to_string()</code></td>
 </tr>
 <tr>
-<td><code>atoi("abc")</code> = 0</td>
-<td>помилку не видно</td>
-<td><code>strtol</code> + перевірка <code>end</code></td>
+<td><code>"8x".parse::&lt;u8&gt;().unwrap()</code></td>
+<td>паніка на неправильних даних</td>
+<td>обробляй <code>Result</code>: <code>match</code>, <code>.ok()</code>, <code>unwrap_or</code></td>
 </tr>
 <tr>
-<td>Змінити рядковий літерал: <code>char *p = "SKY"; p[0] = 'X';</code></td>
-<td>падіння програми</td>
-<td>для змінного рядка — масив: <code>char s[] = "SKY";</code></td>
+<td><code>copy_from_slice</code> зрізів різної довжини</td>
+<td>паніка</td>
+<td>вирівняй довжини: <code>dst[..n].copy_from_slice(&amp;src[..n])</code></td>
+</tr>
+<tr>
+<td><code>Vec</code> у прошивці без купи</td>
+<td>не збирається / виділення пам'яті в польоті</td>
+<td>масив або <code>heapless::Vec</code></td>
 </tr>
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Файл: <code>code/lesson08/exercises.c</code>.</p>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>exercises.c<span class="w"> </span>-o<span class="w"> </span>exercises<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+<p>Файл: <code>code/lesson08/exercises.rs</code>.</p>
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
 </code></pre></div>
 
 <table>
@@ -411,7 +458,7 @@ ALT=120.5;BAT=87;GPS=1 (22 символів)
 <tbody>
 <tr>
 <td>1</td>
-<td><code>index_of_max</code> — індекс найбільшого елемента (порожній масив -&gt; -1)</td>
+<td><code>index_of_max</code> — індекс найбільшого елемента (порожній зріз -&gt; <code>None</code>)</td>
 <td>★★</td>
 </tr>
 <tr>
@@ -421,12 +468,12 @@ ALT=120.5;BAT=87;GPS=1 (22 символів)
 </tr>
 <tr>
 <td>3</td>
-<td><code>filter_range</code> — скопіювати в інший масив лише значення в межах</td>
+<td><code>filter_range</code> — скопіювати в буфер фіксованого розміру лише значення в межах</td>
 <td>★★</td>
 </tr>
 <tr>
 <td>4</td>
-<td><code>to_upper_ascii</code> — перевести рядок у великі літери на місці</td>
+<td><code>to_upper_ascii</code> — перевести байти у великі літери на місці</td>
 <td>★★</td>
 </tr>
 <tr>
@@ -436,12 +483,22 @@ ALT=120.5;BAT=87;GPS=1 (22 символів)
 </tr>
 <tr>
 <td>6</td>
-<td><code>safe_copy</code> — безпечне копіювання рядка з гарантованим <code>'\0'</code></td>
+<td><code>copy_bounded</code> — копіювання в буфер з обрізанням, без паніки</td>
 <td>★★</td>
 </tr>
 <tr>
 <td>7</td>
-<td><code>parse_percent</code> — строгий розбір числа через <code>strtol</code></td>
+<td><code>parse_percent</code> — строгий розбір відсотка через <code>parse</code></td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>nmea_field</code> — дістати поле NMEA за номером без копіювання</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>truncate_chars</code> — обрізати рядок до N символів (не байтів)</td>
 <td>★★★</td>
 </tr>
 </tbody>
@@ -449,46 +506,47 @@ ALT=120.5;BAT=87;GPS=1 (22 символів)
 </section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
 <ol>
 <li>
-<p>Який індекс останнього елемента масиву <code>int rpm[4]</code>?
+<p>Який індекс останнього елемента масиву <code>[u16; 4]</code>? Що буде при доступі до індексу 4?
  <br />
-<details><summary>Відповідь</summary>3. Індекси починаються з 0, тому останній — розмір мінус 1.</details></p>
+<details><summary>Відповідь</summary>3. Індекс 4 — паніка <code>index out of bounds</code>: Rust перевіряє межі (у C це було б тихе читання чужої пам'яті).</details></p>
 </li>
 <li>
-<p>Скільки байтів потрібно, щоб зберегти рядок <code>"LOITER"</code>?
+<p>Чим зріз <code>&amp;[T]</code> відрізняється від вказівника на масив у C?
  <br />
-<details><summary>Відповідь</summary>7: шість літер плюс завершальний <code>'\0'</code>.</details></p>
+<details><summary>Відповідь</summary>Зріз зберігає і адресу, і довжину. Функції не треба окремий параметр розміру, а кожен доступ за індексом перевіряється.</details></p>
 </li>
 <li>
-<p>Чому у функцію, яка приймає масив, передають ще й розмір?
+<p>Чим <code>&amp;str</code> відрізняється від <code>String</code>?
  <br />
-<details><summary>Відповідь</summary>У функцію передається лише адреса першого елемента; інформації про розмір вона не має, і <code>sizeof</code> усередині дасть розмір вказівника.</details></p>
+<details><summary>Відповідь</summary><code>&amp;str</code> — позичений шматок тексту (лише читання, нічим не володіє). <code>String</code> — власний рядок у купі, який можна змінювати і нарощувати.</details></p>
 </li>
 <li>
-<p>Чим <code>snprintf</code> безпечніший за <code>sprintf</code>?
+<p>Чому <code>"Дрон".len()</code> дорівнює 8?
  <br />
-<details><summary>Відповідь</summary><code>snprintf</code> знає розмір буфера і ніколи не пише за його межі, завжди ставить <code>'\0'</code>, а повернене значення показує, чи рядок обрізано.</details></p>
+<details><summary>Відповідь</summary><code>len()</code> рахує байти, а рядки Rust у UTF-8: кожна кирилична літера займає 2 байти. Кількість символів — <code>chars().count()</code> = 4.</details></p>
 </li>
 <li>
-<p>Як перевірити, що <code>strtol</code> розібрав увесь рядок?
+<p>Що поверне <code>"101".parse::&lt;u8&gt;()</code> і чому для відсотка цього мало?
  <br />
-<details><summary>Відповідь</summary>Після виклику <code>strtol(text, &amp;end, 10)</code>: <code>end != text</code> (була хоча б одна цифра) і <code>*end == '\0'</code> (після числа нічого немає).</details>
+<details><summary>Відповідь</summary><code>Ok(101)</code> — у <code>u8</code> влазить до 255. Діапазон 0..=100 — це правило задачі, його треба перевірити окремо.</details>
 </p>
 </li>
 </ol>
 </section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
 <ul>
-<li>Масив — елементи одного типу підряд, індекси від 0 до N-1; C не перевіряє межі.</li>
-<li>У функцію масив передається як адреса — розмір окремим параметром, <code>const</code> для захисту.</li>
-<li>Рядок — масив <code>char</code> з <code>'\0'</code> в кінці; для N символів потрібно N + 1 байт.</li>
-<li>Рядки: <code>strlen</code>, <code>strcmp</code> (не <code>==</code>!), <code>strncpy</code> + <code>'\0'</code>, <code>snprintf</code> для збирання, <code>strtol</code>/<code>strtod</code> для розбору.</li>
-<li>Переповнення буфера — головна небезпека C: завжди передавай розмір і користуйся функціями з обмеженням.</li>
-</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="07_funkciyi.html">← Урок 7. Функції, параметри, передача через вказівник, область видимості</a><a class="next" href="09_struktury_i_moduli.html">Урок 9. Структури і модулі →</a></nav>
+<li>Масив <code>[T; N]</code> — фіксований розмір, індекси від 0; межі перевіряються, <code>get(i)</code> повертає <code>Option</code>.</li>
+<li>Зріз <code>&amp;[T]</code> / <code>&amp;mut [T]</code> — посилання на частину масиву разом з довжиною; функції приймають зрізи.</li>
+<li><code>Vec&lt;T&gt;</code> — масив, що росте, у купі; у прошивках — масиви або <code>heapless::Vec</code>.</li>
+<li>Рядки: <code>&amp;str</code> (позичений текст) і <code>String</code> (власний); UTF-8, <code>len()</code> — у байтах; порівняння через <code>==</code>.</li>
+<li>Збирання — <code>format!</code>, <code>write!</code>; розбір — <code>split</code>, <code>trim</code>, <code>parse</code> (повертає <code>Result</code>).</li>
+<li>Переповнення буфера в безпечному Rust неможливе: замість тихого псування пам'яті — паніка з номером рядка.</li>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="07_funkciyi.html">← Урок 7. Функції, параметри, посилання, область видимості</a><a class="next" href="09_struktury_i_moduli.html">Урок 9. Структури, методи, enum і модулі →</a></nav>
   </main>
   <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
 </div>
-<script>window.LESSON = {"topic": "tema-1", "id": "08", "title": "Урок 8. Масиви і рядки", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"]};</script>
+<script>window.LESSON = {"topic": "tema-1", "id": "08", "title": "Урок 8. Масиви, зрізи, вектори і рядки", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]};</script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/runner.js" defer></script>
-<script src="../assets/widgets/string-buffer.js" defer></script>
+
 </body>
 </html>

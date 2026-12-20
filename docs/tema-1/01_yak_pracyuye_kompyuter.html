@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 1. Як працює комп&#x27;ютер і програма · Embedded Dev C</title>
+<title>Урок 1. Як працює комп&#x27;ютер і програма · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,20 +13,20 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на C</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html" aria-current="page"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на C, компілятор gcc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання (if, switch)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли (for, while), вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, передача через вказівник, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_vkazivnyky_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Вказівники та пам&#x27;ять: стек і купа</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_make_i_cmake.html"><span class="nav-num">13</span><span class="nav-name">Make і CMake</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html" aria-current="page"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на Rust, компілятор rustc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання: if, match, Option</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли: for, while, loop, вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, посилання, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви, зрізи, вектори і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури, методи, enum і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_volodinnya_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Володіння і позичання: стек, купа, час життя</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_cargo.html"><span class="nav-num">13</span><span class="nav-name">Cargo: проєкти, крейти, тести, інструменти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_treity_i_uzahalnennya.html"><span class="nav-num">14</span><span class="nav-name">Трейти і узагальнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="15"><a href="15_zamykannya_i_iteratory.html"><span class="nav-num">15</span><span class="nav-name">Замикання, ітератори, колекції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="16"><a href="16_chas_zhyttya_i_rozumni_vkazivnyky.html"><span class="nav-num">16</span><span class="nav-name">Час життя і розумні вказівники</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="17"><a href="17_potoky.html"><span class="nav-num">17</span><span class="nav-name">Потоки і спільні дані: Arc, Mutex, атомарні типи, канали</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="18"><a href="18_async.html"><span class="nav-num">18</span><span class="nav-name">async/await: асинхронність без потоків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="19"><a href="19_unsafe_ffi_makrosy.html"><span class="nav-num">19</span><span class="nav-name">unsafe, FFI, макроси і no_std</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
-    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на C</a></p><h1><span class="lesson-num">Урок 1</span> Як працює комп&#x27;ютер і програма</h1><p class="lesson-meta">Тема 1 · аудиторія 2 год · самостійно 3 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-c/code/lesson01" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-c/01_yak_pracyuye_kompyuter.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
+    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><h1><span class="lesson-num">Урок 1</span> Як працює комп&#x27;ютер і програма</h1><p class="lesson-meta">Тема 1 · аудиторія 2 год · самостійно 3 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-rust/code/lesson01" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-rust/01_yak_pracyuye_kompyuter.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
 <li>з чого складається будь-який комп'ютер: процесор, пам'ять, введення-виведення;</li>
-<li>що таке програма і чому процесор не розуміє мову C напряму;</li>
-<li>як текст програми перетворюється на виконуваний файл: препроцесор, компілятор, лінкер;</li>
+<li>що таке програма і чому процесор не розуміє мову Rust напряму;</li>
+<li>як текст програми перетворюється на виконуваний файл: компілятор <code>rustc</code>, LLVM, лінкер;</li>
 <li>чим ноутбук відрізняється від мікроконтролера STM32 у польотному контролері дрона;</li>
-<li>чому прошивки для мікроконтролерів пишуть саме на C;</li>
+<li>чому для прошивок усе частіше беруть Rust замість C;</li>
 <li>як перший раз зібрати і запустити готову програму.</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
@@ -165,57 +165,53 @@ STM32 Nucleo-F446RE, а польотний контролер навчально
 <h3 id="що-таке-програма">Що таке програма</h3>
 <p><strong>Програма</strong> — це послідовність команд для процесора. Але процесор розуміє тільки
 <strong>машинний код</strong> — числа, на кшталт <code>10110000 01100001</code>. Писати так людині майже неможливо.</p>
-<p>Тому люди пишуть програми мовою програмування (C, Python та ін.), а потім спеціальна
+<p>Тому люди пишуть програми мовою програмування (Rust, C, Python та ін.), а потім спеціальна
 програма перекладає текст у машинний код. Аналогія: ти пишеш наказ українською, а
 перекладач перекладає його мовою, яку розуміє виконавець.</p>
-<h3 id="компіляція-три-кроки">Компіляція: три кроки</h3><div class="widget" data-widget="compile-pipeline"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
-<p><strong>Компілятор</strong> — програма-перекладач, яка читає твій текст на C і створює виконуваний файл
-з машинним кодом. Найпоширеніші компілятори C: <code>gcc</code> (GNU) і <code>clang</code> (LLVM). Слово "компілятор"
-зазвичай означає весь ланцюжок, хоча всередині він складається з трьох кроків:</p>
-<div class="hl"><pre><span></span><code class="language-text"> example.c       1. ПРЕПРОЦЕСОР      example.i        2. КОМПІЛЯТОР     example.o
- (твій текст) --&gt; вставляє #include, --&gt; (повний текст --&gt; перекладає  --&gt; (машинний код
-                  підставляє #define     на C)            у машинний код   лише твого файлу)
-                                                                                |
-                                         example  &lt;--  3. ЛІНКЕР  &lt;-------------+
-                                         (готова       додає код бібліотек
-                                          програма)    (наприклад, printf)
+<h3 id="компіляція-що-всередині-rustc">Компіляція: що всередині <code>rustc</code></h3>
+<p><strong>Компілятор</strong> — програма-перекладач, яка читає твій текст на Rust і створює виконуваний файл
+з машинним кодом. Компілятор Rust називається <code>rustc</code>. Всередині він робить кілька кроків:</p>
+<div class="hl"><pre><span></span><code class="language-text"> example.rs      1. rustc (фронтенд)        example.ll        2. LLVM        example.o
+ (твій текст) --&gt; розбирає текст,      --&gt; (LLVM IR — "мова --&gt; оптимізує і --&gt; (машинний код
+                  перевіряє типи і          посередник")      перекладає      лише твого
+                  правила володіння                           під процесор    файлу)
+                                                                                 |
+                                          example  &lt;--  3. ЛІНКЕР  &lt;-------------+
+                                          (готова       додає код стандартної
+                                           програма)    бібліотеки (наприклад, println!)
 </code></pre></div>
 
 <ol>
-<li><strong>Препроцесор</strong> — працює з текстом: рядок <code>#include &lt;stdio.h&gt;</code> замінює на вміст файлу
-   <code>stdio.h</code>, а <code>#define</code> — підставляє значення. Про мову C він нічого не знає, це "пошук і заміна".</li>
-<li><strong>Компілятор</strong> (у вузькому сенсі) — перевіряє правила мови і перекладає текст C у машинний код.
-   Тут ловляться помилки в написанні. Результат — <strong>об'єктний файл</strong> <code>.o</code>.</li>
-<li><strong>Лінкер</strong> (компонувальник) — склеює твої <code>.o</code> з готовими бібліотеками (наприклад, з кодом
-   функції <code>printf</code>, яка друкує текст) в один виконуваний файл.</li>
+<li><strong>Фронтенд <code>rustc</code></strong> — розбирає текст, розгортає <strong>макроси</strong> (слова зі знаком оклику, як
+   <code>println!</code>), перевіряє типи і правила володіння пам'яттю (про них — в уроці 10). Саме тут
+   ловиться більшість помилок. Компілятор Rust дуже суворий, зате його повідомлення — одні з
+   найзрозуміліших серед усіх мов.</li>
+<li><strong>LLVM</strong> — той самий "бекенд", що й у компілятора C <code>clang</code>. Він оптимізує код і перекладає
+   його в машинні команди конкретного процесора. Результат — <strong>об'єктний файл</strong> <code>.o</code>.</li>
+<li><strong>Лінкер</strong> (компонувальник) — склеює твій <code>.o</code> з готовим кодом стандартної бібліотеки Rust в
+   один виконуваний файл.</li>
 </ol>
 <p>Ці кроки можна побачити окремо — спробуй, коли встановиш інструменти в уроці 2:</p>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-E<span class="w"> </span>example.c<span class="w"> </span>-o<span class="w"> </span>example.i<span class="w">   </span><span class="c1"># тільки препроцесор</span>
-gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-S<span class="w"> </span>example.c<span class="w"> </span>-o<span class="w"> </span>example.s<span class="w">   </span><span class="c1"># до асемблера (текстовий вигляд машинних команд)</span>
-gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-c<span class="w"> </span>example.c<span class="w"> </span>-o<span class="w"> </span>example.o<span class="w">   </span><span class="c1"># компіляція в об'єктний файл</span>
-gcc<span class="w"> </span>example.o<span class="w"> </span>-o<span class="w"> </span>example<span class="w">                 </span><span class="c1"># лінкування</span>
-wc<span class="w"> </span>-l<span class="w"> </span>example.c<span class="w"> </span>example.i
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>--emit<span class="o">=</span>llvm-ir<span class="w"> </span>example.rs<span class="w">        </span><span class="c1"># example.ll — LLVM IR</span>
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>--emit<span class="o">=</span>asm<span class="w"> </span>-O<span class="w"> </span>example.rs<span class="w">         </span><span class="c1"># example.s — текстовий вигляд машинних команд</span>
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>--emit<span class="o">=</span>obj<span class="w"> </span>example.rs<span class="w">            </span><span class="c1"># example.o — об'єктний файл</span>
+wc<span class="w"> </span>-l<span class="w"> </span>example.rs<span class="w"> </span>example.ll
 </code></pre></div>
 
-<p><strong>Що маєш побачити</strong> (останньої команди):</p>
-<div class="hl"><pre><span></span><code class="language-text">   41 example.c
-  582 example.i
-  623 total
+<p><strong>Що маєш побачити</strong> (останньої команди, числа можуть трохи відрізнятись):</p>
+<div class="hl"><pre><span></span><code class="language-text">   40 example.rs
+  575 example.ll
+  615 total
 </code></pre></div>
 
-<p>Твої 41 рядок після препроцесора перетворились на 582: це вміст <code>stdio.h</code>, у якому, серед
-іншого, є рядок <code>extern int printf (const char *__restrict __format, ...);</code> — оголошення функції
-<code>printf</code>. А у файлі <code>example.s</code> видно, як число з програми стало командою процесора:</p>
-<div class="hl"><pre><span></span><code class="language-text">main:
-    ...
-    movq    $3000, -64(%rbp)     &lt;- "поклади 3000 у пам'ять" (частота ПК із програми)
-    movq    $180, -56(%rbp)
-</code></pre></div>
-
+<p>Твої 40 рядків перетворились на сотні рядків LLVM IR. А у файлі <code>example.s</code> видно, що
+оптимізатор часто порахував ділення ще під час компіляції: замість <code>3000 / 180</code> у машинному
+коді вже лежить готове <code>16</code>.</p>
 <p>Важливо: компілятор перекладає <strong>під конкретний процесор</strong>. Програма, зібрана для ноутбука
 (процесор x86-64), не запуститься на STM32 (процесор ARM Cortex-M4), і навпаки. Для МК
-використовують <strong>крос-компілятор</strong> <code>arm-none-eabi-gcc</code> — він працює на ПК, але створює код для
-іншого процесора. Це ми зробимо в темі 3.</p>
+Rust вміє <strong>крос-компіляцію</strong> "з коробки": достатньо додати ціль
+<code>rustup target add thumbv7em-none-eabihf</code> — і той самий <code>rustc</code> створює код для ARM. Це ми
+зробимо в темі 3.</p>
 <h3 id="як-програма-запускається">Як програма запускається</h3>
 <ol>
 <li>Ти пишеш команду <code>./example</code> у терміналі.</li>
@@ -225,67 +221,71 @@ wc<span class="w"> </span>-l<span class="w"> </span>example.c<span class="w"> </
 </ol>
 <p>На мікроконтролері операційної системи немає: після ввімкнення живлення процесор одразу
 починає виконувати програму з флешу і зазвичай ніколи не завершує її (нескінченний цикл
-"прочитай датчики — порахуй — керуй моторами").</p>
-<h3 id="чому-embedded-пишуть-на-c">Чому embedded пишуть на C</h3>
-<p>Мові C понад 50 років, і вона досі — головна мова прошивок. Причини:</p>
+"прочитай датчики — порахуй — керуй моторами"). У Rust така функція має тип <code>-&gt; !</code>
+("ніколи не повертається") — побачиш це в темі 3.</p>
+<h3 id="чому-embedded-на-rust">Чому embedded на Rust</h3>
+<p>Десятиліттями головною мовою прошивок була C, і більшість існуючого коду (STM32 HAL від ST,
+FreeRTOS, ядро Linux, бібліотека MAVLink) написана на ній. Rust — молодша мова (стабільна з 2015
+року), яка дає ту саму швидкість і контроль, але прибирає цілі класи помилок:</p>
 <ul>
-<li><strong>контроль</strong> — ти точно знаєш, скільки байтів займає кожна змінна і де вона лежить у пам'яті;</li>
-<li><strong>швидкість і малий розмір</strong> — код на C перекладається майже "один в один" у команди процесора,
-  без прихованої роботи;</li>
-<li><strong>працює без операційної системи</strong> — для старту програмі на C потрібно лише кілька десятків
-  команд підготовки;</li>
-<li><strong>є для кожного процесора</strong> — компілятор C існує для будь-якого мікроконтролера, а виробники
-  (ST, Espressif, Nordic) дають бібліотеки саме на C. STM32 HAL, з яким ми працюватимемо в темі 3, —
-  це C;</li>
-<li><strong>стандарт індустрії</strong> — ядро Linux, FreeRTOS, бібліотека протоколу MAVLink (мова спілкування
-  дрона і наземної станції) написані на C.</li>
+<li><strong>контроль</strong> — як і в C, ти точно знаєш, скільки байтів займає кожна змінна і де вона лежить;</li>
+<li><strong>швидкість і малий розмір</strong> — немає збирача сміття і прихованого рантайму, код компілюється
+  тим самим LLVM, що й C;</li>
+<li><strong>працює без операційної системи</strong> — режим <code>#![no_std]</code> прибирає залежність від ОС, і програма
+  стартує прямо з флешу;</li>
+<li><strong>безпека пам'яті</strong> — компілятор не дасть звернутися за межі масиву, використати звільнену
+  пам'ять чи забути перевірити помилку. У C ці баги — головна причина падінь прошивок і
+  вразливостей; у Rust більшість із них просто не збирається;</li>
+<li><strong>екосистема</strong> — <code>embassy</code>, <code>probe-rs</code>, <code>rust-mavlink</code> і драйвери на <code>embedded-hal</code>
+  покривають усе, що потрібно в цьому курсі. А там, де бібліотека є тільки на C, Rust викликає її
+  напряму (FFI, урок 10).</li>
 </ul>
-<p>Ми використовуємо стандарт <strong>C11</strong> — сучасну версію мови, яку підтримують усі компілятори.</p>
+<p>Ми використовуємо <strong>редакцію 2024</strong> — сучасну версію мови. Ключ <code>--edition 2024</code> у командах
+означає саме її.</p>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
 <p>Поки що в тебе може не бути встановлено інструментів — це нормально, встановимо їх в
-<a href="02_linux_i_terminal.html">уроці 2</a>. Якщо вже все встановлено (або тобі допомагає викладач):</p>
-<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-1-c/code/lesson01
-gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>example.c<span class="w"> </span>-o<span class="w"> </span>example<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
-</code></pre></div><details class="run-example"><summary>Повний код <code>example.c</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-c"><span class="cm">/* Урок 1. Порівняння ПК і мікроконтролера STM32F446RE.</span>
-<span class="cm">   Поки що не намагайся зрозуміти кожен рядок — просто збери й запусти.</span>
-<span class="cm">   Збірка: gcc -std=c11 -Wall -Wextra example.c -o example &amp;&amp; ./example */</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<a href="02_linux_i_terminal.html">уроці 2</a>. Якщо вже все встановлено:</p>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-1-rust/code/lesson01
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>example.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
+</code></pre></div><details class="run-example"><summary>Повний код <code>example.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Урок 1. Порівняння ПК і мікроконтролера STM32F446RE.</span>
+<span class="c1">// Поки що не намагайся зрозуміти кожен рядок — просто збери й запусти.</span>
+<span class="c1">// Збірка: rustc --edition 2024 example.rs &amp;&amp; ./example</span>
 
-<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="cm">/* Тактова частота: скільки мільйонів "тиків" за секунду робить процесор */</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">pc_freq_mhz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3000</span><span class="p">;</span><span class="w">   </span><span class="cm">/* типовий ноутбук: 3 ГГц = 3000 МГц */</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">mcu_freq_mhz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">180</span><span class="p">;</span><span class="w">   </span><span class="cm">/* STM32F446RE: 180 МГц */</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// Тактова частота: скільки мільйонів "тиків" за секунду робить процесор</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">pc_freq_mhz</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3000</span><span class="p">;</span><span class="w"> </span><span class="c1">// типовий ноутбук: 3 ГГц = 3000 МГц</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">mcu_freq_mhz</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">180</span><span class="p">;</span><span class="w"> </span><span class="c1">// STM32F446RE: 180 МГц</span>
 
-<span class="w">    </span><span class="cm">/* Оперативна пам'ять (RAM) у кілобайтах */</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">pc_ram_kb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">16L</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">;</span><span class="w">  </span><span class="cm">/* 16 ГБ */</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">mcu_ram_kb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">128</span><span class="p">;</span><span class="w">               </span><span class="cm">/* 128 КБ */</span>
+<span class="w">    </span><span class="c1">// Оперативна пам'ять (RAM) у кілобайтах</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">pc_ram_kb</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">;</span><span class="w"> </span><span class="c1">// 16 ГБ</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">mcu_ram_kb</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">128</span><span class="p">;</span><span class="w"> </span><span class="c1">// 128 КБ</span>
 
-<span class="w">    </span><span class="cm">/* Флеш-пам'ять / диск у кілобайтах */</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">pc_disk_kb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">512L</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">;</span><span class="w"> </span><span class="cm">/* 512 ГБ SSD */</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">mcu_flash_kb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">512</span><span class="p">;</span><span class="w">              </span><span class="cm">/* 512 КБ флешу */</span>
+<span class="w">    </span><span class="c1">// Флеш-пам'ять / диск у кілобайтах</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">pc_disk_kb</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">512</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">;</span><span class="w"> </span><span class="c1">// 512 ГБ SSD</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">mcu_flash_kb</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">512</span><span class="p">;</span><span class="w"> </span><span class="c1">// 512 КБ флешу</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== ПК проти STM32F446RE ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Частота ПК:      %ld МГц</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">pc_freq_mhz</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Частота STM32:   %ld МГц</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">mcu_freq_mhz</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"ПК швидший у ~%ld разів (за частотою)</span><span class="se">\n\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">pc_freq_mhz</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">mcu_freq_mhz</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== ПК проти STM32F446RE ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Частота ПК:      {pc_freq_mhz} МГц"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Частота STM32:   {mcu_freq_mhz} МГц"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"ПК швидший у ~{} разів (за частотою)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">pc_freq_mhz</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">mcu_freq_mhz</span><span class="p">);</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"RAM ПК:          %ld КБ</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">pc_ram_kb</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"RAM STM32:       %ld КБ</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">mcu_ram_kb</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"У ПК пам'яті більше в %ld разів</span><span class="se">\n\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">pc_ram_kb</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">mcu_ram_kb</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"RAM ПК:          {pc_ram_kb} КБ"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"RAM STM32:       {mcu_ram_kb} КБ"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"У ПК пам'яті більше в {} разів</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">pc_ram_kb</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">mcu_ram_kb</span><span class="p">);</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Диск ПК:         %ld КБ</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">pc_disk_kb</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Флеш STM32:      %ld КБ</span><span class="se">\n\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">mcu_flash_kb</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Диск ПК:         {pc_disk_kb} КБ"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Флеш STM32:      {mcu_flash_kb} КБ</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
 
-<span class="w">    </span><span class="cm">/* Скільки записів телеметрії по 32 байти влізе в RAM мікроконтролера? */</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">record_bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">32</span><span class="p">;</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="n">mcu_ram_bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mcu_ram_kb</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">;</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Записів телеметрії по %ld байти в RAM STM32: %ld</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
-<span class="w">           </span><span class="n">record_bytes</span><span class="p">,</span><span class="w"> </span><span class="n">mcu_ram_bytes</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">record_bytes</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">// Скільки записів телеметрії по 32 байти влізе в RAM мікроконтролера?</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">record_bytes</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">32</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">mcu_ram_bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mcu_ram_kb</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"Записів телеметрії по {record_bytes} байти в RAM STM32: {}"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">mcu_ram_bytes</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">record_bytes</span>
+<span class="w">    </span><span class="p">);</span>
 
-<span class="w">    </span><span class="cm">/* Скільки тактів має STM32 на одну мікросекунду? */</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Тактів STM32 за 1 мікросекунду: %ld</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">mcu_freq_mhz</span><span class="p">);</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// Скільки тактів має STM32 на одну мікросекунду?</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Тактів STM32 за 1 мікросекунду: {mcu_freq_mhz}"</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
 </details>
@@ -300,24 +300,16 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 </thead>
 <tbody>
 <tr>
-<td><code>gcc</code></td>
-<td>запустити компілятор</td>
+<td><code>rustc</code></td>
+<td>запустити компілятор Rust</td>
 </tr>
 <tr>
-<td><code>-std=c11</code></td>
-<td>використовувати стандарт мови C11</td>
+<td><code>--edition 2024</code></td>
+<td>використовувати редакцію мови 2024</td>
 </tr>
 <tr>
-<td><code>-Wall -Wextra</code></td>
-<td>показувати попередження про підозрілий код</td>
-</tr>
-<tr>
-<td><code>example.c</code></td>
-<td>що компілювати</td>
-</tr>
-<tr>
-<td><code>-o example</code></td>
-<td>як назвати готовий файл (output)</td>
+<td><code>example.rs</code></td>
+<td>що компілювати (готовий файл отримає те саме ім'я без <code>.rs</code>)</td>
 </tr>
 <tr>
 <td><code>&amp;&amp;</code></td>
@@ -329,7 +321,7 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 </tr>
 </tbody>
 </table>
-<p>На macOS команда <code>gcc</code> насправді запускає <code>clang</code> — усе працює так само.</p>
+<p>Попередження про підозрілий код <code>rustc</code> показує сам, окремих ключів (як <code>-Wall</code> у C) не треба.</p>
 <p><strong>Що маєш побачити:</strong></p>
 <div class="hl"><pre><span></span><code class="language-text">=== ПК проти STM32F446RE ===
 Частота ПК:      3000 МГц
@@ -349,7 +341,7 @@ RAM STM32:       128 КБ
 
 <p>Зверни увагу: увесь RAM мікроконтролера вміщує лише 4096 записів телеметрії по 32 байти.
 І це якщо більше нічого в пам'яті не тримати.</p>
-<p>Спробуй змінити в <code>example.c</code> число <code>mcu_ram_kb</code> на 192, збери і запусти знову.</p>
+<p>Спробуй змінити в <code>example.rs</code> число <code>mcu_ram_kb</code> на 192, збери і запусти знову.</p>
 </section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
 <table>
 <thead>
@@ -361,12 +353,12 @@ RAM STM32:       128 КБ
 </thead>
 <tbody>
 <tr>
-<td><code>gcc: command not found</code></td>
+<td><code>rustc: command not found</code></td>
 <td>компілятор не встановлений</td>
-<td>встанови інструменти за <a href="02_linux_i_terminal.html">уроком 2</a></td>
+<td>встанови <code>rustup</code> за <a href="02_linux_i_terminal.html">уроком 2</a></td>
 </tr>
 <tr>
-<td><code>example.c: No such file or directory</code></td>
+<td><code>error: couldn't read 'example.rs': No such file or directory</code></td>
 <td>ти не в тій папці</td>
 <td>перейди в папку командою <code>cd</code>, перевір <code>ls</code></td>
 </tr>
@@ -378,7 +370,7 @@ RAM STM32:       128 КБ
 <tr>
 <td>Змінив код, але запустив старий файл</td>
 <td>вивід не змінився</td>
-<td>після кожної зміни заново компілюй (<code>gcc ...</code>)</td>
+<td>після кожної зміни заново компілюй (<code>rustc ...</code>)</td>
 </tr>
 <tr>
 <td>Плутати RAM і флеш</td>
@@ -388,14 +380,14 @@ RAM STM32:       128 КБ
 <tr>
 <td>Скопіювати <code>example</code> з ноутбука на плату</td>
 <td>не працює</td>
-<td>для МК потрібен крос-компілятор (тема 3)</td>
+<td>для МК потрібна крос-компіляція (тема 3)</td>
 </tr>
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Файл: <code>code/lesson01/exercises.c</code>. Відкрий його, заміни <code>return 0;</code> на правильні формули,
-збери і запусти. Незроблені вправи показують <code>[FAIL]</code>, зроблені — <code>[OK]</code>.</p>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>exercises.c<span class="w"> </span>-o<span class="w"> </span>exercises<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+<p>Файл: <code>code/lesson01/exercises.rs</code>. Відкрий його, заміни <code>0</code> в кінці кожної функції на правильну
+формулу, збери і запусти. Незроблені вправи показують <code>[FAIL]</code>, зроблені — <code>[OK]</code>.</p>
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
 </code></pre></div>
 
 <table>
@@ -434,10 +426,12 @@ RAM STM32:       128 КБ
 </tr>
 </tbody>
 </table>
-<p>Підказка: рядки <code>(void)kb;</code> потрібні тільки щоб компілятор не скаржився на невикористаний
-параметр. Коли напишеш формулу — їх можна видалити.</p>
-<p>Додатково (без перевірки): виконай чотири команди з розділу "Компіляція: три кроки" і подивись
-у файли <code>example.i</code> та <code>example.s</code> командою <code>less</code> (вихід — <code>q</code>).</p>
+<p>Підказка: у Rust функція повертає значення <strong>останнього виразу без крапки з комою</strong>. Тому
+<code>0</code> в кінці функції — це і є <code>return 0</code>. Заміни його на формулу, наприклад <code>kb * 1024</code>.
+Рядок <code>#![allow(unused)]</code> угорі файлу вимикає попередження про невикористані параметри, поки
+вправи не зроблені.</p>
+<p>Додатково (без перевірки): виконай команди з розділу "Компіляція" і подивись у файли
+<code>example.ll</code> та <code>example.s</code> командою <code>less</code> (вихід — <code>q</code>).</p>
 </section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
 <ol>
 <li>
@@ -451,38 +445,38 @@ RAM STM32:       128 КБ
 <details><summary>Відповідь</summary>180 мільйонів (180 000 000). Тобто 180 тактів за мікросекунду.</details></p>
 </li>
 <li>
-<p>Що робить кожен із трьох кроків збірки?
+<p>Що роблять кроки збірки Rust-програми?
  <br />
-<details><summary>Відповідь</summary>Препроцесор вставляє вміст <code>#include</code> і підставляє <code>#define</code>. Компілятор перевіряє правила мови і перекладає текст у машинний код (<code>.o</code>). Лінкер склеює <code>.o</code> з бібліотеками в готову програму.</details></p>
+<details><summary>Відповідь</summary>Фронтенд <code>rustc</code> розгортає макроси і перевіряє типи та володіння. LLVM оптимізує і перекладає код у машинні команди (<code>.o</code>). Лінкер склеює <code>.o</code> зі стандартною бібліотекою в готову програму.</details></p>
 </li>
 <li>
 <p>Чи можна програму, зібрану на ноутбуці, просто скопіювати на STM32?
  <br />
-<details><summary>Відповідь</summary>Ні. У них різні процесори (x86-64 і ARM Cortex-M4) з різним машинним кодом. Для МК потрібен крос-компілятор.</details></p>
+<details><summary>Відповідь</summary>Ні. У них різні процесори (x86-64 і ARM Cortex-M4) з різним машинним кодом. Потрібна крос-компіляція під ціль <code>thumbv7em-none-eabihf</code>.</details></p>
 </li>
 <li>
-<p>Назви дві причини, чому прошивки пишуть на C.
+<p>Назви дві причини, чому для прошивок беруть Rust.
  <br />
-<details><summary>Відповідь</summary>Повний контроль над пам'яттю і швидкістю, робота без операційної системи, компілятор є для будь-якого МК, бібліотеки виробників (STM32 HAL) і більшість embedded-проєктів (FreeRTOS, MAVLink) написані на C.</details>
+<details><summary>Відповідь</summary>Швидкість і контроль як у C (без збирача сміття, той самий LLVM), робота без ОС (<code>no_std</code>), безпека пам'яті: вихід за межі масиву чи використання звільненої пам'яті ловиться компілятором або перевіркою, а не тихим падінням дрона.</details>
 </p>
 </li>
 </ol>
 </section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
 <ul>
 <li>Комп'ютер = процесор + пам'ять (RAM і постійна) + введення-виведення.</li>
-<li>Процесор розуміє лише машинний код; компілятор перекладає C у машинний код.</li>
-<li>Збірка: препроцесор (<code>#include</code>) -&gt; компілятор (<code>.o</code>) -&gt; лінкер -&gt; виконуваний файл.</li>
+<li>Процесор розуміє лише машинний код; компілятор <code>rustc</code> перекладає Rust у машинний код.</li>
+<li>Збірка: <code>rustc</code> (макроси, типи, володіння) -&gt; LLVM (<code>.o</code>) -&gt; лінкер -&gt; виконуваний файл.</li>
 <li>STM32F446RE: 180 МГц, 128 КБ RAM, 512 КБ флешу — у тисячі разів менше, ніж у ПК, тому в
   embedded рахують кожен байт.</li>
-<li>C — головна мова прошивок: контроль, швидкість, працює без ОС; ми пишемо на C11.</li>
-<li>Програма починається з <code>main</code>, повертає 0, якщо все добре.</li>
+<li>Rust дає швидкість і контроль C плюс безпеку пам'яті; ми пишемо в редакції 2024.</li>
+<li>Програма починається з <code>main</code>; якщо все добре, код повернення — 0.</li>
 </ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><span></span><a class="next" href="02_linux_i_terminal.html">Урок 2. Linux і термінал →</a></nav>
   </main>
   <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
 </div>
-<script>window.LESSON = {"topic": "tema-1", "id": "01", "title": "Урок 1. Як працює комп'ютер і програма", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"]};</script>
+<script>window.LESSON = {"topic": "tema-1", "id": "01", "title": "Урок 1. Як працює комп'ютер і програма", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]};</script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/runner.js" defer></script>
-<script src="../assets/widgets/compile-pipeline.js" defer></script><script src="../assets/widgets/pc-vs-mcu.js" defer></script>
+<script src="../assets/widgets/pc-vs-mcu.js" defer></script>
 </body>
 </html>

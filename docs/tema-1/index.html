@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Тема 1. Основи програмування на C (з нуля) · Embedded Dev C</title>
+<title>Тема 1. Основи програмування на Rust (з нуля) · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,28 +13,32 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на C</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на C, компілятор gcc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання (if, switch)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли (for, while), вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, передача через вказівник, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_vkazivnyky_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Вказівники та пам&#x27;ять: стек і купа</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_make_i_cmake.html"><span class="nav-num">13</span><span class="nav-name">Make і CMake</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на Rust, компілятор rustc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання: if, match, Option</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли: for, while, loop, вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, посилання, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви, зрізи, вектори і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури, методи, enum і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_volodinnya_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Володіння і позичання: стек, купа, час життя</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_cargo.html"><span class="nav-num">13</span><span class="nav-name">Cargo: проєкти, крейти, тести, інструменти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_treity_i_uzahalnennya.html"><span class="nav-num">14</span><span class="nav-name">Трейти і узагальнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="15"><a href="15_zamykannya_i_iteratory.html"><span class="nav-num">15</span><span class="nav-name">Замикання, ітератори, колекції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="16"><a href="16_chas_zhyttya_i_rozumni_vkazivnyky.html"><span class="nav-num">16</span><span class="nav-name">Час життя і розумні вказівники</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="17"><a href="17_potoky.html"><span class="nav-num">17</span><span class="nav-name">Потоки і спільні дані: Arc, Mutex, атомарні типи, канали</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="18"><a href="18_async.html"><span class="nav-num">18</span><span class="nav-name">async/await: асинхронність без потоків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="19"><a href="19_unsafe_ffi_makrosy.html"><span class="nav-num">19</span><span class="nav-name">unsafe, FFI, макроси і no_std</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
-    <h1>Тема 1. Основи програмування на C (з нуля)</h1><div class="topic-progress"></div><h2 id="uroky-interaktyv">Уроки</h2><ol class="lesson-cards"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="card-num">1</span><span class="card-name">Як працює комп&#x27;ютер і програма</span><span class="card-hours">аудиторія 2 год · самостійно 3 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="card-num">2</span><span class="card-name">Linux і термінал</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="card-num">3</span><span class="card-name">Перша програма на C, компілятор gcc, читання помилок</span><span class="card-hours">аудиторія 4 год · самостійно 5 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="card-num">4</span><span class="card-name">Змінні та типи даних, переповнення</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="card-num">5</span><span class="card-name">Керування потоком виконання (if, switch)</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="card-num">6</span><span class="card-name">Цикли (for, while), вкладені цикли</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="card-num">7</span><span class="card-name">Функції, параметри, передача через вказівник, область видимості</span><span class="card-hours">аудиторія 5 год · самостійно 7 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="card-num">8</span><span class="card-name">Масиви і рядки</span><span class="card-hours">аудиторія 5 год · самостійно 7 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="card-num">9</span><span class="card-name">Структури і модулі</span><span class="card-hours">аудиторія 5 год · самостійно 7 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_vkazivnyky_i_pamyat.html"><span class="card-num">10</span><span class="card-name">Вказівники та пам&#x27;ять: стек і купа</span><span class="card-hours">аудиторія 5 год · самостійно 7 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="card-num">11</span><span class="card-name">Обробка помилок та відлагодження</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="card-num">12</span><span class="card-name">Контроль версій Git</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_make_i_cmake.html"><span class="card-num">13</span><span class="card-name">Make і CMake</span><span class="card-hours">аудиторія 4 год · самостійно 5 год</span><span class="card-done" aria-hidden="true"></span></a></li></ol><p>Ця тема — для тих, хто ніколи не програмував. За 13 уроків ти пройдеш шлях від "що таке
-процесор" до багатофайлового проєкту на C з тестами, Git, Make і CMake. Усі приклади — про
-дрони: телеметрія, батарея, GPS, маршрути, режими польоту.</p>
-<p>Чому C? Це головна мова прошивок мікроконтролерів: STM32 HAL, FreeRTOS, бібліотека MAVLink,
-ядро Linux написані на C. Знання C — вимога партнера курсу до ролі Software Engineer, а
-навички Linux, відлагодження і Git з цієї теми потрібні всім трьом ролям.</p>
+    <h1>Тема 1. Основи програмування на Rust (з нуля)</h1><div class="topic-progress"></div><h2 id="uroky-interaktyv">Уроки</h2><ol class="lesson-cards"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="card-num">1</span><span class="card-name">Як працює комп&#x27;ютер і програма</span><span class="card-hours">аудиторія 2 год · самостійно 3 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="card-num">2</span><span class="card-name">Linux і термінал</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="card-num">3</span><span class="card-name">Перша програма на Rust, компілятор rustc, читання помилок</span><span class="card-hours">аудиторія 4 год · самостійно 5 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="card-num">4</span><span class="card-name">Змінні та типи даних, переповнення</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="card-num">5</span><span class="card-name">Керування потоком виконання: if, match, Option</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="card-num">6</span><span class="card-name">Цикли: for, while, loop, вкладені цикли</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="card-num">7</span><span class="card-name">Функції, параметри, посилання, область видимості</span><span class="card-hours">аудиторія 5 год · самостійно 7 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="card-num">8</span><span class="card-name">Масиви, зрізи, вектори і рядки</span><span class="card-hours">аудиторія 5 год · самостійно 7 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="card-num">9</span><span class="card-name">Структури, методи, enum і модулі</span><span class="card-hours">аудиторія 5 год · самостійно 7 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_volodinnya_i_pamyat.html"><span class="card-num">10</span><span class="card-name">Володіння і позичання: стек, купа, час життя</span><span class="card-hours">аудиторія 5 год · самостійно 7 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="card-num">11</span><span class="card-name">Обробка помилок та відлагодження</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="card-num">12</span><span class="card-name">Контроль версій Git</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_cargo.html"><span class="card-num">13</span><span class="card-name">Cargo: проєкти, крейти, тести, інструменти</span><span class="card-hours">аудиторія 4 год · самостійно 5 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_treity_i_uzahalnennya.html"><span class="card-num">14</span><span class="card-name">Трейти і узагальнення</span><span class="card-hours">аудиторія 5 год · самостійно 7 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="15"><a href="15_zamykannya_i_iteratory.html"><span class="card-num">15</span><span class="card-name">Замикання, ітератори, колекції</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="16"><a href="16_chas_zhyttya_i_rozumni_vkazivnyky.html"><span class="card-num">16</span><span class="card-name">Час життя і розумні вказівники</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="17"><a href="17_potoky.html"><span class="card-num">17</span><span class="card-name">Потоки і спільні дані: Arc, Mutex, атомарні типи, канали</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="18"><a href="18_async.html"><span class="card-num">18</span><span class="card-name">async/await: асинхронність без потоків</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="19"><a href="19_unsafe_ffi_makrosy.html"><span class="card-num">19</span><span class="card-name">unsafe, FFI, макроси і no_std</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li></ol><p>Ця тема — для тих, хто ніколи не програмував. За 19 уроків ти пройдеш шлях від "що таке
+процесор" до Rust як мови цілком: власність і позичання, трейти, ітератори, потоки, async,
+<code>unsafe</code> і <code>no_std</code>. Усі приклади — про дрони: телеметрія, батарея, GPS, маршрути, режими польоту.</p>
+<p>Чому Rust? Він компілюється в машинний код так само швидко, як C, працює на мікроконтролерах
+без операційної системи (STM32 через embassy), але більшість помилок пам'яті і гонок даних, через які
+падають прошивки на C, ловить ще під час компіляції. Навички Linux, відлагодження і Git з цієї теми
+потрібні в будь-якій ролі.</p>
 <p>Після теми ти зможеш:</p>
 <ul>
-<li>працювати в терміналі Linux (або WSL на Windows) і збирати програми компіляторами <code>gcc</code> і <code>clang</code>;</li>
+<li>працювати в терміналі Linux (або WSL на Windows), збирати програми <code>rustc</code> і <code>cargo</code>;</li>
 <li>читати повідомлення компілятора і виправляти помилки;</li>
-<li>писати програми на C11: змінні і типи <code>&lt;stdint.h&gt;</code>, умови, цикли, функції, масиви, рядки,
-  структури, модулі <code>.h</code> + <code>.c</code>;</li>
-<li>розуміти, як влаштована пам'ять (стек, купа, вказівники), і чому в embedded уникають <code>malloc</code>;</li>
-<li>обробляти помилки кодами повернення і знаходити баги за допомогою <code>gdb</code> і санітайзерів;</li>
-<li>вести код у Git, публікувати на GitHub і збирати проєкт через Make і CMake з тестами.</li>
+<li>писати програми на Rust 2024: типи, <code>match</code>, <code>Option</code>/<code>Result</code>, функції, зрізи, рядки,
+  структури, enum, модулі;</li>
+<li>розуміти власність, позичання і час життя, стек і купу, і чому в embedded уникають купи;</li>
+<li>обробляти помилки через <code>Result</code> і <code>?</code>, відлагоджувати в <code>rust-gdb</code>;</li>
+<li>вести код у Git, будувати проєкт на Cargo з тестами, <code>clippy</code> і <code>fmt</code>;</li>
+<li>писати узагальнений код на трейтах, як у <code>embedded-hal</code>; працювати з ітераторами і замиканнями;</li>
+<li>писати паралельний (потоки, <code>Arc</code>, <code>Mutex</code>, канали) і асинхронний (<code>async</code>/<code>await</code>) код;</li>
+<li>розуміти <code>unsafe</code>, volatile-доступ до регістрів, FFI з C, макроси і <code>#![no_std]</code>.</li>
 </ul>
 <p>Це фундамент для <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-2-algorytmy" target="_blank" rel="noopener">теми 2</a> (алгоритми) і <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-3-embedded" target="_blank" rel="noopener">теми 3</a>
 (мікроконтролери STM32).</p>
@@ -63,7 +67,7 @@
 </tr>
 <tr>
 <td>3</td>
-<td><a href="03_persha_programa.html">Перша програма на C, компілятор gcc, читання помилок</a></td>
+<td><a href="03_persha_programa.html">Перша програма на Rust, компілятор rustc, читання помилок</a></td>
 <td>4</td>
 <td>5</td>
 </tr>
@@ -75,37 +79,37 @@
 </tr>
 <tr>
 <td>5</td>
-<td><a href="05_umovy.html">Керування потоком виконання (if, switch)</a></td>
+<td><a href="05_umovy.html">Умови: if, match, Option</a></td>
 <td>4</td>
 <td>6</td>
 </tr>
 <tr>
 <td>6</td>
-<td><a href="06_cykly.html">Цикли (for, while), вкладені цикли</a></td>
+<td><a href="06_cykly.html">Цикли: for, while, loop</a></td>
 <td>4</td>
 <td>6</td>
 </tr>
 <tr>
 <td>7</td>
-<td><a href="07_funkciyi.html">Функції, параметри, передача через вказівник</a></td>
+<td><a href="07_funkciyi.html">Функції, параметри, посилання</a></td>
 <td>5</td>
 <td>7</td>
 </tr>
 <tr>
 <td>8</td>
-<td><a href="08_masyvy_i_ryadky.html">Масиви і рядки</a></td>
+<td><a href="08_masyvy_i_ryadky.html">Масиви, зрізи, вектори і рядки</a></td>
 <td>5</td>
 <td>7</td>
 </tr>
 <tr>
 <td>9</td>
-<td><a href="09_struktury_i_moduli.html">Структури і модулі</a></td>
+<td><a href="09_struktury_i_moduli.html">Структури, enum і модулі</a></td>
 <td>5</td>
 <td>7</td>
 </tr>
 <tr>
 <td>10</td>
-<td><a href="10_vkazivnyky_i_pamyat.html">Вказівники та пам'ять: стек і купа</a></td>
+<td><a href="10_volodinnya_i_pamyat.html">Власність, позичання і пам'ять</a></td>
 <td>5</td>
 <td>7</td>
 </tr>
@@ -123,20 +127,56 @@
 </tr>
 <tr>
 <td>13</td>
-<td><a href="13_make_i_cmake.html">Make і CMake</a></td>
+<td><a href="13_cargo.html">Cargo: проєкти, крейти, тести</a></td>
 <td>4</td>
 <td>5</td>
 </tr>
 <tr>
+<td>14</td>
+<td><a href="14_treity_i_uzahalnennya.html">Трейти і узагальнення</a></td>
+<td>5</td>
+<td>7</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="15_zamykannya_i_iteratory.html">Замикання, ітератори, колекції</a></td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="16_chas_zhyttya_i_rozumni_vkazivnyky.html">Час життя і розумні вказівники</a></td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="17_potoky.html">Потоки: Arc, Mutex, атомарні типи, канали</a></td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="18_async.html">async/await</a></td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="19_unsafe_ffi_makrosy.html">unsafe, FFI, макроси і no_std</a></td>
+<td>4</td>
+<td>6</td>
+</tr>
+<tr>
 <td></td>
 <td><strong>Разом</strong></td>
-<td><strong>54</strong></td>
-<td><strong>77</strong></td>
+<td><strong>79</strong></td>
+<td><strong>114</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Урок 9 відповідає пункту навчального плану "Структури та основи ООП": у C немає класів, тому
-замість них вивчаємо, як у C роблять "об'єкти" (<code>struct</code> + функції) і модулі (<code>.h</code> + <code>.c</code>).</p>
+<p>Уроки 1–13 — база, з якої почнеш будь-яку програму. Уроки 14–19 — решта мови, без якої не
+прочитаєш код embassy, <code>embedded-hal</code> і крейтів з crates.io.</p>
 <h2 id="що-потрібно-встановити">Що потрібно встановити</h2>
 <p>Детальні інструкції — в <a href="02_linux_i_terminal.html">уроці 2</a>. Коротко:</p>
 <table>
@@ -149,81 +189,82 @@
 <tbody>
 <tr>
 <td><strong>Windows</strong></td>
-<td>PowerShell від адміністратора: <code>wsl --install -d Ubuntu</code>, перезавантаження, далі в Ubuntu: <code>sudo apt update &amp;&amp; sudo apt install -y build-essential clang gdb cmake git valgrind</code></td>
+<td>PowerShell від адміністратора: <code>wsl --install -d Ubuntu</code>, перезавантаження, далі в Ubuntu — як для Linux</td>
 </tr>
 <tr>
 <td><strong>Linux (Ubuntu/Debian)</strong></td>
-<td><code>sudo apt update &amp;&amp; sudo apt install -y build-essential clang gdb cmake git valgrind</code></td>
+<td><code>sudo apt update &amp;&amp; sudo apt install -y build-essential gdb git curl</code>, потім <code>curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \| sh</code></td>
 </tr>
 <tr>
 <td><strong>macOS</strong></td>
-<td><code>xcode-select --install</code> (дає <code>clang</code>, <code>make</code>, <code>lldb</code>), потім Homebrew (brew.sh) і <code>brew install cmake git</code></td>
+<td><code>xcode-select --install</code>, потім та сама команда <code>rustup</code></td>
 </tr>
 </tbody>
 </table>
-<p>Плюс редактор <strong>VS Code</strong> з розширеннями C/C++, CMake Tools і (на Windows) WSL.</p>
-<p>Перевірка: <code>gcc --version</code>, <code>make --version</code>, <code>cmake --version</code>, <code>git --version</code> мають надрукувати
-версії. На macOS <code>gcc</code> — це насправді <code>clang</code>, а замість <code>gdb</code> використовується <code>lldb</code>; усе в
-курсі працює і так. На Windows усе збирання C — у терміналі WSL.</p>
+<p><code>rustup</code> встановлює <code>rustc</code>, <code>cargo</code>, <code>clippy</code>, <code>rustfmt</code> і документацію. <code>build-essential</code> потрібен
+через лінкер <code>cc</code>. Редактор — <strong>VS Code</strong> з розширеннями rust-analyzer, CodeLLDB і (на Windows) WSL.</p>
+<p>Перевірка: <code>rustc --version</code>, <code>cargo --version</code>, <code>git --version</code> мають надрукувати версії. Курс
+перевірено на Rust 1.100, редакція 2024.</p>
 <h2 id="як-працювати-з-уроком">Як працювати з уроком</h2>
 <ol>
 <li>Прочитай урок (<code>.md</code>) — теорія з короткими прикладами.</li>
 <li>Збери і запусти приклад, порівняй з блоком <strong>"Що маєш побачити"</strong>.</li>
-<li>Поекспериментуй: зміни числа, зламай код навмисно, прочитай помилки.</li>
+<li>Поекспериментуй: зміни числа, зламай код навмисно, прочитай помилки компілятора.</li>
 <li>Зроби вправи, відповідай на "Перевір себе".</li>
 </ol>
 <h3 id="папка-code">Папка code/</h3>
 <p>Для кожного уроку є папка <code>code/lessonNN/</code>:</p>
 <div class="hl"><pre><span></span><code class="language-text">code/
 ├── lesson01/
-│   ├── example.c        повністю робочий приклад з уроку
-│   └── exercises.c      вправи з TODO
+│   ├── example.rs       повністю робочий приклад з уроку
+│   └── exercises.rs     вправи з TODO
 ├── ...
-├── lesson09/            + battery.h, battery.c - приклад модуля
+├── lesson09/            + battery.rs - приклад модуля
 ├── lesson12/            (немає — урок Git практичний, завдання в 12_git.md)
-└── lesson13/            міні-проєкт: Makefile, CMakeLists.txt, include/, src/, tests/
+├── lesson13/            Cargo-проєкт: Cargo.toml, src/, tests/
+├── ...
+└── lesson19/            + nostd_lib.rs - бібліотека без std
 </code></pre></div>
 
 <p>Збірка прикладу (на Windows — у терміналі WSL):</p>
-<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-1-c/code/lesson04
-gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>example.c<span class="w"> </span>-o<span class="w"> </span>example<span class="w"> </span>-lm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-1-rust/code/lesson04
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>example.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
 </code></pre></div>
 
-<p><code>-lm</code> підключає математичну бібліотеку (<code>sqrt</code>, <code>fabs</code>, <code>lround</code>); там, де вона не потрібна, ключ
-не заважає. Замість <code>gcc</code> можна писати <code>clang</code> — ключі ті самі.</p>
 <h3 id="як-робити-вправи">Як робити вправи</h3>
-<p>Відкрий <code>exercises.c</code>. У ньому функції з коментарем <code>/* TODO */</code> і заглушкою (<code>return 0;</code>,
-<code>return "";</code>, <code>return false;</code> тощо). Заміни заглушку своїм кодом. Рядки на кшталт <code>(void)x;</code>
-потрібні тільки для того, щоб компілятор не скаржився на невикористаний параметр — коли
-напишеш код, видали їх.</p>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>exercises.c<span class="w"> </span>-o<span class="w"> </span>exercises<span class="w"> </span>-lm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+<p>Відкрий <code>exercises.rs</code>. У ньому функції з коментарем <code>// TODO</code> і заглушкою, що повертає неправильне
+значення. Заміни заглушку своїм кодом. Рядок <code>#![allow(unused)]</code> нагорі вимикає попередження про
+невикористані параметри заглушок.</p>
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
 </code></pre></div>
 
 <p>Програма сама перевіряє кожну вправу:</p>
 <div class="hl"><pre><span></span><code class="language-text">[OK]   sum_to(10) == 55
-[FAIL] first_divisible(10, 20, 7) == 14
+[FAIL] first_divisible(10, 20, 7) == Some(14)
 ...
 Ще є над чим попрацювати: 5
 </code></pre></div>
 
 <p>Мета — усі рядки <code>[OK]</code> і повідомлення <code>Усе зроблено!</code> (програма тоді повертає код 0).
-Перевірки навмисно тестують "незручні" випадки: нуль, межі діапазонів, порожній масив, <code>NULL</code>.
+Перевірки навмисно тестують "незручні" випадки: нуль, межі діапазонів, порожній зріз, <code>None</code>.
 Якщо <code>[FAIL]</code> — подумай, який випадок ти не врахував.</p>
 <p>Правила:
-- код має збиратися <strong>без попереджень</strong> з <code>-Wall -Wextra</code> (і в <code>gcc</code>, і в <code>clang</code>);
-- з <a href="10_vkazivnyky_i_pamyat.html">уроку 10</a> збирай вправи ще й із санітайзерами:
-  <code>gcc -std=c11 -Wall -Wextra -g -fsanitize=address,undefined exercises.c -o exercises -lm</code>;
-- з <a href="12_git.html">уроку 12</a> тримай свої розв'язки в особистому Git-репозиторії на GitHub.</p>
+- код має збиратися <strong>без попереджень</strong>; коли зробиш усі вправи, прибери <code>#![allow(unused)]</code>
+  і перевір ще раз;
+- з <a href="12_git.html">уроку 12</a> тримай свої розв'язки в особистому Git-репозиторії на GitHub;
+- з <a href="13_cargo.html">уроку 13</a> перевіряй код ще й <code>clippy</code>: <code>cargo clippy</code> у Cargo-проєкті або
+  <code>clippy-driver --edition 2024 exercises.rs</code> для окремого файлу.</p>
 <p>Особливі уроки:
-- <strong>Урок 2</strong> — практичні команди терміналу (таблиця в уроці) і короткий тест у <code>exercises.c</code>.
-- <strong>Урок 9</strong> — приклад з двох файлів: <code>gcc -std=c11 -Wall -Wextra example.c battery.c -o example</code>.
+- <strong>Урок 2</strong> — практичні команди терміналу (таблиця в уроці) і короткий тест у <code>exercises.rs</code>.
+- <strong>Урок 9</strong> — приклад з модулем: <code>rustc --edition 2024 example.rs</code> сам знаходить <code>battery.rs</code> за <code>mod battery;</code>.
+- <strong>Урок 11</strong> — запускай вправи з папки уроку (одна з них читає файл).
 - <strong>Урок 12</strong> — покрокове практичне завдання з репозиторієм, результат — посилання на GitHub.
-- <strong>Урок 13</strong> — збірка через Make (<code>make test</code>) і CMake
-  (<code>cmake -S . -B build &amp;&amp; cmake --build build &amp;&amp; ctest --test-dir build</code>).</p>
+- <strong>Урок 13</strong> — Cargo-проєкт: <code>cargo run</code>, <code>cargo test</code>; вправи перевіряють тести.
+- <strong>Урок 19</strong> — ще й <code>rustc --edition 2024 --crate-type=lib nostd_lib.rs</code>.</p>
   </main>
   <aside class="toc" aria-label="На цій сторінці"></aside>
 </div>
-<script>window.LESSON = {"topic": "tema-1", "id": "index", "title": "Тема 1. Основи програмування на C (з нуля)", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"]};</script>
+<script>window.LESSON = {"topic": "tema-1", "id": "index", "title": "Тема 1. Основи програмування на Rust (з нуля)", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]};</script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/runner.js" defer></script>
 

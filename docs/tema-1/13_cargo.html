@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 13. Cargo: проєкти, крейти, тести, інструменти · Embedded Dev Rust</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/code.css">
+<link rel="stylesheet" href="../assets/runner.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">До змісту</a>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
+  <div class="progress-mini" aria-live="polite"></div>
+  <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на Rust, компілятор rustc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання: if, match, Option</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли: for, while, loop, вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, посилання, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви, зрізи, вектори і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури, методи, enum і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_volodinnya_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Володіння і позичання: стек, купа, час життя</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_cargo.html" aria-current="page"><span class="nav-num">13</span><span class="nav-name">Cargo: проєкти, крейти, тести, інструменти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_treity_i_uzahalnennya.html"><span class="nav-num">14</span><span class="nav-name">Трейти і узагальнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="15"><a href="15_zamykannya_i_iteratory.html"><span class="nav-num">15</span><span class="nav-name">Замикання, ітератори, колекції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="16"><a href="16_chas_zhyttya_i_rozumni_vkazivnyky.html"><span class="nav-num">16</span><span class="nav-name">Час життя і розумні вказівники</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="17"><a href="17_potoky.html"><span class="nav-num">17</span><span class="nav-name">Потоки і спільні дані: Arc, Mutex, атомарні типи, канали</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="18"><a href="18_async.html"><span class="nav-num">18</span><span class="nav-name">async/await: асинхронність без потоків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="19"><a href="19_unsafe_ffi_makrosy.html"><span class="nav-num">19</span><span class="nav-name">unsafe, FFI, макроси і no_std</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <main id="main" class="content">
+    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><h1><span class="lesson-num">Урок 13</span> Cargo: проєкти, крейти, тести, інструменти</h1><p class="lesson-meta">Тема 1 · аудиторія 4 год · самостійно 5 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-rust/code/lesson13" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-rust/13_cargo.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
+<ul>
+<li>навіщо менеджер проєктів, коли файлів більше одного;</li>
+<li><code>cargo new</code>, <code>cargo build</code>, <code>cargo run</code>, <code>cargo check</code>; debug і release;</li>
+<li><code>Cargo.toml</code>: опис проєкту, залежності з crates.io, профілі збірки;</li>
+<li>бібліотека (<code>lib.rs</code>) і програма (<code>main.rs</code>) в одному пакеті;</li>
+<li>тести: модульні (<code>#[test]</code>), інтеграційні (<code>tests/</code>), документаційні (у <code>///</code>);</li>
+<li><code>cargo fmt</code>, <code>cargo clippy</code>, <code>cargo doc</code> — форматування, лінтер, документація;</li>
+<li>крос-компіляція для мікроконтролера і робочі простори (workspaces) — огляд.</li>
+</ul>
+</section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
+<p>До цього уроку ми збирали один файл командою <code>rustc</code>. Реальна прошивка — це десятки модулів,
+бібліотеки драйверів, тести, різні налаштування для ПК і для мікроконтролера. У C для цього
+потрібні Make або CMake, окремий фреймворк тестів, окремий менеджер бібліотек (або копіювання
+чужого коду руками). У Rust усе це робить одна стандартна програма — <strong>Cargo</strong>: збирає, завантажує
+залежності, запускає тести, перевіряє стиль, генерує документацію і збирає під STM32. Кожен
+Rust-проєкт у світі влаштований однаково, тож чужий код читається з першої хвилини.</p>
+</section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
+<h3 id="перший-проєкт">Перший проєкт</h3>
+<div class="hl"><pre><span></span><code class="language-bash">cargo<span class="w"> </span>new<span class="w"> </span>hello_drone
+<span class="nb">cd</span><span class="w"> </span>hello_drone
+</code></pre></div>
+
+<div class="hl"><pre><span></span><code class="language-text">hello_drone/
+├── Cargo.toml       опис проєкту: назва, версія, редакція, залежності
+├── .gitignore       уже містить /target
+└── src/
+    └── main.rs      fn main() { println!("Hello, world!"); }
+</code></pre></div>
+
+<p><code>cargo new</code> ще й ініціалізує Git-репозиторій (урок 12). Бібліотека замість програми —
+<code>cargo new --lib назва</code> (тоді замість <code>main.rs</code> буде <code>lib.rs</code>).</p>
+<div class="hl"><pre><span></span><code class="language-toml"><span class="k">[package]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hello_drone"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0.1.0"</span>
+<span class="n">edition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"2024"</span>
+
+<span class="k">[dependencies]</span>
+</code></pre></div>
+
+<p>Формат файлу — <strong>TOML</strong>: розділи в <code>[дужках]</code>, далі <code>ключ = значення</code>. <code>edition</code> заміняє ключ
+<code>--edition 2024</code>, який ми писали в <code>rustc</code>.</p>
+<h3 id="основні-команди">Основні команди</h3>
+<table>
+<thead>
+<tr>
+<th>Команда</th>
+<th>Що робить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cargo build</code></td>
+<td>зібрати (debug) у <code>target/debug/</code></td>
+</tr>
+<tr>
+<td><code>cargo run</code></td>
+<td>зібрати і запустити; аргументи програмі — після <code>--</code>: <code>cargo run -- --verbose</code></td>
+</tr>
+<tr>
+<td><code>cargo check</code></td>
+<td>лише перевірити помилки, без генерації коду — у кілька разів швидше за <code>build</code></td>
+</tr>
+<tr>
+<td><code>cargo build --release</code></td>
+<td>оптимізована збірка в <code>target/release/</code></td>
+</tr>
+<tr>
+<td><code>cargo test</code></td>
+<td>зібрати і запустити всі тести</td>
+</tr>
+<tr>
+<td><code>cargo fmt</code></td>
+<td>відформатувати код за стандартним стилем</td>
+</tr>
+<tr>
+<td><code>cargo clippy</code></td>
+<td>лінтер: сотні перевірок на типові помилки і неідіоматичний код</td>
+</tr>
+<tr>
+<td><code>cargo doc --open</code></td>
+<td>зібрати документацію проєкту і залежностей, відкрити в браузері</td>
+</tr>
+<tr>
+<td><code>cargo add назва</code></td>
+<td>додати залежність у <code>Cargo.toml</code></td>
+</tr>
+<tr>
+<td><code>cargo clean</code></td>
+<td>видалити <code>target/</code></td>
+</tr>
+</tbody>
+</table>
+<p>Cargo перезбирає лише те, що змінилось: друга збірка без змін займає частки секунди.</p>
+<p><strong>Debug проти release.</strong> <code>cargo build</code> дає збірку для відлагодження: без оптимізацій, з
+відлагоджувальною інформацією, з перевіркою переповнення (урок 4). <code>--release</code> — оптимізовану:
+у рази швидшу, без перевірок переповнення. Тести й розробка — debug; заміри швидкості і прошивка
+в дрон — release.</p>
+<p>Папку <code>target/</code> не комітять (урок 12): там сотні мегабайтів проміжних файлів.</p>
+<h3 id="структура-проєкту-уроку">Структура проєкту уроку</h3>
+<div class="hl"><pre><span></span><code class="language-text">code/lesson13/
+├── Cargo.toml
+├── Cargo.lock            точні версії залежностей (створює cargo; комітимо)
+├── src/
+│   ├── lib.rs            бібліотека drone: pub mod battery; pub mod telemetry;
+│   ├── battery.rs        готовий модуль з тестами
+│   ├── telemetry.rs      ТВОЇ ВПРАВИ + їхні тести
+│   └── main.rs           програма, що користується бібліотекою
+└── tests/
+    └── roundtrip.rs      інтеграційний тест
+</code></pre></div>
+
+<p>Пакет може мати <strong>і бібліотеку, і програму</strong>. Cargo знаходить їх за іменами файлів:
+<code>src/lib.rs</code> — корінь бібліотеки, <code>src/main.rs</code> — корінь програми. Програма підключає бібліотеку
+за назвою пакета:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// src/main.rs</span>
+<span class="k">use</span><span class="w"> </span><span class="n">drone</span><span class="p">::</span><span class="n">battery</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="n">drone</span><span class="p">::</span><span class="n">telemetry</span><span class="p">::{</span><span class="n">TelemetryFrame</span><span class="p">,</span><span class="w"> </span><span class="n">format_frame</span><span class="p">};</span>
+</code></pre></div>
+
+<p>Логіку тримають у бібліотеці, а <code>main.rs</code> робить тонким: розібрати аргументи, викликати
+бібліотеку, надрукувати. Тоді всю логіку можна тестувати, а в темі 3 ту саму бібліотеку можна
+використати в прошивці.</p>
+<p>Додаткові програми кладуть у <code>src/bin/назва.rs</code> — кожна стане окремим виконуваним файлом
+(<code>cargo run --bin назва</code>).</p>
+<h3 id="крейти-і-залежності">Крейти і залежності</h3>
+<p><strong>Крейт</strong> (crate) — одиниця компіляції Rust: бібліотека або програма. Тисячі готових крейтів
+лежать на <strong>crates.io</strong> — центральному реєстрі. Документація кожного — на <strong>docs.rs</strong>.</p>
+<div class="hl"><pre><span></span><code class="language-bash">cargo<span class="w"> </span>add<span class="w"> </span>heapless<span class="w">        </span><span class="c1"># остання версія</span>
+cargo<span class="w"> </span>add<span class="w"> </span>serde<span class="w"> </span>--features<span class="w"> </span>derive
+</code></pre></div>
+
+<div class="hl"><pre><span></span><code class="language-toml"><span class="k">[dependencies]</span>
+<span class="n">heapless</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0.8"</span>
+<span class="n">serde</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"derive"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<p><code>"0.8"</code> означає "будь-яка сумісна версія 0.8.x". Які саме версії взято — записано в
+<strong><code>Cargo.lock</code></strong>; для програм і прошивок його комітять, щоб збірка була відтворюваною.
+<strong>Features</strong> — необов'язкові частини крейта, які вмикаються за бажанням (<code>no_std</code>-крейти часто
+мають feature <code>std</code>).</p>
+<p>Крейти, які знадобляться в курсі:</p>
+<table>
+<thead>
+<tr>
+<th>Крейт</th>
+<th>Для чого</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>heapless</code></td>
+<td><code>Vec</code>, <code>String</code>, черги без купи (уроки 8, 10)</td>
+</tr>
+<tr>
+<td><code>embedded-hal</code></td>
+<td>трейти драйверів: GPIO, I2C, SPI, UART (<a href="14_treity_i_uzahalnennya.html">урок 14</a>)</td>
+</tr>
+<tr>
+<td><code>embassy-stm32</code>, <code>embassy-executor</code></td>
+<td>асинхронні драйвери STM32 і планувальник (<a href="18_async.html">урок 18</a>, тема 3)</td>
+</tr>
+<tr>
+<td><code>defmt</code>, <code>probe-rs</code></td>
+<td>логування і прошивка через відлагоджувач (тема 3)</td>
+</tr>
+<tr>
+<td><code>mavlink</code></td>
+<td>протокол MAVLink (тема 4)</td>
+</tr>
+<tr>
+<td><code>thiserror</code>, <code>anyhow</code></td>
+<td>зручні типи помилок (урок 11)</td>
+</tr>
+</tbody>
+</table>
+<p>Чужий крейт — це чужий код у твоїй прошивці. Дивись на кількість завантажень, дату останнього
+оновлення і на те, хто його підтримує. <code>cargo tree</code> показує все дерево залежностей.</p>
+<h3 id="тести">Тести</h3>
+<p>Тест — функція з атрибутом <code>#[test]</code>. Вона пройдена, якщо не запанікувала:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="cp">#[test]</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">full_and_empty</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">percent</span><span class="p">(</span><span class="mf">16.8</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="mi">100</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">percent</span><span class="p">(</span><span class="mf">14.0</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Макрос</th>
+<th>Перевіряє</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>assert!(умова)</code></td>
+<td>умова істинна</td>
+</tr>
+<tr>
+<td><code>assert_eq!(a, b)</code></td>
+<td><code>a == b</code>; при провалі показує обидва значення</td>
+</tr>
+<tr>
+<td><code>assert_ne!(a, b)</code></td>
+<td><code>a != b</code></td>
+</tr>
+<tr>
+<td><code>assert!(x, "пояснення {}", y)</code></td>
+<td>будь-який з них приймає повідомлення</td>
+</tr>
+</tbody>
+</table>
+<p><code>#[should_panic]</code> над тестом — тест пройдено, якщо функція <strong>запанікувала</strong> (перевірка <code>assert!</code>
+усередині коду). Тест може повертати <code>Result&lt;(), E&gt;</code> — тоді в ньому працює <code>?</code>.</p>
+<p><strong>Три види тестів:</strong></p>
+<ol>
+<li><strong>Модульні</strong> (unit) — поруч з кодом, у підмодулі <code>tests</code>:
+   <code>rust
+   #[cfg(test)]          // компілювати лише для cargo test
+   mod tests {
+       use super::*;     // доступ до всього з батьківського модуля, навіть приватного
+       #[test]
+       fn status_edges() { assert_eq!(status(49), "LOW"); }
+   }</code></li>
+<li><strong>Інтеграційні</strong> — у папці <code>tests/</code>. Кожен файл — окремий крейт, який бачить бібліотеку лише
+   ззовні, через <code>pub</code>. Перевіряють, що частини працюють разом.</li>
+<li><strong>Документаційні</strong> — приклади коду в <code>///</code>-коментарях. <code>cargo test</code> компілює і запускає їх,
+   тож документація ніколи не застаріває:
+   <code>rust
+   ///</code>
+   /// use drone::battery::percent;
+   /// assert_eq!(percent(15.4, 4), 50);
+   /// <code>pub fn percent(pack_voltage: f64, cells: u8) -&gt; u8 { ... }</code></li>
+</ol>
+<p>Корисні варіанти запуску:</p>
+<div class="hl"><pre><span></span><code class="language-bash">cargo<span class="w"> </span><span class="nb">test</span><span class="w">                       </span><span class="c1"># усі тести</span>
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>checksum<span class="w">              </span><span class="c1"># лише тести, в імені яких є "checksum"</span>
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--<span class="w"> </span>--nocapture<span class="w">        </span><span class="c1"># показувати println! з тестів</span>
+cargo<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--test<span class="w"> </span>roundtrip<span class="w">      </span><span class="c1"># лише інтеграційний tests/roundtrip.rs</span>
+</code></pre></div>
+
+<p>Вправи уроків 1–12 перевіряли себе функцією <code>check</code>, що друкувала <code>[OK]</code>/<code>[FAIL]</code>. Тепер ти знаєш,
+як це роблять насправді.</p>
+<h3 id="cargo-fmt-і-cargo-clippy">cargo fmt і cargo clippy</h3>
+<p><code>cargo fmt</code> переформатовує весь код за єдиним стилем — суперечок про відступи в команді немає.
+Налаштування (якщо треба) — у файлі <code>rustfmt.toml</code>.</p>
+<p><code>cargo clippy</code> — лінтер. Він знаходить те, що компілятор пропускає: зайві <code>clone</code>, <code>&amp;Vec&lt;T&gt;</code>
+замість <code>&amp;[T]</code>, ручний цикл там, де є готовий метод, порівняння дробових через <code>==</code>:</p>
+<div class="hl"><pre><span></span><code class="language-text">warning: writing `&amp;Vec` instead of `&amp;[_]` involves a new object where a slice will do
+ --&gt; src/main.rs:1:15
+  |
+1 | fn print(log: &amp;Vec&lt;u16&gt;) { println!("{}", log.len()); }
+  |               ^^^^^^^^^
+</code></pre></div>
+
+<p>Правило курсу: код здається, коли <code>cargo fmt --check</code>, <code>cargo clippy -- -D warnings</code> і <code>cargo test</code>
+проходять чисто. Саме так налаштовують CI (автоматичну перевірку на кожен push, тема 5).</p>
+<h3 id="профілі-збірки">Профілі збірки</h3>
+<p>Налаштування debug і release задаються в <code>Cargo.toml</code>:</p>
+<div class="hl"><pre><span></span><code class="language-toml"><span class="k">[profile.release]</span>
+<span class="n">opt-level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"s"</span><span class="w">      </span><span class="c1"># оптимізувати розмір, а не швидкість - для флешу на 512 КБ</span>
+<span class="n">lto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w">           </span><span class="c1"># оптимізація між усіма крейтами під час лінкування</span>
+<span class="n">panic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"abort"</span><span class="w">      </span><span class="c1"># при паніці одразу зупинятись, без розмотування стека (менший код)</span>
+<span class="n">debug</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="w">         </span><span class="c1"># залишити відлагоджувальну інформацію (на розмір прошивки не впливає)</span>
+</code></pre></div>
+
+<p><code>opt-level</code>: <code>0</code> (без оптимізацій), <code>1</code>–<code>3</code> (швидкість), <code>"s"</code>, <code>"z"</code> (розмір). Для прошивок
+типові <code>"s"</code> або <code>"z"</code> разом з <code>lto = true</code>.</p>
+<h3 id="збірка-для-мікроконтролера">Збірка для мікроконтролера</h3>
+<p>Крос-компіляція (урок 1) у Cargo — це ключ <code>--target</code>:</p>
+<div class="hl"><pre><span></span><code class="language-bash">rustup<span class="w"> </span>target<span class="w"> </span>add<span class="w"> </span>thumbv7em-none-eabihf<span class="w">      </span><span class="c1"># Cortex-M4F (STM32F4) з FPU</span>
+cargo<span class="w"> </span>build<span class="w"> </span>--release<span class="w"> </span>--target<span class="w"> </span>thumbv7em-none-eabihf
+</code></pre></div>
+
+<p>Звичайна програма так не збереться: стандартна бібліотека <code>std</code> потребує операційної системи.
+Прошивка пишеться з <code>#![no_std]</code> (лише <code>core</code> — частина <code>std</code> без ОС) і <code>#![no_main]</code>, а налаштування
+цілі й лінкера лежать у файлі <code>.cargo/config.toml</code>. Прошивати і запускати на платі —
+<code>cargo run</code> через <code>probe-rs</code>. Усе це — тема 3; урок 19 показує мінімальний <code>no_std</code>-код.</p>
+<p>Тому бібліотеку для дрона корисно писати так, щоб вона не залежала від <code>std</code> (без <code>Vec</code>, <code>String</code>,
+файлів), — тоді та сама логіка тестується на ПК через <code>cargo test</code> і працює на STM32.</p>
+<h3 id="робочий-простір-workspace">Робочий простір (workspace)</h3>
+<p>Коли пакетів кілька (бібліотека протоколу, прошивка, програма для ПК), їх об'єднують у
+<strong>workspace</strong> — спільний <code>Cargo.lock</code> і спільна папка <code>target/</code>:</p>
+<div class="hl"><pre><span></span><code class="language-toml"><span class="c1"># Cargo.toml у корені</span>
+<span class="k">[workspace]</span>
+<span class="n">members</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"drone-lib"</span><span class="p">,</span><span class="w"> </span><span class="s2">"firmware"</span><span class="p">,</span><span class="w"> </span><span class="s2">"ground-station"</span><span class="p">]</span>
+<span class="n">resolver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"3"</span>
+</code></pre></div>
+
+<p><code>cargo test --workspace</code> тестує всі пакети одразу. Так влаштовані великі проєкти, і так буде
+організовано підсумковий проєкт курсу.</p>
+</section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-1-rust/code/lesson13
+cargo<span class="w"> </span>run
+</code></pre></div>
+
+<p><strong>Що маєш побачити</strong> (після рядків <code>Compiling</code> / <code>Running</code>):</p>
+<div class="hl"><pre><span></span><code class="language-text">Монітор батареї 4S
+  16.8 В -&gt; 100% [OK]
+  15.4 В -&gt; 50% [OK]
+  14.6 В -&gt; 21% [LOW]
+  14.0 В -&gt; 0% [CRITICAL]
+  13.2 В -&gt; 0% [CRITICAL]
+Кадр телеметрії: ""
+Контрольна сума: 255
+</code></pre></div>
+
+<p>Кадр порожній, а контрольна сума — 255: це заглушки вправ. Тепер тести:</p>
+<div class="hl"><pre><span></span><code class="language-bash">cargo<span class="w"> </span><span class="nb">test</span>
+</code></pre></div>
+
+<div class="hl"><pre><span></span><code class="language-text">running 9 tests
+test battery::tests::clamped ... ok
+test battery::tests::full_and_empty ... ok
+test battery::tests::status_edges ... ok
+test telemetry::tests::checksum_works ... FAILED
+test telemetry::tests::format_frame_works ... FAILED
+...
+---- telemetry::tests::format_frame_works stdout ----
+thread 'telemetry::tests::format_frame_works' panicked at src/telemetry.rs:81:9:
+assertion `left == right` failed
+  left: ""
+ right: "ALT=120.5;BAT=87;GPS=1"
+...
+test result: FAILED. 3 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out
+</code></pre></div>
+
+<p>Тести модуля <code>battery</code> проходять, тести <code>telemetry</code> — ні: <code>left</code> — що повернула твоя функція,
+<code>right</code> — що очікувалось. Порядок рядків <code>test ...</code> може відрізнятися: тести йдуть паралельно.
+Коли модульні тести пройдуть, <code>cargo test</code> запустить і інтеграційний <code>tests/roundtrip.rs</code>, і
+документаційні тести з <code>battery.rs</code>.</p>
+<p>Спробуй також:</p>
+<div class="hl"><pre><span></span><code class="language-bash">cargo<span class="w"> </span>clippy<span class="w">                      </span><span class="c1"># що каже лінтер про твій код</span>
+cargo<span class="w"> </span>doc<span class="w"> </span>--open<span class="w">                  </span><span class="c1"># документація твоєї бібліотеки</span>
+cargo<span class="w"> </span>build<span class="w"> </span>--release<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>ls<span class="w"> </span>-lh<span class="w"> </span>target/release/drone<span class="w"> </span>target/debug/drone<span class="w">   </span><span class="c1"># порівняй розміри</span>
+</code></pre></div>
+
+</section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
+<table>
+<thead>
+<tr>
+<th>Помилка</th>
+<th>Що буде</th>
+<th>Як виправити</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cargo run</code> не з папки проєкту</td>
+<td><code>could not find `Cargo.toml` in ... or any parent directory</code></td>
+<td><code>cd</code> у папку з <code>Cargo.toml</code></td>
+</tr>
+<tr>
+<td><code>use drone::...</code> у <code>main.rs</code>, але модуля немає в <code>lib.rs</code></td>
+<td><code>unresolved import</code></td>
+<td><code>pub mod назва;</code> у <code>lib.rs</code></td>
+</tr>
+<tr>
+<td>Функція без <code>pub</code> використовується з <code>main.rs</code> чи <code>tests/</code></td>
+<td><code>function `x` is private</code></td>
+<td><code>pub fn</code></td>
+</tr>
+<tr>
+<td>Тест не запускається</td>
+<td>забули <code>#[test]</code> або <code>#[cfg(test)]</code> над модулем</td>
+<td>перевір атрибути</td>
+</tr>
+<tr>
+<td><code>println!</code> у тесті не видно</td>
+<td>cargo ховає вивід пройдених тестів</td>
+<td><code>cargo test -- --nocapture</code></td>
+</tr>
+<tr>
+<td>Закомітили <code>target/</code></td>
+<td>репозиторій на сотні МБ</td>
+<td><code>.gitignore</code>: <code>/target</code></td>
+</tr>
+<tr>
+<td>Залежність без версії / <code>*</code></td>
+<td>збірка ламається з виходом нової версії</td>
+<td>конкретна версія + <code>Cargo.lock</code> у Git</td>
+</tr>
+<tr>
+<td>Повільна програма "на Rust"</td>
+<td>заміряли debug-збірку</td>
+<td>заміряй <code>--release</code></td>
+</tr>
+<tr>
+<td><code>cargo build --target thumbv7em-...</code> з <code>std</code></td>
+<td><code>can't find crate for `std`</code></td>
+<td>для МК — <code>#![no_std]</code> (урок 19, тема 3)</td>
+</tr>
+</tbody>
+</table>
+</section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
+<p>Робоча папка: <code>code/lesson13/</code>. Вправи 1–4 — у файлі <code>src/telemetry.rs</code>, перевіряють їх тести
+внизу того самого файлу. Після кожної правки: <code>cargo test</code>.</p>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Що зробити</th>
+<th>Складність</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>checksum</code> — XOR усіх байтів рядка (як контрольна сума NMEA у GPS)</td>
+<td>★</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>format_frame</code> — кадр у рядок <code>"ALT=120.5;BAT=87;GPS=1"</code> через <code>format!</code>; <code>format_into</code> — те саме в буфер фіксованого розміру з <code>Result</code></td>
+<td>★★</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>is_frame_valid</code> — перевірка меж висоти і заряду</td>
+<td>★</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>parse_frame</code> — розбір рядка назад у кадр через <code>split</code>, <code>strip_prefix</code>, <code>parse</code> і <code>?</code> з власними помилками</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Чистота: прибери <code>#![allow(unused_variables)]</code>, доведи до нуля <code>cargo clippy -- -D warnings</code>, виконай <code>cargo fmt</code> і переконайся, що <code>cargo fmt --check</code> нічого не каже</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Додай модуль <code>src/geo.rs</code> з <code>pub fn distance2d(x1: f64, y1: f64, x2: f64, y2: f64) -&gt; f64</code>, модульними тестами і документаційним прикладом; підключи в <code>lib.rs</code>, виклич з <code>main.rs</code></td>
+<td>★★</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Додай програму <code>src/bin/checksum.rs</code>, яка рахує контрольну суму рядка з аргументу: <code>cargo run --bin checksum -- "ALT=1.0;BAT=5;GPS=0"</code></td>
+<td>★★</td>
+</tr>
+<tr>
+<td>8</td>
+<td>(потрібен інтернет) <code>cargo add heapless</code> і напиши <code>format_heapless(frame) -&gt; Result&lt;heapless::String&lt;32&gt;, ...&gt;</code> через <code>write!</code> — без купи</td>
+<td>★★★</td>
+</tr>
+</tbody>
+</table>
+<p>Мета: <code>cargo test</code> — зелений (9 модульних, 1 інтеграційний, 1 документаційний тест і твої нові),
+<code>cargo clippy -- -D warnings</code> — без зауважень.</p>
+</section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
+<ol>
+<li>
+<p>Чим <code>cargo check</code> відрізняється від <code>cargo build</code>?
+ <br />
+<details><summary>Відповідь</summary><code>check</code> лише перевіряє код на помилки (типи, позичання), не генеруючи машинний код, — набагато швидше. <code>build</code> створює виконуваний файл.</details></p>
+</li>
+<li>
+<p>Навіщо <code>Cargo.lock</code> і чи комітити його?
+ <br />
+<details><summary>Відповідь</summary>Він фіксує точні версії всіх залежностей, щоб збірка була відтворюваною. Для програм і прошивок — комітити.</details></p>
+</li>
+<li>
+<p>Чим модульний тест відрізняється від інтеграційного?
+ <br />
+<details><summary>Відповідь</summary>Модульний лежить поруч з кодом у <code>#[cfg(test)] mod tests</code> і бачить навіть приватні функції. Інтеграційний лежить у <code>tests/</code>, є окремим крейтом і бачить лише публічний API бібліотеки.</details></p>
+</li>
+<li>
+<p>Навіщо ділити проєкт на <code>lib.rs</code> і тонкий <code>main.rs</code>?
+ <br />
+<details><summary>Відповідь</summary>Логіку в бібліотеці можна тестувати і перевикористати (у прошивці, в іншій програмі). <code>main.rs</code> лише з'єднує її з введенням-виведенням.</details></p>
+</li>
+<li>
+<p>Чому прошивку збирають з <code>--release</code> і <code>opt-level = "s"</code>?
+ <br />
+<details><summary>Відповідь</summary>Debug-збірка велика і повільна. Release з оптимізацією за розміром (і <code>lto</code>) вміщується у флеш мікроконтролера і працює швидко.</details>
+</p>
+</li>
+</ol>
+</section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
+<ul>
+<li>Cargo — стандартний менеджер проєктів Rust: <code>new</code>, <code>build</code>, <code>run</code>, <code>check</code>, <code>test</code>, <code>fmt</code>, <code>clippy</code>, <code>doc</code>, <code>add</code>.</li>
+<li><code>Cargo.toml</code> — опис і залежності з crates.io; <code>Cargo.lock</code> — точні версії (комітимо); <code>target/</code> — не комітимо.</li>
+<li>Пакет = бібліотека <code>src/lib.rs</code> + програма <code>src/main.rs</code>; логіка — у бібліотеці.</li>
+<li>Тести: <code>#[test]</code> + <code>assert_eq!</code>; модульні (<code>#[cfg(test)]</code>), інтеграційні (<code>tests/</code>), документаційні (<code>///</code>).</li>
+<li>Профілі: debug для розробки, <code>--release</code> для швидкості й прошивки; <code>--target thumbv7em-none-eabihf</code> — для STM32.</li>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="12_git.html">← Урок 12. Контроль версій Git</a><a class="next" href="14_treity_i_uzahalnennya.html">Урок 14. Трейти і узагальнення →</a></nav>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
+</div>
+<script>window.LESSON = {"topic": "tema-1", "id": "13", "title": "Урок 13. Cargo: проєкти, крейти, тести, інструменти", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]};</script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/runner.js" defer></script>
+
+</body>
+</html>

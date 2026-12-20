@@ -6,7 +6,8 @@
 і інтерактивні віджети (docs/assets/widgets/*.js, де вставляти — widgets_map.json).
 
 Запуск з кореня репозиторію (потрібен пакет markdown і pygments: pip install markdown pygments):
-    python3 scripts/site/build_site.py
+    python3 scripts/site/build_site.py              # уроки, сторінки тем, головна
+    python3 scripts/site/build_site.py --sandbox    # + пісочниця C (docs/pisochnytsia.html)
 
 Це інструмент для того, хто підтримує сайт. Слухачам Python не потрібен — вони відкривають
 готовий сайт на GitHub Pages.
@@ -20,7 +21,7 @@ from pathlib import Path
 import markdown
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
-from pygments.lexers import CLexer
+from pygments.lexers import RustLexer
 
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs"
@@ -30,7 +31,7 @@ BRANCH = "main"
 
 TOPICS = [
     # (папка, slug на сайті, назва, чи є інтерактивна версія)
-    ("tema-1-rust", "tema-1", "Тема 1. Основи програмування на C", True),
+    ("tema-1-rust", "tema-1", "Тема 1. Основи програмування на Rust", True),
     ("tema-2-algorytmy", "tema-2", "Тема 2. Алгоритми, структури даних і математика", True),
     ("tema-3-embedded", "tema-3", "Тема 3. Embedded-розробка на мікроконтролерах", True),
     ("tema-4-miltech", "tema-4", "Тема 4. MilTech системи: автопілот, дрони, симуляція", True),
@@ -39,8 +40,8 @@ TOPICS = [
 
 
 class LangHtmlFormatter(HtmlFormatter):
-    """Як звичайний HtmlFormatter, але додає мову блоку в <code class="language-c">.
-    За цим класом runner.js знаходить ```c-блоки і додає кнопку «▶ Запустити»."""
+    """Як звичайний HtmlFormatter, але додає мову блоку в <code class="language-rust">.
+    За класом language-c runner.js додає кнопку «▶ Запустити» (пісочниця вміє лише C)."""
 
     def __init__(self, **options):
         self.lang_str = options.pop("lang_str", "") or ""
@@ -54,27 +55,23 @@ class LangHtmlFormatter(HtmlFormatter):
 
 
 def embed_examples(body_html):
-    """Після блоку «cd tema-X/code/lessonNN + gcc один_файл.c -o name && ./name» вставити повний код
-    цього файлу (згорнутий <details>), щоб його можна було переглянути і запустити в браузері (runner.js)."""
+    """Після блоку «cd tema-X/code/lessonNN + rustc --edition 2024 name.rs && ./name» вставити повний код
+    цього файлу (згорнутий <details>), щоб його можна було переглянути, не відкриваючи GitHub."""
 
     def repl(m):
         block = m.group(0)
         text = html.unescape(re.sub(r"<[^>]+>", "", block))
         cd = re.search(r"^\s*cd\s+(tema-[\w-]+/code/lesson\d+)\s*$", text, re.M)
-        gcc = re.search(r"^\s*gcc\s+([^\n]*?)\s-o\s+(\w+)([^\n]*)$", text, re.M)
-        if not cd or not gcc:
+        # лише «rustc ... name.rs && ./name» без аргументів запуску
+        rc = re.search(r"^\s*rustc\s+[^\n]*?(?<!\S)([\w-]+)\.rs\s*&&\s*\./([\w-]+)\s*$", text, re.M)
+        if not cd or not rc or rc.group(1) != rc.group(2):
             return block
-        files = re.findall(r"(?<!\S)([\w-]+\.c)(?!\S)", gcc.group(1))
-        name = gcc.group(2)
-        # лише один .c, без -I, і запуск ./name без аргументів
-        if len(files) != 1 or "-I" in gcc.group(1) or not re.search(rf"&&\s*\./{name}\s*$", gcc.group(3)):
-            return block
-        src = ROOT / cd.group(1) / files[0]
+        src = ROOT / cd.group(1) / f"{rc.group(1)}.rs"
         if not src.is_file():
             return block
-        code_html = highlight(src.read_text(encoding="utf-8"), CLexer(),
-                              LangHtmlFormatter(cssclass="hl", wrapcode=True, lang_str="language-c"))
-        return (block + f'<details class="run-example"><summary>Повний код <code>{html.escape(files[0])}</code> '
+        code_html = highlight(src.read_text(encoding="utf-8"), RustLexer(),
+                              LangHtmlFormatter(cssclass="hl", wrapcode=True, lang_str="language-rust"))
+        return (block + f'<details class="run-example"><summary>Повний код <code>{html.escape(src.name)}</code> '
                 f'з репозиторію</summary>{code_html}</details>')
 
     return re.sub(r'<div class="hl"><pre><span></span><code class="language-bash">.*?</code></pre></div>',
@@ -198,7 +195,7 @@ def page(title, body, nav_html, toc, depth, lesson_info, scripts):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)} · Embedded Dev C</title>
+<title>{html.escape(title)} · Embedded Dev Rust</title>
 <link rel="stylesheet" href="{up}assets/site.css">
 <link rel="stylesheet" href="{up}assets/code.css">
 <link rel="stylesheet" href="{up}assets/runner.css">
@@ -208,7 +205,7 @@ def page(title, body, nav_html, toc, depth, lesson_info, scripts):
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="{up}index.html">Embedded Dev C</a>
+  <a class="brand" href="{up}index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
@@ -344,21 +341,23 @@ def build():
         else:
             rows.append(f'<li class="topic-card"><a href="{REPO_URL}/tree/{BRANCH}/{d}" target="_blank" rel="noopener">'
                         f'<strong>{html.escape(t)}</strong><span>Поки в репозиторії (Markdown)</span></a></li>')
-    home = (f'<h1>Embedded Dev C</h1><p class="lead">Курс підготовки Embedded-інженерів з нуля: мова C, '
-            f'мікроконтролери STM32, автопілот ArduPilot, мережі. Створено разом з компанією-партнером, '
+    home = (f'<h1>Embedded Dev Rust</h1><p class="lead">Курс підготовки Embedded-інженерів з нуля: мова Rust, '
+            f'мікроконтролери STM32 з embassy, автопілот ArduPilot, мережі. Створено разом з компанією-партнером, '
             f'яка працевлаштовує випускників.</p><ul class="topic-cards">{"".join(rows)}</ul>'
             f'<p class="sandbox-promo"><a href="pisochnytsia.html"><strong>Пісочниця C</strong></a> — пиши і запускай програми на C '
-            f'прямо в браузері (справжній компілятор clang у WebAssembly, без встановлення). Кнопка «▶ Запустити» є і біля прикладів в уроках.</p>'
+            f'прямо в браузері (справжній компілятор clang у WebAssembly, без встановлення). Rust з уроків збирай у терміналі: '
+            f'<code>rustc --edition 2024 example.rs &amp;&amp; ./example</code>.</p>'
             f'<p class="muted">Повний курс з кодом і проєктами — у <a href="{REPO_URL}" target="_blank" rel="noopener">репозиторії на GitHub</a>. '
             f'Прогрес зберігається лише у твоєму браузері.</p>')
     home_nav = (f'<p class="nav-topic">Теми курсу</p><ul class="nav-topics">'
                 + "".join(f'<li><a href="{s + "/index.html" if has else REPO_URL + "/tree/" + BRANCH + "/" + d}">{html.escape(t)}</a></li>'
                           for d, s, t, has in TOPICS)
                 + '<li><a href="pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul>')
-    info = {"topic": "", "id": "home", "title": "Embedded Dev C", "lessons": []}
+    info = {"topic": "", "id": "home", "title": "Embedded Dev Rust", "lessons": []}
     (DOCS / "index.html").write_text(page("Головна", home, home_nav, [], 0, info, []), encoding="utf-8")
     print("  index.html")
-    build_sandbox(home_nav)
+    if "--sandbox" in sys.argv:   # пісочниця C — окрема сторінка, без прапорця не перегенеровується
+        build_sandbox(home_nav)
 
 
 def build_sandbox(nav_html):

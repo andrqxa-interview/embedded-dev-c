@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 12. Контроль версій Git · Embedded Dev C</title>
+<title>Урок 12. Контроль версій Git · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,19 +13,19 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на C</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на C, компілятор gcc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання (if, switch)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли (for, while), вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, передача через вказівник, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_vkazivnyky_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Вказівники та пам&#x27;ять: стек і купа</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html" aria-current="page"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_make_i_cmake.html"><span class="nav-num">13</span><span class="nav-name">Make і CMake</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на Rust, компілятор rustc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання: if, match, Option</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли: for, while, loop, вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, посилання, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви, зрізи, вектори і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури, методи, enum і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_volodinnya_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Володіння і позичання: стек, купа, час життя</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html" aria-current="page"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_cargo.html"><span class="nav-num">13</span><span class="nav-name">Cargo: проєкти, крейти, тести, інструменти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_treity_i_uzahalnennya.html"><span class="nav-num">14</span><span class="nav-name">Трейти і узагальнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="15"><a href="15_zamykannya_i_iteratory.html"><span class="nav-num">15</span><span class="nav-name">Замикання, ітератори, колекції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="16"><a href="16_chas_zhyttya_i_rozumni_vkazivnyky.html"><span class="nav-num">16</span><span class="nav-name">Час життя і розумні вказівники</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="17"><a href="17_potoky.html"><span class="nav-num">17</span><span class="nav-name">Потоки і спільні дані: Arc, Mutex, атомарні типи, канали</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="18"><a href="18_async.html"><span class="nav-num">18</span><span class="nav-name">async/await: асинхронність без потоків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="19"><a href="19_unsafe_ffi_makrosy.html"><span class="nav-num">19</span><span class="nav-name">unsafe, FFI, макроси і no_std</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
-    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на C</a></p><h1><span class="lesson-num">Урок 12</span> Контроль версій Git</h1><p class="lesson-meta">Тема 1 · аудиторія 4 год · самостійно 6 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-c/code/lesson12" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-c/12_git.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
+    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><h1><span class="lesson-num">Урок 12</span> Контроль версій Git</h1><p class="lesson-meta">Тема 1 · аудиторія 4 год · самостійно 6 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-rust/code/lesson12" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-rust/12_git.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
 <li>що таке система контролю версій і навіщо вона навіть одній людині;</li>
 <li>репозиторій, коміт, робоча папка, індекс: <code>init</code>, <code>status</code>, <code>add</code>, <code>commit</code>, <code>log</code>, <code>diff</code>;</li>
 <li>гілки і злиття: <code>branch</code>, <code>switch</code>, <code>merge</code>, розв'язання конфлікту;</li>
-<li><code>.gitignore</code> для C-проєкту: що не треба зберігати в репозиторії;</li>
+<li><code>.gitignore</code> для Rust-проєкту: що не треба зберігати в репозиторії;</li>
 <li>GitHub: SSH-ключ або токен, <code>clone</code>, <code>push</code>, <code>pull</code>, pull request.</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
@@ -41,7 +41,7 @@
 називається <strong>коміт</strong> (commit) — як знімок усього проєкту з підписом "що і навіщо змінено".</p>
 <p>Аналогія — бортовий журнал: кожен запис має дату, автора і опис. Можна відкрити будь-який
 старий запис і подивитися, як усе було тоді.</p>
-<p>Без Git люди роблять так: <code>firmware_final.c</code>, <code>firmware_final2.c</code>, <code>firmware_final_REALLY.c</code>.
+<p>Без Git люди роблять так: <code>firmware_final.rs</code>, <code>firmware_final2.rs</code>, <code>firmware_final_REALLY.rs</code>.
 З Git файл один, а вся історія — у репозиторії.</p>
 <p><strong>Репозиторій</strong> (repo) — папка проєкту, в якій Git веде історію (вона зберігається у
 прихованій підпапці <code>.git</code>).</p>
@@ -64,9 +64,9 @@ git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"
 <h3 id="основний-цикл-роботи">Основний цикл роботи</h3>
 <div class="hl"><pre><span></span><code class="language-bash">mkdir<span class="w"> </span>drone-config<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>drone-config
 git<span class="w"> </span>init<span class="w">                       </span><span class="c1"># створити репозиторій у поточній папці</span>
-nano<span class="w"> </span>config.h<span class="w">                  </span><span class="c1"># створити/змінити файл</span>
+nano<span class="w"> </span>config.rs<span class="w">                  </span><span class="c1"># створити/змінити файл</span>
 git<span class="w"> </span>status<span class="w">                     </span><span class="c1"># що змінилось?</span>
-git<span class="w"> </span>add<span class="w"> </span>config.h<span class="w">               </span><span class="c1"># додати в індекс</span>
+git<span class="w"> </span>add<span class="w"> </span>config.rs<span class="w">               </span><span class="c1"># додати в індекс</span>
 git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Додано ліміт висоти"</span><span class="w">   </span><span class="c1"># зберегти коміт</span>
 git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w">              </span><span class="c1"># історія</span>
 </code></pre></div>
@@ -78,7 +78,7 @@ No commits yet
 
 Untracked files:
   (use "git add &lt;file&gt;..." to include in what will be committed)
-    config.h
+    config.rs
 
 nothing added to commit but untracked files present (use "git add" to track)
 </code></pre></div>
@@ -86,7 +86,7 @@ nothing added to commit but untracked files present (use "git add" to track)
 <p>"Untracked" — файл існує, але Git за ним ще не стежить. Після <code>git add</code> і <code>git commit</code>:</p>
 <div class="hl"><pre><span></span><code class="language-text">[main (root-commit) 82c91ff] Додано ліміт висоти
  1 file changed, 1 insertion(+)
- create mode 100644 config.h
+ create mode 100644 config.rs
 </code></pre></div>
 
 <p><code>82c91ff</code> — скорочений <strong>хеш</strong> коміту, його унікальний ідентифікатор (у тебе буде інший).</p>
@@ -137,13 +137,13 @@ nothing added to commit but untracked files present (use "git add" to track)
 </tbody>
 </table>
 <h3 id="читаємо-git-diff">Читаємо git diff</h3>
-<div class="hl"><pre><span></span><code class="language-text">diff --git a/config.h b/config.h
+<div class="hl"><pre><span></span><code class="language-text">diff --git a/config.rs b/config.rs
 index 7ba1e6e..42a7e0e 100644
---- a/config.h
-+++ b/config.h
+--- a/config.rs
++++ b/config.rs
 @@ -1 +1,2 @@
- #define MAX_ALT_M 100
-+#define MIN_BATTERY_PCT 20
+ pub const MAX_ALT_M: u32 = 100;
++pub const MIN_BATTERY_PCT: u8 = 20;
 </code></pre></div>
 
 <p>Рядки з <code>+</code> додано, з <code>-</code> видалено, без знака — контекст (не змінились).</p>
@@ -175,18 +175,18 @@ main:   o---o---o--------o-------M    (M — коміт злиття)
 <p>Якщо в обох гілках змінили <strong>той самий рядок</strong>, Git не знає, яку версію обрати, і питає тебе.
 Реальний приклад: у <code>main</code> ліміт змінили на 150, а в гілці — на 80.</p>
 <div class="hl"><pre><span></span><code class="language-text">$ git merge feature/low-alt
-Auto-merging config.h
-CONFLICT (content): Merge conflict in config.h
+Auto-merging config.rs
+CONFLICT (content): Merge conflict in config.rs
 Automatic merge failed; fix conflicts and then commit the result.
 </code></pre></div>
 
 <p>Git вписав у файл обидві версії з маркерами:</p>
 <div class="hl"><pre><span></span><code class="language-text">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
-#define MAX_ALT_M 150
+pub const MAX_ALT_M: u32 = 150;
 =======
-#define MAX_ALT_M 80
+pub const MAX_ALT_M: u32 = 80;
 &gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/low-alt
-#define MIN_BATTERY_PCT 20
+pub const MIN_BATTERY_PCT: u8 = 20;
 </code></pre></div>
 
 <ul>
@@ -197,7 +197,7 @@ Automatic merge failed; fix conflicts and then commit the result.
 <p>Як розв'язати:
 1. Відкрий файл, залиш правильний варіант (або поєднай), <strong>видали всі три рядки-маркери</strong>.
 2. Збери проєкт і переконайся, що він компілюється.
-3. <code>git add config.h</code> — позначити конфлікт розв'язаним.
+3. <code>git add config.rs</code> — позначити конфлікт розв'язаним.
 4. <code>git commit -m "Злиття: ліміт 80 м"</code>.</p>
 <p>Передумав зливати — <code>git merge --abort</code> поверне все як було.</p>
 <p>Історія після злиття (<code>git log --oneline --graph</code>):</p>
@@ -211,29 +211,26 @@ Automatic merge failed; fix conflicts and then commit the result.
 </code></pre></div>
 
 <p>Конфлікт — не помилка і не аварія, а звичайна робоча ситуація.</p>
-<h3 id="gitignore-для-c-проєкту">.gitignore для C-проєкту</h3>
-<p>Деякі файли <strong>не повинні</strong> потрапляти в репозиторій: зібрані програми і об'єктні файли (їх
-можна зібрати знову), папки збірки, налаштування редактора, паролі. Створи у корені файл
-<code>.gitignore</code>:</p>
-<div class="hl"><pre><span></span><code class="language-text"># об'єктні файли і результати збірки C
+<h3 id="gitignore-для-rust-проєкту">.gitignore для Rust-проєкту</h3>
+<p>Деякі файли <strong>не повинні</strong> потрапляти в репозиторій: зібрані програми (їх можна зібрати знову),
+папки збірки, налаштування редактора, паролі. Створи у корені файл <code>.gitignore</code>:</p>
+<div class="hl"><pre><span></span><code class="language-text"># папка збірки cargo (урок 13) - сотні мегабайтів проміжних файлів
+target/
+
+# виконувані файли вправ, зібрані rustc (без розширення)
+example
+exercises
+
+# проміжні файли з уроку 1 (rustc --emit)
+*.ll
+*.s
 *.o
-*.d
-*.a
-*.so
-*.out
+
+# файли прошивки мікроконтролера (тема 3)
 *.elf
 *.bin
 *.hex
 *.map
-
-# папки збірки (CMake, Make з уроку 13)
-build/
-build-*/
-
-# виконувані файли вправ (без розширення)
-example
-exercises
-example_asan
 
 # редактори та система
 .vscode/
@@ -244,6 +241,9 @@ example_asan
 *.key
 </code></pre></div>
 
+<p><code>cargo new</code> (урок 13) сам створює <code>.gitignore</code> з рядком <code>/target</code>. А от файл <code>Cargo.lock</code> у
+застосунках і прошивках <strong>комітять</strong>: він фіксує точні версії залежностей, щоб завтра проєкт
+зібрався так само, як сьогодні.</p>
 <p><code>.elf</code>, <code>.bin</code>, <code>.hex</code>, <code>.map</code> — файли прошивки мікроконтролера, які з'являться в темі 3.</p>
 <p>Якщо випадково закомітив пароль чи токен — вважай його скомпрометованим і зміни: історія
 Git зберігає все, навіть після видалення файлу.</p>
@@ -314,7 +314,7 @@ git<span class="w"> </span>pull<span class="w">                        </span><s
 <p><strong>Pull request</strong> (PR) — це "прохання влити мою гілку в <code>main</code>" разом з обговоренням. Так
 працюють ArduPilot, PX4 і практично кожна компанія.</p>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
-<p>Цей урок — практичний, коду C для нього немає. Виконай "Практичне завдання" нижче повністю:
+<p>Цей урок — практичний, коду Rust для нього немає. Виконай "Практичне завдання" нижче повністю:
 це і є приклад.</p>
 <p>Перевір, що Git встановлено:</p>
 <div class="hl"><pre><span></span><code class="language-bash">git<span class="w"> </span>--version
@@ -347,9 +347,9 @@ git<span class="w"> </span>pull<span class="w">                        </span><s
 <td><code>git status</code> перед кожним комітом</td>
 </tr>
 <tr>
-<td>Закомітили <code>*.o</code>, бінарники або <code>build/</code></td>
+<td>Закомітили <code>target/</code> або бінарники</td>
 <td>репозиторій роздувається, конфлікти в бінарних файлах</td>
-<td><code>.gitignore</code> + <code>git rm -r --cached build</code></td>
+<td><code>.gitignore</code> + <code>git rm -r --cached target</code></td>
 </tr>
 <tr>
 <td><code>git push</code> відхилено (<code>rejected</code>, <code>fetch first</code>)</td>
@@ -392,12 +392,12 @@ git<span class="w"> </span>pull<span class="w">                        </span><s
 </tr>
 <tr>
 <td>2</td>
-<td>Створи папку <code>~/my-embedded</code>, ініціалізуй репозиторій, скопіюй туди свої розв'язані <code>exercises.c</code> з уроків 3–6 (кожен у свою папку <code>lesson03/</code> ...), зроби коміт на кожен урок (4 коміти)</td>
+<td>Створи папку <code>~/my-embedded</code>, ініціалізуй репозиторій, скопіюй туди свої розв'язані <code>exercises.rs</code> з уроків 3–6 (кожен у свою папку <code>lesson03/</code> ...), зроби коміт на кожен урок (4 коміти)</td>
 <td>★</td>
 </tr>
 <tr>
 <td>3</td>
-<td>Збери одну вправу (з'явиться бінарник <code>exercises</code>), а також <code>gcc -c exercises.c</code> (з'явиться <code>exercises.o</code>). Переконайся, що <code>git status</code> їх бачить. Створи <code>.gitignore</code> з розділу уроку, переконайся, що вони зникли зі <code>status</code>, закоміть <code>.gitignore</code></td>
+<td>Збери одну вправу (з'явиться бінарник <code>exercises</code>), а також <code>rustc --edition 2024 --emit=obj exercises.rs</code> (з'явиться <code>exercises.o</code>). Переконайся, що <code>git status</code> їх бачить. Створи <code>.gitignore</code> з розділу уроку, переконайся, що вони зникли зі <code>status</code>, закоміть <code>.gitignore</code></td>
 <td>★★</td>
 </tr>
 <tr>
@@ -412,7 +412,7 @@ git<span class="w"> </span>pull<span class="w">                        </span><s
 </tr>
 <tr>
 <td>6</td>
-<td>Створи конфлікт навмисно: у гілці <code>exp</code> і в <code>main</code> зміни <strong>той самий</strong> рядок <code>.c</code>-файлу по-різному, злий, розв'яжи конфлікт, переконайся, що файл компілюється, закоміть. Покажи <code>git log --oneline --graph</code></td>
+<td>Створи конфлікт навмисно: у гілці <code>exp</code> і в <code>main</code> зміни <strong>той самий</strong> рядок <code>.rs</code>-файлу по-різному, злий, розв'яжи конфлікт, переконайся, що файл компілюється, закоміть. Покажи <code>git log --oneline --graph</code></td>
 <td>★★★</td>
 </tr>
 <tr>
@@ -428,7 +428,7 @@ git<span class="w"> </span>pull<span class="w">                        </span><s
 </tbody>
 </table>
 <p><strong>Результат для викладача:</strong> посилання на GitHub-репозиторій, де видно: щонайменше 7 комітів,
-<code>.gitignore</code> (і жодного <code>.o</code> чи бінарника в репозиторії), коміт злиття з конфліктом і закритий
+<code>.gitignore</code> (і жодного <code>target/</code> чи бінарника в репозиторії), коміт злиття з конфліктом і закритий
 pull request.</p>
 </section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
 <ol>
@@ -448,9 +448,9 @@ pull request.</p>
 <details><summary>Відповідь</summary>Коли в обох гілках змінено ті самі рядки. Відкрити файл, обрати правильний варіант, видалити маркери <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>, перевірити збірку, потім <code>git add</code> і <code>git commit</code>.</details></p>
 </li>
 <li>
-<p>Чому <code>*.o</code> і виконувані файли додають у <code>.gitignore</code>?
+<p>Чому <code>target/</code> і виконувані файли додають у <code>.gitignore</code>?
  <br />
-<details><summary>Відповідь</summary>Вони генеруються з <code>.c</code>-файлів і залежать від комп'ютера та компілятора. Їх завжди можна зібрати заново, а в репозиторії вони лише роздувають історію і дають конфлікти.</details></p>
+<details><summary>Відповідь</summary>Вони генеруються з <code>.rs</code>-файлів і залежать від комп'ютера та компілятора. Їх завжди можна зібрати заново, а в репозиторії вони лише роздувають історію і дають конфлікти.</details></p>
 </li>
 <li>
 <p>Що таке pull request?
@@ -464,13 +464,13 @@ pull request.</p>
 <li>Git зберігає історію: робоча папка -&gt; <code>git add</code> -&gt; індекс -&gt; <code>git commit</code> -&gt; історія.</li>
 <li><code>git status</code>, <code>git diff</code>, <code>git log --oneline</code> — дивись, що відбувається, постійно.</li>
 <li>Гілки: <code>git switch -c назва</code>, злиття — <code>git merge</code>; конфлікт розв'язують вручну, прибираючи маркери.</li>
-<li><code>.gitignore</code> для C: <code>*.o</code>, <code>build/</code>, бінарники, файли прошивки, секрети; секрет у коміті = скомпрометований секрет.</li>
+<li><code>.gitignore</code> для Rust: <code>target/</code>, бінарники, файли прошивки, секрети (а <code>Cargo.lock</code> — комітять); секрет у коміті = скомпрометований секрет.</li>
 <li>GitHub: SSH-ключ або токен, <code>push</code> / <code>pull</code>; у команді зміни йдуть через pull request.</li>
-</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="11_pomylky_i_vidlagodzhennya.html">← Урок 11. Обробка помилок та відлагодження</a><a class="next" href="13_make_i_cmake.html">Урок 13. Make і CMake →</a></nav>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="11_pomylky_i_vidlagodzhennya.html">← Урок 11. Обробка помилок та відлагодження</a><a class="next" href="13_cargo.html">Урок 13. Cargo: проєкти, крейти, тести, інструменти →</a></nav>
   </main>
   <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
 </div>
-<script>window.LESSON = {"topic": "tema-1", "id": "12", "title": "Урок 12. Контроль версій Git", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"]};</script>
+<script>window.LESSON = {"topic": "tema-1", "id": "12", "title": "Урок 12. Контроль версій Git", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]};</script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/runner.js" defer></script>
 <script src="../assets/widgets/git-graph.js" defer></script>

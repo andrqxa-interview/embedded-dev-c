@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 15. Замикання, ітератори, колекції · Embedded Dev Rust</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/code.css">
+<link rel="stylesheet" href="../assets/runner.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">До змісту</a>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
+  <div class="progress-mini" aria-live="polite"></div>
+  <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на Rust, компілятор rustc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання: if, match, Option</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли: for, while, loop, вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, посилання, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви, зрізи, вектори і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури, методи, enum і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_volodinnya_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Володіння і позичання: стек, купа, час життя</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_cargo.html"><span class="nav-num">13</span><span class="nav-name">Cargo: проєкти, крейти, тести, інструменти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_treity_i_uzahalnennya.html"><span class="nav-num">14</span><span class="nav-name">Трейти і узагальнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="15"><a href="15_zamykannya_i_iteratory.html" aria-current="page"><span class="nav-num">15</span><span class="nav-name">Замикання, ітератори, колекції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="16"><a href="16_chas_zhyttya_i_rozumni_vkazivnyky.html"><span class="nav-num">16</span><span class="nav-name">Час життя і розумні вказівники</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="17"><a href="17_potoky.html"><span class="nav-num">17</span><span class="nav-name">Потоки і спільні дані: Arc, Mutex, атомарні типи, канали</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="18"><a href="18_async.html"><span class="nav-num">18</span><span class="nav-name">async/await: асинхронність без потоків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="19"><a href="19_unsafe_ffi_makrosy.html"><span class="nav-num">19</span><span class="nav-name">unsafe, FFI, макроси і no_std</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <main id="main" class="content">
+    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><h1><span class="lesson-num">Урок 15</span> Замикання, ітератори, колекції</h1><p class="lesson-meta">Тема 1 · аудиторія 4 год · самостійно 6 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-rust/code/lesson15" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-rust/15_zamykannya_i_iteratory.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
+<ul>
+<li><strong>замикання</strong> (closures) — анонімні функції, що захоплюють змінні з оточення;</li>
+<li><code>Fn</code>, <code>FnMut</code>, <code>FnOnce</code> і <code>move</code>; функції, що приймають і повертають замикання;</li>
+<li><strong>ітератори</strong>: <code>iter</code>, <code>iter_mut</code>, <code>into_iter</code>; ланцюжки <code>map</code>, <code>filter</code>, <code>enumerate</code>, <code>zip</code>,
+  <code>windows</code>, <code>take</code>, <code>skip</code>; споживачі <code>sum</code>, <code>count</code>, <code>fold</code>, <code>any</code>, <code>all</code>, <code>position</code>, <code>collect</code>;</li>
+<li>ледачість ітераторів і власний ітератор через трейт <code>Iterator</code>;</li>
+<li>колекції <code>HashMap</code>, <code>HashSet</code>, <code>VecDeque</code>, <code>BTreeMap</code> і що з них є без купи.</li>
+</ul>
+</section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
+<p>Обробка даних датчиків — це майже завжди "пройти по масиву, відфільтрувати, перетворити,
+порахувати": середнє по банках батареї, шум між сусідніми вимірами, розбір рядка NMEA. У C це
+цикл <code>for</code> з індексом, де легко вийти за межі масиву на одиницю (урок 6). Ітератори Rust роблять
+те саме без індексів — і після оптимізації дають такий самий машинний код, як ручний цикл
+(це називають "абстракцією нульової вартості"). Більшість методів ітераторів є в <code>core</code>, тобто
+працюють і в прошивці без купи.</p>
+<p>Замикання — це спосіб передати "шматок поведінки": обробник події, умову повторної спроби,
+функцію перерахунку одиниць. В embassy (урок 18, тема 3) ти постійно передаватимеш замикання й
+асинхронні блоки.</p>
+</section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
+<h3 id="замикання">Замикання</h3>
+<p><strong>Замикання</strong> — функція без імені, записана прямо у виразі:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">double</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">|</span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="o">|</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">          </span><span class="c1">// параметри між | |, тіло - вираз</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">add</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">|</span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="o">|</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="p">};</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">double</span><span class="p">(</span><span class="mi">21</span><span class="p">));</span><span class="w">           </span><span class="c1">// 42</span>
+</code></pre></div>
+
+<p>Типи параметрів зазвичай можна не писати — компілятор виведе з використання. Головна відмінність
+від <code>fn</code> — замикання <strong>захоплює</strong> змінні з місця, де його створено:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">120.0</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">too_high</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">|</span><span class="n">alt</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="o">|</span><span class="w"> </span><span class="n">alt</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">limit</span><span class="p">;</span><span class="w">    </span><span class="c1">// бачить limit</span>
+<span class="n">too_high</span><span class="p">(</span><span class="mf">130.0</span><span class="p">);</span><span class="w">                          </span><span class="c1">// true</span>
+</code></pre></div>
+
+<p>Звичайна <code>fn</code> так не вміє: їй довелося б передати <code>limit</code> параметром.</p>
+<h3 id="fn-fnmut-fnonce">Fn, FnMut, FnOnce</h3>
+<p>Як саме замикання захоплює змінну, залежить від того, що воно з нею робить. Від цього залежить і
+його трейт (урок 14):</p>
+<table>
+<thead>
+<tr>
+<th>Трейт</th>
+<th>Що робить із захопленим</th>
+<th>Скільки разів можна викликати</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Fn</code></td>
+<td>лише читає (<code>&amp;</code>)</td>
+<td>скільки завгодно</td>
+</tr>
+<tr>
+<td><code>FnMut</code></td>
+<td>змінює (<code>&amp;mut</code>)</td>
+<td>скільки завгодно, але саме замикання — <code>mut</code></td>
+</tr>
+<tr>
+<td><code>FnOnce</code></td>
+<td>забирає у власність і знищує/віддає</td>
+<td>один раз</td>
+</tr>
+</tbody>
+</table>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">calls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">calls</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">       </span><span class="c1">// змінює calls - FnMut</span>
+<span class="n">count</span><span class="p">();</span>
+<span class="n">count</span><span class="p">();</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{calls}"</span><span class="p">);</span><span class="w">                 </span><span class="c1">// 2 - позичання закінчилось</span>
+</code></pre></div>
+
+<p>Функція, що приймає замикання, — це узагальнена функція з обмеженням-трейтом:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">fn</span><span class="w"> </span><span class="nf">retry</span><span class="o">&lt;</span><span class="n">F</span><span class="p">:</span><span class="w"> </span><span class="nb">FnMut</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="o">&gt;</span><span class="p">(</span><span class="k">mut</span><span class="w"> </span><span class="n">attempt</span><span class="p">:</span><span class="w"> </span><span class="nc">F</span><span class="p">,</span><span class="w"> </span><span class="n">max</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">1</span><span class="o">..=</span><span class="n">max</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">attempt</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">i</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="nb">None</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Вимагай найслабше, що тобі треба: <code>FnOnce</code> приймає будь-яке замикання, <code>FnMut</code> — ті, що можна
+викликати багато разів, <code>Fn</code> — лише ті, що нічого не змінюють.</p>
+<h3 id="move">move</h3>
+<p><code>move</code> перед замиканням змушує його <strong>забрати</strong> захоплені змінні у власність, а не позичити.
+Це потрібно, коли замикання живе довше за функцію, що його створила, — наприклад, повертається з
+неї або передається в інший потік (<a href="17_potoky.html">урок 17</a>):</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">fn</span><span class="w"> </span><span class="nf">make_scaler</span><span class="p">(</span><span class="n">k</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">impl</span><span class="w"> </span><span class="nb">Fn</span><span class="p">(</span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">move</span><span class="w"> </span><span class="o">|</span><span class="n">x</span><span class="o">|</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">k</span><span class="w">        </span><span class="c1">// без move: closure may outlive the current function, but it borrows `k`</span>
+<span class="p">}</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">to_feet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">make_scaler</span><span class="p">(</span><span class="mf">3.28084</span><span class="p">);</span>
+<span class="n">to_feet</span><span class="p">(</span><span class="mf">120.0</span><span class="p">);</span><span class="w">           </span><span class="c1">// 393.7</span>
+</code></pre></div>
+
+<p><code>impl Fn(f64) -&gt; f64</code> у типі результату — "якесь замикання з такою сигнатурою" (у кожного замикання
+свій унікальний тип, назвати його неможливо).</p>
+<h3 id="ітератори">Ітератори</h3>
+<p><strong>Ітератор</strong> — будь-що, що реалізує трейт <code>Iterator</code>: метод <code>next()</code>, який повертає <code>Some(елемент)</code>,
+поки елементи є, і <code>None</code>, коли скінчились. Цикл <code>for</code> — це просто виклик <code>next()</code> до <code>None</code>.</p>
+<p>Три способи отримати ітератор з колекції:</p>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>Елементи</th>
+<th>Колекція після</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>v.iter()</code> (або <code>for x in &amp;v</code>)</td>
+<td><code>&amp;T</code></td>
+<td>ціла</td>
+</tr>
+<tr>
+<td><code>v.iter_mut()</code> (або <code>for x in &amp;mut v</code>)</td>
+<td><code>&amp;mut T</code> — можна змінювати</td>
+<td>ціла</td>
+</tr>
+<tr>
+<td><code>v.into_iter()</code> (або <code>for x in v</code>)</td>
+<td><code>T</code> — забирає власність</td>
+<td>переміщена (<code>Vec</code>); масив <code>Copy</code>-типів копіюється</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Адаптери</strong> перетворюють ітератор на інший ітератор:</p>
+<table>
+<thead>
+<tr>
+<th>Адаптер</th>
+<th>Що робить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>map(f)</code></td>
+<td>кожен елемент перетворити</td>
+</tr>
+<tr>
+<td><code>filter(p)</code></td>
+<td>залишити ті, для яких умова істинна</td>
+</tr>
+<tr>
+<td><code>filter_map(f)</code></td>
+<td>перетворити і викинути <code>None</code> (зручно з <code>parse().ok()</code>)</td>
+</tr>
+<tr>
+<td><code>enumerate()</code></td>
+<td>пари <code>(індекс, елемент)</code></td>
+</tr>
+<tr>
+<td><code>zip(other)</code></td>
+<td>пари з двох ітераторів</td>
+</tr>
+<tr>
+<td><code>take(n)</code> / <code>skip(n)</code></td>
+<td>перші n / пропустити n</td>
+</tr>
+<tr>
+<td><code>take_while(p)</code> / <code>skip_while(p)</code></td>
+<td>поки умова істинна</td>
+</tr>
+<tr>
+<td><code>rev()</code></td>
+<td>у зворотному порядку</td>
+</tr>
+<tr>
+<td><code>copied()</code> / <code>cloned()</code></td>
+<td><code>&amp;T</code> → <code>T</code></td>
+</tr>
+<tr>
+<td><code>chain(other)</code></td>
+<td>один за одним</td>
+</tr>
+<tr>
+<td><code>step_by(n)</code></td>
+<td>кожен n-й</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Споживачі</strong> проходять ітератор до кінця і повертають результат:</p>
+<table>
+<thead>
+<tr>
+<th>Споживач</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sum()</code>, <code>product()</code></td>
+<td>сума, добуток (тип часто треба вказати: <code>sum::&lt;f64&gt;()</code>)</td>
+</tr>
+<tr>
+<td><code>count()</code></td>
+<td>кількість</td>
+</tr>
+<tr>
+<td><code>min()</code>, <code>max()</code></td>
+<td><code>Option</code> (для <code>f64</code> — <code>fold</code> або <code>reduce(f64::min)</code>)</td>
+</tr>
+<tr>
+<td><code>fold(init, f)</code></td>
+<td>згортка: <code>fold(0, \|acc, x\| acc ^ x)</code></td>
+</tr>
+<tr>
+<td><code>any(p)</code>, <code>all(p)</code></td>
+<td><code>bool</code></td>
+</tr>
+<tr>
+<td><code>find(p)</code>, <code>position(p)</code></td>
+<td><code>Option&lt;елемент&gt;</code>, <code>Option&lt;індекс&gt;</code></td>
+</tr>
+<tr>
+<td><code>last()</code>, <code>nth(n)</code></td>
+<td><code>Option</code></td>
+</tr>
+<tr>
+<td><code>for_each(f)</code></td>
+<td>виконати дію для кожного</td>
+</tr>
+<tr>
+<td><code>collect()</code></td>
+<td>зібрати у <code>Vec</code>, <code>String</code>, <code>HashMap</code>... — тип треба вказати</td>
+</tr>
+</tbody>
+</table>
+<p>Приклад з уроку — слабкі банки батареї одним ланцюжком:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">weak</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="p">(</span><span class="kt">usize</span><span class="p">,</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cells</span>
+<span class="w">    </span><span class="p">.</span><span class="n">iter</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">enumerate</span><span class="p">()</span><span class="w">                    </span><span class="c1">// (0, &amp;4.12), (1, &amp;4.08), ...</span>
+<span class="w">    </span><span class="p">.</span><span class="n">filter</span><span class="p">(</span><span class="o">|</span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="o">|</span><span class="w"> </span><span class="o">**</span><span class="n">v</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">3.7</span><span class="p">)</span><span class="w">     </span><span class="c1">// v - це &amp;&amp;f64: посилання на елемент ітератора iter()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">v</span><span class="p">))</span><span class="w">      </span><span class="c1">// номер з 1, значення</span>
+<span class="w">    </span><span class="p">.</span><span class="n">collect</span><span class="p">();</span>
+</code></pre></div>
+
+<p><code>windows(n)</code> (метод зрізу, не ітератора) дає перекривні шматки — ідеально для різниць між
+сусідніми вимірами:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">climbs</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">alts</span><span class="p">.</span><span class="n">windows</span><span class="p">(</span><span class="mi">2</span><span class="p">).</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="n">w</span><span class="o">|</span><span class="w"> </span><span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]).</span><span class="n">collect</span><span class="p">();</span>
+</code></pre></div>
+
+<p>Сусідні методи: <code>chunks(n)</code> — шматки без перекриття (пакети по 8 байтів), <code>split(|b| ...)</code> — розбити
+зріз за умовою.</p>
+<h3 id="ітератори-ледачі">Ітератори ледачі</h3>
+<p>Адаптери <strong>нічого не роблять</strong>, доки результат не споживе споживач:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="n">v</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="n">x</span><span class="o">|</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span><span class="w">       </span><span class="c1">// warning: unused `Map` that must be used - нічого не виконано</span>
+</code></pre></div>
+
+<p>Тому можна працювати навіть з нескінченними джерелами:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">evens</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">..</span><span class="p">).</span><span class="n">filter</span><span class="p">(</span><span class="o">|</span><span class="n">n</span><span class="o">|</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">).</span><span class="n">take</span><span class="p">(</span><span class="mi">4</span><span class="p">).</span><span class="n">collect</span><span class="p">();</span><span class="w">   </span><span class="c1">// [2, 4, 6, 8]</span>
+</code></pre></div>
+
+<p>Ланцюжок обробляє елементи по одному і не створює проміжних масивів. Тому <code>iter().filter().map().sum()</code>
+працює без купи — <code>collect()</code> у <code>Vec</code> потрібен лише тоді, коли результат треба зберегти.</p>
+<h3 id="collect-і-вказання-типу">collect і вказання типу</h3>
+<p><code>collect</code> вміє збирати в різні колекції, тому компілятор не знає, у яку саме. Скажи йому:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u16</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">it</span><span class="p">.</span><span class="n">collect</span><span class="p">();</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">it</span><span class="p">.</span><span class="n">collect</span><span class="p">::</span><span class="o">&lt;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">_</span><span class="o">&gt;&gt;</span><span class="p">();</span><span class="w">             </span><span class="c1">// "турбориба" ::&lt;&gt; - _ означає "виведи сам"</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">s</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">chars</span><span class="p">.</span><span class="n">collect</span><span class="p">();</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">r</span><span class="p">:</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u16</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parts</span><span class="p">.</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="n">s</span><span class="o">|</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">parse</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">u16</span><span class="o">&gt;</span><span class="p">()).</span><span class="n">collect</span><span class="p">();</span><span class="w">   </span><span class="c1">// перша помилка - Err</span>
+</code></pre></div>
+
+<p>Останній рядок — корисний трюк: ітератор <code>Result</code> збирається в <code>Result&lt;Vec&gt;</code>. Якщо всі успішні —
+<code>Ok(вектор)</code>, інакше перша помилка.</p>
+<h3 id="власний-ітератор">Власний ітератор</h3>
+<p>Реалізуй <code>Iterator</code> — і отримаєш усі адаптери й споживачі безкоштовно:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">struct</span><span class="w"> </span><span class="nc">Countdown</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">left</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="nb">Iterator</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">Countdown</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="nc">Item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">u32</span><span class="p">;</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">next</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">left</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="nb">None</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">left</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="nb">Some</span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">left</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">s</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Countdown</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">left</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">}.</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="n">n</span><span class="o">|</span><span class="w"> </span><span class="n">n</span><span class="p">.</span><span class="n">to_string</span><span class="p">()).</span><span class="n">collect</span><span class="p">();</span><span class="w">   </span><span class="c1">// ["3", "2", "1"]</span>
+</code></pre></div>
+
+<h3 id="не-змінюй-колекцію-поки-ітеруєш">Не змінюй колекцію, поки ітеруєш</h3>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">for</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="o">&amp;</span><span class="n">v</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">*</span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="mi">3</span><span class="p">);</span><span class="w"> </span><span class="p">}</span><span class="w">    </span><span class="c1">// ПОМИЛКА: cannot borrow `v` as mutable because it is also borrowed as immutable</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>У C++ таке компілюється і падає під час роботи (перевиділення пам'яті під час обходу). Rust
+забороняє ще під час компіляції. Рішення: зібрати зміни окремо і застосувати після циклу, або
+<code>v.retain(|x| ...)</code> для видалення.</p>
+<h3 id="колекції">Колекції</h3>
+<table>
+<thead>
+<tr>
+<th>Колекція</th>
+<th>Що це</th>
+<th>Коли</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Vec&lt;T&gt;</code></td>
+<td>динамічний масив</td>
+<td>за замовчуванням</td>
+</tr>
+<tr>
+<td><code>VecDeque&lt;T&gt;</code></td>
+<td>кільцевий буфер: швидко додавати/брати з обох кінців</td>
+<td>черга команд, історія вимірів</td>
+</tr>
+<tr>
+<td><code>HashMap&lt;K, V&gt;</code></td>
+<td>словник ключ → значення</td>
+<td>лічильники, налаштування за іменем</td>
+</tr>
+<tr>
+<td><code>HashSet&lt;T&gt;</code></td>
+<td>множина без повторів</td>
+<td>які ID дронів уже бачили</td>
+</tr>
+<tr>
+<td><code>BTreeMap&lt;K, V&gt;</code></td>
+<td>словник, відсортований за ключем</td>
+<td>журнал за часом</td>
+</tr>
+</tbody>
+</table>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">collections</span><span class="p">::</span><span class="n">HashMap</span><span class="p">;</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">counts</span><span class="p">:</span><span class="w"> </span><span class="nc">HashMap</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="kt">u32</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HashMap</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="k">for</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="o">*</span><span class="n">counts</span><span class="p">.</span><span class="n">entry</span><span class="p">(</span><span class="n">mode</span><span class="p">).</span><span class="n">or_insert</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">     </span><span class="c1">// є - збільшити, немає - вставити 0 і збільшити</span>
+<span class="p">}</span>
+<span class="n">counts</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="s">"LOITER"</span><span class="p">);</span><span class="w">                          </span><span class="c1">// Option&lt;&amp;u32&gt;</span>
+</code></pre></div>
+
+<p>Усі вони живуть у купі. Для прошивки є аналоги з фіксованою місткістю в <code>heapless</code>:
+<code>heapless::Vec&lt;T, N&gt;</code>, <code>heapless::Deque&lt;T, N&gt;</code>, <code>heapless::FnvIndexMap&lt;K, V, N&gt;</code>,
+<code>heapless::spsc::Queue</code> — черга між перериванням і основним кодом (тема 3).</p>
+</section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-1-rust/code/lesson15
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>example.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
+</code></pre></div><details class="run-example"><summary>Повний код <code>example.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Урок 15. Замикання, ітератори і колекції.</span>
+<span class="c1">// Збірка: rustc --edition 2024 example.rs &amp;&amp; ./example</span>
+
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">collections</span><span class="p">::</span><span class="n">HashMap</span><span class="p">;</span>
+
+<span class="c1">// Власний ітератор: зворотний відлік до старту</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Countdown</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">left</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="nb">Iterator</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">Countdown</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="nc">Item</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">u32</span><span class="p">;</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">next</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">left</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">None</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">left</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="nb">Some</span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">left</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Функція, що приймає замикання</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">retry</span><span class="o">&lt;</span><span class="n">F</span><span class="p">:</span><span class="w"> </span><span class="nb">FnMut</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="o">&gt;</span><span class="p">(</span><span class="k">mut</span><span class="w"> </span><span class="n">attempt</span><span class="p">:</span><span class="w"> </span><span class="nc">F</span><span class="p">,</span><span class="w"> </span><span class="n">max</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">1</span><span class="o">..=</span><span class="n">max</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">attempt</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">i</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="nb">None</span>
+<span class="p">}</span>
+
+<span class="c1">// Функція, що повертає замикання</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">make_scaler</span><span class="p">(</span><span class="n">k</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">impl</span><span class="w"> </span><span class="nb">Fn</span><span class="p">(</span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">move</span><span class="w"> </span><span class="o">|</span><span class="n">x</span><span class="o">|</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">k</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Замикання ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">120.0</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">too_high</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">|</span><span class="n">alt</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="o">|</span><span class="w"> </span><span class="n">alt</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">limit</span><span class="p">;</span><span class="w"> </span><span class="c1">// захоплює limit з оточення</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"130 м вище ліміту? {}"</span><span class="p">,</span><span class="w"> </span><span class="n">too_high</span><span class="p">(</span><span class="mf">130.0</span><span class="p">));</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">calls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">retry</span><span class="p">(</span>
+<span class="w">        </span><span class="o">||</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">calls</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="c1">// змінює захоплену змінну - це FnMut</span>
+<span class="w">            </span><span class="n">calls</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="mi">5</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"з'єднання на спробі {result:?}, викликів {calls}"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">to_feet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">make_scaler</span><span class="p">(</span><span class="mf">3.28084</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"120 м = {:.1} футів"</span><span class="p">,</span><span class="w"> </span><span class="n">to_feet</span><span class="p">(</span><span class="mf">120.0</span><span class="p">));</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Ітератори: ланцюжок ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">cells</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">4.12</span><span class="p">,</span><span class="w"> </span><span class="mf">4.08</span><span class="p">,</span><span class="w"> </span><span class="mf">3.61</span><span class="p">,</span><span class="w"> </span><span class="mf">4.10</span><span class="p">,</span><span class="w"> </span><span class="mf">3.55</span><span class="p">,</span><span class="w"> </span><span class="mf">4.05</span><span class="p">];</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">weak</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="p">(</span><span class="kt">usize</span><span class="p">,</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cells</span>
+<span class="w">        </span><span class="p">.</span><span class="n">iter</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="n">enumerate</span><span class="p">()</span><span class="w"> </span><span class="c1">// (індекс, &amp;значення)</span>
+<span class="w">        </span><span class="p">.</span><span class="n">filter</span><span class="p">(</span><span class="o">|</span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="o">|</span><span class="w"> </span><span class="o">**</span><span class="n">v</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">3.7</span><span class="p">)</span><span class="w"> </span><span class="c1">// лише слабкі банки</span>
+<span class="w">        </span><span class="p">.</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">v</span><span class="p">))</span><span class="w"> </span><span class="c1">// номер з 1</span>
+<span class="w">        </span><span class="p">.</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"слабкі банки: {weak:?}"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">total</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cells</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">sum</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">min</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cells</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">copied</span><span class="p">().</span><span class="n">fold</span><span class="p">(</span><span class="kt">f64</span><span class="p">::</span><span class="n">INFINITY</span><span class="p">,</span><span class="w"> </span><span class="kt">f64</span><span class="p">::</span><span class="n">min</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"сума {total:.2} В, мінімум {min:.2} В"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"усі вище 3.5 В? {}"</span><span class="p">,</span><span class="w"> </span><span class="n">cells</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">all</span><span class="p">(</span><span class="o">|&amp;</span><span class="n">v</span><span class="o">|</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">3.5</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"перша нижче 3.6 В: {:?}"</span><span class="p">,</span><span class="w"> </span><span class="n">cells</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">position</span><span class="p">(</span><span class="o">|&amp;</span><span class="n">v</span><span class="o">|</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">3.6</span><span class="p">));</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== windows і zip ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">alts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">12.0</span><span class="p">,</span><span class="w"> </span><span class="mf">30.0</span><span class="p">,</span><span class="w"> </span><span class="mf">41.0</span><span class="p">,</span><span class="w"> </span><span class="mf">40.0</span><span class="p">];</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">climbs</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">alts</span><span class="p">.</span><span class="n">windows</span><span class="p">(</span><span class="mi">2</span><span class="p">).</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="n">w</span><span class="o">|</span><span class="w"> </span><span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">w</span><span class="p">[</span><span class="mi">0</span><span class="p">]).</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"набір висоти по кроках: {climbs:?}"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s">"WP1"</span><span class="p">,</span><span class="w"> </span><span class="s">"WP2"</span><span class="p">,</span><span class="w"> </span><span class="s">"WP3"</span><span class="p">];</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">dist</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">120</span><span class="p">,</span><span class="w"> </span><span class="mi">85</span><span class="p">,</span><span class="w"> </span><span class="mi">230</span><span class="p">];</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">names</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">zip</span><span class="p">(</span><span class="n">dist</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  {n}: {d} м"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== filter_map: розбір з пропуском сміття ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"1200,1350,err,1410,,1390"</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">rpm</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u16</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">raw</span><span class="p">.</span><span class="n">split</span><span class="p">(</span><span class="sc">','</span><span class="p">).</span><span class="n">filter_map</span><span class="p">(</span><span class="o">|</span><span class="n">s</span><span class="o">|</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">parse</span><span class="p">().</span><span class="n">ok</span><span class="p">()).</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{rpm:?}"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Ліниві ітератори ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">evens</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="o">..</span><span class="p">).</span><span class="n">filter</span><span class="p">(</span><span class="o">|</span><span class="n">n</span><span class="o">|</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">).</span><span class="n">take</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span><span class="w"> </span><span class="c1">// нескінченний діапазон - але take(4)</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{:?}"</span><span class="p">,</span><span class="w"> </span><span class="n">evens</span><span class="p">.</span><span class="n">collect</span><span class="p">::</span><span class="o">&lt;</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">_</span><span class="o">&gt;&gt;</span><span class="p">());</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Власний ітератор ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">launch</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Countdown</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">left</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">}.</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="n">n</span><span class="o">|</span><span class="w"> </span><span class="n">n</span><span class="p">.</span><span class="n">to_string</span><span class="p">()).</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{} СТАРТ"</span><span class="p">,</span><span class="w"> </span><span class="n">launch</span><span class="p">.</span><span class="n">join</span><span class="p">(</span><span class="s">" "</span><span class="p">));</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== HashMap: лічильник режимів ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s">"LOITER"</span><span class="p">,</span><span class="w"> </span><span class="s">"RTL"</span><span class="p">,</span><span class="w"> </span><span class="s">"LOITER"</span><span class="p">,</span><span class="w"> </span><span class="s">"LAND"</span><span class="p">,</span><span class="w"> </span><span class="s">"LOITER"</span><span class="p">];</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">counts</span><span class="p">:</span><span class="w"> </span><span class="nc">HashMap</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="kt">u32</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HashMap</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="o">*</span><span class="n">counts</span><span class="p">.</span><span class="n">entry</span><span class="p">(</span><span class="n">mode</span><span class="p">).</span><span class="n">or_insert</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">sorted</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="n">_</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">counts</span><span class="p">.</span><span class="n">into_iter</span><span class="p">().</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">    </span><span class="n">sorted</span><span class="p">.</span><span class="n">sort_by</span><span class="p">(</span><span class="o">|</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">|</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="mf">1.</span><span class="n">cmp</span><span class="p">(</span><span class="o">&amp;</span><span class="n">a</span><span class="p">.</span><span class="mi">1</span><span class="p">).</span><span class="n">then</span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="mf">0.</span><span class="n">cmp</span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="mi">0</span><span class="p">)));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"{sorted:?}"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+
+<p><strong>Що маєш побачити:</strong></p>
+<div class="hl"><pre><span></span><code class="language-text">=== Замикання ===
+130 м вище ліміту? true
+з'єднання на спробі Some(3), викликів 3
+120 м = 393.7 футів
+=== Ітератори: ланцюжок ===
+слабкі банки: [(3, 3.61), (5, 3.55)]
+сума 23.51 В, мінімум 3.55 В
+усі вище 3.5 В? true
+перша нижче 3.6 В: Some(4)
+=== windows і zip ===
+набір висоти по кроках: [12.0, 18.0, 11.0, -1.0]
+  WP1: 120 м
+  WP2: 85 м
+  WP3: 230 м
+=== filter_map: розбір з пропуском сміття ===
+[1200, 1350, 1410, 1390]
+=== Ліниві ітератори ===
+[2, 4, 6, 8]
+=== Власний ітератор ===
+3 2 1 СТАРТ
+=== HashMap: лічильник режимів ===
+[("LOITER", 3), ("LAND", 1), ("RTL", 1)]
+</code></pre></div>
+
+<p>Порядок елементів <code>HashMap</code> випадковий від запуску до запуску — тому в прикладі результат
+сортується перед друком. Спробуй прибрати <code>sort_by</code> і запустити кілька разів.</p>
+</section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
+<table>
+<thead>
+<tr>
+<th>Помилка</th>
+<th>Що буде</th>
+<th>Як виправити</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ланцюжок без споживача</td>
+<td><code>warning: unused `Map` that must be used</code> — нічого не виконано</td>
+<td>додай <code>collect</code>, <code>sum</code>, <code>for_each</code>...</td>
+</tr>
+<tr>
+<td><code>collect()</code> без типу</td>
+<td><code>type annotations needed</code></td>
+<td><code>let v: Vec&lt;_&gt; = ...</code> або <code>collect::&lt;Vec&lt;_&gt;&gt;()</code></td>
+</tr>
+<tr>
+<td><code>filter(\|x\| x &gt; 1)</code> після <code>iter()</code></td>
+<td><code>mismatched types</code> — <code>x</code> має тип <code>&amp;&amp;i32</code></td>
+<td><code>\|&amp;&amp;x\| x &gt; 1</code> або <code>\|x\| **x &gt; 1</code></td>
+</tr>
+<tr>
+<td>Повернути замикання без <code>move</code></td>
+<td><code>closure may outlive the current function, but it borrows `x`</code></td>
+<td><code>move \|...\| ...</code></td>
+</tr>
+<tr>
+<td>Змінювати <code>Vec</code> усередині <code>for x in &amp;v</code></td>
+<td><code>cannot borrow `v` as mutable because it is also borrowed as immutable</code></td>
+<td><code>retain</code>, або збери зміни окремо</td>
+</tr>
+<tr>
+<td><code>for x in v</code>, потім <code>v</code></td>
+<td><code>borrow of moved value: `v`</code></td>
+<td><code>for x in &amp;v</code></td>
+</tr>
+<tr>
+<td><code>min()</code>/<code>max()</code> для <code>f64</code></td>
+<td><code>the trait bound `f64: Ord` is not satisfied</code></td>
+<td><code>fold(f64::INFINITY, f64::min)</code> або <code>reduce(f64::max)</code></td>
+</tr>
+<tr>
+<td>Покладатися на порядок <code>HashMap</code></td>
+<td>щоразу інший порядок</td>
+<td><code>BTreeMap</code> або сортувати перед виведенням</td>
+</tr>
+</tbody>
+</table>
+</section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
+<p>Файл: <code>code/lesson15/exercises.rs</code>. Правило: без ручних циклів <code>for</code>/<code>while</code> (крім вправ 9 і 11) —
+лише методи ітераторів.</p>
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Що зробити</th>
+<th>Складність</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>count_low</code> — скільки банок нижче порогу (<code>filter</code> + <code>count</code>)</td>
+<td>★</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>average</code> — середнє або <code>None</code></td>
+<td>★</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>scale_all</code> — помножити на місці (<code>iter_mut</code>)</td>
+<td>★</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>checksum</code> — XOR усіх байтів через <code>fold</code></td>
+<td>★★</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>route_length</code> — довжина маршруту через <code>windows(2)</code></td>
+<td>★★</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>parse_rpm_list</code> — розбір з пропуском сміття (<code>filter_map</code>)</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>first_critical_cell</code> — номер першої аварійної банки (<code>position</code>)</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>make_clamp</code> — повернути замикання з <code>move</code></td>
+<td>★★</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>repeat</code> — функція, що приймає <code>FnMut</code></td>
+<td>★★</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>Orbit</code> — власний ітератор точок обльоту по колу</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>count_modes</code> — лічильник у <code>HashMap</code> через <code>entry</code></td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>format_list</code> — значення через кому (<code>map</code> + <code>join</code>)</td>
+<td>★★★</td>
+</tr>
+</tbody>
+</table>
+</section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
+<ol>
+<li>
+<p>Чим замикання відрізняється від функції <code>fn</code>?
+ <br />
+<details><summary>Відповідь</summary>Замикання може захоплювати змінні з оточення, де його створено. <code>fn</code> бачить лише свої параметри і глобальні елементи.</details></p>
+</li>
+<li>
+<p>Коли замикання є <code>FnMut</code>, а коли <code>FnOnce</code>?
+ <br />
+<details><summary>Відповідь</summary><code>FnMut</code> — коли змінює захоплену змінну (через <code>&mut</code>). <code>FnOnce</code> — коли забирає захоплене значення у власність і віддає або знищує його, тому може виконатися лише раз.</details></p>
+</li>
+<li>
+<p>Що надрукує <code>let v = vec![1, 2, 3]; v.iter().map(|x| { println!("{x}"); x });</code>?
+ <br />
+<details><summary>Відповідь</summary>Нічого: ітератори ледачі, а споживача немає. Компілятор попередить <code>unused `Map` that must be used</code>.</details></p>
+</li>
+<li>
+<p>Чим <code>iter()</code>, <code>iter_mut()</code> і <code>into_iter()</code> відрізняються?
+ <br />
+<details><summary>Відповідь</summary>Видають відповідно <code>&T</code> (читання), <code>&mut T</code> (зміна на місці), <code>T</code> (забирають елементи; колекція після цього переміщена).</details></p>
+</li>
+<li>
+<p>Чи повільніший ланцюжок <code>iter().filter().map().sum()</code> за ручний цикл?
+ <br />
+<details><summary>Відповідь</summary>Ні, у release-збірці компілятор розгортає його в такий самий цикл. І він не виділяє купу — тож підходить для прошивки.</details>
+</p>
+</li>
+</ol>
+</section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
+<ul>
+<li>Замикання <code>|x| ...</code> захоплює змінні з оточення; трейти <code>Fn</code> (читає), <code>FnMut</code> (змінює), <code>FnOnce</code> (забирає).</li>
+<li><code>move</code> — забрати захоплене у власність: для повернення замикання і для потоків.</li>
+<li>Ітератор — <code>next()</code> до <code>None</code>; адаптери (<code>map</code>, <code>filter</code>, <code>enumerate</code>, <code>zip</code>, <code>windows</code>) ледачі, споживачі (<code>sum</code>, <code>count</code>, <code>fold</code>, <code>collect</code>) запускають роботу.</li>
+<li><code>collect</code> потребує типу; <code>Result</code>-ітератор збирається в <code>Result&lt;Vec&lt;_&gt;, _&gt;</code>.</li>
+<li>Колекції: <code>Vec</code>, <code>VecDeque</code>, <code>HashMap</code>, <code>HashSet</code>, <code>BTreeMap</code>; для прошивки — <code>heapless</code>.</li>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="14_treity_i_uzahalnennya.html">← Урок 14. Трейти і узагальнення</a><a class="next" href="16_chas_zhyttya_i_rozumni_vkazivnyky.html">Урок 16. Час життя і розумні вказівники →</a></nav>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
+</div>
+<script>window.LESSON = {"topic": "tema-1", "id": "15", "title": "Урок 15. Замикання, ітератори, колекції", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]};</script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/runner.js" defer></script>
+
+</body>
+</html>

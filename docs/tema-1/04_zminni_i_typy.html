@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 4. Змінні та типи даних, переповнення · Embedded Dev C</title>
+<title>Урок 4. Змінні та типи даних, переповнення · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,105 +13,67 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на C</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на C, компілятор gcc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html" aria-current="page"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання (if, switch)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли (for, while), вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, передача через вказівник, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_vkazivnyky_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Вказівники та пам&#x27;ять: стек і купа</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_make_i_cmake.html"><span class="nav-num">13</span><span class="nav-name">Make і CMake</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_yak_pracyuye_kompyuter.html"><span class="nav-num">1</span><span class="nav-name">Як працює комп&#x27;ютер і програма</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_linux_i_terminal.html"><span class="nav-num">2</span><span class="nav-name">Linux і термінал</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_persha_programa.html"><span class="nav-num">3</span><span class="nav-name">Перша програма на Rust, компілятор rustc, читання помилок</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_zminni_i_typy.html" aria-current="page"><span class="nav-num">4</span><span class="nav-name">Змінні та типи даних, переповнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_umovy.html"><span class="nav-num">5</span><span class="nav-name">Керування потоком виконання: if, match, Option</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_cykly.html"><span class="nav-num">6</span><span class="nav-name">Цикли: for, while, loop, вкладені цикли</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_funkciyi.html"><span class="nav-num">7</span><span class="nav-name">Функції, параметри, посилання, область видимості</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_masyvy_i_ryadky.html"><span class="nav-num">8</span><span class="nav-name">Масиви, зрізи, вектори і рядки</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_struktury_i_moduli.html"><span class="nav-num">9</span><span class="nav-name">Структури, методи, enum і модулі</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_volodinnya_i_pamyat.html"><span class="nav-num">10</span><span class="nav-name">Володіння і позичання: стек, купа, час життя</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pomylky_i_vidlagodzhennya.html"><span class="nav-num">11</span><span class="nav-name">Обробка помилок та відлагодження</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_git.html"><span class="nav-num">12</span><span class="nav-name">Контроль версій Git</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_cargo.html"><span class="nav-num">13</span><span class="nav-name">Cargo: проєкти, крейти, тести, інструменти</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_treity_i_uzahalnennya.html"><span class="nav-num">14</span><span class="nav-name">Трейти і узагальнення</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="15"><a href="15_zamykannya_i_iteratory.html"><span class="nav-num">15</span><span class="nav-name">Замикання, ітератори, колекції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="16"><a href="16_chas_zhyttya_i_rozumni_vkazivnyky.html"><span class="nav-num">16</span><span class="nav-name">Час життя і розумні вказівники</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="17"><a href="17_potoky.html"><span class="nav-num">17</span><span class="nav-name">Потоки і спільні дані: Arc, Mutex, атомарні типи, канали</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="18"><a href="18_async.html"><span class="nav-num">18</span><span class="nav-name">async/await: асинхронність без потоків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="19"><a href="19_unsafe_ffi_makrosy.html"><span class="nav-num">19</span><span class="nav-name">unsafe, FFI, макроси і no_std</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
-    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на C</a></p><h1><span class="lesson-num">Урок 4</span> Змінні та типи даних, переповнення</h1><p class="lesson-meta">Тема 1 · аудиторія 4 год · самостійно 6 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-c/code/lesson04" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-c/04_zminni_i_typy.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
+    <p class="crumbs"><a href="index.html">Тема 1. Основи програмування на Rust</a></p><h1><span class="lesson-num">Урок 4</span> Змінні та типи даних, переповнення</h1><p class="lesson-meta">Тема 1 · аудиторія 4 год · самостійно 6 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-1-rust/code/lesson04" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-1-rust/04_zminni_i_typy.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
-<li>що таке змінна, як її оголосити і присвоїти значення;</li>
-<li>цілі типи: <code>int</code>, <code>unsigned</code>, <code>char</code> і типи точного розміру з <code>&lt;stdint.h&gt;</code>: <code>uint8_t</code>, <code>int16_t</code>, <code>uint32_t</code>...;</li>
-<li>дробові типи <code>float</code> і <code>double</code>, чому <code>0.1 + 0.2 != 0.3</code>;</li>
-<li>логічний тип <code>bool</code> з <code>&lt;stdbool.h&gt;</code>;</li>
-<li><code>sizeof</code>, формати <code>printf</code> для кожного типу і <code>&lt;inttypes.h&gt;</code>;</li>
-<li>переповнення лічильника <code>uint8_t</code>, цілочисельне ділення, перетворення типів;</li>
-<li>константи: <code>const</code> і <code>#define</code>.</li>
+<li>що таке змінна, як її оголосити (<code>let</code>), і чому за замовчуванням її не можна змінити (<code>mut</code>);</li>
+<li>цілі типи точного розміру: <code>u8</code>, <code>i16</code>, <code>u32</code>, <code>i64</code>..., а також <code>usize</code>;</li>
+<li>дробові типи <code>f32</code> і <code>f64</code>, чому <code>0.1 + 0.2 != 0.3</code>;</li>
+<li>логічний тип <code>bool</code> і символьний <code>char</code>;</li>
+<li><code>size_of</code>, межі типів <code>u8::MAX</code>, вивід типів у <code>println!</code>;</li>
+<li>переповнення лічильника <code>u8</code>: паніка, <code>wrapping_add</code>, <code>checked_add</code>, <code>saturating_add</code>;</li>
+<li>цілочисельне ділення, перетворення типів <code>as</code> і <code>try_from</code>;</li>
+<li>константи <code>const</code> і <code>static</code>, затінення (shadowing).</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
 <p>Датчик тиску віддає 24-бітне число, лічильник пакетів MAVLink — 8-бітне, координати GPS — 32-бітні
-цілі в одиницях 1e-7 градуса. Якщо взяти не той тип, дані тихо зіпсуються: лічильник
+цілі в одиницях 1e-7 градуса. Якщо взяти не той тип, дані зіпсуються: лічильник
 "перескочить" з 255 на 0, висота в сантиметрах переповниться, а ділення <code>3 / 4</code> дасть 0. На
 мікроконтролері з 128 КБ RAM ще й важливо, скільки байтів займає кожне значення. У протоколах
-(MAVLink, UART-пакети датчиків) розмір кожного поля зафіксований до біта — тому в embedded
-використовують типи точного розміру <code>uint8_t</code>, <code>int16_t</code>, <code>uint32_t</code>.</p>
+(MAVLink, UART-пакети датчиків) розмір кожного поля зафіксований до біта.</p>
+<p>У C для цього є окремий заголовок <code>&lt;stdint.h&gt;</code> з типами <code>uint8_t</code>, <code>int16_t</code>. У Rust інших
+цілих типів, крім типів точного розміру, просто немає — і це одна з причин, чому мова зручна
+для embedded.</p>
 </section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
 <h3 id="змінна">Змінна</h3>
 <p><strong>Змінна</strong> — іменована комірка пам'яті, де лежить значення певного <strong>типу</strong>. Тип каже, скільки
 байтів займає комірка і як розуміти ці байти.</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">satellites</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span><span class="w">        </span><span class="c1">// оголошення з початковим значенням</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">altitude</span><span class="p">;</span><span class="w">           </span><span class="c1">// оголошення без значення - тут "сміття"!</span>
-<span class="n">altitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">35.7</span><span class="p">;</span><span class="w">           </span><span class="c1">// присвоєння</span>
-<span class="n">satellites</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">satellites</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-<span class="n">satellites</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">           </span><span class="c1">// те саме, що satellites = satellites + 2</span>
-<span class="n">satellites</span><span class="o">++</span><span class="p">;</span><span class="w">              </span><span class="c1">// збільшити на 1</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">satellites</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span><span class="p">;</span><span class="w">          </span><span class="c1">// тип i32 компілятор вивів сам</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">altitude</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">35.7</span><span class="p">;</span><span class="w">    </span><span class="c1">// тип вказано явно після двокрапки</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">           </span><span class="c1">// mut - "mutable", змінювана</span>
+<span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span><span class="p">;</span><span class="w">                  </span><span class="c1">// присвоєння: можна, бо mut</span>
+<span class="n">speed</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">                  </span><span class="c1">// те саме, що speed = speed + 2</span>
+<span class="c1">// satellites = 10;          // ПОМИЛКА: cannot assign twice to immutable variable</span>
 </code></pre></div>
 
-<p>Правило: <strong>завжди давай змінній початкове значення</strong>. Неініціалізована локальна змінна в C
-містить те, що лежало в пам'яті до неї (урок 3, приклад 5).</p>
-<p>Імена: латинські літери, цифри, <code>_</code>; не можна починати з цифри; регістр важливий. У курсі
-пишемо змінні й функції <code>малими_через_підкреслення</code> (<code>battery_voltage</code>), константи —
-<code>ВЕЛИКИМИ</code> (<code>MAX_ALTITUDE_M</code>).</p>
+<p>Головна відмінність від C: <strong>змінні за замовчуванням незмінні</strong>. Хочеш змінювати —
+напиши <code>mut</code> явно. Так з першого погляду видно, які значення в програмі "живуть", а які — ні,
+і компілятор ловить випадкові присвоєння. Оператора <code>++</code> у Rust немає — пиши <code>x += 1</code>.</p>
+<p>Rust <strong>виводить типи</strong> (type inference): у <code>let satellites = 9;</code> тип не вказано, але компілятор
+бачить ціле число і бере <code>i32</code>. Для дробових за замовчуванням — <code>f64</code>. Якщо потрібен інший тип,
+вкажи його: <code>let counter: u8 = 0;</code> або суфіксом літерала: <code>let counter = 0u8;</code>.</p>
+<p>Неініціалізовану змінну прочитати неможливо: <code>let x: i32; println!("{x}");</code> не збереться
+(урок 3, приклад 5).</p>
+<p>Імена: латинські літери, цифри, <code>_</code>; не можна починати з цифри; регістр важливий. У Rust стиль
+закріплений компілятором: змінні й функції — <code>snake_case</code> (<code>battery_voltage</code>), константи —
+<code>SCREAMING_SNAKE_CASE</code> (<code>MAX_ALTITUDE_M</code>), типи — <code>CamelCase</code> (<code>Telemetry</code>). Порушиш — отримаєш
+попередження.</p>
+<h3 id="затінення-shadowing">Затінення (shadowing)</h3>
+<p>Можна оголосити нову змінну з тим самим ім'ям — вона "затінює" стару:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">altitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"35"</span><span class="p">;</span><span class="w">                     </span><span class="c1">// рядок з UART</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">altitude</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">altitude</span><span class="p">.</span><span class="n">parse</span><span class="p">().</span><span class="n">unwrap</span><span class="p">();</span><span class="w">  </span><span class="c1">// тепер число (parse - урок 8)</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">altitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">altitude</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span><span class="w">           </span><span class="c1">// у сантиметрах</span>
+</code></pre></div>
+
+<p>Це не зміна значення (<code>mut</code> не потрібен), а три різні змінні. Зручно, коли перетворюєш
+значення крок за кроком і старе вже не потрібне.</p>
 <h3 id="цілі-типи">Цілі типи</h3>
-<table>
-<thead>
-<tr>
-<th>Тип</th>
-<th>Розмір (типово на ПК і STM32)</th>
-<th>Діапазон</th>
-<th>Формат <code>printf</code></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>char</code></td>
-<td>1 байт</td>
-<td>символ або -128..127</td>
-<td><code>%c</code> (символ), <code>%d</code> (число)</td>
-</tr>
-<tr>
-<td><code>short</code></td>
-<td>2 байти</td>
-<td>-32 768 .. 32 767</td>
-<td><code>%hd</code></td>
-</tr>
-<tr>
-<td><code>int</code></td>
-<td>4 байти</td>
-<td>~ -2.1 млрд .. 2.1 млрд</td>
-<td><code>%d</code></td>
-</tr>
-<tr>
-<td><code>unsigned int</code></td>
-<td>4 байти</td>
-<td>0 .. ~4.29 млрд</td>
-<td><code>%u</code></td>
-</tr>
-<tr>
-<td><code>long</code></td>
-<td>8 байтів на ПК Linux, <strong>4 на STM32</strong></td>
-<td></td>
-<td><code>%ld</code></td>
-</tr>
-<tr>
-<td><code>long long</code></td>
-<td>8 байтів</td>
-<td>~ ±9.2·10^18</td>
-<td><code>%lld</code></td>
-</tr>
-<tr>
-<td><code>size_t</code></td>
-<td>8 на ПК, 4 на STM32</td>
-<td>розміри і індекси</td>
-<td><code>%zu</code></td>
-</tr>
-</tbody>
-</table>
-<p>Проблема: стандарт C гарантує лише мінімальні розміри. <code>int</code> на старих 8-бітних мікроконтролерах
-(AVR в Arduino) займає 2 байти, а на STM32 — 4. Тому код, який має працювати однаково всюди,
-використовує типи <strong>точного розміру</strong> з <code>&lt;stdint.h&gt;</code>:</p>
 <table>
 <thead>
 <tr>
@@ -123,273 +85,351 @@
 </thead>
 <tbody>
 <tr>
-<td><code>uint8_t</code></td>
+<td><code>u8</code></td>
 <td>8</td>
 <td>0 .. 255</td>
 <td>лічильник пакетів MAVLink, байт з UART</td>
 </tr>
 <tr>
-<td><code>int8_t</code></td>
+<td><code>i8</code></td>
 <td>8</td>
 <td>-128 .. 127</td>
 <td></td>
 </tr>
 <tr>
-<td><code>uint16_t</code></td>
+<td><code>u16</code></td>
 <td>16</td>
 <td>0 .. 65 535</td>
 <td>значення АЦП, ШІМ-сигнал мотора 1000..2000 мкс</td>
 </tr>
 <tr>
-<td><code>int16_t</code></td>
+<td><code>i16</code></td>
 <td>16</td>
 <td>-32 768 .. 32 767</td>
 <td>сирі дані гіроскопа і акселерометра</td>
 </tr>
 <tr>
-<td><code>uint32_t</code></td>
+<td><code>u32</code></td>
 <td>32</td>
 <td>0 .. 4 294 967 295</td>
 <td>час у мілісекундах від старту</td>
 </tr>
 <tr>
-<td><code>int32_t</code></td>
+<td><code>i32</code></td>
 <td>32</td>
 <td>±2 147 483 647</td>
 <td>широта/довгота в 1e-7 градуса, висота в мм</td>
 </tr>
 <tr>
-<td><code>uint64_t</code></td>
+<td><code>u64</code> / <code>i64</code></td>
 <td>64</td>
-<td>0 .. 1.8·10^19</td>
+<td>0 .. 1.8·10^19 / ±9.2·10^18</td>
 <td>час у мікросекундах</td>
+</tr>
+<tr>
+<td><code>u128</code> / <code>i128</code></td>
+<td>128</td>
+<td>дуже великі</td>
+<td>рідко, для криптографії</td>
+</tr>
+<tr>
+<td><code>usize</code> / <code>isize</code></td>
+<td>64 на ПК, <strong>32 на STM32</strong></td>
+<td>розмір адреси</td>
+<td>індекси масивів, довжини, розміри</td>
 </tr>
 </tbody>
 </table>
-<p><code>u</code> на початку — <strong>unsigned</strong> (беззнаковий, тільки ≥ 0), число — кількість біт, <code>_t</code> — "type".</p>
-<p>Межі записані в константах: <code>UINT8_MAX</code> (255), <code>INT16_MIN</code>, <code>INT16_MAX</code>, <code>UINT32_MAX</code>.</p>
-<h3 id="друк-типів-stdinth-inttypesh">Друк типів stdint.h: inttypes.h</h3>
-<p>Який формат <code>printf</code> для <code>uint32_t</code>? На ПК це <code>%u</code>, а на іншій платформі може бути <code>%lu</code>.
-Щоб не гадати, <code>&lt;inttypes.h&gt;</code> дає готові макроси:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;inttypes.h&gt;</span>
-
-<span class="kt">uint32_t</span><span class="w"> </span><span class="n">time_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">123456</span><span class="p">;</span>
-<span class="kt">int64_t</span><span class="w"> </span><span class="n">big</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-5</span><span class="p">;</span>
-<span class="n">printf</span><span class="p">(</span><span class="s">"час: %"</span><span class="w"> </span><span class="n">PRIu32</span><span class="w"> </span><span class="s">" мс</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">time_ms</span><span class="p">);</span><span class="w">   </span><span class="c1">// "%" "u" " мс\n" - рядки склеюються</span>
-<span class="n">printf</span><span class="p">(</span><span class="s">"%"</span><span class="w"> </span><span class="n">PRId64</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">big</span><span class="p">);</span>
-</code></pre></div>
-
-<p><code>PRIu32</code> — "print unsigned 32", <code>PRId16</code> — "print decimal (зі знаком) 16" тощо. Для маленьких
-типів (<code>uint8_t</code>, <code>int16_t</code>) простіше привести до <code>unsigned</code>/<code>int</code>: <code>printf("%u", (unsigned)counter)</code>.</p>
-<h3 id="дробові-типи">Дробові типи</h3><div class="widget" data-widget="float-precision"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
+<p><code>u</code> — <strong>unsigned</strong> (беззнаковий, тільки ≥ 0), <code>i</code> — integer зі знаком, число — кількість біт.
+Розмір не залежить від платформи: <code>u16</code> на будь-якому процесорі — рівно 16 біт. Єдиний виняток —
+<code>usize</code>: він дорівнює розміру адреси процесора і використовується для індексів (<code>arr[i]</code>
+вимагає саме <code>usize</code>).</p>
+<p>Межі — асоційовані константи типу: <code>u8::MAX</code> (255), <code>i16::MIN</code>, <code>i16::MAX</code>, <code>u32::MAX</code>.</p>
+<p>Довгі числа можна розбивати підкресленням: <code>1_000_000</code> — те саме, що <code>1000000</code>. Інші системи
+числення: <code>0xFF</code> (шістнадцяткова), <code>0b1010_0001</code> (двійкова) — знадобляться в темі 2.</p>
+<h3 id="дробові-типи">Дробові типи</h3>
 <table>
 <thead>
 <tr>
 <th>Тип</th>
 <th>Розмір</th>
 <th>Точність</th>
-<th>Формат</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>float</code></td>
+<td><code>f32</code></td>
 <td>4 байти</td>
 <td>~7 значущих цифр</td>
-<td><code>%f</code></td>
 </tr>
 <tr>
-<td><code>double</code></td>
+<td><code>f64</code></td>
 <td>8 байтів</td>
 <td>~15–16 значущих цифр</td>
-<td><code>%f</code> (у <code>printf</code> обидва — <code>%f</code>)</td>
 </tr>
 </tbody>
 </table>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">double</span><span class="w"> </span><span class="n">altitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">35.7</span><span class="p">;</span>
-<span class="kt">float</span><span class="w"> </span><span class="n">voltage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">15.4f</span><span class="p">;</span><span class="w">     </span><span class="c1">// f у кінці - літерал типу float</span>
-<span class="n">printf</span><span class="p">(</span><span class="s">"%.1f м, %.2f В</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">altitude</span><span class="p">,</span><span class="w"> </span><span class="n">voltage</span><span class="p">);</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">altitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">35.7</span><span class="p">;</span><span class="w">           </span><span class="c1">// f64 за замовчуванням</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">voltage</span><span class="p">:</span><span class="w"> </span><span class="kt">f32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">15.4</span><span class="p">;</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{altitude:.1} м, {voltage:.2} В"</span><span class="p">);</span>
 </code></pre></div>
 
-<p>На ПК бери <code>double</code>. На STM32F4 апаратний блок дробових чисел (FPU) рахує тільки <code>float</code>,
-<code>double</code> там у десятки разів повільніший — тому в прошивках часто <code>float</code>.</p>
+<p>На ПК бери <code>f64</code>. На STM32F4 апаратний блок дробових чисел (FPU) рахує тільки <code>f32</code>,
+<code>f64</code> там у десятки разів повільніший — тому в прошивках часто <code>f32</code>.</p>
 <p><strong>Дробові числа неточні.</strong> 0.1 у двійковій системі — нескінченний дріб (як 1/3 = 0.333... у
 десятковій), тому зберігається наближено. Наслідок: <strong>ніколи не порівнюй дробові через <code>==</code></strong>.
 Порівнюй з допуском:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;math.h&gt;</span><span class="w">   </span><span class="c1">// fabs - модуль дробового числа; збирати з -lm</span>
-
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fabs</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1e-6</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// "майже рівні"</span>
-<span class="w">    </span><span class="p">...</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">).</span><span class="n">abs</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">1e-6</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="c1">// "майже рівні"; abs() - метод самого числа</span>
+<span class="w">    </span><span class="c1">// ...</span>
 <span class="p">}</span>
 </code></pre></div>
 
+<p>Математика в Rust — методи чисел, без окремої бібліотеки і ключа <code>-lm</code>: <code>x.sqrt()</code>, <code>x.abs()</code>,
+<code>x.round()</code>, <code>x.sin()</code>, <code>x.powi(2)</code>.</p>
 <h3 id="логічний-тип-bool">Логічний тип bool</h3>
-<div class="hl"><pre><span></span><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdbool.h&gt;</span>
-
-<span class="kt">bool</span><span class="w"> </span><span class="n">gps_fix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
-<span class="kt">bool</span><span class="w"> </span><span class="n">armed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
-<span class="n">printf</span><span class="p">(</span><span class="s">"%d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">gps_fix</span><span class="p">);</span><span class="w">   </span><span class="c1">// друкує 1 (true) або 0 (false)</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">gps_fix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">armed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{gps_fix}"</span><span class="p">);</span><span class="w">   </span><span class="c1">// друкує true</span>
 </code></pre></div>
 
-<p>У C <code>bool</code> з'явився в C99 через заголовок <code>&lt;stdbool.h&gt;</code>. Усередині це число: <code>true</code> = 1,
-<code>false</code> = 0. А в умовах будь-яке ненульове число вважається "істиною".</p>
+<p><code>bool</code> вбудований у мову. На відміну від C, це <strong>не число</strong>: <code>if 1 { ... }</code> не збереться, умова
+має бути саме <code>bool</code>. Перетворити явно можна: <code>gps_fix as u8</code> дає 1.</p>
 <h3 id="символи">Символи</h3>
-<p><code>char</code> зберігає один символ — насправді його код у таблиці ASCII: <code>'A'</code> = 65, <code>'0'</code> = 48.
-Символ пишеться в <strong>одинарних</strong> лапках <code>'L'</code>, рядок — у подвійних <code>"LOITER"</code>.</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">char</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'L'</span><span class="p">;</span>
-<span class="n">printf</span><span class="p">(</span><span class="s">"%c = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">mode</span><span class="p">,</span><span class="w"> </span><span class="n">mode</span><span class="p">);</span><span class="w">   </span><span class="c1">// L = 76</span>
-<span class="kt">char</span><span class="w"> </span><span class="n">digit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'7'</span><span class="p">;</span>
-<span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">digit</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="sc">'0'</span><span class="p">;</span><span class="w">           </span><span class="c1">// 7: перетворення символу-цифри в число</span>
+<p><code>char</code> у Rust — це <strong>один символ Unicode</strong> і займає <strong>4 байти</strong>: <code>'A'</code>, <code>'Ж'</code>, <code>'🚁'</code> — усе
+валідні <code>char</code>. Символ пишеться в <strong>одинарних</strong> лапках <code>'L'</code>, рядок — у подвійних <code>"LOITER"</code>.</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'L'</span><span class="p">;</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{mode} = {}"</span><span class="p">,</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">u32</span><span class="p">);</span><span class="w">   </span><span class="c1">// L = 76</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">digit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'7'</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">digit</span><span class="p">.</span><span class="n">to_digit</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span><span class="w">         </span><span class="c1">// Some(7) - символ-цифра в число (Option, урок 5)</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">raw_byte</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">b'7'</span><span class="p">;</span><span class="w">                    </span><span class="c1">// байтовий літерал: u8 зі значенням 55</span>
 </code></pre></div>
 
-<h3 id="sizeof">sizeof</h3>
-<p><code>sizeof(тип)</code> або <code>sizeof змінна</code> — скільки байтів займає значення. Результат має тип <code>size_t</code>,
-друкується як <code>%zu</code>.</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="n">printf</span><span class="p">(</span><span class="s">"%zu</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">uint16_t</span><span class="p">));</span><span class="w">   </span><span class="c1">// 2</span>
-<span class="kt">uint16_t</span><span class="w"> </span><span class="n">samples</span><span class="p">[</span><span class="mi">100</span><span class="p">];</span>
-<span class="n">printf</span><span class="p">(</span><span class="s">"%zu</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">samples</span><span class="p">));</span><span class="w">    </span><span class="c1">// 200</span>
+<p>Для байтів з UART і протоколів використовують не <code>char</code>, а <code>u8</code> і байтові літерали <code>b'A'</code>.</p>
+<h3 id="size-of">size_of</h3>
+<p><code>std::mem::size_of::&lt;тип&gt;()</code> — скільки байтів займає значення типу. Результат — <code>usize</code>.</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">mem</span><span class="p">::</span><span class="n">size_of</span><span class="p">;</span><span class="w">      </span><span class="c1">// підключити ім'я, щоб не писати шлях повністю</span>
+
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">size_of</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">u16</span><span class="o">&gt;</span><span class="p">());</span><span class="w">        </span><span class="c1">// 2</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">samples</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="k">u16</span><span class="p">;</span><span class="w"> </span><span class="mi">100</span><span class="p">];</span><span class="w">               </span><span class="c1">// масив зі 100 нулів (урок 8)</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">size_of</span><span class="p">::</span><span class="o">&lt;</span><span class="p">[</span><span class="kt">u16</span><span class="p">;</span><span class="w"> </span><span class="mi">100</span><span class="p">]</span><span class="o">&gt;</span><span class="p">());</span><span class="w"> </span><span class="c1">// 200</span>
+<span class="fm">println!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">mem</span><span class="p">::</span><span class="n">size_of_val</span><span class="p">(</span><span class="o">&amp;</span><span class="n">samples</span><span class="p">));</span><span class="w"> </span><span class="c1">// 200 - розмір конкретного значення</span>
 </code></pre></div>
 
-<h3 id="переповнення">Переповнення</h3><div class="widget" data-widget="int-overflow"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
-<p>Що буде, якщо в <code>uint8_t</code> зі значенням 255 додати 1? Біт "вилітає" за межі, і значення стає
-0 — як механічний одометр, що після 999 999 показує 000 000.</p>
+<h3 id="переповнення">Переповнення</h3>
+<p>Що буде, якщо в <code>u8</code> зі значенням 255 додати 1? Біт "вилітає" за межі:</p>
 <div class="hl"><pre><span></span><code class="language-text">  255 = 1111 1111
 +   1 = 0000 0001
 -----------------
-  256 = 1 0000 0000   &lt;- дев'ятий біт не влазить у uint8_t
+  256 = 1 0000 0000   &lt;- дев'ятий біт не влазить у u8
         ^ відкинуто
-  результат: 0000 0000 = 0
 </code></pre></div>
 
+<p>У C для беззнакових типів результат мовчки стає 0, а для знакових — невизначена поведінка (UB).
+Rust поводиться інакше:</p>
 <ul>
-<li>Для <strong>беззнакових</strong> типів це визначена поведінка: результат завжди "по колу" (за модулем 2^N).
-  Лічильник пакетів MAVLink навмисно використовує це: після 255 іде 0, і приймач так виявляє
-  втрачені пакети.</li>
-<li>Для <strong>знакових</strong> типів (<code>int</code>, <code>int32_t</code>) переповнення — <strong>невизначена поведінка</strong> (undefined
-  behavior, UB): компілятор має право зробити що завгодно, програма може видати будь-що. Санітайзер
-  з уроку 11 таке ловить.</li>
+<li><strong>Збірка для відлагодження</strong> (<code>rustc</code> без <code>-O</code>, <code>cargo build</code>): переповнення — <strong>паніка</strong>,
+  програма зупиняється з повідомленням <code>attempt to add with overflow</code>. Баг видно одразу.</li>
+<li><strong>Оптимізована збірка</strong> (<code>rustc -O</code>, <code>cargo build --release</code>): перевірку прибрано заради
+  швидкості, результат іде "по колу" (255 + 1 = 0). Невизначеної поведінки немає ніколи.</li>
 </ul>
-<p>Захист: обирай тип із запасом і перевіряй межі <strong>до</strong> операції.</p>
+<p>Покладатися на будь-який з цих варіантів не треба. Якщо переповнення можливе, <strong>скажи явно, що
+робити</strong>, — для цього в кожного цілого типу є методи:</p>
+<table>
+<thead>
+<tr>
+<th>Метод</th>
+<th>255u8 + 1</th>
+<th>Коли потрібно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>a.wrapping_add(b)</code></td>
+<td><code>0</code></td>
+<td>лічильники "по колу": пакети MAVLink, таймери</td>
+</tr>
+<tr>
+<td><code>a.checked_add(b)</code></td>
+<td><code>None</code></td>
+<td>треба дізнатись про переповнення і обробити його</td>
+</tr>
+<tr>
+<td><code>a.saturating_add(b)</code></td>
+<td><code>255</code></td>
+<td>"упертись у межу": газ мотора, яскравість</td>
+</tr>
+<tr>
+<td><code>a.overflowing_add(b)</code></td>
+<td><code>(0, true)</code></td>
+<td>потрібні і результат, і прапорець</td>
+</tr>
+</tbody>
+</table>
+<p>Те саме є для <code>sub</code>, <code>mul</code>, <code>div</code>, <code>neg</code>. Лічильник пакетів MAVLink навмисно рахує по колу: після
+255 іде 0, і приймач так виявляє втрачені пакети. У Rust це пишуть як
+<code>seq = seq.wrapping_add(1)</code> — і кожен, хто читає код, бачить, що переповнення задумане.</p>
+<p><code>None</code> і <code>Some(...)</code> — значення типу <code>Option</code>: "або нічого, або значення". Детально — в уроці 5.</p>
 <h3 id="ділення-і-остача">Ділення і остача</h3>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5000</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w">          </span><span class="c1">// 1666 - обидва цілі, дробова частина ВІДКИДАЄТЬСЯ</span>
-<span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5000</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w">          </span><span class="c1">// 2 - остача від ділення</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">5000.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w">     </span><span class="c1">// 1666.667 - хоча б один дробовий -&gt; дробове ділення</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">)</span><span class="mi">5000</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w">   </span><span class="c1">// так само, через приведення типу</span>
-<span class="kt">double</span><span class="w"> </span><span class="n">bad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5000</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w">     </span><span class="c1">// 1666.0 ! спочатку цілочисельне ділення, потім у double</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5000</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w">              </span><span class="c1">// 1666 - обидва цілі, дробова частина ВІДКИДАЄТЬСЯ</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5000</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w">              </span><span class="c1">// 2 - остача від ділення</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">5000.0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3.0</span><span class="p">;</span><span class="w">          </span><span class="c1">// 1666.667 - дробове ділення</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5000</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">3.0</span><span class="p">;</span><span class="w">     </span><span class="c1">// так само, через перетворення типу</span>
+<span class="c1">// let bad = 5000.0 / 3;       // ПОМИЛКА: cannot divide `{float}` by `{integer}`</span>
 </code></pre></div>
 
-<p>Класична помилка: <code>percent = used / total * 100;</code> для <code>used = 30, total = 50</code> дає 0, бо <code>30 / 50</code>
-у цілих = 0. Правильно: <code>used * 100 / total</code> (= 60).</p>
+<p>Rust ніколи не змішує цілі й дробові в одній операції мовчки — обидва операнди мають бути
+одного типу. Це прибирає класичну помилку C <code>double x = 5000 / 3;</code> (= 1666.0).</p>
+<p>Але цілочисельна пастка лишається: <code>used / total * 100</code> для <code>used = 30, total = 50</code> дає 0,
+бо <code>30 / 50</code> у цілих = 0. Правильно: <code>used * 100 / total</code> (= 60).</p>
+<p>Ділення цілого на нуль — <strong>завжди паніка</strong> (<code>attempt to divide by zero</code>), навіть в оптимізованій
+збірці. Тож перевіряй дільник заздалегідь або використовуй <code>a.checked_div(b)</code>.</p>
 <h3 id="перетворення-типів">Перетворення типів</h3>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">double</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">12.9</span><span class="p">;</span>
-<span class="kt">int</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">speed</span><span class="p">;</span><span class="w">               </span><span class="c1">// 12 - відкидання, НЕ округлення</span>
-<span class="kt">long</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lround</span><span class="p">(</span><span class="n">speed</span><span class="p">);</span><span class="w">           </span><span class="c1">// 13 - округлення (math.h, -lm)</span>
-<span class="kt">int16_t</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int16_t</span><span class="p">)</span><span class="mi">40000</span><span class="p">;</span><span class="w">     </span><span class="c1">// не влазить: на ПК вийде -25536</span>
+<p>Rust <strong>не перетворює типи мовчки</strong>. <code>let x: u32 = some_u8;</code> не збереться — потрібно явно:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">small</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">200</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">big</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">small</span><span class="p">.</span><span class="n">into</span><span class="p">();</span><span class="w">       </span><span class="c1">// u8 -&gt; u32: завжди влазить, безпечно</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">big2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">u32</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="n">small</span><span class="p">);</span><span class="w">       </span><span class="c1">// те саме</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">12.9_</span><span class="k">f64</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">i32</span><span class="p">;</span><span class="w">              </span><span class="c1">// 12 - відкидання, НЕ округлення</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">speed</span><span class="p">.</span><span class="n">round</span><span class="p">()</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">i32</span><span class="p">;</span><span class="w">      </span><span class="c1">// 13 - округлення</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">40000_</span><span class="k">i32</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">i16</span><span class="p">;</span><span class="w">        </span><span class="c1">// -25536 - не влазить, біти обрізано!</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">checked</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">i16</span><span class="p">::</span><span class="n">try_from</span><span class="p">(</span><span class="mi">40000_</span><span class="k">i32</span><span class="p">);</span><span class="w">  </span><span class="c1">// Err(...) - перевірене перетворення</span>
 </code></pre></div>
 
-<p>Запис <code>(тип)значення</code> — <strong>приведення типу</strong> (cast). Воно каже компілятору "я знаю, що роблю".
-Без приведення C перетворює типи мовчки, і можна втратити дані.</p>
-<h3 id="константи-const-і-define">Константи: const і #define</h3>
-<div class="hl"><pre><span></span><code class="language-c"><span class="cp">#define MAX_ALTITUDE_M 120        </span><span class="c1">// препроцесор замінить текст MAX_ALTITUDE_M на 120</span>
-<span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">motor_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w">        </span><span class="c1">// справжня змінна, яку не можна змінити</span>
+<table>
+<thead>
+<tr>
+<th>Спосіб</th>
+<th>Коли</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.into()</code> / <code>T::from(x)</code></td>
+<td>перетворення без втрат: <code>u8 -&gt; u16</code>, <code>i16 -&gt; i32</code>, <code>f32 -&gt; f64</code></td>
+</tr>
+<tr>
+<td><code>T::try_from(x)</code></td>
+<td>може не влізти — отримаєш <code>Ok(значення)</code> або <code>Err(помилка)</code> (урок 11)</td>
+</tr>
+<tr>
+<td><code>x as T</code></td>
+<td>"я знаю, що роблю": обрізання бітів, дробове -&gt; ціле з відкиданням</td>
+</tr>
+</tbody>
+</table>
+<p><code>as</code> для дробових у цілі <strong>насичується</strong>: <code>300.0 as u8</code> = 255, <code>-5.0 as u8</code> = 0. А для цілих —
+обрізає старші біти, як у C. В embedded <code>as</code> використовують часто (регістри, протоколи), але
+кожне <code>as</code> — привід подумати, чи точно значення влізе.</p>
+<h3 id="константи-const-і-static">Константи: const і static</h3>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">const</span><span class="w"> </span><span class="n">MAX_ALTITUDE_M</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">120</span><span class="p">;</span><span class="w">        </span><span class="c1">// тип обов'язковий</span>
+<span class="k">const</span><span class="w"> </span><span class="n">SAMPLES</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">buffer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="k">u16</span><span class="p">;</span><span class="w"> </span><span class="n">SAMPLES</span><span class="p">];</span><span class="w">           </span><span class="c1">// const можна використати як розмір масиву</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">FIRMWARE_VERSION</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"1.4.2"</span><span class="p">;</span><span class="w">  </span><span class="c1">// одна комірка в пам'яті на всю програму</span>
 </code></pre></div>
 
 <table>
 <thead>
 <tr>
 <th></th>
-<th><code>#define</code></th>
 <th><code>const</code></th>
+<th><code>static</code></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Хто обробляє</td>
-<td>препроцесор (заміна тексту)</td>
-<td>компілятор</td>
+<td>Що це</td>
+<td>значення, яке компілятор підставляє в кожне місце використання</td>
+<td>одна змінна з фіксованою адресою</td>
 </tr>
 <tr>
 <td>Має тип</td>
-<td>ні</td>
-<td>так</td>
-</tr>
-<tr>
-<td>Займає пам'ять</td>
-<td>ні</td>
-<td>може</td>
+<td>так, обов'язково</td>
+<td>так, обов'язково</td>
 </tr>
 <tr>
 <td>Розмір масиву</td>
-<td>можна: <code>int buf[MAX_N];</code></td>
-<td>не можна (вийде заборонений у курсі VLA або помилка)</td>
+<td>можна</td>
+<td>ні</td>
+</tr>
+<tr>
+<td>Де вживати</td>
+<td>налаштування, розміри, ліміти — майже завжди</td>
+<td>рідко: великі таблиці у флеші, глобальний стан (тема 3)</td>
 </tr>
 </tbody>
 </table>
-<p>У C обидва способи поширені. <code>#define</code> — для розмірів масивів і налаштувань (без <code>;</code> в кінці!),
-<code>const</code> — для типізованих значень усередині функцій. Магічні числа в коді (<code>if (alt &gt; 120)</code>)
-заміняй іменованими константами — так зрозуміло, що це за число, і змінювати його в одному місці.</p>
+<p>Макросів-констант, як <code>#define</code> у C, у Rust немає — <code>const</code> робить те саме, але з типом і
+перевірками. Магічні числа в коді (<code>if alt &gt; 120</code>) заміняй іменованими константами — так
+зрозуміло, що це за число, і змінювати його в одному місці.</p>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
-<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-1-c/code/lesson04
-gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>example.c<span class="w"> </span>-o<span class="w"> </span>example<span class="w"> </span>-lm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
-</code></pre></div><details class="run-example"><summary>Повний код <code>example.c</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-c"><span class="cm">/* Урок 4. Змінні, типи даних, переповнення.</span>
-<span class="cm">   Збірка: gcc -std=c11 -Wall -Wextra example.c -o example -lm &amp;&amp; ./example */</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;inttypes.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdbool.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdint.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-1-rust/code/lesson04
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>example.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./example
+</code></pre></div><details class="run-example"><summary>Повний код <code>example.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Урок 4. Змінні, типи даних, переповнення.</span>
+<span class="c1">// Збірка: rustc --edition 2024 example.rs &amp;&amp; ./example</span>
 
-<span class="cp">#define MAX_ALTITUDE_M 120        </span><span class="cm">/* константа препроцесора: просто заміна тексту */</span>
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">mem</span><span class="p">::</span><span class="n">size_of</span><span class="p">;</span>
 
-<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">motor_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w">    </span><span class="cm">/* const: змінити не можна */</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">altitude</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">35.7</span><span class="p">;</span><span class="w">       </span><span class="cm">/* висота, м */</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">pack_voltage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">15.4f</span><span class="p">;</span><span class="w">   </span><span class="cm">/* напруга батареї, В */</span>
-<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">gps_fix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span><span class="w">          </span><span class="cm">/* є GPS fix? */</span>
-<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'L'</span><span class="p">;</span><span class="w">              </span><span class="cm">/* режим: L = Loiter */</span>
+<span class="k">const</span><span class="w"> </span><span class="n">MAX_ALTITUDE_M</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">120</span><span class="p">;</span><span class="w"> </span><span class="c1">// константа: обчислюється під час компіляції, має тип</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== Змінні ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Моторів: %d, висота: %.1f м, ліміт: %d м</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">motor_count</span><span class="p">,</span><span class="w"> </span><span class="n">altitude</span><span class="p">,</span><span class="w"> </span><span class="n">MAX_ALTITUDE_M</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Напруга: %.2f В, GPS: %d, режим: %c</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">pack_voltage</span><span class="p">,</span><span class="w"> </span><span class="n">gps_fix</span><span class="p">,</span><span class="w"> </span><span class="n">mode</span><span class="p">);</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">motor_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w"> </span><span class="c1">// незмінна змінна (за замовчуванням усі такі)</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">altitude</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">35.7</span><span class="p">;</span><span class="w"> </span><span class="c1">// висота, м</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">pack_voltage</span><span class="p">:</span><span class="w"> </span><span class="kt">f32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">15.4</span><span class="p">;</span><span class="w"> </span><span class="c1">// напруга батареї, В</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">gps_fix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span><span class="w"> </span><span class="c1">// є GPS fix?</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'L'</span><span class="p">;</span><span class="w"> </span><span class="c1">// режим: L = Loiter</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== Розміри типів (sizeof, байти) ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"char=%zu int16_t=%zu int=%zu long long=%zu</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
-<span class="w">           </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">char</span><span class="p">),</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">int16_t</span><span class="p">),</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">int</span><span class="p">),</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">));</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"float=%zu double=%zu bool=%zu</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">float</span><span class="p">),</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">double</span><span class="p">),</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">bool</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Змінні ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Моторів: {motor_count}, висота: {altitude:.1} м, ліміт: {MAX_ALTITUDE_M} м"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Напруга: {pack_voltage:.2} В, GPS: {gps_fix}, режим: {mode}"</span><span class="p">);</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== Діапазони ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"uint8_t:  0 .. %u</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">UINT8_MAX</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"int16_t:  %d .. %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">INT16_MIN</span><span class="p">,</span><span class="w"> </span><span class="n">INT16_MAX</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"uint32_t: 0 .. %"</span><span class="w"> </span><span class="n">PRIu32</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">UINT32_MAX</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Розміри типів (size_of, байти) ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span>
+<span class="w">        </span><span class="s">"u8={} i16={} i32={} i64={} usize={}"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">size_of</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">u8</span><span class="o">&gt;</span><span class="p">(),</span>
+<span class="w">        </span><span class="n">size_of</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">i16</span><span class="o">&gt;</span><span class="p">(),</span>
+<span class="w">        </span><span class="n">size_of</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">i32</span><span class="o">&gt;</span><span class="p">(),</span>
+<span class="w">        </span><span class="n">size_of</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">i64</span><span class="o">&gt;</span><span class="p">(),</span>
+<span class="w">        </span><span class="n">size_of</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;</span><span class="p">()</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"f32={} f64={} bool={} char={}"</span><span class="p">,</span><span class="w"> </span><span class="n">size_of</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">f32</span><span class="o">&gt;</span><span class="p">(),</span><span class="w"> </span><span class="n">size_of</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="p">(),</span><span class="w"> </span><span class="n">size_of</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="p">(),</span><span class="w"> </span><span class="n">size_of</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">char</span><span class="o">&gt;</span><span class="p">());</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== Переповнення лічильника uint8_t ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">packet_counter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">254</span><span class="p">;</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"пакет №%u</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="p">)</span><span class="n">packet_counter</span><span class="p">);</span>
-<span class="w">        </span><span class="n">packet_counter</span><span class="o">++</span><span class="p">;</span><span class="w">          </span><span class="cm">/* після 255 знову 0 */</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Діапазони ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"u8:  {} .. {}"</span><span class="p">,</span><span class="w"> </span><span class="kt">u8</span><span class="p">::</span><span class="n">MIN</span><span class="p">,</span><span class="w"> </span><span class="kt">u8</span><span class="p">::</span><span class="n">MAX</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"i16: {} .. {}"</span><span class="p">,</span><span class="w"> </span><span class="kt">i16</span><span class="p">::</span><span class="n">MIN</span><span class="p">,</span><span class="w"> </span><span class="kt">i16</span><span class="p">::</span><span class="n">MAX</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"u32: {} .. {}"</span><span class="p">,</span><span class="w"> </span><span class="kt">u32</span><span class="p">::</span><span class="n">MIN</span><span class="p">,</span><span class="w"> </span><span class="kt">u32</span><span class="p">::</span><span class="n">MAX</span><span class="p">);</span>
+
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Переповнення лічильника u8 ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">packet_counter</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">254</span><span class="p">;</span><span class="w"> </span><span class="c1">// mut - значення можна змінювати</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">0</span><span class="o">..</span><span class="mi">3</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"пакет №{packet_counter}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">packet_counter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">packet_counter</span><span class="p">.</span><span class="n">wrapping_add</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="c1">// після 255 знову 0 - навмисно</span>
 <span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"255 + 1 через checked_add:    {:?}"</span><span class="p">,</span><span class="w"> </span><span class="mi">255</span><span class="k">u8</span><span class="p">.</span><span class="n">checked_add</span><span class="p">(</span><span class="mi">1</span><span class="p">));</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"250 + 10 через saturating_add: {}"</span><span class="p">,</span><span class="w"> </span><span class="mi">250</span><span class="k">u8</span><span class="p">.</span><span class="n">saturating_add</span><span class="p">(</span><span class="mi">10</span><span class="p">));</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== Ділення ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">total_mah</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5000</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">minutes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"5000 / 3 = %d (цілі: остача відкидається)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">total_mah</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">minutes</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"5000 %% 3 = %d (остача)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">total_mah</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">minutes</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"5000.0 / 3 = %.3f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">)</span><span class="n">total_mah</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">minutes</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Ділення ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">total_mah</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5000</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">minutes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"5000 / 3 = {} (цілі: остача відкидається)"</span><span class="p">,</span><span class="w"> </span><span class="n">total_mah</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">minutes</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"5000 % 3 = {} (остача)"</span><span class="p">,</span><span class="w"> </span><span class="n">total_mah</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">minutes</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"5000.0 / 3 = {:.3}"</span><span class="p">,</span><span class="w"> </span><span class="n">total_mah</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">minutes</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">f64</span><span class="p">);</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== Точність дробових ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1f</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span><span class="p">;</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"float 0.1  = %.20f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"double 0.1 = %.20f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">);</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"0.1 + 0.2 == 0.3? %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="mf">0.1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.2</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.3</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"так"</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="s">"ні"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Точність дробових ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">f</span><span class="p">:</span><span class="w"> </span><span class="kt">f32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">d</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"f32 0.1 = {f:.20}"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"f64 0.1 = {d:.20}"</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"0.1 + 0.2 == 0.3? {}"</span><span class="p">,</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="mf">0.1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.2</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.3</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"так"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"ні"</span><span class="w"> </span><span class="p">});</span>
 
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"=== Перетворення типів ===</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">12.9</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">speed_int</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">speed</span><span class="p">;</span><span class="w">   </span><span class="cm">/* дробова частина відкидається, не округлюється */</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"(int)12.9 = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">speed_int</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">int16_t</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int16_t</span><span class="p">)</span><span class="mi">40000</span><span class="p">;</span><span class="w"> </span><span class="cm">/* не влазить у int16_t */</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"(int16_t)40000 = %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">raw</span><span class="p">);</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"=== Перетворення типів ==="</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">12.9_</span><span class="k">f64</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"12.9 as i32 = {} (відкидання)"</span><span class="p">,</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">i32</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"12.9.round() = {} (округлення)"</span><span class="p">,</span><span class="w"> </span><span class="n">speed</span><span class="p">.</span><span class="n">round</span><span class="p">());</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"40000 as i16 = {} (не влазить!)"</span><span class="p">,</span><span class="w"> </span><span class="mi">40000_</span><span class="k">i32</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">i16</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"i16::try_from(40000) = {:?}"</span><span class="p">,</span><span class="w"> </span><span class="kt">i16</span><span class="p">::</span><span class="n">try_from</span><span class="p">(</span><span class="mi">40000_</span><span class="k">i32</span><span class="p">));</span>
 <span class="p">}</span>
 </code></pre></div>
 </details>
@@ -397,37 +437,44 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 <p><strong>Що маєш побачити</strong> (на 64-бітному ПК з Linux, WSL або macOS):</p>
 <div class="hl"><pre><span></span><code class="language-text">=== Змінні ===
 Моторів: 4, висота: 35.7 м, ліміт: 120 м
-Напруга: 15.40 В, GPS: 1, режим: L
-=== Розміри типів (sizeof, байти) ===
-char=1 int16_t=2 int=4 long long=8
-float=4 double=8 bool=1
+Напруга: 15.40 В, GPS: true, режим: L
+=== Розміри типів (size_of, байти) ===
+u8=1 i16=2 i32=4 i64=8 usize=8
+f32=4 f64=8 bool=1 char=4
 === Діапазони ===
-uint8_t:  0 .. 255
-int16_t:  -32768 .. 32767
-uint32_t: 0 .. 4294967295
-=== Переповнення лічильника uint8_t ===
+u8:  0 .. 255
+i16: -32768 .. 32767
+u32: 0 .. 4294967295
+=== Переповнення лічильника u8 ===
 пакет №254
 пакет №255
 пакет №0
+255 + 1 через checked_add:    None
+250 + 10 через saturating_add: 255
 === Ділення ===
 5000 / 3 = 1666 (цілі: остача відкидається)
 5000 % 3 = 2 (остача)
 5000.0 / 3 = 1666.667
 === Точність дробових ===
-float 0.1  = 0.10000000149011611938
-double 0.1 = 0.10000000000000000555
+f32 0.1 = 0.10000000149011611938
+f64 0.1 = 0.10000000000000000555
 0.1 + 0.2 == 0.3? ні
 === Перетворення типів ===
-(int)12.9 = 12
-(int16_t)40000 = -25536
+12.9 as i32 = 12 (відкидання)
+12.9.round() = 13 (округлення)
+40000 as i16 = -25536 (не влазить!)
+i16::try_from(40000) = Err(TryFromIntError(PosOverflow))
 </code></pre></div>
 
 <p>Що тут видно:
-- після 255 лічильник <code>uint8_t</code> став 0 — переповнення;
-- <code>float</code> зберігає 0.1 як 0.10000000149..., <code>double</code> — точніше, але теж не рівно;
-- <code>(int)12.9</code> дає 12, а не 13;
-- 40000 не влазить в <code>int16_t</code> і перетворюється на від'ємне число.</p>
-<p>Спробуй: заміни <code>uint8_t packet_counter = 254;</code> на <code>uint16_t</code> і подивись, що зміниться.</p>
+- <code>wrapping_add</code> після 255 дав 0 — переповнення задумане і видно в коді;
+- <code>checked_add</code> повідомив про переповнення (<code>None</code>), <code>saturating_add</code> уперся в 255;
+- <code>f32</code> зберігає 0.1 як 0.10000000149..., <code>f64</code> — точніше, але теж не рівно;
+- <code>char</code> займає 4 байти, бо вміщує будь-який символ Unicode;
+- <code>as</code> мовчки обрізає 40000 до від'ємного, а <code>try_from</code> чесно повертає помилку.</p>
+<p>Спробуй: заміни <code>packet_counter = packet_counter.wrapping_add(1);</code> на <code>packet_counter += 1;</code>,
+збери і запусти. Програма панікує на 255. Тепер збери з оптимізацією: <code>rustc --edition 2024 -O
+example.rs</code> — і переповнення знову мовчки дасть 0. Саме тому краще писати намір явно.</p>
 </section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
 <table>
 <thead>
@@ -439,14 +486,19 @@ double 0.1 = 0.10000000000000000555
 </thead>
 <tbody>
 <tr>
-<td><code>int x;</code> без значення</td>
-<td>випадкове "сміття"</td>
-<td>завжди ініціалізуй: <code>int x = 0;</code></td>
+<td>Змінюєш змінну без <code>mut</code></td>
+<td><code>cannot assign twice to immutable variable</code></td>
+<td><code>let mut x = ...</code></td>
+</tr>
+<tr>
+<td><code>x++</code></td>
+<td><code>Rust has no postfix increment operator</code></td>
+<td><code>x += 1</code></td>
 </tr>
 <tr>
 <td><code>3 / 4</code> у цілих</td>
 <td>0 замість 0.75</td>
-<td><code>3.0 / 4</code> або <code>(double)a / b</code></td>
+<td><code>3.0 / 4.0</code> або <code>a as f64 / b as f64</code></td>
 </tr>
 <tr>
 <td><code>percent = used / total * 100</code></td>
@@ -454,40 +506,40 @@ double 0.1 = 0.10000000000000000555
 <td><code>used * 100 / total</code></td>
 </tr>
 <tr>
-<td><code>if (a == 0.3)</code> для дробових</td>
+<td><code>5000.0 / 3</code></td>
+<td><code>cannot divide `{float}` by `{integer}`</code></td>
+<td>обидва операнди одного типу: <code>5000.0 / 3.0</code></td>
+</tr>
+<tr>
+<td><code>let x: u32 = small_u8;</code></td>
+<td><code>mismatched types</code></td>
+<td><code>small_u8.into()</code> або <code>u32::from(small_u8)</code></td>
+</tr>
+<tr>
+<td><code>if a == 0.3</code> для дробових</td>
 <td>ніколи не спрацює</td>
-<td><code>fabs(a - 0.3) &lt; 1e-6</code></td>
+<td><code>(a - 0.3).abs() &lt; 1e-6</code></td>
 </tr>
 <tr>
-<td><code>uint8_t</code> для значення &gt; 255</td>
-<td>переповнення, "по колу"</td>
-<td>бери тип із запасом (<code>uint16_t</code>, <code>uint32_t</code>)</td>
+<td><code>counter += 1</code> для <code>u8</code> = 255</td>
+<td>паніка <code>attempt to add with overflow</code></td>
+<td><code>wrapping_add</code> / <code>checked_add</code> / <code>saturating_add</code></td>
 </tr>
 <tr>
-<td><code>printf("%d", 3.5)</code> або <code>printf("%f", 3)</code></td>
-<td>дурниця у виводі</td>
-<td>формат має відповідати типу (компілятор попередить)</td>
+<td>Ділення на нуль</td>
+<td>паніка <code>attempt to divide by zero</code></td>
+<td>перевір дільник або <code>checked_div</code></td>
 </tr>
 <tr>
-<td><code>#define MAX 120;</code> з крапкою з комою</td>
-<td>дивні помилки там, де вживається <code>MAX</code></td>
-<td><code>#define</code> без <code>;</code></td>
-</tr>
-<tr>
-<td><code>fabs</code> / <code>lround</code> без <code>-lm</code></td>
-<td><code>undefined reference to 'lround'</code></td>
-<td>додай <code>-lm</code> у кінці команди</td>
-</tr>
-<tr>
-<td>Вважати, що <code>long</code> завжди 8 байтів</td>
-<td>на STM32 він 4</td>
-<td>для точного розміру — <code>int64_t</code></td>
+<td><code>arr[i]</code> з <code>i: i32</code></td>
+<td><code>the type `[{integer}]` cannot be indexed by `i32`</code></td>
+<td>індекси — <code>usize</code>: <code>arr[i as usize]</code> або одразу <code>usize</code></td>
 </tr>
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Файл: <code>code/lesson04/exercises.c</code>.</p>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>exercises.c<span class="w"> </span>-o<span class="w"> </span>exercises<span class="w"> </span>-lm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+<p>Файл: <code>code/lesson04/exercises.rs</code>.</p>
+<div class="hl"><pre><span></span><code class="language-bash">rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
 </code></pre></div>
 
 <table>
@@ -501,7 +553,7 @@ double 0.1 = 0.10000000000000000555
 <tbody>
 <tr>
 <td>1</td>
-<td><code>next_packet_counter</code> — наступне значення лічильника <code>uint8_t</code> (після 255 — 0)</td>
+<td><code>next_packet_counter</code> — наступне значення лічильника <code>u8</code> (після 255 — 0)</td>
 <td>★</td>
 </tr>
 <tr>
@@ -511,7 +563,7 @@ double 0.1 = 0.10000000000000000555
 </tr>
 <tr>
 <td>3</td>
-<td><code>will_overflow_u8</code> — чи переповниться <code>uint8_t</code> при додаванні</td>
+<td><code>will_overflow_u8</code> — чи переповниться <code>u8</code> при додаванні (<code>checked_add</code>)</td>
 <td>★★</td>
 </tr>
 <tr>
@@ -521,12 +573,12 @@ double 0.1 = 0.10000000000000000555
 </tr>
 <tr>
 <td>5</td>
-<td><code>meters_to_cm</code> — метри в сантиметри з округленням (<code>lround</code>)</td>
+<td><code>meters_to_cm</code> — метри в сантиметри з округленням (<code>round</code>)</td>
 <td>★★★</td>
 </tr>
 <tr>
 <td>6</td>
-<td><code>u16_array_bytes</code> — розмір масиву <code>uint16_t</code> через <code>sizeof</code></td>
+<td><code>u16_array_bytes</code> — розмір масиву <code>u16</code> через <code>size_of</code></td>
 <td>★★★</td>
 </tr>
 <tr>
@@ -539,48 +591,48 @@ double 0.1 = 0.10000000000000000555
 </section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
 <ol>
 <li>
-<p>Скільки байтів займає <code>uint32_t</code> і який у нього максимум?
+<p>Скільки байтів займає <code>u32</code> і який у нього максимум?
  <br />
-<details><summary>Відповідь</summary>4 байти (32 біти), максимум 4 294 967 295 (<code>UINT32_MAX</code>).</details></p>
+<details><summary>Відповідь</summary>4 байти (32 біти), максимум 4 294 967 295 (<code>u32::MAX</code>).</details></p>
 </li>
 <li>
-<p>Чому в embedded використовують <code>uint16_t</code>, а не <code>unsigned short</code>?
+<p>Чому розмір <code>usize</code> різний на ПК і на STM32?
  <br />
-<details><summary>Відповідь</summary>Розмір <code>short</code>/<code>int</code>/<code>long</code> залежить від платформи, а <code>uint16_t</code> гарантовано має рівно 16 біт усюди. Це важливо для протоколів і роботи з регістрами.</details></p>
+<details><summary>Відповідь</summary><code>usize</code> дорівнює розміру адреси процесора: 64 біти на ПК, 32 біти на Cortex-M4. Він потрібен для індексів і розмірів — щоб будь-яку адресу пам'яті можна було "дорахувати".</details></p>
 </li>
 <li>
-<p>Чому дорівнює <code>7 / 2</code> і <code>7 % 2</code> в C?
+<p>Чому дорівнює <code>7 / 2</code> і <code>7 % 2</code> в Rust?
  <br />
 <details><summary>Відповідь</summary><code>7 / 2</code> = 3 (цілочисельне ділення відкидає дробову частину), <code>7 % 2</code> = 1 (остача).</details></p>
 </li>
 <li>
-<p>Що станеться з <code>uint8_t x = 255; x++;</code>? А з <code>int y = INT_MAX; y++;</code>?
+<p>Що станеться з <code>let mut x: u8 = 255; x += 1;</code>?
  <br />
-<details><summary>Відповідь</summary><code>x</code> стане 0 — для беззнакових переповнення визначене (по колу). Для <code>y</code> — невизначена поведінка (UB): результат непередбачуваний, так писати не можна.</details></p>
+<details><summary>Відповідь</summary>У збірці для відлагодження — паніка <code>attempt to add with overflow</code>. В оптимізованій (<code>-O</code>, <code>--release</code>) — <code>x</code> стане 0. Невизначеної поведінки немає в жодному випадку. Якщо переповнення задумане — пиши <code>x = x.wrapping_add(1)</code>.</details></p>
 </li>
 <li>
-<p>Чим <code>#define N 10</code> відрізняється від <code>const int n = 10;</code>?
+<p>Чим <code>as</code> відрізняється від <code>try_from</code>?
  <br />
-<details><summary>Відповідь</summary><code>#define</code> — заміна тексту препроцесором, без типу. <code>const</code> — справжня змінна з типом, яку компілятор не дасть змінити.</details>
+<details><summary>Відповідь</summary><code>as</code> перетворює завжди: обрізає біти або насичує дробове, навіть якщо значення не влазить. <code>try_from</code> перевіряє і повертає <code>Err</code>, якщо значення не влазить у новий тип.</details>
 </p>
 </li>
 </ol>
 </section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
 <ul>
-<li>Змінна = ім'я + тип + значення; завжди ініціалізуй.</li>
-<li>В embedded — типи точного розміру <code>&lt;stdint.h&gt;</code>: <code>uint8_t</code>, <code>int16_t</code>, <code>uint32_t</code>; друк — <code>%u</code>/<code>%d</code> або <code>PRIu32</code> з <code>&lt;inttypes.h&gt;</code>.</li>
-<li><code>float</code> / <code>double</code> неточні: порівнюй з допуском <code>fabs(a - b) &lt; 1e-6</code>.</li>
-<li><code>bool</code> — з <code>&lt;stdbool.h&gt;</code>; <code>sizeof</code> — розмір у байтах (<code>%zu</code>).</li>
-<li>Беззнакове переповнення — "по колу", знакове — невизначена поведінка.</li>
-<li>Ціле ділення відкидає остачу; <code>(double)a / b</code> — дробове ділення.</li>
-<li>Константи: <code>#define</code> (заміна тексту) і <code>const</code> (змінна, яку не можна змінити).</li>
-</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="03_persha_programa.html">← Урок 3. Перша програма на C, компілятор gcc, читання помилок</a><a class="next" href="05_umovy.html">Урок 5. Керування потоком виконання (if, switch) →</a></nav>
+<li>Змінна: <code>let x = 5;</code> — незмінна, <code>let mut x = 5;</code> — змінювана; тип виводиться або пишеться після <code>:</code>.</li>
+<li>Цілі типи завжди точного розміру: <code>u8</code>, <code>i16</code>, <code>u32</code>, <code>i64</code>; індекси — <code>usize</code>; межі — <code>u8::MAX</code>.</li>
+<li><code>f32</code> / <code>f64</code> неточні: порівнюй з допуском <code>(a - b).abs() &lt; 1e-6</code>.</li>
+<li><code>bool</code> — не число; <code>char</code> — символ Unicode на 4 байти; байти — <code>u8</code> і <code>b'A'</code>.</li>
+<li>Переповнення: паніка в debug, "по колу" в release; намір пиши явно — <code>wrapping_</code>, <code>checked_</code>, <code>saturating_</code>.</li>
+<li>Цілі й дробові не змішуються; перетворення явні: <code>into()</code> без втрат, <code>try_from</code> з перевіркою, <code>as</code> — "я знаю, що роблю".</li>
+<li>Константи — <code>const</code> з обов'язковим типом; <code>#define</code> у Rust немає.</li>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="03_persha_programa.html">← Урок 3. Перша програма на Rust, компілятор rustc, читання помилок</a><a class="next" href="05_umovy.html">Урок 5. Керування потоком виконання: if, match, Option →</a></nav>
   </main>
   <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
 </div>
-<script>window.LESSON = {"topic": "tema-1", "id": "04", "title": "Урок 4. Змінні та типи даних, переповнення", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"]};</script>
+<script>window.LESSON = {"topic": "tema-1", "id": "04", "title": "Урок 4. Змінні та типи даних, переповнення", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19"]};</script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/runner.js" defer></script>
-<script src="../assets/widgets/float-precision.js" defer></script><script src="../assets/widgets/int-overflow.js" defer></script>
+
 </body>
 </html>
