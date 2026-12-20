@@ -8,7 +8,7 @@
 - аналізувати в Wireshark: display-фільтри, Follow TCP Stream, рукостискання, ретрансміти;
 - бачити MAVLink у сирих байтах: `0xFD` / `0xFE`, довжина, msgid;
 - згенерувати Wireshark-дисектор MAVLink утилітою mavgen і підключити його;
-- прочитати `.pcap` своєю програмою на C.
+- прочитати `.pcap` своєю програмою на Rust.
 
 ## Навіщо це дрону / embedded-розробнику
 
@@ -214,9 +214,9 @@ tshark -r sitl_mavlink.pcap -Y tcp.analysis.retransmission
 ### Дисектор MAVLink для Wireshark
 
 Wireshark «з коробки» не знає MAVLink і показує просто `TCP ... Len=21`. Дисектор (розбирач) на
-Lua генерує утиліта **mavgen** — той самий генератор, яким зроблено MAVLink C library з
-[теми 4, уроку 3](../tema-4-miltech/03_mavlink_c.md) (там `--lang=C`, тут `--lang=WLua`). mavgen написаний
-на Python, але програмувати на ньому не треба: це звичайна утиліта командного рядка, як `cmake`, і ставиться
+Lua генерує утиліта **mavgen** — офіційний генератор MAVLink: з тих самих XML-описів повідомлень, з яких
+зроблено крейт `mavlink` з [теми 4](../tema-4-miltech/README.md), вона вміє робити код для різних мов (тут `--lang=WLua`). mavgen написаний
+на Python, але програмувати на ньому не треба: це звичайна утиліта командного рядка, як `cargo`, і ставиться
 одним пакетом `pymavlink`. XML-описи повідомлень уже лежать усередині пакета:
 `pymavlink/dialects/v20/common.xml`, `ardupilotmega.xml` тощо.
 
@@ -309,12 +309,12 @@ tshark -r sitl_mavlink.pcap -X lua_script:mavlink_2_common.lua -Y 'mavlink_proto
 
 ## Запусти приклад
 
-`example.c` читає `.pcap` (`fopen`/`fread` у буфер з `malloc`), рахує пакети і байти, дістає дані TCP і рахує MAVLink за msgid
+`example.rs` читає `.pcap` (`std::fs::read` — весь файл у `Vec<u8>`), рахує пакети і байти, дістає дані TCP і рахує MAVLink за msgid
 (перше повідомлення в кожному сегменті):
 
 ```bash
 cd tema-5-merezhi-instrumenty/code/lesson06
-gcc -std=c11 -Wall -Wextra example.c -o example && ./example sitl_mavlink.pcap
+rustc --edition 2024 example.rs && ./example sitl_mavlink.pcap
 ```
 
 **Що маєш побачити:**
@@ -347,27 +347,27 @@ MAVLink 2 за msgid (перше повідомлення в кожному па
 | Wireshark через `sudo` | Lua-дисектор не працює, ризики безпеки | група `wireshark`, запуск звичайним користувачем |
 | Чекати 1 TCP-сегмент = 1 MAVLink | розбір ламається на склеєних/розрізаних повідомленнях | шукати `0xFD`/`0xFE` у потоці, збирати в буфер |
 | Відкрити `.pcapng` своєю програмою | «Це не pcap» | зберегти як pcap або `tcpdump -w` |
-| Не перевірити `fopen` на `NULL` або читати поле за межами `incl_len` | `Segmentation fault` на чужому чи обрізаному файлі | перевіряй кожен вказівник і довжину перед читанням; збирай з `-fsanitize=address` |
+| Читати поле за межами `incl_len` через `pkt[i]` | паніка `index out of bounds: the len is ... but the index is ...` на чужому чи обрізаному файлі | спершу перевір довжину; `pkt.get(a..b)` повертає `None` замість паніки |
 | Знімати «все підряд» годину | файл на гігабайти, нічого не знайти | фільтр BPF + `-c` або ротація `-C`/`-G` |
 | Захоплювати чужу мережу | порушення закону і правил | тільки свої інтерфейси, стенди і мережі, де маєш дозвіл |
 
 ## Вправи
 
-### Код (exercises.c)
+### Код (exercises.rs)
 
-Файл: `code/lesson06/exercises.c`, запускай з папки `code/lesson06` (вправа 6 читає `sitl_mavlink.pcap`).
+Файл: `code/lesson06/exercises.rs`, запускай з папки `code/lesson06` (вправа 6 читає `sitl_mavlink.pcap`).
 
 | № | Що зробити | Складність |
 |---|---|---|
 | 1 | `read_u32le` — число з 4 байтів little-endian | ★ |
 | 2 | `parse_global_header` — magic (мікро-/наносекунди), версія, snaplen, linktype | ★★ |
-| 3 | `read_packets` — усі записи в масив `Packet` (дані — вказівник усередину файлу), обрізаний останній відкинути | ★★ |
+| 3 | `read_packets` — усі записи у `Vec<Packet>` (дані — зріз `&[u8]` усередині файлу), обрізаний останній відкинути | ★★ |
 | 4 | `total_bytes` — сума байтів пакетів | ★ |
 | 5 | `find_mavlink` — усі msgid у потоці (MAVLink 1 і 2, підпис, сміття, обрізане повідомлення) | ★★★ |
-| 6 | `load_file` (`fopen`, `fseek`/`ftell`, `malloc`, `fread`) + перевірка на справжньому `sitl_mavlink.pcap`: 62 пакети, 5164 байти | ★★ |
+| 6 | `load_file` (`std::fs::read`) + перевірка на справжньому `sitl_mavlink.pcap`: 62 пакети, 5164 байти | ★ |
 
 ```bash
-gcc -std=c11 -Wall -Wextra exercises.c -o exercises && ./exercises
+rustc --edition 2024 exercises.rs && ./exercises
 ```
 
 ### Практика з інструментами
