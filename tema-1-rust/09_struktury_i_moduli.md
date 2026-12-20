@@ -294,7 +294,7 @@ let pack = Battery::new(4, 5000);
 ## Запусти приклад
 
 ```bash
-cd tema-1-c/code/lesson09
+cd tema-1-rust/code/lesson09
 rustc --edition 2024 example.rs && ./example
 ```
 

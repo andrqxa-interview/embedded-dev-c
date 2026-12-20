@@ -366,7 +366,7 @@ impl Drop for ArmGuard {
 ## Запусти приклад
 
 ```bash
-cd tema-1-c/code/lesson10
+cd tema-1-rust/code/lesson10
 rustc --edition 2024 example.rs && ./example
 ```
 

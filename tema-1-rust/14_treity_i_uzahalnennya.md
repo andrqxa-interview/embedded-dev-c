@@ -267,7 +267,7 @@ impl<P: OutputPin> Beeper<P> {
 ## Запусти приклад
 
 ```bash
-cd tema-1-c/code/lesson14
+cd tema-1-rust/code/lesson14
 rustc --edition 2024 example.rs && ./example
 ```
 

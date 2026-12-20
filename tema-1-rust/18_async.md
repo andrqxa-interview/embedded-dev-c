@@ -232,7 +232,7 @@ async fn main(spawner: Spawner) {
 ## Запусти приклад
 
 ```bash
-cd tema-1-c/code/lesson18
+cd tema-1-rust/code/lesson18
 rustc --edition 2024 example.rs && ./example
 ```
 

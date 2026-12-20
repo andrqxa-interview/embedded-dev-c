@@ -250,7 +250,7 @@ println!("До дому {distance} м");      // тут distance - звичай�
 ## Запусти приклад
 
 ```bash
-cd tema-1-c/code/lesson05
+cd tema-1-rust/code/lesson05
 rustc --edition 2024 example.rs && ./example
 ```
 

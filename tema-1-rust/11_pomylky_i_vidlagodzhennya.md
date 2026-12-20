@@ -332,7 +332,7 @@ $1 = &[f64](size=4) = {4.0999999999999996, 4.0499999999999998, 3.98, 4.019999999
 ## Запусти приклад
 
 ```bash
-cd tema-1-c/code/lesson11
+cd tema-1-rust/code/lesson11
 rustc --edition 2024 -g example.rs && ./example
 ```
 

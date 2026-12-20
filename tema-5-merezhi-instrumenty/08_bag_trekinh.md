@@ -51,7 +51,7 @@ Support Engineer отримує скаргу «дрон показує дивн�
 | **Triage** | розбір: чи це справді баг, чи не дубль, severity/priority, кому віддати |
 | **To Do** (Backlog) | прийнято, чекає черги |
 | **In progress** | хтось працює (тікет має виконавця — *assignee*) |
-| **Review** | код на рев'ю (pull request, [тема 1, урок 12](../tema-1-c/12_git.md)) |
+| **Review** | код на рев'ю (pull request, [тема 1, урок 12](../tema-1-rust/12_git.md)) |
 | **Testing / QA** | перевірка виправлення |
 | **Done** (Closed, Resolved) | готово |
 | **Won't fix / Duplicate / Cannot reproduce** | закрито без змін у коді — з поясненням чому |

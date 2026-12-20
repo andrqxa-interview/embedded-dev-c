@@ -145,7 +145,7 @@ git -c advice.detachedHead=false clone --depth 1 --branch v2.6.1 https://github.
 
 Тег `v2.6.1` фіксує версію: в усіх слухачів і в CI — однаковий Unity. Папку `third_party/` додано в `.gitignore`.
 
-**2. git submodule** — Git сам пам'ятає, який коміт Unity потрібен ([тема 1, урок 12](../tema-1-c/12_git.md)):
+**2. git submodule** — Git сам пам'ятає, який коміт Unity потрібен ([тема 1, урок 12](../tema-1-rust/12_git.md)):
 
 ```bash
 git submodule add https://github.com/ThrowTheSwitch/Unity.git third_party/Unity

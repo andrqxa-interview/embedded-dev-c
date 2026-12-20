@@ -308,7 +308,7 @@ error: linking with `cc` failed: exit status: 1
 ## Запусти приклад
 
 ```bash
-cd tema-1-c/code/lesson03
+cd tema-1-rust/code/lesson03
 rustc --edition 2024 example.rs && ./example
 ```
 

@@ -270,7 +270,7 @@ resolver = "3"
 ## Запусти приклад
 
 ```bash
-cd tema-1-c/code/lesson13
+cd tema-1-rust/code/lesson13
 cargo run
 ```
 

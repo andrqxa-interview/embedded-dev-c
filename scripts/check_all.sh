@@ -73,7 +73,7 @@ if [ -z "${UNITY_DIR:-}" ]; then
 fi
 
 echo "== 1. Приклади і вправи"
-for f in tema-1-c/code/lesson*/example.c tema-1-c/code/lesson*/exercises.c \
+for f in tema-1-rust/code/lesson*/example.c tema-1-rust/code/lesson*/exercises.c \
          tema-2-algorytmy/code/lesson*/example.c tema-2-algorytmy/code/lesson*/exercises.c \
          tema-3-embedded/code/lesson*/exercises.c \
          tema-4-miltech/code/exercises/lesson*_exercises.c \
@@ -83,7 +83,7 @@ for f in tema-1-c/code/lesson*/example.c tema-1-c/code/lesson*/exercises.c \
     name="$(echo "$f" | tr '/' '_' | sed 's/\.c$//')"
     extra=()
     # тема 1, урок 9: приклад складається з двох файлів (модуль battery)
-    if [ "$f" = "tema-1-c/code/lesson09/example.c" ]; then extra=("$ROOT/tema-1-c/code/lesson09/battery.c"); fi
+    if [ "$f" = "tema-1-rust/code/lesson09/example.c" ]; then extra=("$ROOT/tema-1-rust/code/lesson09/battery.c"); fi
     compile "$BUILD/$name" "$ROOT/$f" "${extra[@]}"
 done
 compile "$BUILD/t3_l14_pc_test" -I"$ROOT/tema-3-embedded/code/lesson14/firmware/include" \
@@ -110,9 +110,9 @@ fi
 
 echo "== 3. Проєкти Make / CMake"
 # Тема 1, урок 13: заготовка збирається make і cmake; розв'язок — ще й тести зелені
-run_ok "make: tema-1-c/code/lesson13" make -s -C "$ROOT/tema-1-c/code/lesson13" CC="$CC" BUILD_DIR="$BUILD/t1_l13_make" all
-make -s -C "$ROOT/tema-1-c/code/lesson13" clean > /dev/null 2>&1
-cmake_build "$ROOT/tema-1-c/code/lesson13" "$BUILD/t1_l13"
+run_ok "make: tema-1-rust/code/lesson13" make -s -C "$ROOT/tema-1-rust/code/lesson13" CC="$CC" BUILD_DIR="$BUILD/t1_l13_make" all
+make -s -C "$ROOT/tema-1-rust/code/lesson13" clean > /dev/null 2>&1
+cmake_build "$ROOT/tema-1-rust/code/lesson13" "$BUILD/t1_l13"
 if [ -d "$SOL/tema-1/lesson13" ] && cmake_build "$SOL/tema-1/lesson13" "$BUILD/t1_l13_sol"; then
     run_ok "ctest: розв'язок теми 1, урок 13" ctest --test-dir "$BUILD/t1_l13_sol" --output-on-failure
 fi

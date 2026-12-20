@@ -290,7 +290,7 @@ fn next_packet_id() -> u32 {
 ## Запусти приклад
 
 ```bash
-cd tema-1-c/code/lesson07
+cd tema-1-rust/code/lesson07
 rustc --edition 2024 example.rs && ./example
 ```
 

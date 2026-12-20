@@ -193,7 +193,7 @@ FreeRTOS, ядро Linux, бібліотека MAVLink) написана на н
 [уроці 2](02_linux_i_terminal.md). Якщо вже все встановлено:
 
 ```bash
-cd tema-1-c/code/lesson01
+cd tema-1-rust/code/lesson01
 rustc --edition 2024 example.rs && ./example
 ```
 

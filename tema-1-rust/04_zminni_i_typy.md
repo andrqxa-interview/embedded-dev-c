@@ -268,7 +268,7 @@ static FIRMWARE_VERSION: &str = "1.4.2";  // одна комірка в пам'�
 ## Запусти приклад
 
 ```bash
-cd tema-1-c/code/lesson04
+cd tema-1-rust/code/lesson04
 rustc --edition 2024 example.rs && ./example
 ```
 

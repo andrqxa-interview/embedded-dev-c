@@ -32,7 +32,7 @@
 
 ## Що потрібно
 
-- Пройдена [тема 1](../tema-1-c/README.md): змінні, цикли, функції, масиви і рядки `char[]`, `struct` і модулі `.h/.c`, вказівники, `malloc`/`free`, Make/CMake.
+- Пройдена [тема 1](../tema-1-rust/README.md): змінні, цикли, функції, масиви і рядки `char[]`, `struct` і модулі `.h/.c`, вказівники, `malloc`/`free`, Make/CMake.
 - Компілятор C у терміналі: на Windows — у WSL Ubuntu, на macOS і Linux — системний `gcc` (на macOS це clang, команди ті самі).
 - Жодних додаткових бібліотек: лише стандартна бібліотека C (`stdio.h`, `stdlib.h`, `string.h`, `stdint.h`, `stdbool.h`, `math.h`) і `clock_gettime` з POSIX в уроці 1.
 

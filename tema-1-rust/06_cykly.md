@@ -219,7 +219,7 @@ None
 ## Запусти приклад
 
 ```bash
-cd tema-1-c/code/lesson06
+cd tema-1-rust/code/lesson06
 rustc --edition 2024 example.rs && ./example
 ```
 

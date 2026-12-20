@@ -251,7 +251,7 @@ counts.get("LOITER");                          // Option<&u32>
 ## Запусти приклад
 
 ```bash
-cd tema-1-c/code/lesson15
+cd tema-1-rust/code/lesson15
 rustc --edition 2024 example.rs && ./example
 ```
 

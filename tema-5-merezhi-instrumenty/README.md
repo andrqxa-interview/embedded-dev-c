@@ -16,12 +16,12 @@ Linux на рівні адміністратора, комутацію і мар
 
 | Вимога | Support | Automation | Software | Де в курсі |
 |---|---|---|---|---|
-| Linux | так | так | так | [урок 1](01_linux_pohlybleno.md) (+ [тема 1, урок 2](../tema-1-c/02_linux_i_terminal.md)) |
+| Linux | так | так | так | [урок 1](01_linux_pohlybleno.md) (+ [тема 1, урок 2](../tema-1-rust/02_linux_i_terminal.md)) |
 | Switching & Routing | так | так | так | [уроки 2–5](02_merezhi_osnovy.md) |
 | Embedded Systems | так | так | так | теми 3–4 ([тема 3](../tema-3-embedded/02_mikrokontroler.md), [тема 4](../tema-4-miltech/01_arkhitektura.md)) |
 | tcpdump / Wireshark | так | так | так | [урок 6](06_tcpdump_wireshark.md), [урок 7](07_sokety_c.md) |
 | Ticketing / Bug Tracking | так | так | так | [урок 8](08_bag_trekinh.md) |
-| Debugging / Troubleshooting | так | так | так | теми 1–4 ([тема 1, урок 11](../tema-1-c/11_pomylky_i_vidlagodzhennya.md)) + діагностика мереж в уроках 3–7 |
+| Debugging / Troubleshooting | так | так | так | теми 1–4 ([тема 1, урок 11](../tema-1-rust/11_pomylky_i_vidlagodzhennya.md)) + діагностика мереж в уроках 3–7 |
 | CI/CD | так | так | — | [урок 10](10_ci_cd.md) |
 | Test Automation | — | так | — | [урок 9](09_modulni_testy_c.md) (Unity, CTest) + [тема 4, урок 9](../tema-4-miltech/09_testuvannya_bezpeka.md) (автотести в SITL) |
 | C | — | — | так | увесь курс (теми 1–4); тут — сокети POSIX ([урок 7](07_sokety_c.md)) і тести ([урок 9](09_modulni_testy_c.md)) |

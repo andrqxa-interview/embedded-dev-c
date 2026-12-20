@@ -218,7 +218,7 @@ let args: Vec<String> = std::env::args().collect();
 ```bash
 cd ~
 git clone <посилання-на-репозиторій-курсу> embedded-dev-c
-cd embedded-dev-c/tema-1-c/code/lesson02
+cd embedded-dev-c/tema-1-rust/code/lesson02
 rustc --edition 2024 example.rs
 ./example telemetry.csv --verbose
 ```
@@ -283,7 +283,7 @@ echo $?
 | 4 | Створи `logs/2026/flight1` однією командою, скопіюй туди `flight.log`, перейменуй копію на `day1.log` | ★★ |
 | 5 | (WSL) Подивись вміст робочого столу Windows через `/mnt/c/Users/<ім'я>/Desktop`. (macOS/Linux) — домашньої папки з прихованими файлами | ★★ |
 | 6 | Збережи вивід `./example a b c` у файл `args.txt` через `>` і покажи його `cat` | ★★ |
-| 7 | Знайди всі місця, де в уроках курсу згадано `cargo`: `grep -rn cargo ~/embedded-dev-c/tema-1-c/*.md \| head` | ★★ |
+| 7 | Знайди всі місця, де в уроках курсу згадано `cargo`: `grep -rn cargo ~/embedded-dev-c/tema-1-rust/*.md \| head` | ★★ |
 | 8 | Відкрий `man grep`, знайди, що робить ключ `-n`, і застосуй до `flight.log`. Потім виконай `rustc --explain E0425` і прочитай, що означає ця помилка | ★★★ |
 
 ### Тест (exercises.rs)

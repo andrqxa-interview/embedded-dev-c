@@ -16,7 +16,7 @@ Mission Planner, а на дисплеї пульта ти бачиш його в
 
 **Що треба знати перед початком:**
 
-- C — [тема 1](../../tema-1-c/README.md) (функції, `struct`, масиви й рядки, вказівники).
+- C — [тема 1](../../tema-1-rust/README.md) (функції, `struct`, масиви й рядки, вказівники).
 - Кільцевий буфер — [тема 2, урок 4](../../tema-2-algorytmy/04_stek_cherga_kilcevyi_bufer.md);
   мікроконтролери і HAL — [тема 3](../../tema-3-embedded/README.md) (PlatformIO, GPIO, АЦП, переривання, UART/SPI).
 - ArduPilot і MAVLink C library — [тема 4, уроки 2–5](../../tema-4-miltech/README.md)

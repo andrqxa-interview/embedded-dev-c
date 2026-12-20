@@ -11,12 +11,12 @@
 
 | Вимога партнера | Support Engineer | Automation Engineer | Software Engineer | Де в курсі |
 |---|---|---|---|---|
-| Linux | обов'язково | обов'язково | обов'язково | [тема 1, урок 2](tema-1-c/02_linux_i_terminal.md), [тема 5, урок 1](tema-5-merezhi-instrumenty/01_linux_pohlybleno.md) |
+| Linux | обов'язково | обов'язково | обов'язково | [тема 1, урок 2](tema-1-rust/02_linux_i_terminal.md), [тема 5, урок 1](tema-5-merezhi-instrumenty/01_linux_pohlybleno.md) |
 | Switching & Routing | обов'язково | обов'язково | обов'язково | [тема 5, уроки 2–5](tema-5-merezhi-instrumenty/02_merezhi_osnovy.md) |
 | Embedded Systems | обов'язково | обов'язково | обов'язково | [тема 3](tema-3-embedded/README.md), [тема 4](tema-4-miltech/README.md), [реальний дрон](proekty/realnyi-dron/README.md) |
 | tcpdump / Wireshark | обов'язково | обов'язково | обов'язково | [тема 5, уроки 6–7](tema-5-merezhi-instrumenty/06_tcpdump_wireshark.md) |
-| Ticketing / Bug Tracking | обов'язково | обов'язково | обов'язково | [тема 5, урок 8](tema-5-merezhi-instrumenty/08_bag_trekinh.md), [тема 1, урок 12](tema-1-c/12_git.md) |
-| Debugging / Troubleshooting | обов'язково | обов'язково | обов'язково | [тема 1, урок 11](tema-1-c/11_pomylky_i_vidlagodzhennya.md) (gdb, санітайзери), [тема 3](tema-3-embedded/README.md) (логічний аналізатор, мультиметр), розділи «Типові помилки» |
+| Ticketing / Bug Tracking | обов'язково | обов'язково | обов'язково | [тема 5, урок 8](tema-5-merezhi-instrumenty/08_bag_trekinh.md), [тема 1, урок 12](tema-1-rust/12_git.md) |
+| Debugging / Troubleshooting | обов'язково | обов'язково | обов'язково | [тема 1, урок 11](tema-1-rust/11_pomylky_i_vidlagodzhennya.md) (gdb, санітайзери), [тема 3](tema-3-embedded/README.md) (логічний аналізатор, мультиметр), розділи «Типові помилки» |
 | CI/CD | обов'язково | обов'язково | — | [тема 5, урок 10](tema-5-merezhi-instrumenty/10_ci_cd.md) |
 | Python | — | обов'язково | — | **не входить у курс** (див. нижче) |
 | Test Automation | — | обов'язково | — | [тема 5, урок 9](tema-5-merezhi-instrumenty/09_modulni_testy_c.md) (Unity, CTest), [тема 4, урок 9](tema-4-miltech/09_testuvannya_bezpeka.md) (автотести в SITL) |
@@ -35,7 +35,7 @@
 
 | № | Тема | Аудиторія, год | Самостійно, год | Всього |
 |---|---|---|---|---|
-| 1 | [Основи програмування на C (з нуля)](tema-1-c/README.md) | 54 | 77 | 131 |
+| 1 | [Основи програмування на C (з нуля)](tema-1-rust/README.md) | 54 | 77 | 131 |
 | 2 | [Алгоритми, структури даних і математика](tema-2-algorytmy/README.md) | 36 | 54 | 90 |
 | 3 | [Embedded-розробка на мікроконтролерах (STM32, HAL)](tema-3-embedded/README.md) | 44 | 66 | 110 |
 | 4 | [MilTech системи: автопілот, дрони, симуляція (MAVLink на C)](tema-4-miltech/README.md) | 33 | 56 | 89 |
@@ -76,7 +76,7 @@
 
 ```bash
 git clone https://github.com/Vovchick4/embedded-dev-cpp.git embedded-dev-c
-cd embedded-dev-c/tema-1-c/code/lesson04
+cd embedded-dev-c/tema-1-rust/code/lesson04
 gcc -std=c11 -Wall -Wextra exercises.c -o exercises -lm && ./exercises
 ```
 
@@ -90,7 +90,7 @@ gcc -std=c11 -Wall -Wextra exercises.c -o exercises -lm && ./exercises
 | Тема 4 | ArduPilot SITL у WSL + Mission Planner; MAVLink C library (`scripts/get_mavlink.sh`) | ArduPilot SITL + QGroundControl | ArduPilot SITL + QGroundControl |
 | Тема 5 | tcpdump, Wireshark (у Windows), iproute2 у WSL | tcpdump, Wireshark; мережеві лаби — лише в Linux/WSL | tcpdump, Wireshark, iproute2 |
 
-Покрокове встановлення: [тема 1, урок 2](tema-1-c/02_linux_i_terminal.md),
+Покрокове встановлення: [тема 1, урок 2](tema-1-rust/02_linux_i_terminal.md),
 [тема 3, урок 3](tema-3-embedded/03_platformio.md), [тема 4, уроки 2–3](tema-4-miltech/02_ardupilot_sitl_gcs.md).
 
 > **Windows:** клонуй репозиторій **всередину** WSL (`cd ~ && git clone ...`), а не в `/mnt/c/...`.
@@ -116,7 +116,7 @@ gcc -std=c11 -Wall -Wextra exercises.c -o exercises -lm && ./exercises
 ## Структура репозиторію
 
 ```
-├── tema-1-c/                     13 уроків: C з нуля
+├── tema-1-rust/                     13 уроків: C з нуля
 ├── tema-2-algorytmy/             10 уроків: алгоритми на C
 ├── tema-3-embedded/              14 уроків: STM32 HAL, прошивки PlatformIO + вправи на ПК
 ├── tema-4-miltech/               10 уроків: ArduPilot, MAVLink C, Lua, скрипти SITL

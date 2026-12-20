@@ -212,7 +212,7 @@ UART може спрацювати посеред будь-якого рядка
 ## Запусти приклад
 
 ```bash
-cd tema-1-c/code/lesson17
+cd tema-1-rust/code/lesson17
 rustc --edition 2024 example.rs && ./example
 ```
 

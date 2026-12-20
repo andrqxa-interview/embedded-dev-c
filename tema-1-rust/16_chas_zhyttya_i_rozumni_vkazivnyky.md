@@ -225,7 +225,7 @@ match link.drone.upgrade() {          // Option<Rc<Drone>>
 ## Запусти приклад
 
 ```bash
-cd tema-1-c/code/lesson16
+cd tema-1-rust/code/lesson16
 rustc --edition 2024 example.rs && ./example
 ```
 

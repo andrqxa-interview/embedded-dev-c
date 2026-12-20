@@ -265,7 +265,7 @@ copy_from_slice: source slice length (5) does not match destination slice length
 ## Запусти приклад
 
 ```bash
-cd tema-1-c/code/lesson08
+cd tema-1-rust/code/lesson08
 rustc --edition 2024 example.rs && ./example
 ```
 
