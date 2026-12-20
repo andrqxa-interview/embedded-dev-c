@@ -177,10 +177,10 @@ echo $HOME                      # /home/oleh
 echo $PATH                      # /usr/local/bin:/usr/bin:/bin:...
 export SITL_PORT=5762           # створити змінну для цього терміналу і його програм
 env | grep SITL                 # SITL_PORT=5762
-which gcc                       # де лежить програма: /usr/bin/gcc
+which cargo                     # де лежить програма: /home/oleh/.cargo/bin/cargo
 ```
 
-**PATH** — список папок через `:`, де оболонка шукає програми. Коли ти пишеш `cmake`, bash по черзі
+**PATH** — список папок через `:`, де оболонка шукає програми. Коли ти пишеш `cargo`, bash по черзі
 перевіряє кожну папку з PATH і запускає **перший** знайдений файл. Тому свою програму з поточної
 папки запускаємо як `./example`: поточна папка в PATH не входить (і це безпечно).
 
@@ -383,21 +383,21 @@ awk '{print $3}' telemetry.log | sort | uniq -c | sort -rn
 | 6 | (Linux/WSL з systemd) Створи сервіс `pinger.service`, який раз на 5 с пише дату (`ExecStart=/bin/bash -c 'while true; do date; sleep 5; done'`), запусти, подивись `journalctl -u pinger -f`, зупини і вимкни | ★★★ |
 | 7 | Відкрий `tmux`, розділи на дві панелі: зліва `top`, справа `journalctl -f`; від'єднайся і повернись | ★★ |
 
-### Тест (exercises.c)
+### Тест (exercises.rs)
 
-Файл: `code/lesson01/exercises.c` — те саме, що роблять `chmod`, `kill`, `grep -c`, `uniq -c` і пошук у `PATH`, своїми руками на C.
+Файл: `code/lesson01/exercises.rs` — те саме, що роблять `chmod`, `kill`, `grep -c`, `uniq -c` і пошук у `PATH`, своїми руками на Rust.
 
 | № | Що зробити | Складність |
 |---|---|---|
-| 1 | `perms_to_octal("rwxr-x---")` → `0750` | ★ |
-| 2 | `octal_to_perms(0644, out)` → `"rw-r--r--"` | ★★ |
-| 3 | `signal_number("SIGTERM")` → 15 | ★ |
-| 4 | `count_matches` — аналог `grep -c` (підказка: `strstr`) | ★ |
-| 5 | `count_field` — аналог `awk '{print $N}' \| sort \| uniq -c` (масив структур «значення — лічильник») | ★★ |
+| 1 | `perms_to_octal("rwxr-x---")` → `Some(0o750)` | ★ |
+| 2 | `octal_to_perms(0o644)` → `"rw-r--r--"` | ★★ |
+| 3 | `signal_number("SIGTERM")` → `Some(15)` | ★ |
+| 4 | `count_matches` — аналог `grep -c` (підказка: `contains`) | ★ |
+| 5 | `count_field` — аналог `awk '{print $N}' \| sort \| uniq -c` (`HashMap` «значення — лічильник») | ★★ |
 | 6 | `find_in_path` — як bash шукає програму в `PATH` | ★★★ |
 
 ```bash
-gcc -std=c11 -Wall -Wextra exercises.c -o exercises && ./exercises
+rustc --edition 2024 exercises.rs && ./exercises
 ```
 
 ## Перевір себе
