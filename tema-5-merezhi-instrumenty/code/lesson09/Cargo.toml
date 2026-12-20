@@ -1,0 +1,10 @@
+# Урок 9. Модульні тести на ПК: логіка прошивки (src/) + вбудований тестовий фреймворк Rust.
+#   cargo test                          # усі тести
+#   cargo test --test test_nmea         # один файл тестів
+#   cargo run --example own_check       # свій мінімальний "фреймворк" (приклад уроку)
+[package]
+name = "lesson09"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]

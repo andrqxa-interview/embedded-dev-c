@@ -1,0 +1,10 @@
+# Розв'язок уроку 9: ті самі тести, що в code/lesson09/tests/, але без todo!(). Логіка - з уроку.
+#   cargo test
+[package]
+name = "lesson09-solution"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+lesson09 = { path = "../../../../tema-5-merezhi-instrumenty/code/lesson09" }
