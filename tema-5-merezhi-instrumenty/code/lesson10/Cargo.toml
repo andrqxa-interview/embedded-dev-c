@@ -1,0 +1,9 @@
+# Урок 10. Міні-проєкт з CI: бібліотека монітора батареї + програма + тести.
+#   cargo test
+#   cargo run --release -- 12450
+[package]
+name = "battery-monitor"
+version = "1.0.0"
+edition = "2024"
+
+[dependencies]

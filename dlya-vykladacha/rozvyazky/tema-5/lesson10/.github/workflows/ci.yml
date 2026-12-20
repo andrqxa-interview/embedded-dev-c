@@ -1,5 +1,5 @@
-# Урок 10. CI для навчального проєкту: збірка і тести на кожен push і pull request.
-# РОЗВ'ЯЗОК для викладача: clang у матриці, пакет clang, артефакт з унікальним іменем.
+# Урок 10. CI для навчального проєкту: формат, clippy і тести на кожен push і pull request.
+# РОЗВ'ЯЗОК для викладача: beta у матриці, кеш Cargo, артефакт з унікальним іменем.
 name: ci
 
 on:
@@ -13,28 +13,39 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        compiler: [gcc, clang]
+        toolchain: [stable, beta]
     steps:
       - name: Отримати код
         uses: actions/checkout@v4
 
-      - name: Інструменти
-        run: sudo apt-get update && sudo apt-get install -y cmake gcc clang
-
-      - name: Unity
-        run: ./get_unity.sh
-
-      - name: Збірка (${{ matrix.compiler }})
+      - name: Rust ${{ matrix.toolchain }}
         run: |
-          cmake -S . -B build -DCMAKE_C_COMPILER=${{ matrix.compiler }} -DCMAKE_BUILD_TYPE=Release
-          cmake --build build
+          rustup toolchain install ${{ matrix.toolchain }} --profile minimal --component rustfmt,clippy
+          rustup default ${{ matrix.toolchain }}
+
+      - name: Кеш Cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: cargo-${{ runner.os }}-${{ matrix.toolchain }}-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Формат
+        run: cargo fmt --check
+
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
 
       - name: Тести
-        run: ctest --test-dir build --output-on-failure
+        run: cargo test
+
+      - name: Збірка
+        run: cargo build --release
 
       - name: Артефакт
         uses: actions/upload-artifact@v4
         with:
-          name: battery_monitor-${{ matrix.compiler }}
-          path: build/battery_monitor
+          name: battery-monitor-${{ matrix.toolchain }}
+          path: target/release/battery-monitor
           retention-days: 7

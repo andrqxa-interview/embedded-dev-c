@@ -1,4 +1,4 @@
-# Урок 10. CI для навчального проєкту: збірка і тести на кожен push і pull request.
+# Урок 10. CI для навчального проєкту: формат, clippy і тести на кожен push і pull request.
 # Щоб запрацювало: скопіюй ВМІСТ папки lesson10 (разом з .github/) у корінь свого репозиторію на GitHub.
 name: ci
 
@@ -13,25 +13,29 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        compiler: [gcc]   # TODO 1: додай clang — збірка піде паралельно двома компіляторами
+        toolchain: [stable]   # TODO 1: додай beta — збірка піде паралельно двома версіями Rust
     steps:
       - name: Отримати код
         uses: actions/checkout@v4
 
-      - name: Інструменти
-        run: sudo apt-get update && sudo apt-get install -y cmake gcc
-        # TODO 2: для clang потрібен ще пакет clang
-
-      - name: Unity
-        run: ./get_unity.sh
-
-      - name: Збірка (${{ matrix.compiler }})
+      - name: Rust ${{ matrix.toolchain }}
         run: |
-          cmake -S . -B build -DCMAKE_C_COMPILER=${{ matrix.compiler }} -DCMAKE_BUILD_TYPE=Release
-          cmake --build build
+          rustup toolchain install ${{ matrix.toolchain }} --profile minimal --component rustfmt,clippy
+          rustup default ${{ matrix.toolchain }}
+
+      # TODO 2: закешуй ~/.cargo/registry і target (actions/cache@v4); ключ — з версії Rust і hashFiles('**/Cargo.lock')
+
+      - name: Формат
+        run: cargo fmt --check
+
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
 
       - name: Тести
-        run: ctest --test-dir build --output-on-failure
+        run: cargo test
 
-      # TODO 3: завантаж програму build/battery_monitor як артефакт (actions/upload-artifact@v4).
-      #         Ім'я артефакту має бути РІЗНИМ для кожного компілятора матриці.
+      - name: Збірка
+        run: cargo build --release
+
+      # TODO 3: завантаж програму target/release/battery-monitor як артефакт (actions/upload-artifact@v4).
+      #         Ім'я артефакту має бути РІЗНИМ для кожної версії Rust з матриці.
