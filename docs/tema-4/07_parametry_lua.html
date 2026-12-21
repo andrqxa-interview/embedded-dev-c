@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 7. Параметри автопілота та Lua-скрипти на борту · Embedded Dev C</title>
+<title>Урок 7. Параметри автопілота та Lua-скрипти на борту · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,18 +13,18 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_arkhitektura.html"><span class="nav-num">1</span><span class="nav-name">Архітектура безпілотної системи: автопілот, наземна станція, канал зв&#x27;язку</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_ardupilot_sitl_gcs.html"><span class="nav-num">2</span><span class="nav-name">ArduPilot, симулятор SITL, Mission Planner / QGroundControl</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_mavlink_c.html"><span class="nav-num">3</span><span class="nav-name">MAVLink на C: пакет, MAVLink C library, TCP-клієнт</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_telemetriya.html"><span class="nav-num">4</span><span class="nav-name">Телеметрія: позиція, висота, батарея, режими</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_keruvannya.html"><span class="nav-num">5</span><span class="nav-name">Керування: режим, ARM, зліт, політ у точку, посадка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_marshruty_geozony_rtl.html"><span class="nav-num">6</span><span class="nav-name">Маршрути, геозони, повернення додому (RTL)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_parametry_lua.html" aria-current="page"><span class="nav-num">7</span><span class="nav-name">Параметри автопілота та Lua-скрипти на борту</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_elektronika_drona_i_raspberry_pi.html"><span class="nav-num">8</span><span class="nav-name">Електроніка дрона і Raspberry Pi</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_testuvannya_bezpeka.html"><span class="nav-num">9</span><span class="nav-name">Тестування та безпека: автотести в SITL, failsafe</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_pidsumkovyi_proekt.html"><span class="nav-num">10</span><span class="nav-name">Підсумковий проєкт</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_arkhitektura.html"><span class="nav-num">1</span><span class="nav-name">Архітектура безпілотної системи: автопілот, наземна станція, канал зв&#x27;язку</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_ardupilot_sitl_gcs.html"><span class="nav-num">2</span><span class="nav-name">ArduPilot, симулятор SITL, Mission Planner / QGroundControl</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_mavlink.html"><span class="nav-num">3</span><span class="nav-name">MAVLink на Rust: пакет, крейт `mavlink`, TCP-клієнт</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_telemetriya.html"><span class="nav-num">4</span><span class="nav-name">Телеметрія: позиція, висота, батарея, режими</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_keruvannya.html"><span class="nav-num">5</span><span class="nav-name">Керування: режим, ARM, зліт, політ у точку, посадка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_marshruty_geozony_rtl.html"><span class="nav-num">6</span><span class="nav-name">Маршрути, геозони, повернення додому (RTL)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_parametry_lua.html" aria-current="page"><span class="nav-num">7</span><span class="nav-name">Параметри автопілота та Lua-скрипти на борту</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_elektronika_drona_i_raspberry_pi.html"><span class="nav-num">8</span><span class="nav-name">Електроніка дрона і Raspberry Pi</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_testuvannya_bezpeka.html"><span class="nav-num">9</span><span class="nav-name">Тестування та безпека: автотести в SITL, failsafe</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_pidsumkovyi_proekt.html"><span class="nav-num">10</span><span class="nav-name">Підсумковий проєкт</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
     <p class="crumbs"><a href="index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></p><h1><span class="lesson-num">Урок 7</span> Параметри автопілота та Lua-скрипти на борту</h1><p class="lesson-meta">Тема 4 · аудиторія 3 год · самостійно 5 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-4-miltech/code/lesson07" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-4-miltech/07_parametry_lua.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
 <li>Що таке параметри ArduPilot і які з них важливі для безпеки (і в яких вони одиницях!).</li>
 <li>Протокол параметрів MAVLink: PARAM_REQUEST_READ → PARAM_VALUE, PARAM_SET → PARAM_VALUE.</li>
-<li>Пастку <code>param_id[16]</code>: ім'я довжиною 16 символів приходить <strong>без</strong> <code>'\0'</code>.</li>
+<li>Пастку <code>param_id</code> (16 байтів): ім'я довжиною 16 символів приходить <strong>без</strong> нуля в кінці.</li>
 <li>Параметри симулятора <code>SIM_*</code>: вітер, батарея, вимкнення GPS.</li>
 <li>Lua-скрипти, які працюють <strong>на борту</strong> автопілота: «вартовий» дистанції і батареї.</li>
 </ul>
@@ -164,31 +164,32 @@
 і чужі. Тому перевіряємо ім'я.</p>
 <h3 id="пастка-param-id16">Пастка <code>param_id[16]</code></h3>
 <p>Поле <code>param_id</code> — рівно 16 байтів. Якщо ім'я коротше, решта заповнена нулями. Якщо рівно 16 символів
-(такі в ArduPilot є, наприклад <code>RC_OVERRIDE_TIME</code>), <code>'\0'</code> <strong>немає взагалі</strong>:</p>
+(такі в ArduPilot є, наприклад <code>RC_OVERRIDE_TIME</code>), нуля в кінці <strong>немає взагалі</strong>:</p>
 <div class="hl"><pre><span></span><code class="language-text"> param_id: 'B''A''T''T''_''L''O''W''_''T''I''M''E''R''_''X' │ далі в пам'яті — інше поле
-            0                                           15  │ (жодного '\0' у масиві)
+            0                                           15  │ (жодного нуля в масиві)
 </code></pre></div>
 
-<p><code>printf("%s", pv.param_id)</code> або <code>strcmp(pv.param_id, "...")</code> тоді читатимуть пам'ять за межами
-масиву — невизначена поведінка (тема 1, урок 10). Правильно — копія в буфер на 17:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">char</span><span class="w"> </span><span class="n">name</span><span class="p">[</span><span class="mi">17</span><span class="p">];</span>
-<span class="n">memcpy</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">pv</span><span class="p">.</span><span class="n">param_id</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">);</span>
-<span class="n">name</span><span class="p">[</span><span class="mi">16</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'\0'</span><span class="p">;</span>
+<p>У C <code>printf("%s", pv.param_id)</code> або <code>strcmp(pv.param_id, "...")</code> тоді читали б пам'ять за межами
+масиву. У Rust так не вийде: індексація перевіряється, а <code>CharArray&lt;16&gt;::to_str()</code> бере байти до
+першого нуля <strong>або всі 16</strong>. Вручну це один рядок (вправа 2):</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">position</span><span class="p">(</span><span class="o">|&amp;</span><span class="n">b</span><span class="o">|</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">).</span><span class="n">unwrap_or</span><span class="p">(</span><span class="mi">16</span><span class="p">);</span><span class="w">   </span><span class="c1">// перший нуль або кінець масиву</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">::</span><span class="n">from_utf8_lossy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">id</span><span class="p">[</span><span class="o">..</span><span class="n">end</span><span class="p">]);</span>
 </code></pre></div>
 
-<p>І навпаки, для запиту: ім'я не довше 16, решта — нулі (<code>memset</code> + <code>memcpy</code>). Обидві функції —
-вправа 2, готова реалізація — у <code>common/drone.c</code> (<code>drone_param_get</code>, <code>drone_param_set</code>).</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">float</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0f</span><span class="p">;</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">drone_param_get</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="s">"WPNAV_SPEED"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">speed</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"Швидкість: %.1f м/с</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">100.0f</span><span class="p">);</span><span class="w">       </span><span class="cm">/* см/с -&gt; м/с */</span>
+<p>І навпаки, для запиту: ім'я не довше 16, решта — нулі. У крейті це <code>name.into()</code> (<code>&amp;str</code> → <code>CharArray&lt;16&gt;</code>);
+довжину перевіряємо самі, бо довше ім'я буде мовчки обрізане. Готова реалізація — у <code>src/drone.rs</code>
+(<code>param_get</code>, <code>param_set</code>):</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">speed</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">param_get</span><span class="p">(</span><span class="s">"WPNAV_SPEED"</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="o">?</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Швидкість: {:.1} м/с"</span><span class="p">,</span><span class="w"> </span><span class="n">speed</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">100.0</span><span class="p">);</span><span class="w">         </span><span class="c1">// см/с -&gt; м/с</span>
 <span class="p">}</span>
-<span class="n">drone_param_set</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="s">"WPNAV_SPEED"</span><span class="p">,</span><span class="w"> </span><span class="mf">800.0f</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">);</span><span class="w">          </span><span class="cm">/* 8 м/с */</span>
+<span class="n">d</span><span class="p">.</span><span class="n">param_set</span><span class="p">(</span><span class="s">"WPNAV_SPEED"</span><span class="p">,</span><span class="w"> </span><span class="mf">800.0</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="o">?</span><span class="p">;</span><span class="w">                  </span><span class="c1">// 8 м/с; Ok(true) — підтверджено</span>
 </code></pre></div>
 
-<p><code>drone_param_set</code> спершу читає параметр (так дізнаємося тип і що він узагалі існує), потім пише й
+<p><code>param_get</code> повертає <code>Option&lt;f32&gt;</code>: <code>None</code> — параметра немає або автопілот не відповів.
+<code>param_set</code> спершу читає параметр (так дізнаємося тип і що він узагалі існує), потім пише й
 чекає PARAM_VALUE з новим значенням. Змінені параметри зберігаються одразу; деякі (<code>SCR_ENABLE</code>,
 <code>SERIALx_PROTOCOL</code>) діють лише після перезавантаження автопілота (у SITL — перезапусти <code>run_sitl.sh</code>).</p>
-<h3 id="захист-від-товстих-пальців">Захист від «товстих пальців»</h3><div class="widget" data-widget="t4-param-panel"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
+<h3 id="захист-від-товстих-пальців">Захист від «товстих пальців»</h3>
 <p><code>lesson07_params</code> відмовляється записати значення поза «розумними межами» (<code>RTL_ALT</code> &lt; 200 см,
 <code>WPNAV_SPEED</code> &lt; 50 см/с тощо), поки не додаси <code>--force</code>. Така перевірка в інструментах — звичайна
 практика: помилка одиниць на справжньому дроні коштує дорожче, ніж зайве підтвердження.</p>
@@ -205,21 +206,21 @@ Pixhawk 6C або H743; на платах F405 з 1 МБ скриптів заз
    mkdir -p ~/sitl-copter/scripts
    cp tema-4-miltech/code/lua/hello.lua ~/sitl-copter/scripts/</code>
 4. Перезапусти SITL — у Mission Planner (вкладка Messages) з'явиться <code>hello.lua: started</code>.</p>
-<h3 id="lua-за-5-хвилин-для-тих-хто-знає-c">Lua за 5 хвилин (для тих, хто знає C)</h3>
+<h3 id="lua-за-5-хвилин-для-тих-хто-знає-rust">Lua за 5 хвилин (для тих, хто знає Rust)</h3>
 <table>
 <thead>
 <tr>
-<th>C</th>
+<th>Rust</th>
 <th>Lua</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>int x = 5;</code></td>
+<td><code>let x = 5;</code></td>
 <td><code>local x = 5</code></td>
 </tr>
 <tr>
-<td><code>if (a != b) { ... }</code></td>
+<td><code>if a != b { ... }</code></td>
 <td><code>if a ~= b then ... end</code></td>
 </tr>
 <tr>
@@ -227,15 +228,15 @@ Pixhawk 6C або H743; на платах F405 з 1 МБ скриптів заз
 <td><code>and</code>, <code>or</code>, <code>not</code></td>
 </tr>
 <tr>
-<td><code>NULL</code></td>
+<td><code>None</code></td>
 <td><code>nil</code></td>
 </tr>
 <tr>
-<td><code>/* коментар */</code></td>
+<td><code>// коментар</code></td>
 <td><code>-- коментар</code></td>
 </tr>
 <tr>
-<td><code>snprintf(buf, n, "%d", x)</code></td>
+<td><code>format!("{x}")</code></td>
 <td><code>string.format("%d", x)</code></td>
 </tr>
 </tbody>
@@ -251,7 +252,7 @@ Pixhawk 6C або H743; на платах F405 з 1 МБ скриптів заз
 <span class="kr">return</span><span class="w"> </span><span class="nv">update</span><span class="p">,</span><span class="w"> </span><span class="nv">PERIOD_MS</span><span class="w">        </span><span class="c1">-- перший запуск через 1000 мс</span>
 </code></pre></div>
 
-<p>Скрипт не має <code>while(true)</code> і <code>sleep</code>: автопілот сам викликає <code>update()</code> за розкладом —
+<p>Скрипт не має <code>loop</code> і <code>sleep</code>: автопілот сам викликає <code>update()</code> за розкладом —
 як таймерне переривання в темі 3. Якщо скрипт «зависне» або впаде з помилкою, автопілот його
 зупинить, а політ продовжиться.</p>
 <h3 id="корисні-функції-api">Корисні функції API</h3>
@@ -341,8 +342,10 @@ Pixhawk 6C або H743; на платах F405 з 1 МБ скриптів заз
 
 <p><strong>Що маєш побачити</strong> (вивід з імітатора: він знає лише частину параметрів, решта — <code>-</code>;
 у SITL будуть значення всіх рядків, наприклад <code>FENCE_TYPE 7</code>, <code>FENCE_RADIUS 150</code>):</p>
-<div class="hl"><pre><span></span><code class="language-text">Автопілот знайдено (sysid 1)
-WPNAV_SPEED: було 1000
+<div class="hl"><pre><span></span><code class="language-text">=== Запускаю lesson07_params WPNAV_SPEED 800 ===
+Підключаюся до tcpout:127.0.0.1:5762 ...
+Автопілот знайдено (sysid 1).
+WPNAV_SPEED: було 500
 WPNAV_SPEED = 800 -&gt; збережено
 
 Параметр          Значення     Що означає
@@ -352,20 +355,21 @@ RTL_ALT           1500         висота повернення додому, �
 LAND_SPEED        50           швидкість посадки, см/с
 DISARM_DELAY      10           вимкнути мотори на землі через, с
 FENCE_ENABLE      0            геозона: 0 вимк, 1 увімк
-FENCE_TYPE        -            типи (біти): 1 висота, 2 коло, 4 полігон
-FENCE_RADIUS      -            радіус кола, м
-FENCE_ALT_MAX     -            максимальна висота, м
+FENCE_TYPE        7            типи (біти): 1 висота, 2 коло, 4 полігон
+FENCE_RADIUS      300          радіус кола, м
+FENCE_ALT_MAX     100          максимальна висота, м
 BATT_CAPACITY     5200         ємність батареї, мА*год
-BATT_LOW_VOLT     10.500       поріг «низький заряд», В
+BATT_LOW_VOLT     0            поріг «низький заряд», В
 BATT_FS_LOW_ACT   0            дія: 0 нічого, 1 LAND, 2 RTL
-FS_GCS_ENABLE     -            failsafe втрати GCS
-SCR_ENABLE        -            Lua-скрипти: 1 увімк
+FS_GCS_ENABLE     0            failsafe втрати GCS
+SCR_ENABLE        0            Lua-скрипти: 1 увімк
 SIM_BATT_VOLTAGE  12.600       SITL: напруга батареї, В
-SIM_WIND_SPD      -            SITL: швидкість вітру, м/с
+SIM_WIND_SPD      0            SITL: швидкість вітру, м/с
 Готово.
 </code></pre></div>
 
-<div class="hl"><pre><span></span><code class="language-text">Автопілот знайдено (sysid 1)
+<div class="hl"><pre><span></span><code class="language-text">Підключаюся до tcpout:127.0.0.1:5762 ...
+Автопілот знайдено (sysid 1).
 RTL_ALT = 15 поза розумними межами 200..8000 (висота повернення додому, см).
 Перевір одиниці! Якщо впевнений — додай --force.
 </code></pre></div>
@@ -393,9 +397,9 @@ Guard: 101m &gt; 100m, RTL
 <td>Дивись одиниці в описі параметра; RTL_ALT, WPNAV_* — у сантиметрах</td>
 </tr>
 <tr>
-<td><code>printf("%s")</code> / <code>strcmp</code> прямо з <code>param_id</code></td>
-<td>Сміття або збій на імені з 16 символів</td>
-<td>Копія в <code>char[17]</code> з <code>'\0'</code></td>
+<td>Шукати кінець імені лише за нулем</td>
+<td>Паніка або неправильне ім'я на імені з 16 символів</td>
+<td>Перший нуль <strong>або</strong> 16 байтів (<code>unwrap_or(16)</code>), або <code>to_str()</code></td>
 </tr>
 <tr>
 <td>Ім'я довше 16 у PARAM_SET</td>
@@ -440,7 +444,7 @@ Guard: 101m &gt; 100m, RTL
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Код: <code>code/exercises/lesson07_exercises.c</code>. Lua — у <code>code/lua/</code> (перевіряй у SITL).</p>
+<p>Код: <code>code/lesson07/exercises.rs</code>. Lua — у <code>code/lua/</code> (перевіряй у SITL).</p>
 <table>
 <thead>
 <tr>
@@ -457,12 +461,12 @@ Guard: 101m &gt; 100m, RTL
 </tr>
 <tr>
 <td>2</td>
-<td><code>param_id_to_string</code> (16 символів без <code>'\0'</code>) і <code>param_name_to_id</code> (доповнення нулями, довжина &gt; 16)</td>
+<td><code>param_id_to_string</code> (16 символів без нуля) і <code>param_name_to_id</code> (доповнення нулями, довжина &gt; 16 → <code>None</code>)</td>
 <td>★★</td>
 </tr>
 <tr>
 <td>3</td>
-<td><code>parse_param_line</code> — рядок файлу <code>.param</code> (кома, пробіл, таб, коментарі, <code>strtod</code>)</td>
+<td><code>parse_param_line</code> — рядок файлу <code>.param</code> (кома, пробіл, таб, коментарі; <code>trim</code>, <code>split_once</code>, <code>parse</code>)</td>
 <td>★★</td>
 </tr>
 <tr>
@@ -472,7 +476,7 @@ Guard: 101m &gt; 100m, RTL
 </tr>
 <tr>
 <td>5</td>
-<td><code>fence_types</code> — розкласти бітову маску <code>FENCE_TYPE</code> у рядок через <code>snprintf</code></td>
+<td><code>fence_types</code> — розкласти бітову маску <code>FENCE_TYPE</code> у <code>Vec</code> назв</td>
 <td>★★★</td>
 </tr>
 <tr>
@@ -499,12 +503,12 @@ Guard: 101m &gt; 100m, RTL
 <details><summary>Відповідь</summary>Автопілот відповідає PARAM_VALUE з тим самим іменем і новим значенням. Порівнюємо ім'я і значення; якщо відповіді немає за тайм-аут — повторюємо або повідомляємо про помилку.</details>
 
 <ol start="3">
-<li>Чому не можна робити <code>strcmp(pv.param_id, "RTL_ALT")</code> напряму?</li>
+<li>Чому ім'я з <code>param_id</code> не можна шукати «до першого нуля» без запасного варіанта?</li>
 </ol>
-<details><summary>Відповідь</summary>Якщо ім'я займає всі 16 байтів, у масиві немає `'\0'`, і `strcmp` читатиме пам'ять за його межами. Спершу копія в `char[17]` з явним кінцем рядка.</details>
+<details><summary>Відповідь</summary>Якщо ім'я займає всі 16 байтів, нуля в масиві немає. У C `strcmp` читав би пам'ять за межами масиву; у Rust `position(...)` поверне `None`, і `.unwrap()` упаде. Кінець імені — перший нуль або 16-й байт.</details>
 
 <ol start="4">
-<li>Чим Lua-вартовий кращий за таку саму перевірку в програмі на C на ноутбуці чи Pi?</li>
+<li>Чим Lua-вартовий кращий за таку саму перевірку в програмі на Rust на ноутбуці чи Pi?</li>
 </ol>
 <details><summary>Відповідь</summary>Він працює на борту в самому автопілоті і спрацює навіть без зв'язку з GCS і без працюючого Raspberry Pi.</details>
 
@@ -512,7 +516,7 @@ Guard: 101m &gt; 100m, RTL
 <ul>
 <li>Параметри — налаштування автопілота; стеж за одиницями (см, см/с, м, мА·год).</li>
 <li>PARAM_REQUEST_READ / PARAM_SET → PARAM_VALUE; значення завжди <code>float</code>, тип — у <code>param_type</code>; тайм-аут обов'язковий.</li>
-<li><code>param_id[16]</code> може бути без <code>'\0'</code> — копіюй у <code>char[17]</code>.</li>
+<li><code>param_id</code> (16 байтів) може бути без нуля в кінці: ім'я — до першого нуля або всі 16 байтів.</li>
 <li><code>SIM_*</code> — параметри симулятора: вітер, батарея, вимкнення GPS.</li>
 <li>Lua: <code>SCR_ENABLE = 1</code>, папка <code>scripts/</code> біля SITL, <code>update()</code> + <code>return update, ms</code>; прапорець, щоб пілот міг перехопити керування.</li>
 </ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="06_marshruty_geozony_rtl.html">← Урок 6. Маршрути, геозони, повернення додому (RTL)</a><a class="next" href="08_elektronika_drona_i_raspberry_pi.html">Урок 8. Електроніка дрона і Raspberry Pi →</a></nav>
@@ -522,6 +526,6 @@ Guard: 101m &gt; 100m, RTL
 <script>window.LESSON = {"topic": "tema-4", "id": "07", "title": "Урок 7. Параметри автопілота та Lua-скрипти на борту", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"]};</script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/runner.js" defer></script>
-<script src="../assets/widgets/t4-param-panel.js" defer></script>
+
 </body>
 </html>

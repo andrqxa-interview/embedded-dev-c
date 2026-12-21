@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 3. MAVLink на Rust: пакет, крейт `mavlink`, TCP-клієнт · Embedded Dev Rust</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/code.css">
+<link rel="stylesheet" href="../assets/runner.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">До змісту</a>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
+  <div class="progress-mini" aria-live="polite"></div>
+  <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_arkhitektura.html"><span class="nav-num">1</span><span class="nav-name">Архітектура безпілотної системи: автопілот, наземна станція, канал зв&#x27;язку</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_ardupilot_sitl_gcs.html"><span class="nav-num">2</span><span class="nav-name">ArduPilot, симулятор SITL, Mission Planner / QGroundControl</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_mavlink.html" aria-current="page"><span class="nav-num">3</span><span class="nav-name">MAVLink на Rust: пакет, крейт `mavlink`, TCP-клієнт</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_telemetriya.html"><span class="nav-num">4</span><span class="nav-name">Телеметрія: позиція, висота, батарея, режими</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_keruvannya.html"><span class="nav-num">5</span><span class="nav-name">Керування: режим, ARM, зліт, політ у точку, посадка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_marshruty_geozony_rtl.html"><span class="nav-num">6</span><span class="nav-name">Маршрути, геозони, повернення додому (RTL)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_parametry_lua.html"><span class="nav-num">7</span><span class="nav-name">Параметри автопілота та Lua-скрипти на борту</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_elektronika_drona_i_raspberry_pi.html"><span class="nav-num">8</span><span class="nav-name">Електроніка дрона і Raspberry Pi</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_testuvannya_bezpeka.html"><span class="nav-num">9</span><span class="nav-name">Тестування та безпека: автотести в SITL, failsafe</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_pidsumkovyi_proekt.html"><span class="nav-num">10</span><span class="nav-name">Підсумковий проєкт</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <main id="main" class="content">
+    <p class="crumbs"><a href="index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></p><h1><span class="lesson-num">Урок 3</span> MAVLink на Rust: пакет, крейт `mavlink`, TCP-клієнт</h1><p class="lesson-meta">Тема 4 · аудиторія 3 год · самостійно 5 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-4-miltech/code/lesson03" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-4-miltech/03_mavlink.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
+<ul>
+<li>Як виглядає пакет MAVLink 2 по байтах: старт 0xFD, довжина, номер, хто надіслав, що за повідомлення, дані, CRC.</li>
+<li>Як рахується контрольна сума CRC-16/MCRF4XX («X.25») і навіщо CRC_EXTRA.</li>
+<li>Як підключити крейт <strong><code>mavlink</code></strong> до свого проєкту (Cargo, features, діалект ArduPilot).</li>
+<li>Повідомлення як типи: <code>MavMessage::HEARTBEAT(HEARTBEAT_DATA { .. })</code>, <code>write_v2_msg</code>, <code>MavlinkReader</code>, <code>match</code>.</li>
+<li>TCP-клієнт на <code>std::net::TcpStream</code>, цикл з тайм-аутом читання і власний HEARTBEAT раз на секунду.</li>
+<li>Спільний модуль курсу <code>src/link.rs</code>: один код для TCP (SITL) і serial (справжній дрон).</li>
+</ul>
+</section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
+<p>MAVLink — «спільна мова» дронів: нею говорять ArduPilot, PX4, Mission Planner, QGroundControl,
+камери, підвіси, бортові комп'ютери. Крейт <code>mavlink</code> згенеровано з тих самих описів, що й
+MAVLink C library всередині автопілотів, тому пакети байт у байт однакові. Якщо ти розумієш
+пакет на рівні байтів і вмієш користуватися бібліотекою —
+ти можеш підключити до дрона будь-що: свою наземну станцію, журнал на Raspberry Pi, пульт на STM32.</p>
+</section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
+<h3 id="пакет-mavlink-2-по-байтах">Пакет MAVLink 2 по байтах</h3>
+<div class="hl"><pre><span></span><code class="language-text"> ┌──────┬─────┬─────────┬────────┬─────┬───────┬────────┬─────────┬──────────┬───────┬───────────┐
+ │ 0xFD │ len │ incompat│ compat │ seq │ sysid │ compid │ msgid   │ payload  │ CRC   │ підпис    │
+ │ 1 Б  │ 1 Б │  1 Б    │  1 Б   │ 1 Б │ 1 Б   │ 1 Б    │ 3 Б     │ 0–255 Б  │ 2 Б   │ 13 Б (опц)│
+ └──────┴─────┴─────────┴────────┴─────┴───────┴────────┴─────────┴──────────┴───────┴───────────┘
+  старт  довжина  прапорці        номер  хто надіслав      що за      дані       контр.  лише якщо
+         даних                    пакета                   повідомл.             сума    incompat &amp; 1
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Що означає</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0xFD</code></td>
+<td>початок пакета MAVLink 2 (у старого MAVLink 1 — <code>0xFE</code> і коротший заголовок)</td>
+</tr>
+<tr>
+<td><code>len</code></td>
+<td>довжина payload у байтах</td>
+</tr>
+<tr>
+<td><code>incompat_flags</code></td>
+<td>біт 0 = пакет підписаний (наприкінці ще 13 байтів підпису). Невідомий біт — пакет відкидають</td>
+</tr>
+<tr>
+<td><code>compat_flags</code></td>
+<td>прапорці, які можна ігнорувати</td>
+</tr>
+<tr>
+<td><code>seq</code></td>
+<td>номер пакета 0..255 по колу — за пропусками видно втрати в радіоканалі</td>
+</tr>
+<tr>
+<td><code>sysid</code>, <code>compid</code></td>
+<td>хто надіслав: номер апарата і номер пристрою в ньому</td>
+</tr>
+<tr>
+<td><code>msgid</code></td>
+<td>номер повідомлення, 3 байти little-endian (0 = HEARTBEAT, 33 = GLOBAL_POSITION_INT)</td>
+</tr>
+<tr>
+<td><code>payload</code></td>
+<td>дані; поля впорядковані за розміром (спершу 8-, 4-, 2-байтові, потім 1-байтові), little-endian</td>
+</tr>
+<tr>
+<td><code>CRC</code></td>
+<td>контрольна сума, 2 байти, молодший перший</td>
+</tr>
+</tbody>
+</table>
+<p>Справжній пакет — наш HEARTBEAT, який надрукує програма цього уроку:</p>
+<div class="hl"><pre><span></span><code class="language-text">FD 09 00 00 00 F5 BE 00 00 00 | 00 00 00 00 06 08 00 04 03 | 1B 89
+ │  │  │  │  │  │  │  └─msgid─┘   custom_mode  │  │  │  │  │   CRC 0x891B
+ │  │  │  │  │  │  compid 190 (0xBE)          │  │  │  │  mavlink_version 3
+ │  │  │  │  │  sysid 245 (0xF5)              │  │  │  system_status 4 (ACTIVE)
+ │  │  │  │  seq 0                            │  │  base_mode 0
+ │  │  incompat, compat                       │  autopilot 8 (INVALID: «я не автопілот»)
+ │  len 9                                     type 6 (GCS)
+ старт
+</code></pre></div>
+
+<p>Службових байтів — 12 (10 заголовок + 2 CRC). HEARTBEAT: 9 байтів даних → пакет 21 байт.</p>
+<p><strong>Обрізання нулів.</strong> MAVLink 2 не передає нулі в кінці payload: якщо останні поля дорівнюють 0,
+<code>len</code> зменшується. Приймач сам «доповнює» нулями. COMMAND_ACK має 10 байтів полів, а з
+нулями в кінці по дроту йдуть лише 2. Це економить радіоканал (вправа 4).</p>
+<h3 id="контрольна-сума-crc-16mcrf4xx-і-crc-extra">Контрольна сума: CRC-16/MCRF4XX і CRC_EXTRA</h3>
+<p>CRC рахується від байта <code>len</code> до кінця payload (стартовий байт не входить), а потім до неї
+додається ще один байт — <strong>CRC_EXTRA</strong>. Це «відбиток» опису повідомлення (назви й типи полів):
+у HEARTBEAT він 50, у GLOBAL_POSITION_INT — 104. Сам CRC_EXTRA по дроту не передається.
+Навіщо: якщо в автопілота й GCS різні версії опису повідомлення, CRC не зійдеться, і пакет
+буде відкинуто, а не розібрано неправильно.</p>
+<p>Алгоритм (у MAVLink його називають X.25; повна назва — CRC-16/MCRF4XX), початкове значення 0xFFFF:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">fn</span><span class="w"> </span><span class="nf">crc_accumulate</span><span class="p">(</span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span><span class="w"> </span><span class="n">crc</span><span class="p">:</span><span class="w"> </span><span class="kt">u16</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u16</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">tmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="p">(</span><span class="n">crc</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">u8</span><span class="p">);</span><span class="w">       </span><span class="c1">// молодший байт crc</span>
+<span class="w">    </span><span class="n">tmp</span><span class="w"> </span><span class="o">^=</span><span class="w"> </span><span class="n">tmp</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w">                     </span><span class="c1">// u8: старші біти відкидаються самі</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">tmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">u16</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="n">tmp</span><span class="p">);</span>
+<span class="w">    </span><span class="p">(</span><span class="n">crc</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="p">(</span><span class="n">tmp</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="p">(</span><span class="n">tmp</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="p">(</span><span class="n">tmp</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>У C тут легко забути приведення <code>(uint8_t)</code> і отримати неправильну CRC. У Rust <code>tmp</code> має тип <code>u8</code>,
+тому <code>tmp &lt;&lt; 4</code> теж <code>u8</code>: зайві біти відкидаються. До <code>u16</code> переходимо явно, через <code>u16::from</code>.</p>
+<p>Перевірка: CRC рядка <code>"123456789"</code> = 0x6F91. Той самий прийом, що CRC8 у темі 3, лише 16 бітів.</p>
+<p><strong>Підпис (signing)</strong> — 13 байтів наприкінці пакета з <code>incompat_flags = 0x01</code>; захищає від чужих команд
+у радіоканалі. Ключ налаштовують в автопілоті й GCS; у SITL і на наших уроках підпис вимкнено.</p>
+<h3 id="найважливіші-повідомлення">Найважливіші повідомлення</h3>
+<table>
+<thead>
+<tr>
+<th>Повідомлення (msgid)</th>
+<th>Хто надсилає</th>
+<th>Що всередині</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HEARTBEAT</strong> (0)</td>
+<td>усі, раз на секунду</td>
+<td>тип апарата, тип автопілота, <code>base_mode</code> (біт 7 = ARMED), <code>custom_mode</code> (номер режиму: 4 = GUIDED)</td>
+</tr>
+<tr>
+<td><strong>SYS_STATUS</strong> (1)</td>
+<td>автопілот</td>
+<td>напруга батареї (мВ), струм (сА), заряд (%)</td>
+</tr>
+<tr>
+<td><strong>GLOBAL_POSITION_INT</strong> (33)</td>
+<td>автопілот</td>
+<td><code>lat</code>, <code>lon</code> — градуси × 10⁷; <code>alt</code> — мм над морем; <code>relative_alt</code> — мм над домом</td>
+</tr>
+<tr>
+<td><strong>COMMAND_LONG</strong> (76)</td>
+<td>GCS → автопілот</td>
+<td>номер команди + 7 параметрів: 400 = ARM/DISARM, 22 = TAKEOFF, 511 = частота повідомлень</td>
+</tr>
+<tr>
+<td><strong>COMMAND_ACK</strong> (77)</td>
+<td>автопілот → GCS</td>
+<td>відповідь на команду: ACCEPTED / DENIED / FAILED / UNSUPPORTED</td>
+</tr>
+<tr>
+<td><strong>STATUSTEXT</strong> (253)</td>
+<td>автопілот</td>
+<td>текст для оператора: <code>PreArm: ...</code>, <code>Arming motors</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sysid-і-compid-хто-є-хто">sysid і compid: хто є хто</h3>
+<table>
+<thead>
+<tr>
+<th>Учасник</th>
+<th>sysid</th>
+<th>compid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Автопілот ArduPilot</td>
+<td>1</td>
+<td>1 (<code>MAV_COMP_ID_AUTOPILOT1</code>)</td>
+</tr>
+<tr>
+<td>Mission Planner / QGC</td>
+<td>255</td>
+<td>190</td>
+</tr>
+<tr>
+<td><strong>Наша програма-GCS</strong></td>
+<td><strong>245</strong></td>
+<td>190 (<code>MAV_COMP_ID_MISSIONPLANNER</code>)</td>
+</tr>
+<tr>
+<td>Бортовий комп'ютер (Raspberry Pi, урок 8)</td>
+<td>1 (як у дрона)</td>
+<td>191 (<code>MAV_COMP_ID_ONBOARD_COMPUTER</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Беремо 245, а не 255, щоб автопілот і ти в журналах відрізняли нашу програму від Mission Planner.
+ArduPilot — MAVLink-маршрутизатор: усе, що він надсилає, бачать і GCS (порт 5760), і програма (5762),
+а команди від кожного він виконує. Тому в Mission Planner видно, як дрон злітає за командою з Rust.</p>
+<p><strong>Власний HEARTBEAT.</strong> Наша програма — теж учасник мережі, тож раз на секунду надсилає свій HEARTBEAT
+(тип <code>MAV_TYPE_GCS</code>). Без нього ArduPilot не знає, що GCS на зв'язку (від цього залежить failsafe
+втрати GCS, урок 9), а деякі автопілоти не шлють дані «мовчазним» клієнтам.</p>
+<h3 id="крейт-mavlink-підключення">Крейт <code>mavlink</code>: підключення</h3>
+<p>У Rust MAVLink — це крейт <a href="https://crates.io/crates/mavlink"><code>mavlink</code></a>. Його код <strong>згенеровано</strong>
+з тих самих XML-описів повідомлень, що й MAVLink C library: кожне повідомлення — структура
+<code>&lt;НАЗВА&gt;_DATA</code>, усі разом — один <code>enum MavMessage</code>. Крейт уміє також відкривати з'єднання:
+TCP, UDP і serial-порт. У <code>code/Cargo.toml</code> він уже підключений:</p>
+<div class="hl"><pre><span></span><code class="language-toml"><span class="k">[dependencies]</span>
+<span class="n">mavlink</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"0.21"</span><span class="p">,</span><span class="w"> </span><span class="n">default-features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"std"</span><span class="p">,</span><span class="w"> </span><span class="s2">"dialect-ardupilotmega"</span><span class="p">,</span><span class="w"> </span><span class="s2">"transport-tcp"</span><span class="p">,</span><span class="w"> </span><span class="s2">"transport-udp"</span><span class="p">,</span><span class="w"> </span><span class="s2">"transport-direct-serial"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<p><code>features</code> вибирають, що компілювати. <code>dialect-ardupilotmega</code> — <strong>діалект</strong> ArduPilot: усі
+стандартні повідомлення (<code>common</code>) плюс специфічні для ArduPilot (для PX4 вистачило б <code>dialect-common</code>).
+<code>transport-*</code> — види з'єднань. Діалектів десяток, і кожен — тисячі рядків згенерованого коду:
+вмикаємо лише потрібне, інакше перша збірка триватиме хвилини.</p>
+<p>Версію фіксує <code>Cargo.lock</code> (як підмодуль git фіксував би версію C-бібліотеки). Перша збірка
+завантажує крейт з crates.io, тому потрібен інтернет; далі все береться з кешу Cargo.</p>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-4-miltech/code
+cargo<span class="w"> </span>build<span class="w">                      </span><span class="c1"># збере бібліотеку курсу і всі програми уроків</span>
+</code></pre></div>
+
+<p>У коді — один <code>use</code>. У бібліотеці курсу є коротке ім'я <code>tema4::mav</code> для того самого діалекту:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">mavlink</span><span class="p">::</span><span class="n">dialects</span><span class="p">::</span><span class="n">ardupilotmega</span><span class="p">::</span><span class="o">*</span><span class="p">;</span><span class="w">   </span><span class="c1">// або: use tema4::mav::*;</span>
+</code></pre></div>
+
+<h3 id="повідомлення-це-типи">Повідомлення — це типи</h3>
+<p>У C library повідомлення збирали функцією з десятьма аргументами по порядку, а поля діставали
+<code>*_decode</code>. У Rust повідомлення — звичайна структура з <strong>іменованими</strong> полями, а <code>enum</code> замінює
+перевірку <code>msgid</code>:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// 1. Зібрати: ми (245, 190) — GCS, без автопілота, без режимів, стан «активний»</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">hb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MavMessage</span><span class="p">::</span><span class="n">HEARTBEAT</span><span class="p">(</span><span class="n">HEARTBEAT_DATA</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">custom_mode</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="n">mavtype</span><span class="p">:</span><span class="w"> </span><span class="nc">MavType</span><span class="p">::</span><span class="n">MAV_TYPE_GCS</span><span class="p">,</span>
+<span class="w">    </span><span class="n">autopilot</span><span class="p">:</span><span class="w"> </span><span class="nc">MavAutopilot</span><span class="p">::</span><span class="n">MAV_AUTOPILOT_INVALID</span><span class="p">,</span>
+<span class="w">    </span><span class="n">base_mode</span><span class="p">:</span><span class="w"> </span><span class="nc">MavModeFlag</span><span class="p">::</span><span class="n">empty</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">system_status</span><span class="p">:</span><span class="w"> </span><span class="nc">MavState</span><span class="p">::</span><span class="n">MAV_STATE_ACTIVE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">mavlink_version</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="p">});</span>
+
+<span class="c1">// 2. Перетворити на байти (заголовок, payload без нулів у кінці, CRC)</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">header</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MavHeader</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">system_id</span><span class="p">:</span><span class="w"> </span><span class="mi">245</span><span class="p">,</span><span class="w"> </span><span class="n">component_id</span><span class="p">:</span><span class="w"> </span><span class="mi">190</span><span class="p">,</span><span class="w"> </span><span class="n">sequence</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="n">mavlink</span><span class="p">::</span><span class="n">write_v2_msg</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">header</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">hb</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="n">stream</span><span class="p">.</span><span class="n">write_all</span><span class="p">(</span><span class="o">&amp;</span><span class="n">buf</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+
+<span class="c1">// 3. Розібрати потік байтів: reader повертає пакет, коли його зібрано і CRC збіглася</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">reader</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mavlink</span><span class="p">::</span><span class="n">MavlinkReader</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="o">&amp;</span><span class="n">stream</span><span class="p">);</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">reader</span><span class="p">.</span><span class="n">read_any_raw_message</span><span class="p">::</span><span class="o">&lt;</span><span class="n">MavMessage</span><span class="o">&gt;</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">msg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MavMessage</span><span class="p">::</span><span class="n">parse</span><span class="p">(</span><span class="n">raw</span><span class="p">.</span><span class="n">version</span><span class="p">(),</span><span class="w"> </span><span class="n">raw</span><span class="p">.</span><span class="n">message_id</span><span class="p">(),</span><span class="w"> </span><span class="n">raw</span><span class="p">.</span><span class="n">payload</span><span class="p">())</span><span class="o">?</span><span class="p">;</span>
+
+<span class="c1">// 4. Дістати поля: match за варіантом enum</span>
+<span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="n">MavMessage</span><span class="p">::</span><span class="n">HEARTBEAT</span><span class="p">(</span><span class="n">hb</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">msg</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">armed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb</span><span class="p">.</span><span class="n">base_mode</span><span class="p">.</span><span class="n">contains</span><span class="p">(</span><span class="n">MavModeFlag</span><span class="p">::</span><span class="n">MAV_MODE_FLAG_SAFETY_ARMED</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Що дає типізація:</p>
+<ul>
+<li><strong>Переплутати поля неможливо.</strong> Якщо забудеш поле, програма не скомпілюється. Решту полів
+  можна заповнити нулями: <code>..Default::default()</code>.</li>
+<li><strong>Номери — enum, а не «магічні числа».</strong> <code>mavtype</code> має тип <code>MavType</code>, <code>command</code> — <code>MavCmd</code>, <code>result</code> — <code>MavResult</code>.
+  Число дістаємо так: <code>hb.mavtype as u8</code>.</li>
+<li><strong>Бітові поля — <code>bitflags</code>.</strong> <code>base_mode</code> має тип <code>MavModeFlag</code>, біт перевіряє <code>.contains(...)</code>.</li>
+<li><strong>Рядки — <code>CharArray&lt;N&gt;</code>.</strong> <code>STATUSTEXT.text</code> — 50 байтів. Нуля в кінці може не бути,
+  тож <code>.to_str()</code> сам зупиняється на першому нулі або на 50-му байті. «Сміття» з C тут не буде (урок 4).</li>
+</ul>
+<p>Головне про <code>MavlinkReader</code>: TCP і UART — це <strong>потік байтів</strong>, а не пакетів. Одне читання з
+сокета може повернути пів пакета або три з половиною. Reader зберігає байти між викликами і
+шукає в потоці стартовий байт. Зіпсовані пакети (CRC не збіглася) він відкидає сам. Пакети
+MAVLink 1 (<code>0xFE</code>) і MAVLink 2 (<code>0xFD</code>) розуміє обидва.</p>
+<p>Повідомлення, якого немає в діалекті, <code>MavMessage::parse</code> не розбере: поверне помилку. Нова
+версія автопілота може мати нові повідомлення, тому програма таку помилку пропускає, а не падає.
+Опис полів дивись у документації крейту (<code>cargo doc --open</code>, шукай <code>GLOBAL_POSITION_INT_DATA</code>)
+або на <a href="https://mavlink.io/en/messages/common.html">https://mavlink.io/en/messages/common.html</a>.</p>
+<h3 id="tcp-клієнт-і-цикл-з-тайм-аутом">TCP-клієнт і цикл з тайм-аутом</h3>
+<p>SITL — TCP-сервер на порту 5762, наша програма — клієнт (сокети детально — тема 5, урок 7):</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">stream</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">match</span><span class="w"> </span><span class="n">TcpStream</span><span class="p">::</span><span class="n">connect</span><span class="p">(</span><span class="s">"127.0.0.1:5762"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">,</span>
+<span class="w">    </span><span class="nb">Err</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"Не вдалося підключитися: {e}"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ExitCode</span><span class="p">::</span><span class="n">FAILURE</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+<span class="n">stream</span><span class="p">.</span><span class="n">set_read_timeout</span><span class="p">(</span><span class="nb">Some</span><span class="p">(</span><span class="n">Duration</span><span class="p">::</span><span class="n">from_millis</span><span class="p">(</span><span class="mi">200</span><span class="p">)))</span><span class="o">?</span><span class="p">;</span><span class="w">   </span><span class="c1">// читання чекає не довше 200 мс</span>
+</code></pre></div>
+
+<p>Програма має робити дві речі одночасно: <strong>слухати</strong> автопілот і <strong>раз на секунду говорити</strong> (HEARTBEAT).
+Якщо читання блокується назавжди, HEARTBEAT запізниться, коли автопілот мовчить. Тому в
+сокета є тайм-аут: читання повертає помилку <code>WouldBlock</code>/<code>TimedOut</code>, і цикл іде на нове коло:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">loop</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">last_hb</span><span class="p">.</span><span class="n">elapsed</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Duration</span><span class="p">::</span><span class="n">from_secs</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">     </span><span class="c1">// пора сказати «я тут»</span>
+<span class="w">        </span><span class="n">last_hb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Instant</span><span class="p">::</span><span class="n">now</span><span class="p">();</span>
+<span class="w">        </span><span class="n">stream</span><span class="p">.</span><span class="n">write_all</span><span class="p">(</span><span class="o">&amp;</span><span class="n">heartbeat_bytes</span><span class="p">(</span><span class="n">seq</span><span class="p">))</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">match</span><span class="w"> </span><span class="n">reader</span><span class="p">.</span><span class="n">read_any_raw_message</span><span class="p">::</span><span class="o">&lt;</span><span class="n">MavMessage</span><span class="o">&gt;</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nb">Ok</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">raw</span><span class="p">,</span>
+<span class="w">        </span><span class="nb">Err</span><span class="p">(</span><span class="n">MessageReadError</span><span class="p">::</span><span class="n">Io</span><span class="p">(</span><span class="n">e</span><span class="p">))</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="fm">matches!</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">kind</span><span class="p">(),</span><span class="w"> </span><span class="n">ErrorKind</span><span class="p">::</span><span class="n">WouldBlock</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">ErrorKind</span><span class="p">::</span><span class="n">TimedOut</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">continue</span><span class="p">;</span><span class="w">                                     </span><span class="c1">// тайм-аут — це не помилка</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="nb">Err</span><span class="p">(</span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">break</span><span class="p">,</span><span class="w">                                  </span><span class="c1">// з'єднання закрито</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="c1">// ... MavMessage::parse, match ...</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Це той самий «суперцикл» з тайм-аутами, що в прошивках теми 3 (замість <code>HAL_GetTick()</code> — <code>Instant</code>).</p>
+<h3 id="спільний-модуль-srclinkrs">Спільний модуль <code>src/link.rs</code></h3>
+<p><code>src/bin/lesson03_connect.rs</code> написано «вручну», щоб було видно кожен крок. Для наступних уроків
+з'єднання робить сам крейт (<code>mavlink::connect</code>), а наш модуль <code>link</code> додає до нього HEARTBEAT і тайм-аути:</p>
+<table>
+<thead>
+<tr>
+<th>Що</th>
+<th>Що робить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MavLink::open("tcpout:127.0.0.1:5762")?</code></td>
+<td>TCP-клієнт до SITL</td>
+</tr>
+<tr>
+<td><code>MavLink::open("serial:/dev/serial0:921600")?</code></td>
+<td>UART Raspberry Pi → TELEM2 контролера (8N1)</td>
+</tr>
+<tr>
+<td><code>MavLink::open("udpin:0.0.0.0:14550")?</code></td>
+<td>слухати UDP (так дані віддає MAVProxy або модем з Wi-Fi)</td>
+</tr>
+<tr>
+<td><code>link.send(&amp;msg)?</code></td>
+<td>надіслати повідомлення</td>
+</tr>
+<tr>
+<td><code>link.recv(Duration::from_millis(100))?</code></td>
+<td>одне повідомлення: <code>Some((header, msg))</code>, <code>None</code> — тайм-аут, <code>Err(LinkLost)</code> — обрив. Попутно шле HEARTBEAT раз на секунду</td>
+</tr>
+<tr>
+<td><code>link.set_identity(1, 191, MavType::MAV_TYPE_ONBOARD_CONTROLLER)</code></td>
+<td>ми — бортовий комп'ютер, а не GCS</td>
+</tr>
+</tbody>
+</table>
+<p>Усередині <code>open</code> запускає <strong>окремий потік</strong>, який лише читає з'єднання і кладе повідомлення в
+канал <code>mpsc</code> (тема 1, урок 17). Основна програма бере їх з <code>recv_timeout</code> — це і є тайм-аут.
+Так з'єднання будь-якого типу поводиться однаково, хоч сокет, хоч UART.</p>
+<p>У цьому сила модуля: програми уроків 4–9 <strong>не знають</strong>, сокет у них чи UART. На Raspberry Pi
+(урок 8) змінюється лише рядок адреси в командному рядку.</p>
+</section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
+<ol>
+<li>Термінал 1: <code>./scripts/run_sitl.sh</code>, підключи GCS до 5760.</li>
+<li>Термінал 2:</li>
+</ol>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-4-miltech/code
+./scripts/run.sh<span class="w"> </span>lesson03_connect<span class="w"> </span>--hex<span class="w">      </span><span class="c1"># те саме: cargo run -q --bin lesson03_connect -- --hex</span>
+</code></pre></div>
+
+<p><strong>Що маєш побачити</strong> (вивід з імітатора автопілота курсу з <code>--speedup 5</code>; у SITL рядки можуть
+відрізнятися — див. пояснення нижче):</p>
+<div class="hl"><pre><span></span><code class="language-text">=== Запускаю lesson03_connect --hex ===
+Підключаюся до tcp:127.0.0.1:5762 ...
+Наш HEARTBEAT (21 Б): FD 09 00 00 00 F5 BE 00 00 00 00 00 00 00 06 08 00 04 03 1B 89
+Отримано HEARTBEAT (21 Б): FD 09 00 00 00 01 01 00 00 00 00 00 00 00 02 03 01 03 03 F4 47
+    старт 0xFD (MAVLink 2), len 9, seq 0, sysid 1, compid 1, msgid 0, CRC 0x47F4
+Автопілот знайдено!
+  sysid 1, compid 1
+  тип апарата 2 (квадрокоптер), автопілот 3 (ArduPilot)
+  custom_mode 0 (0 = STABILIZE), DISARMED
+  протокол: MAVLink 2
+Слухаю 5 с ...
+Отримано HEARTBEAT (21 Б): FD 09 00 00 01 01 01 00 00 00 00 00 00 00 02 03 01 03 03 E4 C9
+    старт 0xFD (MAVLink 2), len 9, seq 1, sysid 1, compid 1, msgid 0, CRC 0xC9E4
+Отримано HEARTBEAT (21 Б): FD 09 00 00 02 01 01 00 00 00 00 00 00 00 02 03 01 03 03 C5 53
+    старт 0xFD (MAVLink 2), len 9, seq 2, sysid 1, compid 1, msgid 0, CRC 0x53C5
+
+msgid  назва                     кількість за 5 с
+    0  HEARTBEAT                 25
+Нерозпізнаних пакетів: 0
+Готово.
+</code></pre></div>
+
+<p>Що тут видно: обидва пакети — MAVLink 2 (<code>FD</code>), наш розібраний вище по байтах. Імітатор курсу
+запущено з <code>--speedup 5</code>, тому HEARTBEAT приходить 5 разів на секунду; справжній SITL шле його
+раз на секунду. Якщо автопілот відповідає MAVLink 1 (<code>FE</code>, заголовок 6 байтів, msgid 1 байт),
+reader розбере й такі пакети. Крім HEARTBEAT нічого не приходить: позицію й батарею автопілот шле,
+лише коли попросиш (урок 4); у SITL у списку можуть бути й інші повідомлення (залежить від
+параметрів <code>SRx_*</code>). «Нерозпізнані пакети» — ті, яких немає в діалекті ardupilotmega.</p>
+<p><strong>Без SITL</strong> програма чесно завершується з кодом 1:</p>
+<div class="hl"><pre><span></span><code class="language-text">Підключаюся до tcp:127.0.0.1:5762 ...
+Не вдалося підключитися: Connection refused (os error 111)
+Автопілот не знайдено. Чи запущено SITL і чи правильний порт (5762)?
+</code></pre></div>
+
+</section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
+<table>
+<thead>
+<tr>
+<th>Помилка</th>
+<th>Що буде</th>
+<th>Як виправити</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Програма на тому ж порту 5760, що й Mission Planner</td>
+<td>Хтось один без даних</td>
+<td>GCS — 5760, програма — <code>tcpout:127.0.0.1:5762</code></td>
+</tr>
+<tr>
+<td>SITL запущено, але GCS не підключена</td>
+<td><code>Connection refused</code> на 5762: SITL ще не відкрив SERIAL1</td>
+<td>Спершу підключи GCS до 5760</td>
+</tr>
+<tr>
+<td><code>rustc</code> замість <code>cargo</code> для програми уроку</td>
+<td><code>error[E0433]: cannot find module or crate `mavlink` in this scope</code></td>
+<td><code>cargo run --bin ...</code> з папки <code>code/</code> (там <code>Cargo.toml</code>, у ньому <code>mavlink</code>)</td>
+</tr>
+<tr>
+<td>Діалект не ввімкнено у <code>features</code></td>
+<td>Компілятор не знаходить <code>ardupilotmega</code> у <code>mavlink::dialects</code></td>
+<td><code>features = ["dialect-ardupilotmega", ...]</code></td>
+</tr>
+<tr>
+<td>Вважати, що одне читання з сокета = один пакет</td>
+<td>Пакети «губляться» або ламаються</td>
+<td>Читати через <code>MavlinkReader</code>: він сам збирає пакети з потоку</td>
+</tr>
+<tr>
+<td>Читання без тайм-ауту</td>
+<td>HEARTBEAT не йде, програма «висить», коли автопілот мовчить</td>
+<td><code>set_read_timeout</code> і <code>continue</code> на <code>WouldBlock</code> / <code>TimedOut</code></td>
+</tr>
+<tr>
+<td><code>.unwrap()</code> на <code>MavMessage::parse</code></td>
+<td>Програма падає на першому незнайомому повідомленні</td>
+<td>Пропусти помилку (<code>let Ok(msg) = ... else { continue }</code>) і рахуй такі пакети</td>
+</tr>
+</tbody>
+</table>
+</section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
+<p>Файл: <code>code/lesson03/exercises.rs</code> — пакет MAVLink 2 <strong>без бібліотеки</strong>: еталонні байти
+в <code>main()</code> — справжні пакети (наш HEARTBEAT і пакети, зібрані бібліотекою MAVLink).</p>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-4-miltech/code/lesson03
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+</code></pre></div><details class="run-example"><summary>Повний код <code>exercises.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Тема 4, урок 3. Вправи: пакет MAVLink 2 своїми руками — без бібліотеки.</span>
+<span class="c1">// Збірка: rustc --edition 2024 exercises.rs &amp;&amp; ./exercises</span>
+<span class="c1">// Еталонні байти в main() — справжні пакети: наш HEARTBEAT з lesson03_connect --hex</span>
+<span class="c1">// і пакети, зібрані бібліотекою MAVLink. Якщо твій код дає ті самі байти — ти розумієш</span>
+<span class="c1">// протокол на рівні бібліотеки.</span>
+<span class="cp">#![allow(unused)]</span>
+
+<span class="c1">// Вправа 1 (★): CRC-16/MCRF4XX (у MAVLink її називають X.25). Початкове значення 0xFFFF.</span>
+<span class="c1">// Для кожного байта b:</span>
+<span class="c1">//     tmp = b ^ (молодший байт crc)          (u8)</span>
+<span class="c1">//     tmp = tmp ^ (tmp &lt;&lt; 4)                 (знову u8 — старші біти відкидаємо!)</span>
+<span class="c1">//     crc = (crc &gt;&gt; 8) ^ (tmp &lt;&lt; 8) ^ (tmp &lt;&lt; 3) ^ (tmp &gt;&gt; 4)    (уже як u16)</span>
+<span class="c1">// Перевірка: CRC рядка "123456789" = 0x6F91.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">crc_accumulate</span><span class="p">(</span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span><span class="w"> </span><span class="n">crc</span><span class="p">:</span><span class="w"> </span><span class="kt">u16</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u16</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="n">crc</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">crc_x25</span><span class="p">(</span><span class="n">data</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">u8</span><span class="p">])</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u16</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mi">0</span>
+<span class="p">}</span>
+
+<span class="sd">/// CRC_EXTRA — «відбиток» опису повідомлення; його немає в пакеті, але він входить у CRC.</span>
+<span class="sd">/// Якщо в GCS і автопілота різні версії опису — CRC не зійдеться, і пакет відкинуть.</span>
+<span class="sd">/// (Готова функція, змінювати не треба.)</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">crc_extra_for</span><span class="p">(</span><span class="n">msgid</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">u8</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="n">msgid</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="mi">0</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mi">50</span><span class="p">),</span><span class="w">   </span><span class="c1">// HEARTBEAT</span>
+<span class="w">        </span><span class="mi">1</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mi">124</span><span class="p">),</span><span class="w">  </span><span class="c1">// SYS_STATUS</span>
+<span class="w">        </span><span class="mi">33</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mi">104</span><span class="p">),</span><span class="w"> </span><span class="c1">// GLOBAL_POSITION_INT</span>
+<span class="w">        </span><span class="mi">76</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mi">152</span><span class="p">),</span><span class="w"> </span><span class="c1">// COMMAND_LONG</span>
+<span class="w">        </span><span class="mi">77</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mi">143</span><span class="p">),</span><span class="w"> </span><span class="c1">// COMMAND_ACK</span>
+<span class="w">        </span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">None</span><span class="p">,</span><span class="w">       </span><span class="c1">// невідоме нам повідомлення</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 2 (★): числа в MAVLink — little-endian (молодший байт перший).</span>
+<span class="c1">// Зібрати u32 з 4 байтів p[0..4]. Напиши зсувами (&lt;&lt;), потім порівняй з u32::from_le_bytes.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">read_u32_le</span><span class="p">(</span><span class="n">p</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">u8</span><span class="p">])</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mi">0</span>
+<span class="p">}</span>
+
+<span class="sd">/// Корисне навантаження HEARTBEAT (9 байтів):</span>
+<span class="sd">///   [0..4] custom_mode (u32), [4] type, [5] autopilot, [6] base_mode,</span>
+<span class="sd">///   [7] system_status, [8] mavlink_version</span>
+<span class="sd">/// (поля впорядковано за розміром: спершу 4-байтові, потім 1-байтові)</span>
+<span class="cp">#[derive(Debug, PartialEq)]</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">HeartbeatInfo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">custom_mode</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
+<span class="w">    </span><span class="n">mav_type</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span>
+<span class="w">    </span><span class="n">autopilot</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span>
+<span class="w">    </span><span class="n">base_mode</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 2 (продовження): розібрати payload HEARTBEAT у структуру.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">decode_heartbeat</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">u8</span><span class="p">])</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">HeartbeatInfo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="n">HeartbeatInfo</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">custom_mode</span><span class="p">:</span><span class="w"> </span><span class="mi">99</span><span class="p">,</span><span class="w"> </span><span class="n">mav_type</span><span class="p">:</span><span class="w"> </span><span class="mi">99</span><span class="p">,</span><span class="w"> </span><span class="n">autopilot</span><span class="p">:</span><span class="w"> </span><span class="mi">99</span><span class="p">,</span><span class="w"> </span><span class="n">base_mode</span><span class="p">:</span><span class="w"> </span><span class="mi">99</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 3 (★): біт 7 (значення 128, MAV_MODE_FLAG_SAFETY_ARMED) у base_mode = мотори увімкнено.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">is_armed</span><span class="p">(</span><span class="n">base_mode</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="kc">false</span>
+<span class="p">}</span>
+
+<span class="c1">// І назва режиму ArduCopter за custom_mode:</span>
+<span class="c1">// 0 STABILIZE, 2 ALT_HOLD, 3 AUTO, 4 GUIDED, 5 LOITER, 6 RTL, 9 LAND, інше — "UNKNOWN".</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">copter_mode_name</span><span class="p">(</span><span class="n">custom_mode</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="nb">static</span><span class="w"> </span><span class="kt">str</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="s">"?"</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 4 (★★): запакувати кадр MAVLink 2.</span>
+<span class="c1">//   [0] 0xFD  [1] len  [2] incompat_flags=0  [3] compat_flags=0  [4] seq  [5] sysid  [6] compid</span>
+<span class="c1">//   [7..10] msgid (3 байти, little-endian)  [10..] payload  [далі] CRC (2 байти, молодший перший)</span>
+<span class="c1">// Правила MAVLink 2:</span>
+<span class="c1">//   - нулі В КІНЦІ payload відкидаються (але щонайменше 1 байт лишається): len зменшується;</span>
+<span class="c1">//   - CRC рахується від байта [1] (len) до кінця payload, а потім ще crc_extra;</span>
+<span class="c1">//   - стартовий байт 0xFD у CRC не входить.</span>
+<span class="c1">// Підказка: let mut out = vec![0xFD, len, ...]; out.extend_from_slice(...).</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">pack_frame_v2</span><span class="p">(</span><span class="n">seq</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span><span class="w"> </span><span class="n">sysid</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span><span class="w"> </span><span class="n">compid</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span><span class="w"> </span><span class="n">msgid</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">payload</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">u8</span><span class="p">],</span><span class="w"> </span><span class="n">crc_extra</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u8</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="nb">Vec</span><span class="p">::</span><span class="n">new</span><span class="p">()</span>
+<span class="p">}</span>
+
+<span class="sd">/// Розібраний кадр. payload — завжди 255 байтів: обрізані нулі «повертаємо».</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Frame</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">len</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span>
+<span class="w">    </span><span class="n">seq</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span>
+<span class="w">    </span><span class="n">sysid</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span>
+<span class="w">    </span><span class="n">compid</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span>
+<span class="w">    </span><span class="n">msgid</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
+<span class="w">    </span><span class="n">payload</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">u8</span><span class="p">;</span><span class="w"> </span><span class="mi">255</span><span class="p">],</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 5 (★★★): розібрати кадр MAVLink 2 з початку буфера buf.</span>
+<span class="c1">// None, якщо: перший байт не 0xFD; байтів менше, ніж потрібно для такого len;</span>
+<span class="c1">// incompat_flags не 0 (підписані кадри не розбираємо); msgid невідомий (crc_extra_for);</span>
+<span class="c1">// CRC не збігається. Підказка: buf.get(..) повертає None замість паніки.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">parse_frame_v2</span><span class="p">(</span><span class="n">buf</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">u8</span><span class="p">])</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">Frame</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="nb">None</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">|</span><span class="n">ok</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[OK]   {name}"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[FAIL] {name}"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">failed</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">};</span>
+
+<span class="w">    </span><span class="c1">// Наш HEARTBEAT (GCS, sysid 245, compid 190, seq 0) — як надрукував lesson03_connect --hex</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">hb_frame</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">u8</span><span class="p">;</span><span class="w"> </span><span class="mi">21</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="mh">0xFD</span><span class="p">,</span><span class="w"> </span><span class="mh">0x09</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0xF5</span><span class="p">,</span><span class="w"> </span><span class="mh">0xBE</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x06</span><span class="p">,</span><span class="w"> </span><span class="mh">0x08</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x04</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1B</span><span class="p">,</span><span class="w"> </span><span class="mh">0x89</span><span class="p">,</span>
+<span class="w">    </span><span class="p">];</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">hb_payload</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">hb_frame</span><span class="p">[</span><span class="mi">10</span><span class="o">..</span><span class="mi">19</span><span class="p">];</span>
+<span class="w">    </span><span class="c1">// HEARTBEAT автопілота: GUIDED (4), ARMED, seq 3</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">ap_frame</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">u8</span><span class="p">;</span><span class="w"> </span><span class="mi">21</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="mh">0xFD</span><span class="p">,</span><span class="w"> </span><span class="mh">0x09</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x04</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="mh">0x81</span><span class="p">,</span><span class="w"> </span><span class="mh">0x04</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="mh">0x22</span><span class="p">,</span><span class="w"> </span><span class="mh">0xCC</span><span class="p">,</span>
+<span class="w">    </span><span class="p">];</span>
+<span class="w">    </span><span class="c1">// COMMAND_ACK(command 400 = ARM, result 0): з 10 байтів payload після обрізання лишилось 2</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">ack_frame</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">u8</span><span class="p">;</span><span class="w"> </span><span class="mi">14</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mh">0xFD</span><span class="p">,</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x07</span><span class="p">,</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4D</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x90</span><span class="p">,</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="mh">0x42</span><span class="p">,</span><span class="w"> </span><span class="mh">0xB1</span><span class="p">];</span>
+<span class="w">    </span><span class="c1">// HEARTBEAT у форматі MAVLink 1 (0xFE): CRC від байта len до кінця payload + 50</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">v1_frame</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">u8</span><span class="p">;</span><span class="w"> </span><span class="mi">17</span><span class="p">]</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="p">[</span><span class="mh">0xFE</span><span class="p">,</span><span class="w"> </span><span class="mh">0x09</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="mh">0x03</span><span class="p">,</span><span class="w"> </span><span class="mh">0x6E</span><span class="p">,</span><span class="w"> </span><span class="mh">0x84</span><span class="p">];</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">crc_x25</span><span class="p">(</span><span class="s">b"123456789"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x6F91</span><span class="p">,</span><span class="w"> </span><span class="s">"1: CRC(</span><span class="se">\"</span><span class="s">123456789</span><span class="se">\"</span><span class="s">) = 0x6F91"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">crc_accumulate</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="n">crc_x25</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hb_frame</span><span class="p">[</span><span class="mi">1</span><span class="o">..</span><span class="mi">19</span><span class="p">]))</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x891B</span><span class="p">,</span><span class="w"> </span><span class="s">"1: CRC нашого HEARTBEAT (з CRC_EXTRA 50) = 0x891B"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">crc_accumulate</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="n">crc_x25</span><span class="p">(</span><span class="o">&amp;</span><span class="n">v1_frame</span><span class="p">[</span><span class="mi">1</span><span class="o">..</span><span class="mi">15</span><span class="p">]))</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x846E</span><span class="p">,</span><span class="w"> </span><span class="s">"1: CRC пакета MAVLink 1 = 0x846E"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">read_u32_le</span><span class="p">(</span><span class="o">&amp;</span><span class="p">[</span><span class="mh">0x78</span><span class="p">,</span><span class="w"> </span><span class="mh">0x56</span><span class="p">,</span><span class="w"> </span><span class="mh">0x34</span><span class="p">,</span><span class="w"> </span><span class="mh">0x12</span><span class="p">])</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x1234_5678</span><span class="p">,</span><span class="w"> </span><span class="s">"2: 78 56 34 12 -&gt; 0x12345678"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">decode_heartbeat</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ap_frame</span><span class="p">[</span><span class="mi">10</span><span class="o">..</span><span class="p">])</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">HeartbeatInfo</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">custom_mode</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">mav_type</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">autopilot</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">base_mode</span><span class="p">:</span><span class="w"> </span><span class="mh">0x81</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="s">"2: HEARTBEAT автопілота: режим 4, тип 2 (квадрокоптер), автопілот 3 (ArduPilot)"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">is_armed</span><span class="p">(</span><span class="mh">0x81</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">is_armed</span><span class="p">(</span><span class="mh">0x01</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">is_armed</span><span class="p">(</span><span class="mh">0xFF</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">is_armed</span><span class="p">(</span><span class="mh">0x7F</span><span class="p">),</span><span class="w"> </span><span class="s">"3: біт ARMED (0x80)"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">copter_mode_name</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"GUIDED"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">copter_mode_name</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"RTL"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">copter_mode_name</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"LAND"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"3: 4 GUIDED, 6 RTL, 9 LAND"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">copter_mode_name</span><span class="p">(</span><span class="mi">77</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"UNKNOWN"</span><span class="p">,</span><span class="w"> </span><span class="s">"3: 77 -&gt; UNKNOWN"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">pack_frame_v2</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">245</span><span class="p">,</span><span class="w"> </span><span class="mi">190</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">hb_payload</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">hb_frame</span><span class="p">,</span><span class="w"> </span><span class="s">"4: наш HEARTBEAT байт у байт як у бібліотеки"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">ack_payload</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mh">0x90</span><span class="p">,</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">];</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">pack_frame_v2</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">77</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ack_payload</span><span class="p">,</span><span class="w"> </span><span class="mi">143</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ack_frame</span><span class="p">,</span><span class="w"> </span><span class="s">"4: COMMAND_ACK — нулі в кінці обрізано (len 2)"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">zeros</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pack_frame_v2</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="p">[</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="mi">9</span><span class="p">],</span><span class="w"> </span><span class="mi">50</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">zeros</span><span class="p">.</span><span class="n">len</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">13</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">zeros</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="o">&amp;</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="s">"4: payload з самих нулів -&gt; лишається 1 байт"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parse_frame_v2</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ap_frame</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">f</span><span class="p">.</span><span class="n">is_some_and</span><span class="p">(</span><span class="o">|</span><span class="n">f</span><span class="o">|</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">msgid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">sysid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">compid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">seq</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">len</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">9</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">payload</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x81</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"5: розібрано HEARTBEAT автопілота"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parse_frame_v2</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ack_frame</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">f</span><span class="p">.</span><span class="n">is_some_and</span><span class="p">(</span><span class="o">|</span><span class="n">f</span><span class="o">|</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">msgid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">77</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">len</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">payload</span><span class="p">[</span><span class="o">..</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">[</span><span class="mh">0x90</span><span class="p">,</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">]),</span>
+<span class="w">        </span><span class="s">"5: розібрано COMMAND_ACK (обрізані нулі повернуто)"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">broken</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ap_frame</span><span class="p">;</span>
+<span class="w">    </span><span class="n">broken</span><span class="p">[</span><span class="mi">10</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x05</span><span class="p">;</span><span class="w"> </span><span class="c1">// «завада»: режим 4 -&gt; 5</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">parse_frame_v2</span><span class="p">(</span><span class="o">&amp;</span><span class="n">broken</span><span class="p">).</span><span class="n">is_none</span><span class="p">(),</span><span class="w"> </span><span class="s">"5: зіпсований байт -&gt; CRC не збігся"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">parse_frame_v2</span><span class="p">(</span><span class="o">&amp;</span><span class="n">v1_frame</span><span class="p">).</span><span class="n">is_none</span><span class="p">(),</span><span class="w"> </span><span class="s">"5: кадр MAVLink 1 (0xFE) — не наш формат"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">parse_frame_v2</span><span class="p">(</span><span class="o">&amp;</span><span class="n">ap_frame</span><span class="p">[</span><span class="o">..</span><span class="mi">15</span><span class="p">]).</span><span class="n">is_none</span><span class="p">(),</span><span class="w"> </span><span class="s">"5: обрізаний кадр -&gt; None"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Усе зроблено!"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Ще є над чим попрацювати: {failed}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">std</span><span class="p">::</span><span class="n">process</span><span class="p">::</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Що зробити</th>
+<th>Складність</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>crc_accumulate</code> / <code>crc_x25</code> — CRC-16/MCRF4XX вручну; перевір на «123456789», нашому HEARTBEAT і пакеті MAVLink 1</td>
+<td>★</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>read_u32_le</code> і <code>decode_heartbeat</code> — little-endian і розбір payload HEARTBEAT</td>
+<td>★</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>is_armed</code> і <code>copter_mode_name</code> — біт 7 <code>base_mode</code> і номер режиму</td>
+<td>★</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>pack_frame_v2</code> — запакувати кадр у <code>Vec&lt;u8&gt;</code> байт у байт як бібліотека (з обрізанням нулів і CRC_EXTRA)</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>parse_frame_v2</code> — розібрати й перевірити кадр: старт, довжина, прапорці, CRC; результат — <code>Option&lt;Frame&gt;</code></td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>6</td>
+<td>SITL: запусти <code>lesson03_connect</code>, зупини SITL (<code>Ctrl+C</code>) посеред роботи — що надрукує програма?</td>
+<td>★</td>
+</tr>
+<tr>
+<td>7</td>
+<td>SITL: запусти програму на порт 5760, коли GCS уже підключена. Опиши, що сталося і чому</td>
+<td>★</td>
+</tr>
+</tbody>
+</table>
+</section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
+<ol>
+<li>Навіщо CRC_EXTRA, якщо він навіть не передається?</li>
+</ol>
+<details><summary>Відповідь</summary>Він входить у CRC і залежить від опису полів повідомлення. Якщо в автопілота й GCS різні версії опису, CRC не зійдеться — пакет відкинуть, замість того щоб розібрати поля неправильно.</details>
+
+<ol start="2">
+<li>Чому сокет читаємо через <code>MavlinkReader</code>, а не «один <code>read</code> = один пакет»?</li>
+</ol>
+<details><summary>Відповідь</summary>TCP і UART — потік байтів: одне читання може повернути частину пакета або кілька пакетів. Reader зберігає байти між викликами і повертає пакет, лише коли його повністю зібрано і CRC збіглася.</details>
+
+<ol start="3">
+<li>Навіщо тайм-аут читання (<code>set_read_timeout</code>) у циклі?</li>
+</ol>
+<details><summary>Відповідь</summary>Щоб не блокуватися назавжди: раз на секунду ми мусимо надіслати HEARTBEAT, навіть якщо автопілот мовчить. Тайм-аут повертає `WouldBlock`/`TimedOut`, і цикл іде на нове коло.</details>
+
+<ol start="4">
+<li>COMMAND_ACK має 10 байтів полів, а пакет з ним — лише 14 байтів. Чому?</li>
+</ol>
+<details><summary>Відповідь</summary>MAVLink 2 обрізає нулі в кінці payload: якщо додаткові поля нульові, передаються лише перші 2 байти (номер команди). 12 службових + 2 = 14.</details>
+
+<ol start="5">
+<li>Що зміниться в програмах, коли вони переїдуть на Raspberry Pi на дроні?</li>
+</ol>
+<details><summary>Відповідь</summary>Лише адреса: `serial:/dev/serial0:921600` замість `tcpout:127.0.0.1:5762`. `mavlink::connect` усередині `link.rs` сам відкриє UART; решта коду та сама.</details>
+
+</section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
+<ul>
+<li>Пакет MAVLink 2: <code>FD len incompat compat seq sysid compid msgid[3] payload CRC[2]</code>, нулі в кінці payload обрізаються.</li>
+<li>CRC-16/MCRF4XX від <code>len</code> до кінця payload + CRC_EXTRA повідомлення.</li>
+<li>Крейт <code>mavlink</code> у <code>Cargo.toml</code> з <code>features</code> (діалект <code>ardupilotmega</code>, транспорти); версію фіксує <code>Cargo.lock</code>.</li>
+<li>Повідомлення — типи: <code>MavMessage::HEARTBEAT(HEARTBEAT_DATA { .. })</code> → <code>write_v2_msg</code> → <code>write_all</code>; <code>MavlinkReader</code> → <code>MavMessage::parse</code> → <code>match</code>.</li>
+<li>TCP-клієнт + тайм-аут читання + HEARTBEAT раз на секунду; <code>src/link.rs</code> — те саме для TCP, UDP і serial.</li>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="02_ardupilot_sitl_gcs.html">← Урок 2. ArduPilot, симулятор SITL, Mission Planner / QGroundControl</a><a class="next" href="04_telemetriya.html">Урок 4. Телеметрія: позиція, висота, батарея, режими →</a></nav>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
+</div>
+<script>window.LESSON = {"topic": "tema-4", "id": "03", "title": "Урок 3. MAVLink на Rust: пакет, крейт `mavlink`, TCP-клієнт", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"]};</script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/runner.js" defer></script>
+
+</body>
+</html>

@@ -1,11 +1,32 @@
 {
-  "01": [["Загальна схема", "t4-system-diagram"]],
-  "02": [["Режими польоту ArduCopter", "t4-mode-switcher"]],
-  "03": [["Контрольна сума: CRC-16/MCRF4XX і CRC_EXTRA", "t4-mavlink-frame"]],
-  "04": [["HEARTBEAT: режим і ARM", "t4-telemetry-units"]],
-  "05": [["Порядок дій", "t4-command-flow"]],
-  "06": [["RTL: як повертається дрон", "t4-geofence-map"]],
-  "07": [["Захист від «товстих пальців»", "t4-param-panel"]],
-  "08": [["Raspberry Pi 5 як бортовий комп'ютер", "t4-drone-wiring"]],
-  "09": [["Failsafe-и ArduPilot", "t4-failsafe-sim"]]
+ "01": [
+  [
+   "Загальна схема",
+   "t4-system-diagram"
+  ]
+ ],
+ "02": [
+  [
+   "Режими польоту ArduCopter",
+   "t4-mode-switcher"
+  ]
+ ],
+ "06": [
+  [
+   "RTL: як повертається дрон",
+   "t4-geofence-map"
+  ]
+ ],
+ "08": [
+  [
+   "Raspberry Pi 5 як бортовий комп'ютер",
+   "t4-drone-wiring"
+  ]
+ ],
+ "09": [
+  [
+   "Failsafe-и ArduPilot",
+   "t4-failsafe-sim"
+  ]
+ ]
 }

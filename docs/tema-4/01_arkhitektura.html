@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 1. Архітектура безпілотної системи: автопілот, наземна станція, канал зв&#x27;язку · Embedded Dev C</title>
+<title>Урок 1. Архітектура безпілотної системи: автопілот, наземна станція, канал зв&#x27;язку · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,19 +13,19 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_arkhitektura.html" aria-current="page"><span class="nav-num">1</span><span class="nav-name">Архітектура безпілотної системи: автопілот, наземна станція, канал зв&#x27;язку</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_ardupilot_sitl_gcs.html"><span class="nav-num">2</span><span class="nav-name">ArduPilot, симулятор SITL, Mission Planner / QGroundControl</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_mavlink_c.html"><span class="nav-num">3</span><span class="nav-name">MAVLink на C: пакет, MAVLink C library, TCP-клієнт</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_telemetriya.html"><span class="nav-num">4</span><span class="nav-name">Телеметрія: позиція, висота, батарея, режими</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_keruvannya.html"><span class="nav-num">5</span><span class="nav-name">Керування: режим, ARM, зліт, політ у точку, посадка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_marshruty_geozony_rtl.html"><span class="nav-num">6</span><span class="nav-name">Маршрути, геозони, повернення додому (RTL)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_parametry_lua.html"><span class="nav-num">7</span><span class="nav-name">Параметри автопілота та Lua-скрипти на борту</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_elektronika_drona_i_raspberry_pi.html"><span class="nav-num">8</span><span class="nav-name">Електроніка дрона і Raspberry Pi</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_testuvannya_bezpeka.html"><span class="nav-num">9</span><span class="nav-name">Тестування та безпека: автотести в SITL, failsafe</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_pidsumkovyi_proekt.html"><span class="nav-num">10</span><span class="nav-name">Підсумковий проєкт</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_arkhitektura.html" aria-current="page"><span class="nav-num">1</span><span class="nav-name">Архітектура безпілотної системи: автопілот, наземна станція, канал зв&#x27;язку</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_ardupilot_sitl_gcs.html"><span class="nav-num">2</span><span class="nav-name">ArduPilot, симулятор SITL, Mission Planner / QGroundControl</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_mavlink.html"><span class="nav-num">3</span><span class="nav-name">MAVLink на Rust: пакет, крейт `mavlink`, TCP-клієнт</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_telemetriya.html"><span class="nav-num">4</span><span class="nav-name">Телеметрія: позиція, висота, батарея, режими</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_keruvannya.html"><span class="nav-num">5</span><span class="nav-name">Керування: режим, ARM, зліт, політ у точку, посадка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_marshruty_geozony_rtl.html"><span class="nav-num">6</span><span class="nav-name">Маршрути, геозони, повернення додому (RTL)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_parametry_lua.html"><span class="nav-num">7</span><span class="nav-name">Параметри автопілота та Lua-скрипти на борту</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_elektronika_drona_i_raspberry_pi.html"><span class="nav-num">8</span><span class="nav-name">Електроніка дрона і Raspberry Pi</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_testuvannya_bezpeka.html"><span class="nav-num">9</span><span class="nav-name">Тестування та безпека: автотести в SITL, failsafe</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_pidsumkovyi_proekt.html"><span class="nav-num">10</span><span class="nav-name">Підсумковий проєкт</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
     <p class="crumbs"><a href="index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></p><h1><span class="lesson-num">Урок 1</span> Архітектура безпілотної системи: автопілот, наземна станція, канал зв&#x27;язку</h1><p class="lesson-meta">Тема 4 · аудиторія 2 год · самостійно 3 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-4-miltech/code/lesson01" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-4-miltech/01_arkhitektura.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
 <li>З яких частин складається безпілотна система і хто за що відповідає.</li>
 <li>Що таке польотний контролер, EKF, ESC, GCS, RC, телеметрійний радіоканал, companion computer.</li>
 <li>Як дані ходять між частинами: від датчика до мотора і від дрона до оператора.</li>
-<li>Чому твоя програма на C <strong>не керує моторами напряму</strong>.</li>
+<li>Чому твоя програма на Rust <strong>не керує моторами напряму</strong>.</li>
 <li>Як симулятор SITL підміняє «залізо», залишаючи той самий автопілот.</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
@@ -51,7 +51,7 @@
         │  │ RC-приймач   ├──────────┘           │   ┌────┴─────────────┐  │
         │  │ (CRSF/ELRS)  │                      │   │ Companion        │  │
         │  └──────▲───────┘                      │   │ computer (RPi 5) │  │
-        │         │                     ┌────────┴─┐ │ C + MAVLink      │  │
+        │         │                     ┌────────┴─┐ │ Rust + MAVLink   │  │
         │         │                     │ Телеметр.│ └──────────────────┘  │
         │         │                     │ модем    │                       │
         └─────────┼─────────────────────┴────▲─────┴───────────────────────┘
@@ -60,7 +60,7 @@
            │ Пульт RC    │             │ НАЗЕМНА СТАНЦІЯ (GCS)     │
            │ (пілот)     │             │ ноутбук + модем:          │
            └─────────────┘             │ Mission Planner / QGC,    │
-                                       │ твоя програма на C        │
+                                       │ твоя програма на Rust     │
                                        └───────────────────────────┘
 </code></pre></div>
 
@@ -126,14 +126,14 @@
 </tr>
 <tr>
 <td><strong>Companion computer</strong></td>
-<td>Додатковий «розумний» комп'ютер на борту (у нас — Raspberry Pi 5). Журнал, складні обчислення, твій код на C</td>
-<td>Тема 1: C; урок 8</td>
+<td>Додатковий «розумний» комп'ютер на борту (у нас — Raspberry Pi 5). Журнал, складні обчислення, твій код на Rust</td>
+<td>Тема 1: Rust; урок 8</td>
 </tr>
 </tbody>
 </table>
 <h3 id="петлі-керування-від-лети-туди-до-мотора">Петлі керування: від «лети туди» до мотора</h3>
 <p>Автопілот — це кілька вкладених петель (як матрьошка). Кожна наступна — швидша:</p>
-<div class="hl"><pre><span></span><code class="language-text"> «Лети в точку X»  (GCS / програма на C / маршрут)   ~1 раз на секунди
+<div class="hl"><pre><span></span><code class="language-text"> «Лети в точку X»  (GCS / програма на Rust / маршрут)   ~1 раз на секунди
         │
         ▼
  Навігація: куди і з якою швидкістю рухатися          ~10–50 Гц
@@ -148,7 +148,7 @@
  Швидкість обертання -&gt; газ кожного мотора (мікшер)   ~400 Гц  -&gt; ESC -&gt; мотори
 </code></pre></div>
 
-<p>Наша програма на C працює <strong>на самому верхньому рівні</strong>: «злети», «лети в точку»,
+<p>Наша програма на Rust працює <strong>на самому верхньому рівні</strong>: «злети», «лети в точку»,
 «повертайся додому». Стабілізацію, мікшер і мотори автопілот робить сам.
 Причина проста: Linux-програма не гарантує відповідь за 2,5 мс (400 Гц), а мікроконтролер гарантує.
 Якщо твоя програма зависне — дрон не впаде, а виконає failsafe (урок 9), а пілот перехопить керування пультом.</p>
@@ -202,7 +202,7 @@
 
 <p>Код автопілота, параметри, режими польоту, MAVLink — <strong>ті самі</strong>. Тому програма, яку
 ти перевірив у SITL, підключиться до справжнього дрона, змінивши лише адресу підключення
-(<code>tcp:127.0.0.1:5762</code> → <code>serial:/dev/serial0:921600</code>). Але симулятор не замінює польотних
+(<code>tcpout:127.0.0.1:5762</code> → <code>serial:/dev/serial0:921600</code>). Але симулятор не замінює польотних
 випробувань: справжні вібрації, вітер і перешкоди радіо він моделює лише приблизно.</p>
 <h3 id="де-живе-твій-код">Де живе твій код</h3>
 <table>
@@ -217,12 +217,12 @@
 <tr>
 <td>Інтерфейс оператора, логування, автоматичні тести</td>
 <td>GCS / ноутбук</td>
-<td>C + MAVLink C library</td>
+<td>Rust + крейт <code>mavlink</code></td>
 </tr>
 <tr>
 <td>Бортовий журнал, складна логіка місії</td>
 <td>companion computer (Raspberry Pi)</td>
-<td>C + MAVLink C library — та сама програма</td>
+<td>Rust + крейт <code>mavlink</code> — та сама програма</td>
 </tr>
 <tr>
 <td>Проста перевірка безпеки, що має працювати навіть без зв'язку</td>
@@ -237,23 +237,128 @@
 </tbody>
 </table>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
-<p>У цьому уроці немає польоту — порахуємо канал зв'язку і час польоту. Збери вправи:</p>
-<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-4-miltech/code/exercises
-gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>lesson01_exercises.c<span class="w"> </span>-o<span class="w"> </span>ex01<span class="w"> </span>-lm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./ex01
-</code></pre></div>
+<p>У цьому уроці немає польоту — порахуємо канал зв'язку і час польоту. Збери вправи
+(MAVLink для них не потрібен, лише <code>rustc</code>):</p>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-4-miltech/code/lesson01
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+</code></pre></div><details class="run-example"><summary>Повний код <code>exercises.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Тема 4, урок 1. Вправи: канал телеметрії, час польоту, втрата зв'язку.</span>
+<span class="c1">// Збірка (MAVLink не потрібен): rustc --edition 2024 exercises.rs &amp;&amp; ./exercises</span>
+<span class="c1">// Заміни кожне TODO своїм кодом і запускай, поки всі рядки не стануть [OK].</span>
+<span class="cp">#![allow(unused)]</span>
 
-<p><strong>Що маєш побачити</strong> (поки функції не написані, майже всі перевірки — [FAIL]):</p>
+<span class="sd">/// Потік MAVLink-повідомлень: розмір одного пакета в байтах і скільки разів на секунду.</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">MessageStream</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="nb">static</span><span class="w"> </span><span class="kt">str</span><span class="p">,</span>
+<span class="w">    </span><span class="n">packet_bytes</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
+<span class="w">    </span><span class="n">rate_hz</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 1 (★): скільки байтів за секунду займає один потік?</span>
+<span class="c1">// GLOBAL_POSITION_INT (40 Б) 5 разів на секунду = 200 Б/с.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">bytes_per_second</span><span class="p">(</span><span class="n">s</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">MessageStream</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mf">0.0</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 2 (★): скільки байтів за секунду пропускає UART зі швидкістю baud?</span>
+<span class="c1">// Формат 8N1: на кожен байт 10 бітів (старт + 8 даних + стоп), тема 3, урок 9.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">link_capacity_bytes</span><span class="p">(</span><span class="n">baud</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mf">0.0</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 3 (★★): на скільки відсотків завантажено канал усіма потоками?</span>
+<span class="c1">// Порожній список — 0 %. baud == 0 — None (помилка налаштування).</span>
+<span class="c1">// Підказка: streams.iter().map(bytes_per_second).sum::&lt;f64&gt;().</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">link_load_percent</span><span class="p">(</span><span class="n">streams</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="n">MessageStream</span><span class="p">],</span><span class="w"> </span><span class="n">baud</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">f64</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="nb">Some</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 4 (★★): скільки ХВИЛИН дрон може висіти: батарея capacity_mah мА*год,</span>
+<span class="c1">// струм current_a А, у запасі лишаємо reserve_percent %.</span>
+<span class="c1">// (ємність * (1 - запас/100)) / 1000 = А*год;  А*год / струм = год;  * 60 = хв.</span>
+<span class="c1">// Струм &lt;= 0 — повернути 0.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">flight_time_min</span><span class="p">(</span><span class="n">capacity_mah</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">current_a</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">reserve_percent</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mf">0.0</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 5 (★★★): чи втрачено зв'язок? times_s — моменти (с), коли приходив HEARTBEAT,</span>
+<span class="c1">// у порядку зростання. Втрачено, якщо останній HEARTBEAT був БІЛЬШЕ ніж timeout_s</span>
+<span class="c1">// секунд тому, або HEARTBEAT не було взагалі. Підказка: times_s.last() дає Option.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">link_lost</span><span class="p">(</span><span class="n">times_s</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">f64</span><span class="p">],</span><span class="w"> </span><span class="n">now_s</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">timeout_s</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="kc">false</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">near</span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">eps</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">).</span><span class="n">abs</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">eps</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">|</span><span class="n">ok</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[OK]   {name}"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[FAIL] {name}"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">failed</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">};</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MessageStream</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"GLOBAL_POSITION_INT"</span><span class="p">,</span><span class="w"> </span><span class="n">packet_bytes</span><span class="p">:</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="n">rate_hz</span><span class="p">:</span><span class="w"> </span><span class="mf">5.0</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">hb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MessageStream</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"HEARTBEAT"</span><span class="p">,</span><span class="w"> </span><span class="n">packet_bytes</span><span class="p">:</span><span class="w"> </span><span class="mi">21</span><span class="p">,</span><span class="w"> </span><span class="n">rate_hz</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">bytes_per_second</span><span class="p">(</span><span class="o">&amp;</span><span class="n">pos</span><span class="p">),</span><span class="w"> </span><span class="mf">200.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="fm">format!</span><span class="p">(</span><span class="s">"1: {} 40 Б x 5 Гц = 200 Б/с"</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">.</span><span class="n">name</span><span class="p">));</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">bytes_per_second</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hb</span><span class="p">),</span><span class="w"> </span><span class="mf">21.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01</span><span class="p">),</span><span class="w"> </span><span class="o">&amp;</span><span class="fm">format!</span><span class="p">(</span><span class="s">"1: {} 21 Б x 1 Гц = 21 Б/с"</span><span class="p">,</span><span class="w"> </span><span class="n">hb</span><span class="p">.</span><span class="n">name</span><span class="p">));</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">link_capacity_bytes</span><span class="p">(</span><span class="mi">57600</span><span class="p">),</span><span class="w"> </span><span class="mf">5760.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01</span><span class="p">),</span><span class="w"> </span><span class="s">"2: 57600 бод = 5760 Б/с"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">link_capacity_bytes</span><span class="p">(</span><span class="mi">921600</span><span class="p">),</span><span class="w"> </span><span class="mf">92160.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01</span><span class="p">),</span><span class="w"> </span><span class="s">"2: 921600 бод = 92160 Б/с"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">link_capacity_bytes</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01</span><span class="p">),</span><span class="w"> </span><span class="s">"2: 0 бод = 0"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">streams</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="n">MessageStream</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"GLOBAL_POSITION_INT"</span><span class="p">,</span><span class="w"> </span><span class="n">packet_bytes</span><span class="p">:</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="n">rate_hz</span><span class="p">:</span><span class="w"> </span><span class="mf">5.0</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">MessageStream</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"SYS_STATUS"</span><span class="p">,</span><span class="w"> </span><span class="n">packet_bytes</span><span class="p">:</span><span class="w"> </span><span class="mi">43</span><span class="p">,</span><span class="w"> </span><span class="n">rate_hz</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">MessageStream</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"HEARTBEAT"</span><span class="p">,</span><span class="w"> </span><span class="n">packet_bytes</span><span class="p">:</span><span class="w"> </span><span class="mi">21</span><span class="p">,</span><span class="w"> </span><span class="n">rate_hz</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">MessageStream</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"ATTITUDE"</span><span class="p">,</span><span class="w"> </span><span class="n">packet_bytes</span><span class="p">:</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="n">rate_hz</span><span class="p">:</span><span class="w"> </span><span class="mf">10.0</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">];</span>
+<span class="w">    </span><span class="c1">// 200 + 86 + 21 + 400 = 707 Б/с із 5760 = 12.27 %</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">link_load_percent</span><span class="p">(</span><span class="o">&amp;</span><span class="n">streams</span><span class="p">,</span><span class="w"> </span><span class="mi">57600</span><span class="p">).</span><span class="n">is_some_and</span><span class="p">(</span><span class="o">|</span><span class="n">p</span><span class="o">|</span><span class="w"> </span><span class="n">near</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="mf">12.27</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01</span><span class="p">)),</span><span class="w"> </span><span class="s">"3: 4 потоки на 57600 бод = 12.27 %"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">link_load_percent</span><span class="p">(</span><span class="o">&amp;</span><span class="p">[],</span><span class="w"> </span><span class="mi">57600</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span><span class="w"> </span><span class="s">"3: порожній список = 0 %"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">link_load_percent</span><span class="p">(</span><span class="o">&amp;</span><span class="n">streams</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">).</span><span class="n">is_none</span><span class="p">(),</span><span class="w"> </span><span class="s">"3: baud 0 -&gt; None"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">flight_time_min</span><span class="p">(</span><span class="mf">5000.0</span><span class="p">,</span><span class="w"> </span><span class="mf">15.0</span><span class="p">,</span><span class="w"> </span><span class="mf">20.0</span><span class="p">),</span><span class="w"> </span><span class="mf">16.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01</span><span class="p">),</span><span class="w"> </span><span class="s">"4: 5000 мА*год, 15 А, запас 20 % -&gt; 16 хв"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">flight_time_min</span><span class="p">(</span><span class="mf">5000.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">20.0</span><span class="p">),</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01</span><span class="p">),</span><span class="w"> </span><span class="s">"4: струм 0 -&gt; 0"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0</span><span class="p">,</span><span class="w"> </span><span class="mf">4.1</span><span class="p">];</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">link_lost</span><span class="p">(</span><span class="o">&amp;</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0</span><span class="p">),</span><span class="w"> </span><span class="s">"5: останній HEARTBEAT 0.9 с тому — зв'язок є"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">link_lost</span><span class="p">(</span><span class="o">&amp;</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="mf">8.0</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0</span><span class="p">),</span><span class="w"> </span><span class="s">"5: останній 3.9 с тому — втрачено"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">link_lost</span><span class="p">(</span><span class="o">&amp;</span><span class="p">[],</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0</span><span class="p">),</span><span class="w"> </span><span class="s">"5: HEARTBEAT не було — втрачено"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Усе зроблено!"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Ще є над чим попрацювати: {failed}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">std</span><span class="p">::</span><span class="n">process</span><span class="p">::</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+
+<p><strong>Що маєш побачити</strong> (поки функції не написані, майже всі перевірки — [FAIL]; кілька
+випадково [OK], бо заглушка повертає 0 чи <code>false</code>):</p>
 <div class="hl"><pre><span></span><code class="language-text">[FAIL] 1: GLOBAL_POSITION_INT 40 Б x 5 Гц = 200 Б/с
 [FAIL] 1: HEARTBEAT 21 Б x 1 Гц = 21 Б/с
 [FAIL] 2: 57600 бод = 5760 Б/с
 [FAIL] 2: 921600 бод = 92160 Б/с
+[OK]   2: 0 бод = 0
 ...
 [FAIL] 5: HEARTBEAT не було — втрачено
 
-Ще є над чим попрацювати: 12
+Ще є над чим попрацювати: 9
 </code></pre></div>
 
-<p>Коли все зробиш — побачиш <code>Усе зроблено!</code>, а <code>echo $?</code> надрукує 0.</p>
+<p>Коли все зробиш — побачиш <code>Усе зроблено!</code>, а <code>echo $?</code> надрукує 0 (з помилками — 1).</p>
 </section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
 <table>
 <thead>
@@ -292,7 +397,7 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Файл: <code>code/exercises/lesson01_exercises.c</code> (розв'язки — у викладача).</p>
+<p>Файл: <code>code/lesson01/exercises.rs</code> (розв'язки — у викладача).</p>
 <table>
 <thead>
 <tr>
@@ -304,7 +409,7 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 <tbody>
 <tr>
 <td>1</td>
-<td><code>bytes_per_second</code> — байти за секунду для одного потоку повідомлень (вказівник на struct)</td>
+<td><code>bytes_per_second</code> — байти за секунду для одного потоку повідомлень (посилання на struct)</td>
 <td>★</td>
 </tr>
 <tr>
@@ -314,7 +419,7 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 </tr>
 <tr>
 <td>3</td>
-<td><code>link_load_percent</code> — завантаження каналу масивом потоків (порожній масив, baud 0)</td>
+<td><code>link_load_percent</code> — завантаження каналу зрізом потоків (порожній зріз; baud 0 → <code>None</code>)</td>
 <td>★★</td>
 </tr>
 <tr>
@@ -324,7 +429,7 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 </tr>
 <tr>
 <td>5</td>
-<td><code>link_lost</code> — чи втрачено зв'язок за масивом моментів HEARTBEAT</td>
+<td><code>link_lost</code> — чи втрачено зв'язок за зрізом моментів HEARTBEAT (<code>last()</code> дає <code>Option</code>)</td>
 <td>★★★</td>
 </tr>
 <tr>
@@ -358,7 +463,7 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 </section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
 <ul>
 <li>Польотний контролер з ArduPilot — «мозок» дрона: датчики → EKF → регулятори → ESC → мотори.</li>
-<li>GCS і твоя програма на C дають високорівневі команди, мотори не чіпають.</li>
+<li>GCS і твоя програма на Rust дають високорівневі команди, мотори не чіпають.</li>
 <li>Три канали: RC (пілот), телеметрія (MAVLink до GCS), companion (MAVLink по UART).</li>
 <li>SITL — той самий ArduPilot на ПК з моделлю фізики замість заліза.</li>
 <li>Рахуй ємність каналу: телеметрія повільна.</li>

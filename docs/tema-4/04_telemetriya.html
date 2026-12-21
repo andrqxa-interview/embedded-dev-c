@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 4. Телеметрія: позиція, висота, батарея, режими · Embedded Dev C</title>
+<title>Урок 4. Телеметрія: позиція, висота, батарея, режими · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,12 +13,12 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_arkhitektura.html"><span class="nav-num">1</span><span class="nav-name">Архітектура безпілотної системи: автопілот, наземна станція, канал зв&#x27;язку</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_ardupilot_sitl_gcs.html"><span class="nav-num">2</span><span class="nav-name">ArduPilot, симулятор SITL, Mission Planner / QGroundControl</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_mavlink_c.html"><span class="nav-num">3</span><span class="nav-name">MAVLink на C: пакет, MAVLink C library, TCP-клієнт</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_telemetriya.html" aria-current="page"><span class="nav-num">4</span><span class="nav-name">Телеметрія: позиція, висота, батарея, режими</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_keruvannya.html"><span class="nav-num">5</span><span class="nav-name">Керування: режим, ARM, зліт, політ у точку, посадка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_marshruty_geozony_rtl.html"><span class="nav-num">6</span><span class="nav-name">Маршрути, геозони, повернення додому (RTL)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_parametry_lua.html"><span class="nav-num">7</span><span class="nav-name">Параметри автопілота та Lua-скрипти на борту</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_elektronika_drona_i_raspberry_pi.html"><span class="nav-num">8</span><span class="nav-name">Електроніка дрона і Raspberry Pi</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_testuvannya_bezpeka.html"><span class="nav-num">9</span><span class="nav-name">Тестування та безпека: автотести в SITL, failsafe</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_pidsumkovyi_proekt.html"><span class="nav-num">10</span><span class="nav-name">Підсумковий проєкт</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_arkhitektura.html"><span class="nav-num">1</span><span class="nav-name">Архітектура безпілотної системи: автопілот, наземна станція, канал зв&#x27;язку</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_ardupilot_sitl_gcs.html"><span class="nav-num">2</span><span class="nav-name">ArduPilot, симулятор SITL, Mission Planner / QGroundControl</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_mavlink.html"><span class="nav-num">3</span><span class="nav-name">MAVLink на Rust: пакет, крейт `mavlink`, TCP-клієнт</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_telemetriya.html" aria-current="page"><span class="nav-num">4</span><span class="nav-name">Телеметрія: позиція, висота, батарея, режими</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_keruvannya.html"><span class="nav-num">5</span><span class="nav-name">Керування: режим, ARM, зліт, політ у точку, посадка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_marshruty_geozony_rtl.html"><span class="nav-num">6</span><span class="nav-name">Маршрути, геозони, повернення додому (RTL)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_parametry_lua.html"><span class="nav-num">7</span><span class="nav-name">Параметри автопілота та Lua-скрипти на борту</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_elektronika_drona_i_raspberry_pi.html"><span class="nav-num">8</span><span class="nav-name">Електроніка дрона і Raspberry Pi</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_testuvannya_bezpeka.html"><span class="nav-num">9</span><span class="nav-name">Тестування та безпека: автотести в SITL, failsafe</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_pidsumkovyi_proekt.html"><span class="nav-num">10</span><span class="nav-name">Підсумковий проєкт</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
     <p class="crumbs"><a href="index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></p><h1><span class="lesson-num">Урок 4</span> Телеметрія: позиція, висота, батарея, режими</h1><p class="lesson-meta">Тема 4 · аудиторія 3 год · самостійно 5 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-4-miltech/code/lesson04" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-4-miltech/04_telemetriya.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
@@ -39,16 +39,19 @@
 ти підключився, за замовчуванням може йти лише HEARTBEAT — ти це бачив в уроці 3.
 Тому перше, що робить програма після HEARTBEAT, — <strong>просить частоту</strong> потрібних повідомлень
 командою <code>MAV_CMD_SET_MESSAGE_INTERVAL</code> (номер 511) у повідомленні COMMAND_LONG:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="n">mavlink_msg_command_long_pack</span><span class="p">(</span><span class="n">link</span><span class="o">-&gt;</span><span class="n">sysid</span><span class="p">,</span><span class="w"> </span><span class="n">link</span><span class="o">-&gt;</span><span class="n">compid</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">msg</span><span class="p">,</span>
-<span class="w">                              </span><span class="n">link</span><span class="o">-&gt;</span><span class="n">target_sysid</span><span class="p">,</span><span class="w"> </span><span class="n">link</span><span class="o">-&gt;</span><span class="n">target_compid</span><span class="p">,</span><span class="w">   </span><span class="cm">/* кому: 1, 1 */</span>
-<span class="w">                              </span><span class="n">MAV_CMD_SET_MESSAGE_INTERVAL</span><span class="p">,</span>
-<span class="w">                              </span><span class="mi">0</span><span class="p">,</span><span class="w">                                         </span><span class="cm">/* confirmation */</span>
-<span class="w">                              </span><span class="n">MAVLINK_MSG_ID_GLOBAL_POSITION_INT</span><span class="p">,</span><span class="w">        </span><span class="cm">/* param1: яке повідомлення */</span>
-<span class="w">                              </span><span class="mi">500000</span><span class="p">,</span><span class="w">                                    </span><span class="cm">/* param2: інтервал, МІКРОсекунди */</span>
-<span class="w">                              </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span><span class="w">                            </span><span class="cm">/* param3..7 не потрібні */</span>
-<span class="n">mav_send</span><span class="p">(</span><span class="n">link</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">msg</span><span class="p">);</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">mavlink</span><span class="p">::</span><span class="n">MessageData</span><span class="p">;</span><span class="w"> </span><span class="c1">// дає константу ID кожного повідомлення</span>
+
+<span class="n">link</span><span class="p">.</span><span class="n">send</span><span class="p">(</span><span class="o">&amp;</span><span class="n">MavMessage</span><span class="p">::</span><span class="n">COMMAND_LONG</span><span class="p">(</span><span class="n">COMMAND_LONG_DATA</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">command</span><span class="p">:</span><span class="w"> </span><span class="nc">MavCmd</span><span class="p">::</span><span class="n">MAV_CMD_SET_MESSAGE_INTERVAL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">param1</span><span class="p">:</span><span class="w"> </span><span class="nc">GLOBAL_POSITION_INT_DATA</span><span class="p">::</span><span class="n">ID</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">f32</span><span class="p">,</span><span class="w">  </span><span class="c1">// яке повідомлення (33)</span>
+<span class="w">    </span><span class="n">param2</span><span class="p">:</span><span class="w"> </span><span class="mf">500_000.0</span><span class="p">,</span><span class="w">                            </span><span class="c1">// інтервал, МІКРОсекунди</span>
+<span class="w">    </span><span class="n">target_system</span><span class="p">:</span><span class="w"> </span><span class="nc">link</span><span class="p">.</span><span class="n">target_sysid</span><span class="p">,</span><span class="w">             </span><span class="c1">// кому: 1, 1</span>
+<span class="w">    </span><span class="n">target_component</span><span class="p">:</span><span class="w"> </span><span class="nc">link</span><span class="p">.</span><span class="n">target_compid</span><span class="p">,</span>
+<span class="w">    </span><span class="o">..</span><span class="nb">Default</span><span class="p">::</span><span class="n">default</span><span class="p">()</span><span class="w">                          </span><span class="c1">// confirmation і param3..7 — нулі</span>
+<span class="p">}))</span><span class="o">?</span><span class="p">;</span>
 </code></pre></div>
 
+<p>Параметри команди — завжди <code>f32</code>, тому номер повідомлення перетворюємо <code>as f32</code>.</p>
 <table>
 <thead>
 <tr>
@@ -127,54 +130,54 @@
 <tbody>
 <tr>
 <td><code>lat</code>, <code>lon</code></td>
-<td><code>int32_t</code></td>
+<td><code>i32</code></td>
 <td>градуси × 10⁷</td>
-<td><code>p.lat / 1e7</code> → 50.4501</td>
+<td><code>f64::from(p.lat) / 1e7</code> → 50.4501</td>
 </tr>
 <tr>
 <td><code>alt</code></td>
-<td><code>int32_t</code></td>
+<td><code>i32</code></td>
 <td>мм над рівнем моря (AMSL)</td>
-<td><code>p.alt / 1000.0</code> → 180.0 м</td>
+<td><code>f64::from(p.alt) / 1000.0</code> → 180.0 м</td>
 </tr>
 <tr>
 <td><code>relative_alt</code></td>
-<td><code>int32_t</code></td>
+<td><code>i32</code></td>
 <td>мм над домом</td>
-<td><code>p.relative_alt / 1000.0</code> → 15.0 м</td>
+<td><code>f64::from(p.relative_alt) / 1000.0</code> → 15.0 м</td>
 </tr>
 <tr>
 <td><code>vx</code>, <code>vy</code>, <code>vz</code></td>
-<td><code>int16_t</code></td>
+<td><code>i16</code></td>
 <td>см/с: північ, схід, <strong>вниз</strong></td>
 <td><code>/ 100.0</code> → м/с</td>
 </tr>
 <tr>
 <td><code>hdg</code></td>
-<td><code>uint16_t</code></td>
-<td>сотні градуса, 0..35999; 65535 = невідомо</td>
+<td><code>u16</code></td>
+<td>сотні градуса, 0..35999; 65535 (<code>u16::MAX</code>) = невідомо</td>
 <td><code>/ 100.0</code></td>
 </tr>
 </tbody>
 </table>
-<p>Чому цілі числа? <code>int32_t</code> × 10⁷ дає точність ~1 см і займає 4 байти, а <code>double</code> — 8.
+<p>Чому цілі числа? <code>i32</code> × 10⁷ дає точність ~1 см і займає 4 байти, а <code>f64</code> — 8.
 Для повільного радіоканалу це важливо. Поки EKF не знає позиції, ArduPilot шле <code>lat = lon = 0</code> —
 перевіряй це, інакше «дрон» опиниться в Атлантичному океані біля Африки (0°, 0°).</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">case</span><span class="w"> </span><span class="no">MAVLINK_MSG_ID_GLOBAL_POSITION_INT</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">mavlink_global_position_int_t</span><span class="w"> </span><span class="n">p</span><span class="p">;</span>
-<span class="w">    </span><span class="n">mavlink_msg_global_position_int_decode</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">p</span><span class="p">);</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">lat</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">lon</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">break</span><span class="p">;</span><span class="w">                                   </span><span class="cm">/* EKF ще не готовий */</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="n">MavMessage</span><span class="p">::</span><span class="n">GLOBAL_POSITION_INT</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">lat</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">lon</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">t</span><span class="p">.</span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">None</span><span class="p">;</span><span class="w">                            </span><span class="c1">// EKF ще не готовий</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">t</span><span class="o">-&gt;</span><span class="n">lat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">lat</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e7</span><span class="p">;</span>
-<span class="w">    </span><span class="n">t</span><span class="o">-&gt;</span><span class="n">rel_alt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">relative_alt</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1000.0</span><span class="p">;</span>
-<span class="w">    </span><span class="n">t</span><span class="o">-&gt;</span><span class="n">ground_speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sqrt</span><span class="p">((</span><span class="kt">double</span><span class="p">)</span><span class="n">p</span><span class="p">.</span><span class="n">vx</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">vx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="kt">double</span><span class="p">)</span><span class="n">p</span><span class="p">.</span><span class="n">vy</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">vy</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">100.0</span><span class="p">;</span>
-<span class="w">    </span><span class="k">break</span><span class="p">;</span>
+<span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Some</span><span class="p">((</span><span class="kt">f64</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">lat</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e7</span><span class="p">,</span><span class="w"> </span><span class="kt">f64</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">lon</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1e7</span><span class="p">));</span>
+<span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">rel_alt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">f64</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">relative_alt</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1000.0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">t</span><span class="p">.</span><span class="n">ground_speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">f64</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">vx</span><span class="p">).</span><span class="n">hypot</span><span class="p">(</span><span class="kt">f64</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">vy</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">100.0</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
 
-<p>Зверни увагу на <code>(double)p.vx * p.vx</code>: без приведення <code>int16_t * int16_t</code> рахується в <code>int</code>, що тут
-безпечно, але звичка приводити до <code>double</code> до множення рятує від переповнень у більших типах.</p>
+<p>Зверни увагу на <code>f64::from(p.vx)</code>: спершу перетворюємо <code>i16</code> у <code>f64</code>, потім рахуємо. У Rust
+<code>p.vx * p.vx</code> рахувався б в <code>i16</code> і переповнився б уже при 1.82 м/с (182² &gt; 32767; у debug-збірці —
+паніка). <code>f64::from</code> компілюється лише для перетворень без втрат, а <code>as</code> може мовчки обрізати.</p>
+<p>Позиція — <code>Option</code>: <code>None</code> означає «ще не знаємо». Нуль тут не підходить, бо 0° — справжня точка на карті.</p>
 <h3 id="дві-висоти">Дві висоти</h3>
 <div class="hl"><pre><span></span><code class="language-text">   висота над морем (alt, AMSL)       висота над домом (relative_alt)
          │                                │
@@ -199,19 +202,19 @@
 <tbody>
 <tr>
 <td><code>voltage_battery</code></td>
-<td><code>uint16_t</code></td>
+<td><code>u16</code></td>
 <td>мВ</td>
-<td><code>UINT16_MAX</code> — невідомо</td>
+<td><code>u16::MAX</code> — невідомо</td>
 </tr>
 <tr>
 <td><code>current_battery</code></td>
-<td><code>int16_t</code></td>
+<td><code>i16</code></td>
 <td>сА (10 мА)</td>
 <td>-1 — невідомо</td>
 </tr>
 <tr>
 <td><code>battery_remaining</code></td>
-<td><code>int8_t</code></td>
+<td><code>i8</code></td>
 <td>% 0..100</td>
 <td><strong>-1 — невідомо</strong></td>
 </tr>
@@ -219,54 +222,55 @@
 </table>
 <p><code>battery_remaining</code> рахує сам автопілот з виміряного струму і параметра <code>BATT_CAPACITY</code> (урок 7, 8).
 Якщо датчик струму не відкалібровано — відсоток бреше. Тому на справжньому дроні дивимося й на напругу.</p>
-<h3 id="heartbeat-режим-і-arm">HEARTBEAT: режим і ARM</h3><div class="widget" data-widget="t4-telemetry-units"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
-<div class="hl"><pre><span></span><code class="language-c"><span class="n">mavlink_heartbeat_t</span><span class="w"> </span><span class="n">hb</span><span class="p">;</span>
-<span class="n">mavlink_msg_heartbeat_decode</span><span class="p">(</span><span class="n">msg</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">hb</span><span class="p">);</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hb</span><span class="p">.</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MAV_TYPE_GCS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="p">;</span><span class="w">                         </span><span class="cm">/* це HEARTBEAT іншої наземної станції, не дрона */</span>
+<h3 id="heartbeat-режим-і-arm">HEARTBEAT: режим і ARM</h3>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="n">MavMessage</span><span class="p">::</span><span class="n">HEARTBEAT</span><span class="p">(</span><span class="n">hb</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">hb</span><span class="p">.</span><span class="n">mavtype</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MavType</span><span class="p">::</span><span class="n">MAV_TYPE_GCS</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span><span class="w">                     </span><span class="c1">// це HEARTBEAT іншої наземної станції, не дрона</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">armed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb</span><span class="p">.</span><span class="n">base_mode</span><span class="p">.</span><span class="n">contains</span><span class="p">(</span><span class="n">MavModeFlag</span><span class="p">::</span><span class="n">MAV_MODE_FLAG_SAFETY_ARMED</span><span class="p">);</span><span class="w"> </span><span class="c1">// біт 7, значення 128</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb</span><span class="p">.</span><span class="n">custom_mode</span><span class="p">;</span><span class="w">      </span><span class="c1">// 0 STABILIZE, 4 GUIDED, 5 LOITER, 6 RTL, 9 LAND</span>
 <span class="p">}</span>
-<span class="kt">bool</span><span class="w"> </span><span class="n">armed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">hb</span><span class="p">.</span><span class="n">base_mode</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">MAV_MODE_FLAG_SAFETY_ARMED</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">   </span><span class="cm">/* біт 7, значення 128 */</span>
-<span class="kt">uint32_t</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb</span><span class="p">.</span><span class="n">custom_mode</span><span class="p">;</span><span class="w">     </span><span class="cm">/* 0 STABILIZE, 4 GUIDED, 5 LOITER, 6 RTL, 9 LAND */</span>
 </code></pre></div>
 
 <p><code>base_mode</code> — набір бітів (тема 2, урок 10). Нас цікавить біт <code>MAV_MODE_FLAG_SAFETY_ARMED</code> (0x80).
 <code>custom_mode</code> для ArduPilot — номер режиму з таблиці уроку 2. Назву за номером дає функція
-<code>copter_mode_name()</code> з <code>common/drone.c</code>.</p>
+<code>mode_name()</code> з <code>src/drone.rs</code>, а <code>enum CopterMode</code> там само дає режимам імена: <code>CopterMode::Guided as u32 == 4</code>.</p>
 <h3 id="statustext-текст-без-гарантованого-кінця">STATUSTEXT: текст без гарантованого кінця</h3>
-<p>Повідомлення для оператора (<code>PreArm: Need 3D Fix</code>, <code>Arming motors</code>) — це <code>char text[50]</code>.
-Якщо текст рівно 50 символів, <strong><code>'\0'</code> у кінці немає</strong>. <code>printf("%s", st.text)</code> тоді читатиме далі,
-поки випадково не натрапить на нуль. Правильно:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">char</span><span class="w"> </span><span class="n">text</span><span class="p">[</span><span class="mi">51</span><span class="p">];</span>
-<span class="n">memcpy</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="n">st</span><span class="p">.</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">);</span>
-<span class="n">text</span><span class="p">[</span><span class="mi">50</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'\0'</span><span class="p">;</span>
+<p>Повідомлення для оператора (<code>PreArm: Need 3D Fix</code>, <code>Arming motors</code>) — це 50 байтів (<code>CharArray&lt;50&gt;</code>).
+Якщо текст рівно 50 символів, <strong>нуля в кінці немає</strong>. У C <code>printf("%s", st.text)</code> тоді читав би
+далі, поки випадково не натрапить на нуль. У Rust читати за межі масиву не вийде, а <code>to_str()</code> бере
+байти до першого нуля або всі 50:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="n">MavMessage</span><span class="p">::</span><span class="n">STATUSTEXT</span><span class="p">(</span><span class="n">st</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">println!</span><span class="p">(</span><span class="s">"  [автопілот] {}"</span><span class="p">,</span><span class="w"> </span><span class="n">st</span><span class="p">.</span><span class="n">text</span><span class="p">.</span><span class="n">to_str</span><span class="p">().</span><span class="n">unwrap_or</span><span class="p">(</span><span class="s">"?"</span><span class="p">)),</span>
 </code></pre></div>
 
-<p>Та сама історія з іменами параметрів (урок 7): <code>param_id[16]</code> без гарантованого <code>'\0'</code>.</p>
+<p><code>to_str()</code> повертає <code>Result</code>: байти можуть бути не UTF-8. Та сама історія з іменами параметрів
+(урок 7): <code>param_id</code> — 16 байтів без гарантованого нуля.</p>
 <h3 id="gps-raw-int-супутники-і-тип-фіксу">GPS_RAW_INT: супутники і тип фіксу</h3>
 <p><code>fix_type</code>: 0–1 — немає, 2 — 2D, 3 — 3D, 4 — DGPS, 5–6 — RTK. Для польоту в GUIDED потрібен
 щонайменше 3D і ≥ 8 супутників (чекліст уроку 9).</p>
 <h3 id="один-цикл-усі-повідомлення">Один цикл — усі повідомлення</h3>
-<p>Програма уроку <code>src/lesson04_telemetry.c</code> — головний цикл без потоків:</p>
-<div class="hl"><pre><span></span><code class="language-text"> ┌─► mav_recv(.., 100 мс) ──► є повідомлення? ──► switch (msg.msgid) ──► оновити struct Telemetry
+<p>Програма уроку <code>src/bin/lesson04_telemetry.rs</code> — один головний цикл:</p>
+<div class="hl"><pre><span></span><code class="language-text"> ┌─► link.recv(100 мс) ──► Some(повідомлення)? ──► match msg ──► оновити struct Telemetry
  │                                                                              │
  └──────────── раз на секунду: print_dashboard() ◄──────────────────────────────┘
 </code></pre></div>
 
-<p>Стан лежить в одній <code>struct Telemetry</code>, кожне повідомлення оновлює свої поля. Це простіше
-і надійніше, ніж окремі потоки: немає гонок даних (тема 3, урок 12). У наступних уроках те саме
-робить <code>common/drone.c</code> (<code>drone_poll</code>, <code>drone_spin</code>), а <code>struct Drone</code> — це розширена <code>Telemetry</code>.</p>
+<p>Стан лежить в одній <code>struct Telemetry</code>, кожне повідомлення оновлює свої поля. Окремий потік
+у <code>link.rs</code> лише читає з'єднання; стан змінює тільки головний цикл, тому м'ютекси не потрібні
+і гонок даних немає (тема 3, урок 12). У наступних уроках те саме робить <code>src/drone.rs</code>
+(<code>poll</code>, <code>spin</code>), а <code>struct Drone</code> — це розширена <code>Telemetry</code>.</p>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
 <p>SITL і GCS запущені (урок 2). Для цікавішої картини злети з GCS (GUIDED → ARM → Takeoff 10 м),
 поки працює програма.</p>
 <div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-4-miltech/code
 ./scripts/run.sh<span class="w"> </span>lesson04_telemetry<span class="w">                     </span><span class="c1"># 20 с</span>
-./scripts/run.sh<span class="w"> </span>lesson04_telemetry<span class="w"> </span>tcp:127.0.0.1:5762<span class="w"> </span><span class="m">60</span>
+./scripts/run.sh<span class="w"> </span>lesson04_telemetry<span class="w"> </span>tcpout:127.0.0.1:5762<span class="w"> </span><span class="m">60</span>
 </code></pre></div>
 
-<p><strong>Що маєш побачити</strong> (вивід з імітатора, дрон на землі; у SITL рядки й числа можуть відрізнятися,
+<p><strong>Що маєш побачити</strong> (вивід з імітатора з <code>--speedup 5</code>, дрон на землі; у SITL рядки й числа можуть відрізнятися,
 наприклад GPS fix буде 3 або 6, а супутників — 10):</p>
-<div class="hl"><pre><span></span><code class="language-text">=== Запускаю lesson04_telemetry tcp:127.0.0.1:5762 5 ===
-Підключаюся до tcp:127.0.0.1:5762 ...
+<div class="hl"><pre><span></span><code class="language-text">=== Запускаю lesson04_telemetry tcpout:127.0.0.1:5762 5 ===
+Підключаюся до tcpout:127.0.0.1:5762 ...
 &gt;&gt;&gt; Режим: STABILIZE (0)
 &gt;&gt;&gt; DISARMED (мотори вимкнено)
 Автопілот знайдено (sysid 1).
@@ -278,14 +282,14 @@ COMMAND_ACK: команда 511 -&gt; ACCEPTED
 [ 2] 50.450100, 30.523400 | висота 0.0 м (AMSL 180.0 м) | курс 0° | швидкість 0.0 м/с | батарея 100% 12.60 В | GPS fix 6, супутників 14
 [ 3] 50.450100, 30.523400 | висота 0.0 м (AMSL 180.0 м) | курс 0° | швидкість 0.0 м/с | батарея 100% 12.60 В | GPS fix 6, супутників 14
 [ 4] 50.450100, 30.523400 | висота 0.0 м (AMSL 180.0 м) | курс 0° | швидкість 0.0 м/с | батарея 100% 12.60 В | GPS fix 6, супутників 14
-Отримано повідомлень: 128, надіслано: 9. Готово.
+Отримано повідомлень: 127, надіслано: 9. Готово.
 </code></pre></div>
 
 <p>Три <code>COMMAND_ACK</code> — відповіді на три запити частоти (позиція, батарея, GPS).
 Якщо злетиш з GCS, з'являться рядки <code>&gt;&gt;&gt; Режим: GUIDED (4)</code>, <code>&gt;&gt;&gt; ARMED (мотори увімкнено)</code>,
 <code>[автопілот] Arming motors</code>, а висота почне рости.</p>
 <p>Тепер переконайся, що без запиту частоти даних немає:</p>
-<div class="hl"><pre><span></span><code class="language-bash">./scripts/run.sh<span class="w"> </span>lesson04_telemetry<span class="w"> </span>tcp:127.0.0.1:5762<span class="w"> </span><span class="m">3</span><span class="w"> </span>--no-rates
+<div class="hl"><pre><span></span><code class="language-bash">./scripts/run.sh<span class="w"> </span>lesson04_telemetry<span class="w"> </span>tcpout:127.0.0.1:5762<span class="w"> </span><span class="m">3</span><span class="w"> </span>--no-rates
 </code></pre></div>
 
 <p>(вивід з імітатора, скорочено)</p>
@@ -320,7 +324,7 @@ COMMAND_ACK: команда 511 -&gt; ACCEPTED
 <tr>
 <td><code>p.lat</code> без ділення на 1e7</td>
 <td>Широта 504501000°</td>
-<td><code>p.lat / 1e7</code></td>
+<td><code>f64::from(p.lat) / 1e7</code></td>
 </tr>
 <tr>
 <td>Показують оператору <code>alt</code></td>
@@ -345,17 +349,17 @@ COMMAND_ACK: команда 511 -&gt; ACCEPTED
 <tr>
 <td>HEARTBEAT від Mission Planner прийняли за дрон</td>
 <td>Режим «стрибає» на 0, <code>armed</code> скидається</td>
-<td>Пропускати <code>hb.type == MAV_TYPE_GCS</code></td>
+<td>Пропускати <code>hb.mavtype == MavType::MAV_TYPE_GCS</code></td>
 </tr>
 <tr>
-<td><code>printf("%s")</code> для STATUSTEXT</td>
-<td>Сміття в кінці рядка</td>
-<td>Копія в <code>char[51]</code> + <code>'\0'</code></td>
+<td><code>st.text.to_str().unwrap()</code></td>
+<td>Паніка на тексті не в UTF-8</td>
+<td><code>unwrap_or("?")</code> або <code>match</code></td>
 </tr>
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Код: <code>code/exercises/lesson04_exercises.c</code> (без дрона) і заготовка <code>code/exercises/sitl/lesson04_dashboard_todo.c</code> (у SITL).</p>
+<p>Код: <code>code/lesson04/exercises.rs</code> (без дрона) і заготовка <code>code/src/bin/lesson04_dashboard_todo.rs</code> (у SITL).</p>
 <table>
 <thead>
 <tr>
@@ -367,7 +371,7 @@ COMMAND_ACK: команда 511 -&gt; ACCEPTED
 <tbody>
 <tr>
 <td>1</td>
-<td><code>e7_to_deg</code>, <code>deg_to_e7</code> (з округленням <code>lround</code>!), <code>mm_to_m</code></td>
+<td><code>e7_to_deg</code>, <code>deg_to_e7</code> (з округленням <code>.round()</code>!), <code>mm_to_m</code></td>
 <td>★</td>
 </tr>
 <tr>
@@ -377,7 +381,7 @@ COMMAND_ACK: команда 511 -&gt; ACCEPTED
 </tr>
 <tr>
 <td>3</td>
-<td><code>compass_direction</code> — курс → сторона світу (з нормалізацією -90, 450)</td>
+<td><code>compass_direction</code> — курс → сторона світу (з нормалізацією -90, 450 через <code>rem_euclid</code>)</td>
 <td>★★</td>
 </tr>
 <tr>
@@ -392,12 +396,12 @@ COMMAND_ACK: команда 511 -&gt; ACCEPTED
 </tr>
 <tr>
 <td>6</td>
-<td><code>average_valid</code> — середнє без NAN, порожній масив</td>
+<td><code>average_valid</code> — середнє по <code>&amp;[Option&lt;f64&gt;]</code>, пропускаючи <code>None</code>; порожній зріз</td>
 <td>★★★</td>
 </tr>
 <tr>
 <td>7</td>
-<td>SITL: доповни <code>lesson04_dashboard_todo.c</code> (TODO 1–3), запусти <code>./scripts/run.sh lesson04_dashboard_todo</code>, політай з GCS далі 100 м</td>
+<td>SITL: доповни <code>lesson04_dashboard_todo.rs</code> (TODO 1–3: <code>distance_from</code>, <code>battery_text</code>, <code>need_warning</code> з <code>Option</code>), запусти <code>./scripts/run.sh lesson04_dashboard_todo</code>, політай з GCS далі 100 м</td>
 <td>★★</td>
 </tr>
 </tbody>
@@ -416,7 +420,7 @@ COMMAND_ACK: команда 511 -&gt; ACCEPTED
 <ol start="3">
 <li>Як за HEARTBEAT дізнатися, що мотори увімкнено?</li>
 </ol>
-<details><summary>Відповідь</summary>Перевірити біт 7 поля `base_mode`: `(hb.base_mode & MAV_MODE_FLAG_SAFETY_ARMED) != 0`.</details>
+<details><summary>Відповідь</summary>Перевірити біт 7 поля `base_mode`: `hb.base_mode.contains(MavModeFlag::MAV_MODE_FLAG_SAFETY_ARMED)`.</details>
 
 <ol start="4">
 <li><code>vz = -200</code>. Що робить дрон?</li>
@@ -429,14 +433,14 @@ COMMAND_ACK: команда 511 -&gt; ACCEPTED
 <li>GLOBAL_POSITION_INT: lat/lon × 1e7, alt і relative_alt у мм, швидкості в см/с (z вниз); нульова позиція = EKF не готовий.</li>
 <li>SYS_STATUS: <code>battery_remaining</code> 0..100 або -1, напруга в мВ.</li>
 <li>HEARTBEAT: режим — <code>custom_mode</code>, ARM — біт <code>MAV_MODE_FLAG_SAFETY_ARMED</code> у <code>base_mode</code>.</li>
-<li>Текстові поля MAVLink (<code>text[50]</code>, <code>param_id[16]</code>) можуть бути без <code>'\0'</code>.</li>
-</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="03_mavlink_c.html">← Урок 3. MAVLink на C: пакет, MAVLink C library, TCP-клієнт</a><a class="next" href="05_keruvannya.html">Урок 5. Керування: режим, ARM, зліт, політ у точку, посадка →</a></nav>
+<li>Текстові поля MAVLink (<code>text</code> 50 байтів, <code>param_id</code> 16) можуть бути без нуля в кінці: <code>to_str()</code> це враховує.</li>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="03_mavlink.html">← Урок 3. MAVLink на Rust: пакет, крейт `mavlink`, TCP-клієнт</a><a class="next" href="05_keruvannya.html">Урок 5. Керування: режим, ARM, зліт, політ у точку, посадка →</a></nav>
   </main>
   <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
 </div>
 <script>window.LESSON = {"topic": "tema-4", "id": "04", "title": "Урок 4. Телеметрія: позиція, висота, батарея, режими", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"]};</script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/runner.js" defer></script>
-<script src="../assets/widgets/t4-telemetry-units.js" defer></script>
+
 </body>
 </html>

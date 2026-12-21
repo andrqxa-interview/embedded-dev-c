@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 9. Тестування та безпека: автотести в SITL, failsafe · Embedded Dev C</title>
+<title>Урок 9. Тестування та безпека: автотести в SITL, failsafe · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,18 +13,18 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_arkhitektura.html"><span class="nav-num">1</span><span class="nav-name">Архітектура безпілотної системи: автопілот, наземна станція, канал зв&#x27;язку</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_ardupilot_sitl_gcs.html"><span class="nav-num">2</span><span class="nav-name">ArduPilot, симулятор SITL, Mission Planner / QGroundControl</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_mavlink_c.html"><span class="nav-num">3</span><span class="nav-name">MAVLink на C: пакет, MAVLink C library, TCP-клієнт</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_telemetriya.html"><span class="nav-num">4</span><span class="nav-name">Телеметрія: позиція, висота, батарея, режими</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_keruvannya.html"><span class="nav-num">5</span><span class="nav-name">Керування: режим, ARM, зліт, політ у точку, посадка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_marshruty_geozony_rtl.html"><span class="nav-num">6</span><span class="nav-name">Маршрути, геозони, повернення додому (RTL)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_parametry_lua.html"><span class="nav-num">7</span><span class="nav-name">Параметри автопілота та Lua-скрипти на борту</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_elektronika_drona_i_raspberry_pi.html"><span class="nav-num">8</span><span class="nav-name">Електроніка дрона і Raspberry Pi</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_testuvannya_bezpeka.html" aria-current="page"><span class="nav-num">9</span><span class="nav-name">Тестування та безпека: автотести в SITL, failsafe</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_pidsumkovyi_proekt.html"><span class="nav-num">10</span><span class="nav-name">Підсумковий проєкт</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_arkhitektura.html"><span class="nav-num">1</span><span class="nav-name">Архітектура безпілотної системи: автопілот, наземна станція, канал зв&#x27;язку</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_ardupilot_sitl_gcs.html"><span class="nav-num">2</span><span class="nav-name">ArduPilot, симулятор SITL, Mission Planner / QGroundControl</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_mavlink.html"><span class="nav-num">3</span><span class="nav-name">MAVLink на Rust: пакет, крейт `mavlink`, TCP-клієнт</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_telemetriya.html"><span class="nav-num">4</span><span class="nav-name">Телеметрія: позиція, висота, батарея, режими</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_keruvannya.html"><span class="nav-num">5</span><span class="nav-name">Керування: режим, ARM, зліт, політ у точку, посадка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_marshruty_geozony_rtl.html"><span class="nav-num">6</span><span class="nav-name">Маршрути, геозони, повернення додому (RTL)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_parametry_lua.html"><span class="nav-num">7</span><span class="nav-name">Параметри автопілота та Lua-скрипти на борту</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_elektronika_drona_i_raspberry_pi.html"><span class="nav-num">8</span><span class="nav-name">Електроніка дрона і Raspberry Pi</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_testuvannya_bezpeka.html" aria-current="page"><span class="nav-num">9</span><span class="nav-name">Тестування та безпека: автотести в SITL, failsafe</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_pidsumkovyi_proekt.html"><span class="nav-num">10</span><span class="nav-name">Підсумковий проєкт</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
     <p class="crumbs"><a href="index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></p><h1><span class="lesson-num">Урок 9</span> Тестування та безпека: автотести в SITL, failsafe</h1><p class="lesson-meta">Тема 4 · аудиторія 3 год · самостійно 5 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-4-miltech/code/lesson09" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-4-miltech/09_testuvannya_bezpeka.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
 <li>Pre-arm checks: що перевіряє автопілот перед увімкненням моторів.</li>
 <li>Failsafe-и ArduPilot: батарея, втрата GCS, втрата пульта, EKF, геозона.</li>
-<li>Автоматичний тест на C у SITL: сценарій → перевірка кінцевого стану → код виходу 0/1.</li>
+<li>Автоматичний тест на Rust у SITL: сценарій → перевірка кінцевого стану → код виходу 0/1.</li>
 <li>Як «розрядити батарею» і «вимкнути GPS» у симуляторі параметрами <code>SIM_*</code>.</li>
 <li>Журнали польоту (<code>.bin</code>) і HIL на реальному дроні — лише на стенді без пропелерів.</li>
 </ul>
@@ -73,7 +73,7 @@
 </tbody>
 </table>
 <p><strong>Ніколи не вимикай <code>ARMING_CHECK</code>, щоб «швидше злетіти».</strong> Кожна перевірка колись урятувала дрон.
-У програмі це видно як відмову ARM — тому ARM із повторами (урок 5), а <code>drone.c</code> друкує STATUSTEXT.</p>
+У програмі це видно як відмову ARM — тому ARM із повторами (урок 5), а <code>drone.rs</code> друкує STATUSTEXT.</p>
 <h3 id="failsafe-и-ardupilot">Failsafe-и ArduPilot</h3><div class="widget" data-widget="t4-failsafe-sim"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
 <p><strong>Failsafe</strong> — автоматична реакція на небезпечну ситуацію. Працює на борту, без участі GCS і програм.</p>
 <table>
@@ -128,29 +128,43 @@
 2. <strong>виконує сценарій</strong> (зліт → точка → RTL);
 3. <strong>перевіряє результат</strong> (сів не далі 5 м від дому, мотори вимкнено);
 4. <strong>повертає код виходу</strong>: <code>0</code> — пройдено, <code>1</code> — ні.</p>
-<p>Код виходу дозволяє запускати тест зі скриптів, CTest і CI:</p>
+<p>Код виходу дозволяє запускати тест зі скриптів і CI:</p>
 <div class="hl"><pre><span></span><code class="language-bash">./scripts/run.sh<span class="w"> </span>lesson09_sitl_test<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"МОЖНА ЗЛИВАТИ"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"ЗЛАМАНО"</span>
-ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>-R<span class="w"> </span>sitl<span class="w">            </span><span class="c1"># той самий тест, зареєстрований у CMakeLists.txt</span>
 </code></pre></div>
 
-<p>Головне з <code>code/src/lesson09_sitl_test.c</code> — звіт як масив кроків:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">name</span><span class="p">;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">ok</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="n">Step</span><span class="p">;</span>
-<span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Step</span><span class="w"> </span><span class="n">steps</span><span class="p">[</span><span class="n">MAX_STEPS</span><span class="p">];</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="n">Report</span><span class="p">;</span>
-
-<span class="cm">/* add_step повертає ok — зручно ланцюжком: перший провал зупиняє сценарій */</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">add_step</span><span class="p">(</span><span class="o">&amp;</span><span class="n">report</span><span class="p">,</span><span class="w"> </span><span class="s">"EKF дав позицію"</span><span class="p">,</span><span class="w"> </span><span class="n">drone_wait_position</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="mi">90</span><span class="p">))</span><span class="w"> </span><span class="o">||</span>
-<span class="w">    </span><span class="o">!</span><span class="n">add_step</span><span class="p">(</span><span class="o">&amp;</span><span class="n">report</span><span class="p">,</span><span class="w"> </span><span class="s">"режим GUIDED"</span><span class="p">,</span><span class="w"> </span><span class="n">drone_set_mode</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">COPTER_GUIDED</span><span class="p">,</span><span class="w"> </span><span class="mi">3000</span><span class="p">))</span><span class="w"> </span><span class="o">||</span>
-<span class="w">    </span><span class="o">!</span><span class="n">add_step</span><span class="p">(</span><span class="o">&amp;</span><span class="n">report</span><span class="p">,</span><span class="w"> </span><span class="s">"ARM"</span><span class="p">,</span><span class="w"> </span><span class="n">drone_arm</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="mi">3000</span><span class="p">))</span><span class="w"> </span><span class="o">||</span>
-<span class="w">    </span><span class="o">!</span><span class="n">add_step</span><span class="p">(</span><span class="o">&amp;</span><span class="n">report</span><span class="p">,</span><span class="w"> </span><span class="s">"зліт на 10 м"</span><span class="p">,</span><span class="w"> </span><span class="n">drone_takeoff</span><span class="p">(</span><span class="o">&amp;</span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="mf">10.0f</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">)))</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="cm">/* прибрати за собою: якщо мотори крутяться — сісти */</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">print_report</span><span class="p">(</span><span class="o">&amp;</span><span class="n">report</span><span class="p">);</span><span class="w">            </span><span class="cm">/* друкує [OK]/[FAIL], повертає 0 або 1 */</span>
+<p>Чому не <code>cargo test</code>? Він запускає тести паралельно, а SITL — один на всіх і літає в реальному
+часі, хвилинами. Тому тест польоту — окрема програма з кодом виходу, а <code>cargo test</code> лишається
+для чистих функцій (див. нижче).</p>
+<p>Головне з <code>code/src/bin/lesson09_sitl_test.rs</code> — звіт як вектор кроків:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="cp">#[derive(Default)]</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Report</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">steps</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="p">(</span><span class="o">&amp;'</span><span class="nb">static</span><span class="w"> </span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="p">)</span><span class="o">&gt;</span><span class="p">,</span>
 <span class="p">}</span>
-<span class="p">...</span>
-<span class="n">add_step</span><span class="p">(</span><span class="o">&amp;</span><span class="n">report</span><span class="p">,</span><span class="w"> </span><span class="s">"сів не далі 5 м від дому"</span><span class="p">,</span><span class="w"> </span><span class="n">landed_near_home</span><span class="p">(</span><span class="n">err</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">armed</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0</span><span class="p">));</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Report</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="sd">/// Записати крок; повертає `ok` — зручно ланцюжком</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="nb">static</span><span class="w"> </span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">self</span><span class="p">.</span><span class="n">steps</span><span class="p">.</span><span class="n">push</span><span class="p">((</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">ok</span><span class="p">));</span>
+<span class="w">        </span><span class="n">ok</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// &amp;&amp; зупиняється на першому false: далі кроки не виконуються</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">ready</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">step</span><span class="p">(</span><span class="s">"EKF дав позицію"</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">wait_position</span><span class="p">(</span><span class="mi">90</span><span class="p">).</span><span class="n">is_ok</span><span class="p">())</span>
+<span class="w">    </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">step</span><span class="p">(</span><span class="s">"режим GUIDED"</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">set_mode</span><span class="p">(</span><span class="n">CopterMode</span><span class="p">::</span><span class="n">Guided</span><span class="p">,</span><span class="w"> </span><span class="mi">3000</span><span class="p">).</span><span class="n">is_ok</span><span class="p">())</span>
+<span class="w">    </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">step</span><span class="p">(</span><span class="s">"ARM"</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">arm</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="mi">3000</span><span class="p">).</span><span class="n">is_ok</span><span class="p">())</span>
+<span class="w">    </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">r</span><span class="p">.</span><span class="n">step</span><span class="p">(</span><span class="s">"зліт на 10 м"</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">takeoff</span><span class="p">(</span><span class="mf">10.0</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">).</span><span class="n">is_ok</span><span class="p">());</span>
+<span class="k">if</span><span class="w"> </span><span class="o">!</span><span class="n">ready</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// прибрати за собою: якщо мотори крутяться — сісти</span>
+<span class="p">}</span>
+<span class="o">..</span><span class="p">.</span>
+<span class="n">report</span><span class="p">.</span><span class="n">step</span><span class="p">(</span><span class="s">"сів не далі 5 м від дому"</span><span class="p">,</span><span class="w"> </span><span class="n">landed_near_home</span><span class="p">(</span><span class="n">err</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">armed</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0</span><span class="p">));</span>
+<span class="n">report</span><span class="p">.</span><span class="n">print</span><span class="p">()</span><span class="w">                               </span><span class="c1">// друкує [OK]/[FAIL], повертає ExitCode</span>
 </code></pre></div>
 
-<p><code>||</code> у C обчислюється зліва направо і зупиняється на першому <code>true</code> — тут: на першому проваленому
-кроці (<code>!add_step(...)</code> = true). Логіку перевірки (<code>landed_near_home</code>) винесено в окрему функцію без
+<p><code>&amp;&amp;</code> обчислюється зліва направо і зупиняється на першому <code>false</code>, тобто на першому проваленому
+кроці. <code>print()</code> повертає <code>ExitCode::SUCCESS</code> лише тоді, коли кроки є і всі пройдено: порожній
+звіт — теж провал. Логіку перевірки (<code>landed_near_home(Option&lt;f64&gt;, bool, f64)</code>) винесено в окрему функцію без
 MAVLink — її перевіряє вправа 1 за мілісекунди, без симулятора. Головний прийом:
 <strong>чим більше логіки в чистих функціях, тим більше можна перевірити без SITL.</strong></p>
 <p>Правила хорошого тесту:
@@ -196,17 +210,22 @@ MAVLink — її перевіряє вправа 1 за мілісекунди, 
 </code></pre></div>
 
 <p><strong>Що маєш побачити</strong> (вивід з імітатора з <code>--speedup 5</code>; у SITL рядків більше, а відстань — 0.2–1 м):</p>
-<div class="hl"><pre><span></span><code class="language-text">Автопілот знайдено (sysid 1)
+<div class="hl"><pre><span></span><code class="language-text">=== Запускаю lesson09_sitl_test  ===
+Підключаюся до tcpout:127.0.0.1:5762 ...
+Автопілот знайдено (sysid 1).
 Чекаю позицію від EKF ...
+  [автопілот] PreArm: EKF not started
+ARM: відмова (FAILED), спроба 1/15
   [автопілот] Arming motors
-ARM: успішно (спроба 1)
+ARM: успішно (спроба 2)
 Злітаю на 10.0 м ...
   висота 0.0 м
   висота 10.0 м
 Висоту 10.0 м досягнуто.
   до точки 40.0 м, висота 10.0 м
+  до точки 15.0 м, висота 10.0 м
   до точки 0.0 м, висота 10.0 м
-  висота 10.0 м, режим RTL
+  висота 11.3 м, режим RTL
   висота 15.0 м, режим RTL
   ...
   [автопілот] Land complete
@@ -234,10 +253,8 @@ ARM: успішно (спроба 1)
 
 <div class="hl"><pre><span></span><code class="language-text">«Розряджаємо» батарею: SIM_BATT_VOLTAGE = 10.0 В ...
    0 с: режим GUIDED, висота 10.0 м
-   1 с: режим GUIDED, висота 10.0 м
-   2 с: режим GUIDED, висота 10.0 м
-  [автопілот] Battery 1 is low 10.00V used 83 mAh
-   3 с: режим RTL, висота 15.0 м
+  [автопілот] Battery 1 is low
+   1 с: режим RTL, висота 15.0 м
   ...
 [OK]   прочитано BATT_FS_LOW_ACT, BATT_LOW_VOLT, SIM_BATT_VOLTAGE
 [OK]   failsafe батареї налаштовано: &lt; 10.5 В -&gt; RTL
@@ -249,18 +266,22 @@ ARM: успішно (спроба 1)
 </code></pre></div>
 
 <p>У SITL між зниженням напруги і RTL мине ~10 с (<code>BATT_LOW_TIMER</code>), текст повідомлення може відрізнятися.</p>
-<p>Сценарій 3 — <code>--gps-loss</code> працює <strong>лише в справжньому SITL</strong>: імітатор курсу GPS не моделює, і тест
-чесно провалюється з поясненням (а дрон сідає):</p>
-<div class="hl"><pre><span></span><code class="language-text">Вимикаю GPS у симуляторі (SIM_GPS_DISABLE) ...
-Параметра немає: цей сценарій працює лише в справжньому SITL.
-...
-[FAIL] GPS вимкнено в симуляторі (SIM_GPS*)
-ТЕСТ ПРОВАЛЕНО
+<p>Сценарій 3 — <code>--gps-loss</code> (вивід з імітатора, скорочено; у SITL перехід у LAND займе кілька секунд,
+а текст буде на кшталт <code>EKF Failsafe</code> / <code>GPS 1: no data</code>):</p>
+<div class="hl"><pre><span></span><code class="language-text">Вимикаю GPS у симуляторі (SIM_GPS1_ENABLE) ...
+   0 с: режим GUIDED, висота 10.0 м
+  [автопілот] EKF Failsafe: changed to LAND Mode
+   1 с: режим LAND, висота 5.0 м
+  ...
+[OK]   GPS вимкнено в симуляторі (SIM_GPS*)
+[OK]   автопілот сам перейшов у LAND
+[OK]   сів і вимкнув мотори
+ТЕСТ ПРОЙДЕНО
 </code></pre></div>
 
 <p>Без автопілота тест провалюється на першому кроці з кодом виходу 1:</p>
-<div class="hl"><pre><span></span><code class="language-text">Не вдалося підключитися до 127.0.0.1:5762: Connection refused
-Автопілот не знайдено. Чи запущено SITL?
+<div class="hl"><pre><span></span><code class="language-text">Підключаюся до tcpout:127.0.0.1:5762 ...
+Не вдалося підключитися: Connection refused (os error 111)
 
 ===== ЗВІТ ТЕСТУ =====
 [FAIL] підключення до автопілота
@@ -320,7 +341,7 @@ ARM: успішно (спроба 1)
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Код: <code>code/exercises/lesson09_exercises.c</code>. SITL-вправи — у копії <code>src/lesson09_sitl_test.c</code>.</p>
+<p>Код: <code>code/lesson09/exercises.rs</code>. SITL-вправи — у копії <code>src/bin/lesson09_sitl_test.rs</code>.</p>
 <table>
 <thead>
 <tr>
@@ -337,12 +358,12 @@ ARM: успішно (спроба 1)
 </tr>
 <tr>
 <td>2</td>
-<td><code>failsafe_action</code> — вибір дії <code>enum</code> за станом (порядок правил, батарея -1)</td>
+<td><code>failsafe_action</code> — вибір дії <code>enum</code> за станом (порядок правил, <code>match</code> з гардами, батарея <code>None</code>)</td>
 <td>★★</td>
 </tr>
 <tr>
 <td>3</td>
-<td><code>preflight_ok</code> — чекліст, масив непройдених, порожній чекліст</td>
+<td><code>preflight_ok</code> і <code>failed_items</code> — чекліст, <code>Vec</code> непройдених, порожній чекліст</td>
 <td>★★</td>
 </tr>
 <tr>
@@ -376,7 +397,7 @@ ARM: успішно (спроба 1)
 <ol start="2">
 <li>Навіщо тесту код виходу 0/1, якщо він і так друкує звіт?</li>
 </ol>
-<details><summary>Відповідь</summary>Код виходу читають скрипти, CTest і CI: `&&`, `||`, автоматичні перевірки комітів. Текст читає людина, код — машина.</details>
+<details><summary>Відповідь</summary>Код виходу читають скрипти і CI: `&&`, `||`, автоматичні перевірки комітів. Текст читає людина, код — машина.</details>
 
 <ol start="3">
 <li>Чому <code>landed_near_home</code> винесено в окрему функцію?</li>

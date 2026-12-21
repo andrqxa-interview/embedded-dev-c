@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Тема 4. MilTech системи: автопілот, дрони, симуляція · Embedded Dev C</title>
+<title>Тема 4. MilTech системи: автопілот, дрони, симуляція · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,20 +13,20 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_arkhitektura.html"><span class="nav-num">1</span><span class="nav-name">Архітектура безпілотної системи: автопілот, наземна станція, канал зв&#x27;язку</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_ardupilot_sitl_gcs.html"><span class="nav-num">2</span><span class="nav-name">ArduPilot, симулятор SITL, Mission Planner / QGroundControl</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_mavlink_c.html"><span class="nav-num">3</span><span class="nav-name">MAVLink на C: пакет, MAVLink C library, TCP-клієнт</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_telemetriya.html"><span class="nav-num">4</span><span class="nav-name">Телеметрія: позиція, висота, батарея, режими</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_keruvannya.html"><span class="nav-num">5</span><span class="nav-name">Керування: режим, ARM, зліт, політ у точку, посадка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_marshruty_geozony_rtl.html"><span class="nav-num">6</span><span class="nav-name">Маршрути, геозони, повернення додому (RTL)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_parametry_lua.html"><span class="nav-num">7</span><span class="nav-name">Параметри автопілота та Lua-скрипти на борту</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_elektronika_drona_i_raspberry_pi.html"><span class="nav-num">8</span><span class="nav-name">Електроніка дрона і Raspberry Pi</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_testuvannya_bezpeka.html"><span class="nav-num">9</span><span class="nav-name">Тестування та безпека: автотести в SITL, failsafe</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_pidsumkovyi_proekt.html"><span class="nav-num">10</span><span class="nav-name">Підсумковий проєкт</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_arkhitektura.html"><span class="nav-num">1</span><span class="nav-name">Архітектура безпілотної системи: автопілот, наземна станція, канал зв&#x27;язку</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_ardupilot_sitl_gcs.html"><span class="nav-num">2</span><span class="nav-name">ArduPilot, симулятор SITL, Mission Planner / QGroundControl</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_mavlink.html"><span class="nav-num">3</span><span class="nav-name">MAVLink на Rust: пакет, крейт `mavlink`, TCP-клієнт</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_telemetriya.html"><span class="nav-num">4</span><span class="nav-name">Телеметрія: позиція, висота, батарея, режими</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_keruvannya.html"><span class="nav-num">5</span><span class="nav-name">Керування: режим, ARM, зліт, політ у точку, посадка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_marshruty_geozony_rtl.html"><span class="nav-num">6</span><span class="nav-name">Маршрути, геозони, повернення додому (RTL)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_parametry_lua.html"><span class="nav-num">7</span><span class="nav-name">Параметри автопілота та Lua-скрипти на борту</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_elektronika_drona_i_raspberry_pi.html"><span class="nav-num">8</span><span class="nav-name">Електроніка дрона і Raspberry Pi</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_testuvannya_bezpeka.html"><span class="nav-num">9</span><span class="nav-name">Тестування та безпека: автотести в SITL, failsafe</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_pidsumkovyi_proekt.html"><span class="nav-num">10</span><span class="nav-name">Підсумковий проєкт</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-3/index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
-    <h1>Тема 4. MilTech системи: автопілот, дрони, симуляція</h1><div class="topic-progress"></div><h2 id="uroky-interaktyv">Уроки</h2><ol class="lesson-cards"><li data-lesson="01"><a href="01_arkhitektura.html"><span class="card-num">1</span><span class="card-name">Архітектура безпілотної системи: автопілот, наземна станція, канал зв&#x27;язку</span><span class="card-hours">аудиторія 2 год · самостійно 3 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_ardupilot_sitl_gcs.html"><span class="card-num">2</span><span class="card-name">ArduPilot, симулятор SITL, Mission Planner / QGroundControl</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_mavlink_c.html"><span class="card-num">3</span><span class="card-name">MAVLink на C: пакет, MAVLink C library, TCP-клієнт</span><span class="card-hours">аудиторія 3 год · самостійно 5 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_telemetriya.html"><span class="card-num">4</span><span class="card-name">Телеметрія: позиція, висота, батарея, режими</span><span class="card-hours">аудиторія 3 год · самостійно 5 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_keruvannya.html"><span class="card-num">5</span><span class="card-name">Керування: режим, ARM, зліт, політ у точку, посадка</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_marshruty_geozony_rtl.html"><span class="card-num">6</span><span class="card-name">Маршрути, геозони, повернення додому (RTL)</span><span class="card-hours">аудиторія 4 год · самостійно 7 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_parametry_lua.html"><span class="card-num">7</span><span class="card-name">Параметри автопілота та Lua-скрипти на борту</span><span class="card-hours">аудиторія 3 год · самостійно 5 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_elektronika_drona_i_raspberry_pi.html"><span class="card-num">8</span><span class="card-name">Електроніка дрона і Raspberry Pi</span><span class="card-hours">аудиторія 3 год · самостійно 4 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_testuvannya_bezpeka.html"><span class="card-num">9</span><span class="card-name">Тестування та безпека: автотести в SITL, failsafe</span><span class="card-hours">аудиторія 3 год · самостійно 5 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_pidsumkovyi_proekt.html"><span class="card-num">10</span><span class="card-name">Підсумковий проєкт</span><span class="card-hours">аудиторія 4 год · самостійно 10 год</span><span class="card-done" aria-hidden="true"></span></a></li></ol><blockquote>
+    <h1>Тема 4. MilTech системи: автопілот, дрони, симуляція</h1><div class="topic-progress"></div><h2 id="uroky-interaktyv">Уроки</h2><ol class="lesson-cards"><li data-lesson="01"><a href="01_arkhitektura.html"><span class="card-num">1</span><span class="card-name">Архітектура безпілотної системи: автопілот, наземна станція, канал зв&#x27;язку</span><span class="card-hours">аудиторія 2 год · самостійно 3 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_ardupilot_sitl_gcs.html"><span class="card-num">2</span><span class="card-name">ArduPilot, симулятор SITL, Mission Planner / QGroundControl</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_mavlink.html"><span class="card-num">3</span><span class="card-name">MAVLink на Rust: пакет, крейт `mavlink`, TCP-клієнт</span><span class="card-hours">аудиторія 3 год · самостійно 5 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_telemetriya.html"><span class="card-num">4</span><span class="card-name">Телеметрія: позиція, висота, батарея, режими</span><span class="card-hours">аудиторія 3 год · самостійно 5 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_keruvannya.html"><span class="card-num">5</span><span class="card-name">Керування: режим, ARM, зліт, політ у точку, посадка</span><span class="card-hours">аудиторія 4 год · самостійно 6 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_marshruty_geozony_rtl.html"><span class="card-num">6</span><span class="card-name">Маршрути, геозони, повернення додому (RTL)</span><span class="card-hours">аудиторія 4 год · самостійно 7 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_parametry_lua.html"><span class="card-num">7</span><span class="card-name">Параметри автопілота та Lua-скрипти на борту</span><span class="card-hours">аудиторія 3 год · самостійно 5 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_elektronika_drona_i_raspberry_pi.html"><span class="card-num">8</span><span class="card-name">Електроніка дрона і Raspberry Pi</span><span class="card-hours">аудиторія 3 год · самостійно 4 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_testuvannya_bezpeka.html"><span class="card-num">9</span><span class="card-name">Тестування та безпека: автотести в SITL, failsafe</span><span class="card-hours">аудиторія 3 год · самостійно 5 год</span><span class="card-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_pidsumkovyi_proekt.html"><span class="card-num">10</span><span class="card-name">Підсумковий проєкт</span><span class="card-hours">аудиторія 4 год · самостійно 10 год</span><span class="card-done" aria-hidden="true"></span></a></li></ol><blockquote>
 <p>Аудиторія 33 год · самостійно 56 год</p>
 </blockquote>
-<p>У цій темі ти з'єднуєш усе, що вже вмієш: C (тема 1), координати, відстані й біти (тема 2),
+<p>У цій темі ти з'єднуєш усе, що вже вмієш: Rust (тема 1), координати, відстані й біти (тема 2),
 UART і STM32 (тема 3) — і пишеш програми, які <strong>керують дроном у симуляторі</strong>.
 Справжній автопілот ArduPilot працює на твоєму комп'ютері (SITL), ти бачиш дрон на карті
-в Mission Planner або QGroundControl, а твоя програма на C через <strong>MAVLink C library</strong>
+в Mission Planner або QGroundControl, а твоя програма на Rust через крейт <strong><code>mavlink</code></strong>
 читає телеметрію, злітає, облітає маршрут, стежить за батареєю й геозонами і повертає дрон додому.
 Наприкінці та сама програма переїжджає на <strong>Raspberry Pi 5 на справжньому дроні</strong> курсу.</p>
 <p>Тематика — <strong>навігація, телеметрія і безпека польотів</strong>. Жодного бойового застосування.</p>
@@ -55,7 +55,7 @@ UART і STM32 (тема 3) — і пишеш програми, які <strong>к
 </tr>
 <tr>
 <td>3</td>
-<td><a href="03_mavlink_c.html">MAVLink на C: пакет, MAVLink C library, TCP-клієнт</a></td>
+<td><a href="03_mavlink.html">MAVLink на Rust: пакет, крейт <code>mavlink</code>, TCP-клієнт</a></td>
 <td>3</td>
 <td>5</td>
 </tr>
@@ -110,7 +110,7 @@ UART і STM32 (тема 3) — і пишеш програми, які <strong>к
 </tbody>
 </table>
 <h2 id="що-встановити">Що встановити</h2>
-<p>Докладно — в <a href="02_ardupilot_sitl_gcs.html">уроці 2</a> (SITL і наземна станція) і <a href="03_mavlink_c.html">уроці 3</a> (MAVLink C library).</p>
+<p>Докладно — в <a href="02_ardupilot_sitl_gcs.html">уроці 2</a> (SITL і наземна станція) і <a href="03_mavlink.html">уроці 3</a> (крейт <code>mavlink</code>).</p>
 <table>
 <thead>
 <tr>
@@ -134,47 +134,49 @@ UART і STM32 (тема 3) — і пишеш програми, які <strong>к
 <td>QGroundControl (AppImage)</td>
 </tr>
 <tr>
-<td>MAVLink C library</td>
-<td><code>./scripts/get_mavlink.sh</code> у WSL</td>
-<td><code>./scripts/get_mavlink.sh</code></td>
-<td><code>./scripts/get_mavlink.sh</code></td>
+<td>Rust (rustup), git</td>
+<td>у WSL: rustup + <code>sudo apt install build-essential git</code></td>
+<td>rustup + <code>xcode-select --install</code></td>
+<td>rustup + <code>sudo apt install build-essential git</code></td>
 </tr>
 <tr>
-<td>Компілятор, CMake, git</td>
-<td>у WSL: <code>sudo apt install build-essential cmake git</code></td>
-<td><code>xcode-select --install</code> + <code>brew install cmake</code></td>
-<td><code>sudo apt install build-essential cmake git</code></td>
+<td>Крейт <code>mavlink</code></td>
+<td>Cargo завантажить сам при першій збірці</td>
+<td>так само</td>
+<td>так само</td>
 </tr>
 </tbody>
 </table>
-<p>MAVLink C library — це лише заголовні файли (<code>.h</code>): нічого не встановлюється в систему,
-скрипт просто кладе їх у <code>code/third_party/c_library_v2</code>.</p>
+<p>rustup — як у <a href="../tema-1/02_linux_i_terminal.html">темі 1, урок 2</a>. Крейт <code>mavlink</code> вказано в
+<code>code/Cargo.toml</code>, версію фіксує <code>code/Cargo.lock</code>; перша <code>cargo build</code> потребує інтернету.</p>
 <h2 id="схема-портів-sitl-запамятай-одразу">Схема портів SITL — запам'ятай одразу</h2>
 <div class="hl"><pre><span></span><code class="language-text">                      ArduPilot SITL (arducopter)
                     ┌─────────────────────────────┐
                     │  SERIAL0 ── TCP 5760        │◄──── Mission Planner / QGroundControl
-                    │  SERIAL1 ── TCP 5762        │◄──── наша програма на C
+                    │  SERIAL1 ── TCP 5762        │◄──── наша програма на Rust
                     │  SERIAL2 ── TCP 5763        │◄──── друга програма (журнал, пульт)
                     └─────────────────────────────┘
 
-   C:    адреса "tcp:127.0.0.1:5762"   (на Raspberry Pi: "serial:/dev/serial0:921600")
+   Rust: адреса "tcpout:127.0.0.1:5762"   (на Raspberry Pi: "serial:/dev/serial0:921600")
    GCS:  TCP, адреса 127.0.0.1, порт 5760
 </code></pre></div>
 
-<p>Один TCP-порт — один клієнт. Тому <strong>GCS — на 5760, програма на C — на 5762</strong>.</p>
+<p>Один TCP-порт — один клієнт. Тому <strong>GCS — на 5760, програма на Rust — на 5762</strong>.</p>
 <h2 id="як-працювати-з-кодом">Як працювати з кодом</h2>
 <div class="hl"><pre><span></span><code class="language-text">tema-4-miltech/code/
-├── CMakeLists.txt          один проєкт для всіх програм (project(... C))
-├── common/                 mav_link.h/.c (TCP або serial), geo.h/.c (геометрія), drone.h/.c (кроки польоту)
-├── src/                    програми уроків: lesson03_connect.c ... lesson09_sitl_test.c
-├── exercises/              вправи без дрона: lessonNN_exercises.c (звичайний gcc)
-│   └── sitl/               заготовки вправ, які виконуються в SITL (з TODO)
+├── Cargo.toml              один крейт tema4 для всіх програм (залежність — mavlink)
+├── src/
+│   ├── lib.rs              бібліотека курсу: link (TCP / UDP / serial), geo (геометрія), drone (кроки польоту)
+│   ├── link.rs, geo.rs, drone.rs
+│   └── bin/                програми уроків: lesson03_connect.rs ... lesson09_sitl_test.rs
+│                           і заготовки SITL-вправ з TODO: lesson04_dashboard_todo.rs, lesson06_battery_rtl_todo.rs
+├── lessonNN/exercises.rs   вправи без дрона (звичайний rustc, без MAVLink)
 ├── lua/                    Lua-скрипти для борту (урок 7)
-├── third_party/            сюди get_mavlink.sh кладе c_library_v2 (не комітимо)
+├── common/                 стара C-версія спільного коду — лише для проєкту «Реальний дрон» (поки він на C)
 └── scripts/
-    ├── get_mavlink.sh      завантажити MAVLink C library (один раз)
     ├── run_sitl.sh         запустити SITL
-    └── run.sh              зібрати й запустити програму
+    ├── run.sh              зібрати й запустити програму (= cargo run --bin)
+    └── get_mavlink.sh      MAVLink C library — лише для C-проєктів у ../proekty/
 </code></pre></div>
 
 <p>Типовий цикл роботи — <strong>два термінали</strong>:</p>
@@ -188,12 +190,12 @@ UART і STM32 (тема 3) — і пишеш програми, які <strong>к
 ./scripts/run.sh<span class="w"> </span>lesson04_telemetry
 
 <span class="c1"># Вправи без дрона — будь-де, без SITL і без бібліотеки MAVLink:</span>
-<span class="nb">cd</span><span class="w"> </span>tema-4-miltech/code/exercises
-gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>lesson06_exercises.c<span class="w"> </span>-o<span class="w"> </span>ex06<span class="w"> </span>-lm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./ex06
+<span class="nb">cd</span><span class="w"> </span>tema-4-miltech/code/lesson06
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
 </code></pre></div>
 
-<p><code>run.sh</code> сам завантажить бібліотеку (якщо її ще немає), викличе <code>cmake</code>, збере потрібну ціль
-і запустить її з твоїми аргументами. Без запущеного SITL кожна програма чесно
+<p><code>run.sh</code> — це <code>cargo run -q --bin &lt;ціль&gt; -- &lt;аргументи&gt;</code>: Cargo збере потрібну програму (перший раз —
+разом із крейтом <code>mavlink</code>) і запустить її з твоїми аргументами. Без запущеного SITL кожна програма чесно
 завершиться повідомленням «Автопілот не знайдено» і кодом виходу 1.</p>
 <h2 id="правила-безпеки-теми">Правила безпеки теми</h2>
 <ul>
