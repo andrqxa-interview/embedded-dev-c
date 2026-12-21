@@ -4,7 +4,8 @@
 //
 // Слухає TCP 127.0.0.1:5762 як SERIAL1 у SITL, приймає одного клієнта і завершується, коли
 // той відключиться. Уміє: HEARTBEAT, SET_MESSAGE_INTERVAL, режими, ARM, зліт, політ у точку,
-// LAND, RTL, параметри, failsafe батареї і втрати GPS. Протоколу місій НЕМАЄ — це перевіряйте в SITL.
+// LAND, RTL, параметри, failsafe батареї і втрати GPS, завантаження місії (виконання AUTO — НЕМАЄ,
+// це перевіряйте в SITL).
 // Фізика груба: швидкості сталі, без вітру й інерції. Це не заміна SITL, а перевірка логіки.
 
 use std::collections::HashMap;
@@ -235,7 +236,7 @@ fn main() {
         ("FENCE_TYPE", 7.0),
         ("FENCE_RADIUS", 300.0),
         ("FENCE_ALT_MAX", 100.0),
-        ("BATT_CAPACITY", 3300.0),
+        ("BATT_CAPACITY", 5200.0),
         ("BATT_LOW_VOLT", 0.0),
         ("BATT_FS_LOW_ACT", 0.0),
         ("FS_GCS_ENABLE", 0.0),
@@ -286,6 +287,7 @@ fn main() {
     };
     let send = |m: &MavMessage| conn.send(&me, m).is_ok();
     let mut next_hb = 0.0;
+    let mut mission_count = None; // скільки пунктів місії чекаємо
     let mut last = sim.now();
 
     loop {
@@ -315,6 +317,22 @@ fn main() {
                                 lon_deg: geo::e7_to_deg(t.lon_int),
                             };
                             sim.target = Some((p, f64::from(t.alt)));
+                        }
+                        MavMessage::MISSION_COUNT(m) => {
+                            mission_count = Some(m.count);
+                            send(&mission_request(0));
+                        }
+                        MavMessage::MISSION_ITEM_INT(it) if mission_count.is_some() => {
+                            if Some(it.seq + 1) == mission_count {
+                                mission_count = None;
+                                send(&MavMessage::MISSION_ACK(MISSION_ACK_DATA {
+                                    target_system: 245,
+                                    target_component: 190,
+                                    mavtype: MavMissionResult::MAV_MISSION_ACCEPTED,
+                                }));
+                            } else {
+                                send(&mission_request(it.seq + 1));
+                            }
                         }
                         MavMessage::PARAM_REQUEST_READ(r) => {
                             let name = r.param_id.to_str().unwrap_or("").to_string();
@@ -386,6 +404,14 @@ fn main() {
         }
         thread::sleep(TICK);
     }
+}
+
+fn mission_request(seq: u16) -> MavMessage {
+    MavMessage::MISSION_REQUEST_INT(MISSION_REQUEST_INT_DATA {
+        seq,
+        target_system: 245,
+        target_component: 190,
+    })
 }
 
 fn status_text(text: &str) -> MavMessage {
