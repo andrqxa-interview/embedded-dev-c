@@ -74,7 +74,7 @@ gcc -std=c11 -Wall -Wextra -Iinclude src/pult_logic.c test_pc/test_pult_logic.c 
 ```
 
 Усього 35 перевірок. Так у справжніх командах тестують бортовий код: те, що не залежить від заліза,
-ганяють тисячі разів на комп'ютері й у CI ([тема 5, урок 9](../../tema-5-merezhi-instrumenty/09_modulni_testy_c.md)),
+ганяють тисячі разів на комп'ютері й у CI ([тема 5, урок 9](../../tema-5-merezhi-instrumenty/09_modulni_testy.md)),
 а на платі перевіряють лише «дроти».
 
 ## Розбір коду

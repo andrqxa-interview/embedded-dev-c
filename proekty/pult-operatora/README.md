@@ -20,8 +20,8 @@ Mission Planner, а на дисплеї пульта ти бачиш його в
 - Кільцевий буфер — [тема 2, урок 4](../../tema-2-algorytmy/04_stek_cherga_kilcevyi_bufer.md);
   мікроконтролери і HAL — [тема 3](../../tema-3-embedded/README.md) (PlatformIO, GPIO, АЦП, переривання, UART/SPI).
 - ArduPilot і MAVLink C library — [тема 4, уроки 2–5](../../tema-4-miltech/README.md)
-  (SITL, Mission Planner, [MAVLink на C](../../tema-4-miltech/03_mavlink_c.md), [керування](../../tema-4-miltech/05_keruvannya.md));
-  сокети — [тема 5, урок 7](../../tema-5-merezhi-instrumenty/07_sokety_c.md).
+  (SITL, Mission Planner, [MAVLink на C](../../tema-4-miltech/03_mavlink.md), [керування](../../tema-4-miltech/05_keruvannya.md));
+  сокети — [тема 5, урок 7](../../tema-5-merezhi-instrumenty/07_sokety.md).
 
 ## Уроки
 

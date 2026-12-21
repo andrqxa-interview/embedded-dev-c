@@ -108,7 +108,7 @@ if (path_len == 0) {
 
 ### Що всередині `flight.c`
 
-Це той самий шлях байтів, що в [темі 4, урок 3](../../tema-4-miltech/03_mavlink_c.md):
+Це той самий шлях байтів, що в [темі 4, урок 3](../../tema-4-miltech/03_mavlink.md):
 
 ```
 TCP-сокет -> recv() -> байти -> mavlink_parse_char() -> mavlink_message_t -> handle_message() -> struct Drone

@@ -23,7 +23,7 @@
   вказівники ([урок 10](../../tema-1-rust/10_volodinnya_i_pamyat.md)), [Make і CMake](../../tema-1-rust/13_cargo.md).
 - BFS — [тема 2, урок 6](../../tema-2-algorytmy/06_grafy_bfs.md); координати і відстань — [уроки 8–9](../../tema-2-algorytmy/08_koordynaty.md).
 - ArduPilot і MAVLink C library — [тема 4, уроки 2–7](../../tema-4-miltech/README.md) (SITL, наземна станція,
-  [MAVLink на C](../../tema-4-miltech/03_mavlink_c.md), [керування](../../tema-4-miltech/05_keruvannya.md), Lua).
+  [MAVLink на C](../../tema-4-miltech/03_mavlink.md), [керування](../../tema-4-miltech/05_keruvannya.md), Lua).
 
 ## Уроки
 
