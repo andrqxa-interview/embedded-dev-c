@@ -21,7 +21,6 @@ CC="${CC:-gcc}"
 CFLAGS="-std=c11 -Wall -Wextra -Werror"
 BUILD="${BUILD_DIR:-$ROOT/build-check}"
 SOL="$ROOT/dlya-vykladacha/rozvyazky"
-export CARGO_TARGET_DIR="$BUILD/cargo-target"
 mkdir -p "$BUILD"
 FAILED=0
 PASSED=0
@@ -56,6 +55,14 @@ cargo_dirs() {   # cargo_dirs <корінь...> — папки з Cargo.toml, б
 
 is_firmware() { grep -qs 'thumbv' "$1/.cargo/config.toml"; }
 
+# cargo_in <папка> <аргументи cargo...> — з папки проєкту (щоб діяв її .cargo/config.toml), зі своїм target/:
+# у заготовки і розв'язку однакові імена крейтів, спільний target/ їх плутає.
+cargo_in() {
+    local d="$1"
+    shift
+    (cd "$d" && CARGO_TARGET_DIR="$BUILD/cargo/$(echo "${d#$ROOT/}" | tr '/' '_')" cargo "$@")
+}
+
 compile_c() {   # compile_c <out> <sources...>
     local out="$1"
     shift
@@ -84,7 +91,7 @@ done
 
 echo "== 2. Cargo-проєкти тем (заготовки)"
 for d in $(cargo_dirs "$ROOT"/tema-*/code); do
-    step "cargo build: ${d#$ROOT/}" cargo build --quiet --all-targets --manifest-path "$d/Cargo.toml"
+    step "cargo build: ${d#$ROOT/}" cargo_in "$d" build --quiet --all-targets
 done
 
 if [ -d "$SOL" ]; then
@@ -96,12 +103,11 @@ if [ -d "$SOL" ]; then
             && step "розв'язок проходить: ${f#$ROOT/}" bash -c "cd '$(dirname "$f")' && '$out'"
     done
     for d in $(cargo_dirs "$SOL"/tema-*); do
-        m="$d/Cargo.toml"
-        step "cargo clippy: ${d#$ROOT/}" cargo clippy --quiet --all-targets --manifest-path "$m" -- -D warnings || continue
+        step "cargo clippy: ${d#$ROOT/}" cargo_in "$d" clippy --quiet --all-targets -- -D warnings || continue
         if is_firmware "$d"; then
-            step "cargo build --release: ${d#$ROOT/}" cargo build --quiet --release --manifest-path "$m"
+            step "cargo build --release: ${d#$ROOT/}" cargo_in "$d" build --quiet --release
         else
-            step "cargo test: ${d#$ROOT/}" cargo test --quiet --manifest-path "$m"
+            step "cargo test: ${d#$ROOT/}" cargo_in "$d" test --quiet
         fi
     done
 else
