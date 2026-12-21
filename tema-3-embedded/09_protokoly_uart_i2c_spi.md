@@ -5,10 +5,10 @@
 ## Що вивчимо
 
 - Чим відрізняються UART, I2C і SPI і де кожен стоїть у дроні.
-- UART у HAL: USART2 (консоль через ST-LINK) і USART1 для зовнішнього модуля, `HAL_UART_Transmit` /
-  `HAL_UART_Receive`, адаптер CP2102.
-- I2C у HAL: I2C1 на D14/D15, адреса «зі зсувом», `HAL_I2C_IsDeviceReady` (сканер), `HAL_I2C_Mem_Read` / `Mem_Write`.
-- SPI у HAL: SPI1, ручний CS, `HAL_SPI_TransmitReceive`, конфлікт SCK з LD2.
+- UART в embassy: USART2 (консоль через ST-LINK) і USART1 для зовнішнього модуля, `blocking_write`,
+  неблокуюче читання, адаптер CP2102.
+- I2C в embassy: I2C1 на D14/D15, 7-бітна адреса, сканер, `blocking_write_read` (читання регістра).
+- SPI в embassy: SPI1, ручний CS, `blocking_transfer_in_place`, конфлікт SCK з LD2.
 - Як «побачити» протокол логічним аналізатором у PulseView.
 
 ## Навіщо це дрону / embedded-розробнику
@@ -58,33 +58,32 @@ TX одного — до RX іншого (хрест-навхрест), обов
 
 | Блок | Піни | AF | Призначення |
 |---|---|---|---|
-| USART2 | PA2 (TX), PA3 (RX) | `GPIO_AF7_USART2` | консоль, віртуальний COM-порт ST-LINK (`board.c`) |
-| USART1 | PA9 = D8 (TX), PA10 = D2 (RX) | `GPIO_AF7_USART1` | GPS або CP2102 (уроки 9, 10, 14) |
-| UART4 | PA0 = A0 (TX), PA1 = A1 (RX) | `GPIO_AF8_UART4` | GPS у міні-проєкті (урок 14) |
-| USART6 | PC6 (TX), PC7 (RX) — роз'єм Morpho | `GPIO_AF8_USART6` | запасний (PC7 = D9 зайнятий сервоприводом) |
+| USART2 | PA2 (TX), PA3 (RX) | AF7 | консоль, віртуальний COM-порт ST-LINK (`board::console`) |
+| USART1 | PA9 = D8 (TX), PA10 = D2 (RX) | AF7 | GPS або CP2102 (уроки 9, 10, 14) |
+| UART4 | PA0 = A0 (TX), PA1 = A1 (RX) | AF8 | GPS у міні-проєкті (урок 14) |
+| USART6 | PC6 (TX), PC7 (RX) — роз'єм Morpho | AF8 | запасний (PC7 = D9 зайнятий сервоприводом) |
 
-Налаштування USART1 — як USART2 в уроці 3, лише інші піни, AF і ручка (`examples/uart_bridge.c`):
+Номер AF писати не треба: embassy знає його з опису чипа, а передати пін, який не є TX цього UART,
+не дасть компілятор (як з таймерами в [уроці 5](05_taimery_shim.md)). Налаштування USART1 — як
+консоль USART2, лише інші піни і швидкість (`examples/lesson09_uart_bridge.rs`):
 
-```c
-UART_HandleTypeDef huart1;
-huart1.Instance = USART1;
-huart1.Init.BaudRate = 9600;                  /* NEO-M8N за замовчуванням */
-huart1.Init.WordLength = UART_WORDLENGTH_8B;
-huart1.Init.StopBits = UART_STOPBITS_1;
-huart1.Init.Parity = UART_PARITY_NONE;
-huart1.Init.Mode = UART_MODE_TX_RX;
-HAL_UART_Init(&huart1);
+```rust
+let mut config = usart::Config::default(); // 115200 8N1
+config.baudrate = 9600;                     // NEO-M8N за замовчуванням
+let mut gps = Uart::new_blocking(p.USART1, p.PA10, p.PA9, config).unwrap(); // RX, потім TX
 
-uint8_t b;
-if (HAL_UART_Receive(&huart1, &b, 1, 0) == HAL_OK) {   /* тайм-аут 0: «є байт — бери, немає — далі» */
-    HAL_UART_Transmit(&huart2, &b, 1, 10);              /* переслати в консоль */
+if let Some(b) = board::try_read(&mut gps) { // «є байт — бери, немає — далі»
+    console.blocking_write(&[b]).ok();       // переслати в консоль
 }
 ```
 
-`HAL_UART_Receive` з тайм-аутом 0 — опитування (polling). Апаратний буфер UART — **один байт**: якщо
-головний цикл не забрав його до приходу наступного, байт втрачено (помилка переповнення ORE). На 9600
-бод байт приходить раз на ~1 мс — простий цикл встигає. На 115200 і з довгими `printf` — ні; тоді
-приймають по перериванню в кільцевий буфер ([урок 10](10_datchyky.md)).
+`board::try_read` — опитування (polling) без очікування. Апаратний буфер UART — **один байт**: якщо
+головний цикл не забрав його до приходу наступного, байт втрачено (помилка переповнення, `Error::Overrun`).
+На 9600 бод байт приходить раз на ~1 мс — простий цикл встигає. На 115200 і з довгою роботою в циклі —
+ні; тоді приймають через DMA (контролер прямого доступу до пам'яті сам складає байти в буфер) або
+по перериванню в кільцевий буфер. В embassy це `Uart::new(..)` з `Irqs` і каналами DMA та
+`uart.read(&mut buf).await`, або `BufferedUart` з кільцевим буфером усередині
+([урок 10](10_datchyky.md), [урок 14](14_mini_proekt_telemetriya.md)).
 
 **Адаптер CP2102** — USB-UART «перехідник»: на ПК з'являється ще один порт (`/dev/ttyUSB0` у Linux,
 `/dev/cu.SLAB_USBtoUART` або `/dev/cu.usbserial-XXXX` у macOS, `COMx` у Windows). Так з'єднується
@@ -110,36 +109,48 @@ if (HAL_UART_Receive(&huart1, &b, 1, 0) == HAL_OK) {   /* тайм-аут 0: «�
 Транзакція: START → байт адреси (`адреса << 1 | R/W`) → пристрій відповідає ACK → байти даних → STOP.
 Якщо пристрою з такою адресою немає — NACK.
 
-Налаштування I2C1: піни PB8 (SCL) і PB9 (SDA) у режимі **`GPIO_MODE_AF_OD`** (відкритий стік!),
-`GPIO_AF4_I2C1`, потім `hi2c1.Init.ClockSpeed = 100000` і `HAL_I2C_Init(&hi2c1)` (повний код — у
-`src/main.c` уроку).
+Налаштування I2C1 (`examples/lesson09_i2c_scan.rs`):
 
-**Головна пастка HAL I2C: адресу передають ЗСУНУТОЮ на 1 біт вліво.** MPU-6050 має адресу 0x68,
-а в HAL пишемо `0x68 << 1` = 0xD0. Передаси 0x68 — HAL звернеться до пристрою 0x34, і отримаєш
-`HAL_ERROR` (NACK).
+```rust
+let mut config = i2c::Config::default(); // 100 кГц - стандартна швидкість
+config.scl_pullup = true;                 // слабка внутрішня підтяжка, на модулях є свої
+config.sda_pullup = true;
+config.timeout = Duration::from_millis(5);
+let mut i2c = I2c::new_blocking(p.I2C1, p.PB8, p.PB9, config); // SCL, SDA
+```
 
-| Функція HAL | Що робить на шині |
+Режим **відкритого стоку** і AF4 embassy вмикає сам — у C це була типова помилка (`GPIO_MODE_AF_PP`
+замість `AF_OD`).
+
+**Адреса — 7-бітна, як у документації.** MPU-6050 — це `0x68`, і саме 0x68 ти передаєш у embassy;
+зсув і біт R/W драйвер додасть сам (вправа 1). У HAL для C було навпаки: туди передавали вже зсунуту
+адресу `0x68 << 1` = 0xD0, і це була головна пастка. Читаючи чужий C-код або даташит з «8-бітною
+адресою» 0xD0/0xD1, діли на 2.
+
+| Метод embassy | Що робить на шині |
 |---|---|
-| `HAL_I2C_IsDeviceReady(&hi2c1, addr << 1, trials, timeout)` | START, адреса, чи є ACK, STOP — для сканера |
-| `HAL_I2C_Mem_Read(&hi2c1, addr << 1, reg, I2C_MEMADD_SIZE_8BIT, buf, n, timeout)` | START, адреса+W, номер регістра, repeated START, адреса+R, n байтів, STOP |
-| `HAL_I2C_Mem_Write(&hi2c1, addr << 1, reg, I2C_MEMADD_SIZE_8BIT, buf, n, timeout)` | START, адреса+W, номер регістра, n байтів, STOP |
-| `HAL_I2C_Master_Transmit` / `Master_Receive` | «сирі» байти без номера регістра |
+| `i2c.blocking_read(addr, &mut buf)` | START, адреса+R, n байтів, STOP; `Ok` = пристрій відповів ACK — для сканера |
+| `i2c.blocking_write_read(addr, &[reg], &mut buf)` | START, адреса+W, номер регістра, repeated START, адреса+R, n байтів, STOP |
+| `i2c.blocking_write(addr, &[reg, value])` | START, адреса+W, номер регістра, дані, STOP |
 
 Сканер — пробуємо всі адреси 1…126:
 
-```c
-for (uint8_t addr = 1; addr < 127; addr++) {
-    if (HAL_I2C_IsDeviceReady(&hi2c1, (uint16_t)(addr << 1), 2, 5) == HAL_OK) {
-        printf("  0x%02X  %s\n", addr, device_name(addr));
+```rust
+for addr in 1..127u8 {
+    if i2c.blocking_read(addr, &mut [0u8; 1]).is_ok() {
+        info!("  {=u8:#04x}  {}", addr, device_name(addr));
     }
 }
 ```
 
+Читання в порожній буфер драйвер embassy не виконує (одразу поверне помилку), тому читаємо один
+байт — пристроям це не шкодить. Помилка `Nack` означає «за цією адресою нікого немає».
+
 Читання регістра ідентифікатора (так починаються всі драйвери уроку 10):
 
-```c
-uint8_t id = 0;
-HAL_I2C_Mem_Read(&hi2c1, 0x68 << 1, 0x75, I2C_MEMADD_SIZE_8BIT, &id, 1, 10);  /* WHO_AM_I -> 0x68 */
+```rust
+let mut id = [0u8; 1];
+i2c.blocking_write_read(0x68, &[0x75], &mut id)?; // WHO_AM_I -> 0x68
 ```
 
 Адреси нашого набору: MPU-6050 — 0x68 (0x69, якщо AD0 = 1), BMP280 — 0x76 або 0x77 (залежить від SDO),
@@ -158,23 +169,30 @@ QMC5883L — 0x0D (HMC5883L — 0x1E), SSD1306 — 0x3C.
   D10 CS   (PB6) ───────►  CS/CSB     (для кожного пристрою — свій CS)
 ```
 
-Налаштування (`examples/spi_bmp280_id.c`): PA5/PA6/PA7 — `GPIO_MODE_AF_PP`, `GPIO_AF5_SPI1`; CS — звичайний
-вихід GPIO, у спокої HIGH; `hspi1.Init`: `SPI_MODE_MASTER`, `SPI_DIRECTION_2LINES`, `SPI_DATASIZE_8BIT`,
-режим 0 (`SPI_POLARITY_LOW`, `SPI_PHASE_1EDGE`), `SPI_NSS_SOFT` (CS керуємо самі), `SPI_FIRSTBIT_MSB`
-і подільник частоти `SPI_BAUDRATEPRESCALER_128` (SPI1 на APB2: 84 МГц / 128 ≈ 656 кГц).
+Налаштування (`examples/lesson09_spi_bmp280_id.rs`): `spi::Config::default()` — це вже ведучий
+(master), 8 бітів, режим 0 (CPOL = 0, CPHA = 0), старший біт першим. CS — звичайний `Output`, у спокої
+HIGH: керуємо ним самі.
 
-```c
-uint8_t tx[2] = {0xD0 | 0x80, 0x00};   /* «читати регістр 0xD0» + байт-заповнювач */
-uint8_t rx[2];
-HAL_GPIO_WritePin(GPIOB, GPIO_PIN_6, GPIO_PIN_RESET);   /* CS = 0: вибрали датчик */
-HAL_SPI_TransmitReceive(&hspi1, tx, rx, 2, 10);         /* 2 байти туди і 2 назад одночасно */
-HAL_GPIO_WritePin(GPIOB, GPIO_PIN_6, GPIO_PIN_SET);     /* CS = 1 */
-uint8_t id = rx[1];                                     /* rx[0] — сміття, поки йшла адреса */
+```rust
+let mut config = spi::Config::default();
+config.frequency = Hertz::khz(700);                               // SPI1 на APB2: 84 МГц / 128 = 656 кГц
+let mut spi = Spi::new_blocking(p.SPI1, p.PA5, p.PA7, p.PA6, config); // SCK, MOSI, MISO
+let mut cs = Output::new(p.PB6, Level::High, Speed::High);
+
+let mut buf = [0xD0 | 0x80, 0x00]; // «читати регістр 0xD0» + байт-заповнювач
+cs.set_low();                      // CS = 0: вибрали датчик
+spi.blocking_transfer_in_place(&mut buf)?; // 2 байти туди і 2 назад одночасно, на місці відправлених
+cs.set_high();                     // CS = 1
+let id = buf[1];                   // buf[0] — сміття, поки йшла адреса
 ```
 
+Частоту embassy перетворює на подільник 2…256 з **округленням до найближчого**, а не вниз:
+`Hertz::mhz(1)` дасть 84 / 64 = 1.31 МГц. Для датчика з межею «не більше 1 МГц» проси частоту з запасом
+і перевіряй результат (вправа 6 рахує правильний подільник).
+
 **Увага: PA5 — це і SCK SPI1, і світлодіод LD2.** Коли PA5 віддано SPI, LD2 блиматиме під час обміну
-(це нормально), а керувати ним як GPIO не можна. Якщо LD2 потрібен — у SPI1 є інший варіант SCK:
-PB3 (D3), теж `GPIO_AF5_SPI1`.
+(це нормально), а керувати ним як GPIO не можна: `p.PA5` уже віддано `Spi`, і другий раз компілятор
+його не дасть. Якщо LD2 потрібен — у SPI1 є інший варіант SCK: PB3 (D3), теж AF5.
 
 ### Логічний аналізатор і PulseView
 
@@ -195,15 +213,15 @@ PB3 (D3), теж `GPIO_AF5_SPI1`.
 
 ## Запусти приклад
 
-**I2C-сканер** (`src/main.c`). Підключи один або кілька модулів (при відключеному USB):
-VCC → 3V3, GND → GND, SDA → D14, SCL → D15.
+**I2C-сканер** (`examples/lesson09_i2c_scan.rs`). Підключи один або кілька модулів (при
+відключеному USB): VCC → 3V3, GND → GND, SDA → D14, SCL → D15.
 
 ```bash
-cd tema-3-embedded/code/lesson09
-pio run -t upload && pio device monitor
+cd tema-3-embedded/code/firmware
+cargo run --release --example lesson09_i2c_scan
 ```
 
-**Що маєш побачити** (з MPU-6050 і BMP280 на шині), раз на 5 секунд:
+**Що маєш побачити** (очікуваний вивід з MPU-6050 і BMP280 на шині), раз на 5 секунд:
 
 ```
 Урок 9: I2C-сканер
@@ -215,16 +233,17 @@ pio run -t upload && pio device monitor
 
 Висмикни SDA — `Знайдено пристроїв: 0` і підказка перевірити дроти.
 
-**UART-міст** (`examples/uart_bridge.c`, тимчасово заміни ним `src/main.c`): GPS TX → D2, GPS RX → D8,
-VCC → 3V3, GND → GND. У моніторі побачиш «сирі» NMEA-рядки раз на секунду, без фіксу приблизно так:
+**UART-міст** (`cargo run --release --example lesson09_uart_bridge`): GPS TX → D2, GPS RX → D8,
+VCC → 3V3, GND → GND. NMEA-рядки йдуть не в defmt, а в консоль USART2 — відкрий у другому терміналі
+`tio /dev/ttyACM0`. Очікуваний вивід — «сирі» NMEA-рядки раз на секунду, без фіксу приблизно так:
 
 ```
 $GNRMC,,V,,,,,,,,,,N*4D
 $GNGGA,,,,,,0,00,99.99,,,,,,*56
 ```
 
-**SPI** (`examples/spi_bmp280_id.c`): 6-контактний модуль BMP280 за схемою з коментаря у файлі.
-Раз на секунду: `BMP280 chip id = 0x58 (OK)`.
+**SPI** (`cargo run --release --example lesson09_spi_bmp280_id`): 6-контактний модуль BMP280 за схемою
+з коментаря у файлі. Очікуваний вивід раз на секунду: `BMP280 chip id = 0x58 (OK)`.
 
 **Логічний аналізатор:** запусти сканер, CH0 → SDA, CH1 → SCL, GND → GND, 4 МГц. У декодері I2C
 побачиш `Address write: 68`, `ACK` для існуючих пристроїв і `NACK` для решти.
@@ -232,7 +251,8 @@ $GNGGA,,,,,,0,00,99.99,,,,,,*56
 Вправи на ПК:
 
 ```bash
-gcc -std=c11 -Wall -Wextra exercises.c -o exercises -lm && ./exercises
+cd tema-3-embedded/code/lesson09
+rustc --edition 2024 exercises.rs && ./exercises
 ```
 
 ## Типові помилки
@@ -241,38 +261,39 @@ gcc -std=c11 -Wall -Wextra exercises.c -o exercises -lm && ./exercises
 |---|---|---|
 | UART: TX до TX, RX до RX | Тиша | Хрест-навхрест: TX → RX |
 | Різна швидкість UART | Сміття замість тексту | GPS NEO-M8N — 9600 за замовчуванням |
-| I2C: адреса без зсуву (`0x68` замість `0x68 << 1`) | Сканер нічого не знаходить, `HAL_ERROR` | HAL чекає 8-бітний формат: `addr << 1` |
-| I2C: піни в `GPIO_MODE_AF_PP` замість `AF_OD` | Шина не працює або конфлікт рівнів | Для I2C — відкритий стік |
+| I2C: «8-бітна» адреса з C-коду (`0xD0` замість `0x68`) | `Err(Nack)`, пристрій «не знайдено» | embassy чекає 7-бітну адресу: `0x68` |
+| I2C: великий `timeout` у сканері | Скан 126 адрес триває вічність, якщо шина зависла | `config.timeout` кілька мс |
 | I2C: переплутані SDA і SCL | Сканер нічого не знаходить | D14 = SDA, D15 = SCL |
 | I2C: модуль на 5 В з підтяжками до 5 В | Ризик для пінів Nucleo | Живи модулі від 3V3 |
 | SPI: забули CS або він HIGH | Датчик мовчить (0xFF або 0x00) | CS = LOW на час обміну |
-| SPI: керують LD2, коли PA5 віддано SPI | LD2 «не слухається», обмін ламається | Не чіпай PA5 або переведи SCK на PB3 |
+| SPI: `Hertz::mhz(1)` для датчика «до 1 МГц» | Реально 1.31 МГц, датчик відповідає через раз | Частота з запасом (вправа 6) |
+| SPI: CS не повернули в HIGH після помилки (`?` до `cs.set_high()`) | Датчик «завис» у транзакції | Спершу `cs.set_high()`, потім перевірка результату |
 | Немає спільного GND з аналізатором/модулем | Сміття в декодері | Спершу GND |
 
 ## Вправи
 
-Файл: `code/lesson09/exercises.c`. Додатково на платі: доповни сканер — для знайдених 0x68 і 0x76
-прочитай `HAL_I2C_Mem_Read` регістри WHO_AM_I (0x75) і chip id (0xD0) і надрукуй їх.
+Файл: `code/lesson09/exercises.rs`. Додатково на платі: доповни сканер — для знайдених 0x68 і 0x76
+прочитай `blocking_write_read` регістри WHO_AM_I (0x75) і chip id (0xD0) і надрукуй їх.
 
 | № | Що зробити | Складність |
 |---|---|---|
 | 1 | Байт адреси I2C на дроті | ★ |
 | 2 | Перший байт SPI-команди (читання/запис) | ★ |
-| 3 | Два байти big-endian → `int16_t` | ★★ |
+| 3 | Два байти big-endian → `i16` | ★★ |
 | 4 | Кадр UART 8N1 бітами | ★★ |
 | 5 | Збирач рядків з UART з захистом від переповнення | ★★★ |
 | 6 | Подільник частоти SPI для датчика | ★★ |
 
 ## Перевір себе
 
-1. Чому в `HAL_I2C_Mem_Read` для MPU-6050 передають `0xD0`, а не `0x68`?
-<details><summary>Відповідь</summary>HAL чекає адресу у 8-бітному форматі, вже зсунуту на 1 біт вліво (молодший біт — R/W, його HAL підставить сам). 0x68 << 1 = 0xD0.</details>
+1. У C-прикладі з інтернету MPU-6050 читають за адресою `0xD0`. Що передати в `i2c.blocking_write_read`?
+<details><summary>Відповідь</summary>`0x68`. 0xD0 — це 7-бітна адреса 0x68, вже зсунута на 1 біт вліво (молодший біт — R/W). HAL для C чекав такий формат, embassy чекає 7-бітну адресу і зсуває сам.</details>
 
 2. Скільки дротів потрібно для трьох датчиків на SPI і на I2C?
 <details><summary>Відповідь</summary>SPI: SCK, MOSI, MISO спільні + 3 окремі CS = 6 (+GND). I2C: SDA і SCL для всіх = 2 (+GND).</details>
 
-3. Чому `HAL_UART_Receive` у циклі опитування може губити байти?
-<details><summary>Відповідь</summary>У UART апаратний буфер на один байт. Якщо програма зайнята (наприклад, `printf` на кілька мілісекунд) і не забрала байт до приходу наступного, станеться переповнення і байт загубиться. Рішення — прийом по перериванню або DMA.</details>
+3. Чому читання UART опитуванням (`board::try_read` у циклі) може губити байти?
+<details><summary>Відповідь</summary>У UART апаратний буфер на один байт. Якщо програма зайнята (наприклад, друкує кілька мілісекунд) і не забрала байт до приходу наступного, станеться переповнення (`Overrun`) і байт загубиться. Рішення — прийом через DMA (`uart.read(..).await`) або по перериванню в кільцевий буфер (`BufferedUart`).</details>
 
 4. Чому LD2 блимає, коли працює SPI1?
 <details><summary>Відповідь</summary>PA5 одночасно SCK SPI1 і пін світлодіода LD2. Імпульси тактування видно як блимання.</details>
@@ -280,7 +301,7 @@ gcc -std=c11 -Wall -Wextra exercises.c -o exercises -lm && ./exercises
 ## Коротко
 
 - UART: 2 дроти хрест-навхрест, однакова швидкість; USART2 — консоль, USART1 (D8/D2) — зовнішній модуль.
-- I2C: SDA/SCL, `AF_OD` + підтяжки, адреса в HAL — `addr << 1`; сканер = `HAL_I2C_IsDeviceReady`.
-- Регістри датчиків: `HAL_I2C_Mem_Read` / `HAL_I2C_Mem_Write`.
-- SPI: SCK/MOSI/MISO + CS вручну, `HAL_SPI_TransmitReceive`; PA5 = SCK = LD2.
+- I2C: SDA/SCL, відкритий стік + підтяжки, адреса в embassy — 7-бітна (`0x68`); сканер = `blocking_read` по всіх адресах.
+- Регістри датчиків: `blocking_write_read(addr, &[reg], &mut buf)` / `blocking_write(addr, &[reg, value])`.
+- SPI: SCK/MOSI/MISO + CS вручну, `blocking_transfer_in_place`; PA5 = SCK = LD2.
 - Логічний аналізатор + PulseView показують, що реально йде по дроту.
