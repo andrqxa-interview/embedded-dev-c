@@ -19,9 +19,9 @@ C у курсі теж є — у межах, потрібних, щоб чита
 | tcpdump / Wireshark | обов'язково | обов'язково | обов'язково | [тема 5, уроки 6–7](tema-5-merezhi-instrumenty/06_tcpdump_wireshark.md) |
 | Ticketing / Bug Tracking | обов'язково | обов'язково | обов'язково | [тема 5, урок 8](tema-5-merezhi-instrumenty/08_bag_trekinh.md), [тема 1, урок 12](tema-1-rust/12_git.md) |
 | Debugging / Troubleshooting | обов'язково | обов'язково | обов'язково | [тема 1, урок 11](tema-1-rust/11_pomylky_i_vidlagodzhennya.md) (`rust-gdb`, паніки, `Result`), [тема 3](tema-3-embedded/README.md) (`probe-rs`, `defmt`, логічний аналізатор, мультиметр), розділи «Типові помилки» |
-| CI/CD | обов'язково | обов'язково | — | [тема 5, урок 10](tema-5-merezhi-instrumenty/README.md) |
+| CI/CD | обов'язково | обов'язково | — | [тема 5, урок 10](tema-5-merezhi-instrumenty/10_ci_cd.md) |
 | Python | — | обов'язково | — | **не входить у курс** (див. нижче) |
-| Test Automation | — | обов'язково | — | [тема 5, урок 9](tema-5-merezhi-instrumenty/README.md) (`cargo test`), [тема 4, урок 9](tema-4-miltech/09_testuvannya_bezpeka.md) (автотести в SITL) |
+| Test Automation | — | обов'язково | — | [тема 5, урок 9](tema-5-merezhi-instrumenty/09_modulni_testy.md) (`cargo test`), [тема 4, урок 9](tema-4-miltech/09_testuvannya_bezpeka.md) (автотести в SITL) |
 | C | — | — | обов'язково | курс на **Rust**; C — читання коду і FFI ([тема 1, урок 19](tema-1-rust/19_unsafe_ffi_makrosy.md)), проєкти |
 | Technical English (Intermediate+) | обов'язково | обов'язково | обов'язково | модуль 2 плану (англійська) + [тема 5, урок 11](tema-5-merezhi-instrumenty/11_tekhnichna_anhliyska.md) |
 
@@ -66,7 +66,7 @@ C у курсі теж є — у межах, потрібних, щоб чита
 
 | Проєкт | Коли | Залізо |
 |---|---|---|
-| [Телеметрійний модуль](tema-3-embedded/README.md) | кінець теми 3 | Nucleo + датчики |
+| [Телеметрійний модуль](tema-3-embedded/14_mini_proekt_telemetriya.md) | кінець теми 3 | Nucleo + датчики |
 | [Підсумковий проєкт: обліт заборонених зон](proekty/pidsumkovyi-proekt/README.md) | кінець теми 4 | не потрібне, лише симулятор |
 | [Реальний дрон + Raspberry Pi](proekty/realnyi-dron/README.md) | після теми 4 | навчальний дрон, Raspberry Pi 5 |
 | [Пульт оператора](proekty/pult-operatora/README.md) (додатковий) | після тем 3–4 | Nucleo, кнопки, дисплей |
