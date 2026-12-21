@@ -1,6 +1,6 @@
 # Перевірка курсу на кожен push і pull request.
-#   check     — приклади, вправи, проєкти на C (gcc і clang), розв'язки, тести
-#   firmware  — збірка прошивок STM32 через PlatformIO (framework = stm32cube)
+#   check     — уроки й розв'язки на Rust (разом з прошивками теми 3), проєкти на C (gcc і clang)
+#   firmware  — прошивка пульта оператора (проєкт на C) через PlatformIO
 name: check-course
 
 on:
@@ -18,7 +18,10 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Інструменти
-        run: sudo apt-get update && sudo apt-get install -y build-essential clang cmake git
+        run: |
+          sudo apt-get update && sudo apt-get install -y build-essential clang cmake git
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy
+          rustup target add thumbv7em-none-eabihf
 
       - name: Перевірка курсу (${{ matrix.cc }})
         env:
@@ -37,17 +40,5 @@ jobs:
       - name: PlatformIO
         run: pip install platformio
 
-      - name: FreeRTOS для уроку 12 теми 3
-        run: |
-          cd tema-3-embedded/code/lesson12
-          git clone --depth 1 --branch V11.1.0 https://github.com/FreeRTOS/FreeRTOS-Kernel.git lib/FreeRTOS-Kernel
-          cp freertos_library.json lib/FreeRTOS-Kernel/library.json
-
-      - name: Збірка прошивок
-        run: |
-          set -e
-          for p in tema-3-embedded/code/lesson*/ tema-3-embedded/code/lesson14/firmware/ proekty/pult-operatora/firmware/; do
-            [ -f "$p/platformio.ini" ] || continue
-            echo "=== $p"
-            pio run -d "$p"
-          done
+      - name: Прошивка пульта оператора
+        run: pio run -d proekty/pult-operatora/firmware
