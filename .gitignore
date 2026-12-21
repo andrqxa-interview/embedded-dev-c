@@ -21,7 +21,6 @@ dlya-vykladacha/rozvyazky/tema-*/lesson*_exercises
 
 # Зовнішні бібліотеки — завантажуються скриптами get_*.sh, у Git не комітимо
 third_party/
-tema-3-embedded/code/lesson12/lib/FreeRTOS-Kernel/
 
 # Файли, що створюють програми під час уроків
 route.waypoints
