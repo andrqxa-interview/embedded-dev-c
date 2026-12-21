@@ -150,9 +150,13 @@ fn main() -> ExitCode {
     }
 
     println!("Підключаюся до {url} ...");
-    let Ok(mut link) = MavLink::open(&url) else {
-        println!("Автопілот не знайдено. Чи запущено SITL (або чи підключено дрон)?");
-        return ExitCode::FAILURE;
+    let mut link = match MavLink::open(&url) {
+        Ok(link) => link,
+        Err(e) => {
+            println!("Не вдалося підключитися: {e}");
+            println!("Автопілот не знайдено. Чи запущено SITL (або чи підключено дрон)?");
+            return ExitCode::FAILURE;
+        }
     };
     let mut t = Telemetry::default();
 
