@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 7. Переривання та неблокуючий код (замість HAL_Delay) · Embedded Dev C</title>
+<title>Урок 7. Переривання та неблокуючий код (замість блокуючих затримок) · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,56 +13,70 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_elektronika.html"><span class="nav-num">1</span><span class="nav-name">Електроніка для програміста: напруга, струм, резистор, макетна плата, мультиметр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_mikrokontroler.html"><span class="nav-num">2</span><span class="nav-name">Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_platformio.html"><span class="nav-num">3</span><span class="nav-name">Середовище PlatformIO, serial monitor, перша прошивка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_gpio.html"><span class="nav-num">4</span><span class="nav-name">GPIO: світлодіод, кнопка, усунення дребезгу</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_taimery_shim.html"><span class="nav-num">5</span><span class="nav-name">Таймери та ШІМ (PWM): яскравість, сервопривід, мотор через ESC</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_acp.html"><span class="nav-num">6</span><span class="nav-name">АЦП (ADC): вимірювання напруги батареї, потенціометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_pereryvannya.html" aria-current="page"><span class="nav-num">7</span><span class="nav-name">Переривання та неблокуючий код (замість HAL_Delay)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_registry.html"><span class="nav-num">8</span><span class="nav-name">Регістри мікроконтролера, бітові операції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_protokoly_uart_i2c_spi.html"><span class="nav-num">9</span><span class="nav-name">Протоколи UART, I2C, SPI: підключення датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_datchyky.html"><span class="nav-num">10</span><span class="nav-name">Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pamyat.html"><span class="nav-num">11</span><span class="nav-name">Пам&#x27;ять на мікроконтролері: Flash, RAM, стек</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_freertos.html"><span class="nav-num">12</span><span class="nav-name">Основи RTOS (FreeRTOS): задачі, черги, пріоритети</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_nadiynist.html"><span class="nav-num">13</span><span class="nav-name">Надійність: watchdog, обробка збоїв, логування</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_mini_proekt_telemetriya.html"><span class="nav-num">14</span><span class="nav-name">Міні-проєкт: телеметрійний модуль (датчики → UART → ПК)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_elektronika.html"><span class="nav-num">1</span><span class="nav-name">Електроніка для програміста: напруга, струм, резистор, макетна плата, мультиметр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_mikrokontroler.html"><span class="nav-num">2</span><span class="nav-name">Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_probe_rs.html"><span class="nav-num">3</span><span class="nav-name">Cargo і probe-rs: крос-компіляція, логи defmt, перша прошивка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_gpio.html"><span class="nav-num">4</span><span class="nav-name">GPIO: світлодіод, кнопка, усунення дребезгу</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_taimery_shim.html"><span class="nav-num">5</span><span class="nav-name">Таймери та ШІМ (PWM): яскравість, сервопривід, мотор через ESC</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_acp.html"><span class="nav-num">6</span><span class="nav-name">АЦП (ADC): вимірювання напруги батареї, потенціометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_pereryvannya.html" aria-current="page"><span class="nav-num">7</span><span class="nav-name">Переривання та неблокуючий код (замість блокуючих затримок)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_registry.html"><span class="nav-num">8</span><span class="nav-name">Регістри мікроконтролера, бітові операції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_protokoly_uart_i2c_spi.html"><span class="nav-num">9</span><span class="nav-name">Протоколи UART, I2C, SPI: підключення датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_datchyky.html"><span class="nav-num">10</span><span class="nav-name">Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pamyat.html"><span class="nav-num">11</span><span class="nav-name">Пам&#x27;ять на мікроконтролері: Flash, RAM, стек</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_embassy_zadachi.html"><span class="nav-num">12</span><span class="nav-name">Багатозадачність: задачі embassy, черги, пріоритети</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_nadiynist.html"><span class="nav-num">13</span><span class="nav-name">Надійність: watchdog, обробка збоїв, логування</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_mini_proekt_telemetriya.html"><span class="nav-num">14</span><span class="nav-name">Міні-проєкт: телеметрійний модуль (датчики → UART → ПК)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
-    <p class="crumbs"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><h1><span class="lesson-num">Урок 7</span> Переривання та неблокуючий код (замість HAL_Delay)</h1><p class="lesson-meta">Тема 3 · аудиторія 3 год · самостійно 5 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-3-embedded/code/lesson07" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-3-embedded/07_pereryvannya.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
+    <p class="crumbs"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><h1><span class="lesson-num">Урок 7</span> Переривання та неблокуючий код (замість блокуючих затримок)</h1><p class="lesson-meta">Тема 3 · аудиторія 3 год · самостійно 5 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-3-embedded/code/lesson07" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-3-embedded/07_pereryvannya.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
-<li>Чому <code>HAL_Delay()</code> шкідливий у реальній прошивці і як писати неблокуючий код на <code>HAL_GetTick()</code>.</li>
+<li>Чому блокуюча затримка (<code>embassy_time::block_for</code>, <code>HAL_Delay</code> у C) шкідлива в реальній прошивці
+  і як писати неблокуючий код: <code>Ticker</code>, <code>Timer::after(..).await</code>, перевірка «чи настав час».</li>
 <li>Як працює переривання: таблиця векторів, NVIC, пріоритети.</li>
-<li>Зовнішнє переривання EXTI на кнопці PC13: <code>GPIO_MODE_IT_FALLING</code>, <code>EXTI15_10_IRQHandler</code>,
-  <code>HAL_GPIO_EXTI_IRQHandler</code>, <code>HAL_GPIO_EXTI_Callback</code>.</li>
-<li>Переривання таймера: <code>HAL_TIM_Base_Start_IT</code>, <code>TIM6_DAC_IRQHandler</code>, <code>HAL_TIM_PeriodElapsedCallback</code>.</li>
-<li>Навіщо <code>volatile</code> і що таке критична секція (<code>__disable_irq</code> / <code>__enable_irq</code>).</li>
+<li>Зовнішнє переривання EXTI на кнопці PC13: <code>ExtiInput</code>, <code>bind_interrupts!</code>,
+  <code>wait_for_falling_edge().await</code>.</li>
+<li>Власний обробник переривання таймера TIM6: <code>#[interrupt] fn TIM6_DAC()</code>.</li>
+<li>Як безпечно ділити дані з обробником: атомарні типи, <code>critical_section::Mutex</code>, і чому не <code>static mut</code>.</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
 <p>Польотний контролер одночасно читає IMU 1000 разів за секунду, приймає пакети пульта, шле
-телеметрію, керує моторами. Якщо хоч одна частина програми «заснула» на <code>HAL_Delay(100)</code>, дрон за
-ці 100 мс може перекинутися. Тому в прошивках немає блокуючих затримок: події обробляють
-переривання, а головний цикл крутиться швидко і перевіряє «чи настав час».</p>
+телеметрію, керує моторами. Якщо хоч одна частина програми «заснула» на 100 мс блокуючої затримки,
+дрон за ці 100 мс може перекинутися. Тому в прошивках немає блокуючих затримок: події обробляють
+переривання, а головний цикл (або async-задачі) лише перевіряють «чи настав час».</p>
 </section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
-<h3 id="проблема-hal-delay">Проблема HAL_Delay</h3>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">for</span><span class="w"> </span><span class="p">(;;)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">HAL_GPIO_TogglePin</span><span class="p">(</span><span class="n">LED_PORT</span><span class="p">,</span><span class="w"> </span><span class="n">LED_PIN</span><span class="p">);</span>
-<span class="w">    </span><span class="n">HAL_Delay</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span><span class="w">      </span><span class="cm">/* 1 с програма НІЧОГО не робить */</span>
-<span class="w">    </span><span class="n">read_button</span><span class="p">();</span><span class="w">        </span><span class="cm">/* кнопку перевіряємо раз на секунду — натискання губляться */</span>
+<h3 id="проблема-блокуючої-затримки">Проблема блокуючої затримки</h3>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">loop</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">led</span><span class="p">.</span><span class="n">toggle</span><span class="p">();</span>
+<span class="w">    </span><span class="n">embassy_time</span><span class="p">::</span><span class="n">block_for</span><span class="p">(</span><span class="n">Duration</span><span class="p">::</span><span class="n">from_millis</span><span class="p">(</span><span class="mi">1000</span><span class="p">));</span><span class="w"> </span><span class="c1">// 1 с програма НІЧОГО не робить</span>
+<span class="w">    </span><span class="n">read_button</span><span class="p">();</span><span class="w"> </span><span class="c1">// кнопку перевіряємо раз на секунду - натискання губляться</span>
 <span class="p">}</span>
 </code></pre></div>
 
-<p><code>HAL_Delay()</code> — це цикл «чекай, поки <code>HAL_GetTick()</code> не збільшиться на N». Процесор крутиться
-на місці й не може зробити нічого іншого.</p>
+<p><code>block_for</code> — це цикл «чекай, поки лічильник часу не збільшиться на N». Процесор крутиться на місці
+й не може зробити нічого іншого. <code>HAL_Delay()</code> у C влаштований так само.</p>
 <h3 id="неблокуючий-код-чи-настав-час">Неблокуючий код: «чи настав час?»</h3>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">uint32_t</span><span class="w"> </span><span class="n">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HAL_GetTick</span><span class="p">();</span>
-<span class="k">for</span><span class="w"> </span><span class="p">(;;)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">HAL_GetTick</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">last</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">1000U</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="cm">/* пройшла секунда? */</span>
-<span class="w">        </span><span class="n">last</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1000U</span><span class="p">;</span><span class="w">                     </span><span class="cm">/* наступне спрацювання — рівно через період */</span>
-<span class="w">        </span><span class="n">HAL_GPIO_TogglePin</span><span class="p">(</span><span class="n">LED_PORT</span><span class="p">,</span><span class="w"> </span><span class="n">LED_PIN</span><span class="p">);</span>
+<p>Перший спосіб — без async, як у будь-якому суперциклі:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">last</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Instant</span><span class="p">::</span><span class="n">now</span><span class="p">();</span>
+<span class="k">loop</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">last</span><span class="p">.</span><span class="n">elapsed</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">Duration</span><span class="p">::</span><span class="n">from_millis</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// пройшла секунда?</span>
+<span class="w">        </span><span class="n">last</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">Duration</span><span class="p">::</span><span class="n">from_millis</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span><span class="w">           </span><span class="c1">// наступне спрацювання - рівно через період</span>
+<span class="w">        </span><span class="n">led</span><span class="p">.</span><span class="n">toggle</span><span class="p">();</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">read_button</span><span class="p">();</span><span class="w">                         </span><span class="cm">/* перевіряємо щопроходу, мільйони разів за секунду */</span>
+<span class="w">    </span><span class="n">read_button</span><span class="p">();</span><span class="w"> </span><span class="c1">// перевіряємо щопроходу, мільйони разів за секунду</span>
 <span class="p">}</span>
 </code></pre></div>
 
-<p>Головний цикл не зупиняється: кожна «задача» перевіряє, чи настав її час, і швидко повертає
-керування. У прикладі це загорнуто в <code>struct Every { period_ms; last_ms; }</code> з функцією <code>every_due()</code>.</p>
-<p><strong>Переповнення.</strong> <code>HAL_GetTick()</code> — 32-бітне беззнакове число мілісекунд, через ~49.7 доби воно
+<p>Другий спосіб — async embassy (ти бачив його з <a href="03_probe_rs.html">уроку 3</a>):</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">ticker</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ticker</span><span class="p">::</span><span class="n">every</span><span class="p">(</span><span class="n">Duration</span><span class="p">::</span><span class="n">from_millis</span><span class="p">(</span><span class="mi">250</span><span class="p">));</span><span class="w"> </span><span class="c1">// період без "дрейфу"</span>
+<span class="k">loop</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ticker</span><span class="p">.</span><span class="n">next</span><span class="p">().</span><span class="k">await</span><span class="p">;</span><span class="w"> </span><span class="c1">// задача засинає, процесор вільний для інших задач (або спить у WFE)</span>
+<span class="w">    </span><span class="n">led</span><span class="p">.</span><span class="n">toggle</span><span class="p">();</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>.await</code> — не затримка, а «розбуди мене, коли настане час». Поки задача чекає, виконавець
+(executor) embassy запускає інші задачі, а якщо всі чекають — присипляє ядро до наступного
+переривання. Неблокуючий код тут пише за тебе компілятор: кожна <code>async fn</code> перетворюється на
+скінченний автомат (<a href="../tema-1/18_async.html">тема 1, урок 18</a>).</p>
+<p><strong>Переповнення.</strong> У C <code>HAL_GetTick()</code> — 32-бітний лічильник мілісекунд, через ~49.7 доби він
 повертається в 0. Запис <code>now - last &gt;= period</code> для беззнакових типів працює правильно навіть через
-переповнення (віднімання «по колу», <a href="../tema-2/10_bity.html">тема 2, урок 10</a>).
-А от <code>now &gt;= last + period</code> — ламається. Пиши завжди перший варіант.</p>
-<h3 id="що-таке-переривання">Що таке переривання</h3><div class="widget" data-widget="t3-interrupt-timeline"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
+переповнення (віднімання «по колу», <a href="../tema-2/10_bity.html">тема 2, урок 10</a>), а
+<code>now &gt;= last + period</code> — ламається. У Rust звичайне <code>-</code> на <code>u32</code> при переповненні панікує в debug-збірці,
+тому для такого лічильника пиши <code>now.wrapping_sub(last) &gt;= period</code> (вправа 1). <code>Instant</code> в embassy —
+64-бітний: тіків 32 768 за секунду, переповниться за мільйони років, тож там цієї проблеми немає.</p>
+<h3 id="що-таке-переривання">Що таке переривання</h3>
 <p>Переривання (interrupt) — апаратний сигнал, який змушує процесор <strong>кинути поточну роботу</strong>,
 виконати спеціальну функцію-обробник (ISR, interrupt service routine) і повернутися назад.</p>
 <div class="hl"><pre><span></span><code class="language-text"> main:  ─── код ─── код ─┐                ┌─ код ─── код ───►
@@ -70,99 +84,134 @@
  ISR:                    └── обробник ────┘    (кілька мікросекунд)
 </code></pre></div>
 
-<p>Кожне джерело має свій <strong>вектор</strong> — адресу обробника в таблиці на початку Flash. Таблиця живе у
-<code>startup_stm32f446xx.s</code>: там перелічено імена <code>SysTick_Handler</code>, <code>EXTI15_10_IRQHandler</code>,
-<code>TIM6_DAC_IRQHandler</code>, <code>USART1_IRQHandler</code>... Усі вони «слабкі» і за замовчуванням ведуть у
-нескінченний цикл. Щоб обробити переривання, визначаєш функцію з <strong>точно таким іменем</strong>.</p>
-<p><strong>NVIC</strong> (контролер переривань у ядрі Cortex-M) вирішує, яке переривання дозволене і яке важливіше:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="n">HAL_NVIC_SetPriority</span><span class="p">(</span><span class="n">EXTI15_10_IRQn</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span><span class="w">   </span><span class="cm">/* пріоритет 5 (0 — найвищий, 15 — найнижчий) */</span>
-<span class="n">HAL_NVIC_EnableIRQ</span><span class="p">(</span><span class="n">EXTI15_10_IRQn</span><span class="p">);</span><span class="w">           </span><span class="cm">/* дозволити */</span>
-</code></pre></div>
+<p>Кожне джерело має свій <strong>вектор</strong> — адресу обробника в таблиці на початку Flash. Таблицю будує
+<code>cortex-m-rt</code> разом з PAC: для кожного вектора (<code>EXTI15_10</code>, <code>TIM6_DAC</code>, <code>USART2</code>...) там стоїть або
+твоя функція, або <code>DefaultHandler</code> (за замовчуванням — нескінченний цикл). Щоб обробити переривання,
+пишеш функцію з атрибутом <code>#[interrupt]</code> і <strong>точно таким іменем</strong>, як у таблиці:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">embassy_stm32</span><span class="p">::</span><span class="n">interrupt</span><span class="p">;</span>
 
-<p>Важливіше переривання (менше число) може перервати менш важливе. SysTick у HAL має пріоритет 15
-(<code>TICK_INT_PRIORITY</code>), тобто найнижчий.</p>
-<h3 id="ланцюжок-hal-обробник-irqhandler-callback">Ланцюжок HAL: обробник → IRQHandler → Callback</h3>
-<p>У HAL обробка переривання — три шари:</p>
-<div class="hl"><pre><span></span><code class="language-text"> апаратне переривання EXTI13
-   └─► EXTI15_10_IRQHandler()          &lt;- пишеш ти (ім'я з таблиці векторів)
-         └─► HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_13)   &lt;- HAL: скидає прапорець переривання
-               └─► HAL_GPIO_EXTI_Callback(GPIO_PIN_13) &lt;- пишеш ти: твоя логіка
-</code></pre></div>
-
-<p><code>HAL_GPIO_EXTI_Callback</code> у HAL оголошена як <code>__weak</code> (слабка, порожня) — ти визначаєш свою з тим
-самим іменем. Callback один на ВСІ лінії EXTI, тому всередині перевіряй, який пін спрацював.
-Так само влаштовані таймери (<code>HAL_TIM_IRQHandler</code> → <code>HAL_TIM_PeriodElapsedCallback</code>) і UART
-(<code>HAL_UART_IRQHandler</code> → <code>HAL_UART_RxCpltCallback</code>, урок 10).</p>
-<h3 id="exti-на-кнопці-b1">EXTI на кнопці B1</h3>
-<div class="hl"><pre><span></span><code class="language-c"><span class="n">gpio</span><span class="p">.</span><span class="n">Pin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GPIO_PIN_13</span><span class="p">;</span>
-<span class="n">gpio</span><span class="p">.</span><span class="n">Mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GPIO_MODE_IT_FALLING</span><span class="p">;</span><span class="w">     </span><span class="cm">/* переривання на спадному фронті: HIGH -&gt; LOW = натискання */</span>
-<span class="n">gpio</span><span class="p">.</span><span class="n">Pull</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GPIO_NOPULL</span><span class="p">;</span>
-<span class="n">HAL_GPIO_Init</span><span class="p">(</span><span class="n">GPIOC</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">gpio</span><span class="p">);</span><span class="w">          </span><span class="cm">/* HAL сам вмикає SYSCFG і прив'язує лінію EXTI13 до порту C */</span>
-<span class="n">HAL_NVIC_SetPriority</span><span class="p">(</span><span class="n">EXTI15_10_IRQn</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
-<span class="n">HAL_NVIC_EnableIRQ</span><span class="p">(</span><span class="n">EXTI15_10_IRQn</span><span class="p">);</span>
-</code></pre></div>
-
-<p>Ліній EXTI 16 — по одній на номер піна (EXTI13 — для PC13, або PA13, або PB13: лише один порт на
-номер). Лінії 0–4 мають власні вектори, 5–9 і 10–15 — спільні (<code>EXTI9_5_IRQn</code>, <code>EXTI15_10_IRQn</code>).</p>
-<h3 id="переривання-таймера">Переривання таймера</h3>
-<p>TIM6 — простий («базовий») таймер без виходів, зручний для періодичних подій:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="n">htim6</span><span class="p">.</span><span class="n">Instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TIM6</span><span class="p">;</span>
-<span class="n">htim6</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">Prescaler</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8400</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">      </span><span class="cm">/* 84 МГц / 8400 = 10 кГц */</span>
-<span class="n">htim6</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">Period</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">         </span><span class="cm">/* 10 кГц / 1000 = 10 Гц -&gt; кожні 100 мс */</span>
-<span class="n">HAL_TIM_Base_Init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">htim6</span><span class="p">);</span>
-<span class="n">HAL_NVIC_SetPriority</span><span class="p">(</span><span class="n">TIM6_DAC_IRQn</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
-<span class="n">HAL_NVIC_EnableIRQ</span><span class="p">(</span><span class="n">TIM6_DAC_IRQn</span><span class="p">);</span>
-<span class="n">HAL_TIM_Base_Start_IT</span><span class="p">(</span><span class="o">&amp;</span><span class="n">htim6</span><span class="p">);</span><span class="w">        </span><span class="cm">/* _IT: з перериванням на кожне переповнення */</span>
-
-<span class="kt">void</span><span class="w"> </span><span class="nf">TIM6_DAC_IRQHandler</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">HAL_TIM_IRQHandler</span><span class="p">(</span><span class="o">&amp;</span><span class="n">htim6</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
-
-<span class="kt">void</span><span class="w"> </span><span class="nf">HAL_TIM_PeriodElapsedCallback</span><span class="p">(</span><span class="n">TIM_HandleTypeDef</span><span class="w"> </span><span class="o">*</span><span class="n">htim</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">htim</span><span class="o">-&gt;</span><span class="n">Instance</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">TIM6</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">      </span><span class="cm">/* callback спільний для всіх таймерів */</span>
-<span class="w">        </span><span class="n">g_timer_ticks</span><span class="o">++</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
+<span class="cp">#[interrupt]</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">TIM6_DAC</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// обробник</span>
 <span class="p">}</span>
 </code></pre></div>
 
-<p>На відміну від <code>every_due()</code> у головному циклі, таймерне переривання спрацює вчасно, навіть якщо
-main зайнятий довгим <code>printf</code>. Так у дронах запускають цикл стабілізації з точною частотою.</p>
+<p>Помилишся в імені — у C отримав би тихе зависання в <code>Default_Handler</code>, а тут помилку компіляції:</p>
+<div class="hl"><pre><span></span><code class="language-text">error[E0425]: cannot find value `EXTI13` in module `interrupt`
+</code></pre></div>
+
+<p><strong>NVIC</strong> (контролер переривань у ядрі Cortex-M) вирішує, яке переривання дозволене і яке важливіше:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">nvic</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">unsafe</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">cortex_m</span><span class="p">::</span><span class="n">Peripherals</span><span class="p">::</span><span class="n">steal</span><span class="p">()</span><span class="w"> </span><span class="p">}.</span><span class="n">NVIC</span><span class="p">;</span>
+<span class="k">unsafe</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">nvic</span><span class="p">.</span><span class="n">set_priority</span><span class="p">(</span><span class="n">pac</span><span class="p">::</span><span class="n">Interrupt</span><span class="p">::</span><span class="n">TIM6_DAC</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span><span class="w"> </span><span class="c1">// пріоритет 6 (0 - найвищий, 15 - найнижчий)</span>
+<span class="w">    </span><span class="n">cortex_m</span><span class="p">::</span><span class="n">peripheral</span><span class="p">::</span><span class="n">NVIC</span><span class="p">::</span><span class="n">unmask</span><span class="p">(</span><span class="n">pac</span><span class="p">::</span><span class="n">Interrupt</span><span class="p">::</span><span class="n">TIM6_DAC</span><span class="p">);</span><span class="w"> </span><span class="c1">// дозволити</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>STM32F4 зберігає лише 4 старші біти пріоритету, тому 6 записуємо як <code>6 &lt;&lt; 4</code>. Важливіше переривання
+(менше число) може перервати менш важливе. <code>unmask</code> — <code>unsafe</code>: дозволене переривання може втрутитися
+в критичну секцію, яка на це не розраховує, і компілятор цього не перевірить.</p>
+<h3 id="ланцюжок-embassy-вектор-обробник-embassy-задача">Ланцюжок embassy: вектор → обробник embassy → задача</h3>
+<p>Для периферії, якою керує embassy (EXTI, UART, DMA), обробник уже написаний. Ти лише кажеш, який
+вектор чим обслуговувати:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="n">embassy_stm32</span><span class="p">::</span><span class="n">bind_interrupts</span><span class="o">!</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">Irqs</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">EXTI15_10</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">exti</span><span class="p">::</span><span class="n">InterruptHandler</span><span class="o">&lt;</span><span class="n">interrupt</span><span class="p">::</span><span class="n">typelevel</span><span class="p">::</span><span class="n">EXTI15_10</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">});</span>
+</code></pre></div>
+
+<div class="hl"><pre><span></span><code class="language-text"> апаратне переривання EXTI13
+   └─► EXTI15_10 (вектор)            &lt;- bind_interrupts! поставив сюди обробник embassy
+         └─► exti::InterruptHandler   &lt;- скидає прапорець лінії, будить задачу, що чекає
+               └─► btn.wait_for_falling_edge().await повертається у твоїй задачі
+</code></pre></div>
+
+<p>Твоя логіка виконується <strong>не в перериванні</strong>, а у звичайній задачі. Тому в ній можна друкувати
+<code>info!</code>, чекати <code>Timer</code> і робити довгу роботу — обробник переривання від цього не подовжується.
+Так само влаштовані UART і DMA (<a href="09_protokoly_uart_i2c_spi.html">урок 9</a>).</p>
+<p><code>Irqs</code> — це доказ для компілятора: забудеш прив'язати вектор або прив'яжеш не той — <code>ExtiInput::new</code>
+не скомпілюється:</p>
+<div class="hl"><pre><span></span><code class="language-text">error[E0277]: the trait bound `Irqs: Binding&lt;EXTI15_10, InterruptHandler&lt;EXTI15_10&gt;&gt;` is not satisfied
+</code></pre></div>
+
+<h3 id="exti-на-кнопці-b1">EXTI на кнопці B1</h3>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">btn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ExtiInput</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">PC13</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">EXTI13</span><span class="p">,</span><span class="w"> </span><span class="n">Pull</span><span class="p">::</span><span class="nb">None</span><span class="p">,</span><span class="w"> </span><span class="n">Irqs</span><span class="p">);</span><span class="w"> </span><span class="c1">// на платі вже є підтяжка</span>
+<span class="n">btn</span><span class="p">.</span><span class="n">wait_for_falling_edge</span><span class="p">().</span><span class="k">await</span><span class="p">;</span><span class="w"> </span><span class="c1">// HIGH -&gt; LOW = натискання</span>
+</code></pre></div>
+
+<p>Ліній EXTI 16 — по одній на номер піна (EXTI13 — для PC13, або PA13, або PB13: лише один порт на
+номер). Тому <code>ExtiInput::new</code> забирає і пін, і лінію <code>p.EXTI13</code>: другу кнопку на PA13 з перериванням
+компілятор не дасть створити. Лінії 0–4 мають власні вектори, 5–9 і 10–15 — спільні (<code>EXTI9_5</code>,
+<code>EXTI15_10</code>).</p>
+<h3 id="переривання-таймера">Переривання таймера</h3>
+<p>TIM6 — простий («базовий») таймер без виходів, зручний для періодичних подій. embassy не має для
+нього драйвера з перериванням, тож налаштуємо регістри через PAC (<a href="08_registry.html">урок 8</a> розбирає це
+детально) і напишемо обробник самі:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">fn</span><span class="w"> </span><span class="nf">timer6_init</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">pac</span><span class="p">::</span><span class="n">RCC</span><span class="p">.</span><span class="n">apb1enr</span><span class="p">().</span><span class="n">modify</span><span class="p">(</span><span class="o">|</span><span class="n">w</span><span class="o">|</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">set_tim6en</span><span class="p">(</span><span class="kc">true</span><span class="p">));</span><span class="w"> </span><span class="c1">// тактування TIM6</span>
+<span class="w">    </span><span class="n">pac</span><span class="p">::</span><span class="n">TIM6</span><span class="p">.</span><span class="n">psc</span><span class="p">().</span><span class="n">write_value</span><span class="p">(</span><span class="mi">8400</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">             </span><span class="c1">// 84 МГц / 8400 = 10 кГц</span>
+<span class="w">    </span><span class="n">pac</span><span class="p">::</span><span class="n">TIM6</span><span class="p">.</span><span class="n">arr</span><span class="p">().</span><span class="n">write</span><span class="p">(</span><span class="o">|</span><span class="n">w</span><span class="o">|</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">set_arr</span><span class="p">(</span><span class="mi">1000</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span><span class="w">    </span><span class="c1">// 10 кГц / 1000 = 10 Гц -&gt; кожні 100 мс</span>
+<span class="w">    </span><span class="n">pac</span><span class="p">::</span><span class="n">TIM6</span><span class="p">.</span><span class="n">dier</span><span class="p">().</span><span class="n">modify</span><span class="p">(</span><span class="o">|</span><span class="n">w</span><span class="o">|</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">set_uie</span><span class="p">(</span><span class="kc">true</span><span class="p">));</span><span class="w">      </span><span class="c1">// переривання на кожне переповнення</span>
+<span class="w">    </span><span class="n">pac</span><span class="p">::</span><span class="n">TIM6</span><span class="p">.</span><span class="n">cr1</span><span class="p">().</span><span class="n">modify</span><span class="p">(</span><span class="o">|</span><span class="n">w</span><span class="o">|</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">set_cen</span><span class="p">(</span><span class="kc">true</span><span class="p">));</span><span class="w">       </span><span class="c1">// старт</span>
+<span class="w">    </span><span class="c1">// + пріоритет і дозвіл у NVIC, див. вище</span>
+<span class="p">}</span>
+
+<span class="cp">#[interrupt]</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">TIM6_DAC</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">pac</span><span class="p">::</span><span class="n">TIM6</span><span class="p">.</span><span class="n">sr</span><span class="p">().</span><span class="n">modify</span><span class="p">(</span><span class="o">|</span><span class="n">w</span><span class="o">|</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">set_uif</span><span class="p">(</span><span class="kc">false</span><span class="p">));</span><span class="w"> </span><span class="c1">// скинути прапорець, інакше переривання повториться</span>
+<span class="w">    </span><span class="n">TICKS</span><span class="p">.</span><span class="n">fetch_add</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Ordering</span><span class="p">::</span><span class="n">Relaxed</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>На відміну від перевірки в головному циклі, таймерне переривання спрацює вчасно, навіть якщо main
+зайнятий довгою роботою. Так у дронах запускають цикл стабілізації з точною частотою. В embassy
+є й інший шлях — задача з <code>Ticker</code> на окремому виконавці з вищим пріоритетом
+(<a href="12_embassy_zadachi.html">урок 12</a>).</p>
 <h3 id="правила-для-обробника-переривання">Правила для обробника переривання</h3>
 <ol>
 <li><strong>Коротко.</strong> Мікросекунди, а не мілісекунди. Поставив прапорець, збільшив лічильник — вийшов.</li>
-<li><strong>Без <code>printf</code>, <code>HAL_Delay</code>, <code>HAL_UART_Transmit</code> з очікуванням.</strong> <code>HAL_Delay</code> в обробнику з
-   пріоритетом вищим за SysTick зависне назавжди: тік, на який він чекає, не може статися.</li>
-<li><strong>Спільні змінні — <code>volatile</code>.</strong> Без цього компілятор може «закешувати» змінну в регістрі,
-   і головний цикл ніколи не побачить, що обробник її змінив:</li>
+<li><strong>Без <code>info!</code>, <code>block_for</code>, блокуючого <code>uart.blocking_write</code>.</strong> <code>block_for</code> чекає на лічильник часу,
+   а той оновлює переривання таймера embassy. Якщо твій обробник має вищий пріоритет, він може чекати
+   вічно. <code>.await</code> в обробнику неможливий взагалі: обробник — звичайна <code>fn</code>, не <code>async</code>.</li>
+<li><strong>Спільні змінні — тільки безпечні типи.</strong> У C пишуть <code>volatile</code>, щоб компілятор не «закешував»
+   змінну в регістрі. У Rust <code>static mut</code> вимагає <code>unsafe</code> на кожному доступі, і жодної гарантії від
+   гонки він не дає. Замість нього:</li>
 </ol>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">static</span><span class="w"> </span><span class="k">volatile</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">g_pressed_flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span><span class="w">   </span><span class="cm">/* змінює ISR, читає main */</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">static</span><span class="w"> </span><span class="n">PRESS_COUNT</span><span class="p">:</span><span class="w"> </span><span class="nc">AtomicU32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AtomicU32</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span><span class="w">  </span><span class="c1">// одне число - атомарний тип</span>
+<span class="n">PRESS_COUNT</span><span class="p">.</span><span class="n">fetch_add</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Ordering</span><span class="p">::</span><span class="n">Relaxed</span><span class="p">);</span><span class="w">         </span><span class="c1">// в обробнику</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PRESS_COUNT</span><span class="p">.</span><span class="n">load</span><span class="p">(</span><span class="n">Ordering</span><span class="p">::</span><span class="n">Relaxed</span><span class="p">);</span><span class="w">         </span><span class="c1">// у main</span>
 </code></pre></div>
 
+<p>Атомарні операції на Cortex-M4 — одна інструкція (або пара <code>LDREX</code>/<code>STREX</code>), і їх не можна
+«розірвати» перериванням. Компілятор знає, що таке значення може змінитися будь-коли, тож
+<code>volatile</code> не потрібен.</p>
 <h3 id="критична-секція">Критична секція</h3>
 <p>Якщо головний цикл читає <strong>кілька</strong> пов'язаних змінних, переривання може змінити їх посередині
-читання — отримаємо лічильник від одного натискання, а час від іншого. Рішення — ненадовго заборонити
-переривання:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="n">__disable_irq</span><span class="p">();</span><span class="w">                      </span><span class="cm">/* CMSIS: переривання заборонені */</span>
-<span class="n">g_pressed_flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
-<span class="kt">uint32_t</span><span class="w"> </span><span class="n">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g_press_count</span><span class="p">;</span>
-<span class="kt">uint32_t</span><span class="w"> </span><span class="n">when</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g_last_press_ms</span><span class="p">;</span>
-<span class="n">__enable_irq</span><span class="p">();</span><span class="w">                       </span><span class="cm">/* дозволені знову; пропущене переривання виконається зараз */</span>
+читання — отримаємо лічильник від одного тіку, а час від іншого. Рішення — ненадовго заборонити
+переривання. У Rust це <code>critical_section::with</code>, а дані, які можна читати лише в ній, загортають у
+<code>critical_section::Mutex</code>:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">static</span><span class="w"> </span><span class="n">TIM6_STATS</span><span class="p">:</span><span class="w"> </span><span class="nc">Mutex</span><span class="o">&lt;</span><span class="n">Cell</span><span class="o">&lt;</span><span class="p">(</span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="kt">u64</span><span class="p">)</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Mutex</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">Cell</span><span class="p">::</span><span class="n">new</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)));</span><span class="w"> </span><span class="c1">// (тіків, мс останнього)</span>
+
+<span class="c1">// у main:</span>
+<span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">ticks</span><span class="p">,</span><span class="w"> </span><span class="n">last_ms</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">critical_section</span><span class="p">::</span><span class="n">with</span><span class="p">(</span><span class="o">|</span><span class="n">cs</span><span class="o">|</span><span class="w"> </span><span class="n">TIM6_STATS</span><span class="p">.</span><span class="n">borrow</span><span class="p">(</span><span class="n">cs</span><span class="p">).</span><span class="n">get</span><span class="p">());</span>
 </code></pre></div>
 
-<p>Тримай критичну секцію якомога коротшою — кілька рядків. (Якщо код може викликатися, коли
-переривання вже заборонені, зберігай стан: <code>uint32_t m = __get_PRIMASK(); __disable_irq(); ...
-__set_PRIMASK(m);</code>.)</p>
+<p><code>borrow(cs)</code> вимагає токен <code>cs</code>, який існує лише всередині <code>with</code> — забути заборонити переривання
+неможливо, компілятор не пропустить. На одноядерному Cortex-M <code>with</code> зберігає стан переривань,
+забороняє їх (<code>cpsid i</code>) і після замикання відновлює попередній стан — тобто вкладені секції працюють
+правильно. Тримай критичну секцію якомога коротшою — кілька рядків.</p>
 <h3 id="дребезг-у-перериванні">Дребезг у перериванні</h3>
-<p>Дребезг кнопки породжує кілька фронтів — кілька переривань. У обробнику ігноруємо фронти, що прийшли
-швидше ніж через 50 мс після попереднього прийнятого (порівнюємо <code>HAL_GetTick()</code>).</p>
+<p>Дребезг кнопки породжує кілька фронтів — кілька переривань. У задачі ігноруємо фронти, що прийшли
+швидше ніж через 50 мс після попереднього прийнятого (порівнюємо <code>Instant::now()</code>).</p>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
-<p>Нічого підключати не треба: кнопка B1 і LD2 — на платі.</p>
-<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/lesson07
-pio<span class="w"> </span>run<span class="w"> </span>-t<span class="w"> </span>upload<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pio<span class="w"> </span>device<span class="w"> </span>monitor
+<p>Нічого підключати не треба: кнопка B1 і LD2 — на платі. Повний код —
+<code>code/firmware/examples/lesson07_interrupts.rs</code>.</p>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/firmware
+cargo<span class="w"> </span>run<span class="w"> </span>--release<span class="w"> </span>--example<span class="w"> </span>lesson07_interrupts
 </code></pre></div>
 
-<p><strong>Що маєш побачити:</strong> LD2 рівно блимає 2 рази на секунду. Натискання B1 одразу дає рядок, раз на
-секунду — звіт; лічильник тіків TIM6 росте на 10 щосекунди:</p>
-<div class="hl"><pre><span></span><code class="language-text">Урок 7: натискай B1, LD2 блимає без HAL_Delay
+<p><strong>Що маєш побачити</strong> (очікуваний вивід): LD2 рівно блимає 2 рази на секунду. Натискання B1 одразу
+дає рядок, раз на секунду — звіт; лічильник тіків TIM6 росте на 10 щосекунди:</p>
+<div class="hl"><pre><span></span><code class="language-text">Урок 7: натискай B1, LD2 блимає без блокуючих затримок
 [звіт] час, с: 1, натискань: 0, тіків TIM6: 10
 Натискання #1 о 1532 мс
 [звіт] час, с: 2, натискань: 1, тіків TIM6: 20
@@ -171,12 +220,191 @@ pio<span class="w"> </span>run<span class="w"> </span>-t<span class="w"> </span>
 [звіт] час, с: 3, натискань: 3, тіків TIM6: 30
 </code></pre></div>
 
-<p>Експеримент: додай у кінець циклу <code>HAL_Delay(300);</code> — блимання стане нерівним, звіти запізнюватимуться,
-натискання друкуватимуться із затримкою (але не загубляться — їх зловило переривання!). А тіки TIM6
-так само ростуть на 10 за секунду. Прибери затримку.</p>
+<p>Експеримент: додай у головний цикл після <code>led.toggle();</code> рядок
+<code>embassy_time::block_for(Duration::from_millis(300));</code>. Блимання стане повільним і нерівним, звіти
+запізнюватимуться, а натискання друкуватимуться із затримкою: задача <code>button</code> не може виконатися, поки
+main не віддасть керування на <code>.await</code>. Але натискання не загубляться — фронт зловило переривання EXTI.
+Тіки TIM6 так само ростуть на 10 за секунду. Прибери затримку.</p>
 <p>Вправи на ПК:</p>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>exercises.c<span class="w"> </span>-o<span class="w"> </span>exercises<span class="w"> </span>-lm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/lesson07
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+</code></pre></div><details class="run-example"><summary>Повний код <code>exercises.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Тема 3, урок 7. Вправи: час через переповнення, неблокуючі таймери, обробник кнопки, NVIC.</span>
+<span class="c1">// Збірка: rustc --edition 2024 exercises.rs &amp;&amp; ./exercises</span>
+<span class="c1">// Заміни заглушки з TODO на код, поки не побачиш "Усе зроблено!".</span>
+<span class="cp">#![allow(unused)]</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">near</span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">eps</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">).</span><span class="n">abs</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">eps</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 1 (★): скільки мс минуло від start_ms до now_ms (32-бітний лічильник мілісекунд, як</span>
+<span class="c1">// HAL_GetTick() у C). Через ~49.7 доби він переповнюється (після 4294967295 іде 0).</span>
+<span class="c1">// У Rust `now_ms - start_ms` при переповненні ПАНІКУЄ (у debug-збірці) - потрібне віднімання "по колу":</span>
+<span class="c1">// now_ms.wrapping_sub(start_ms).</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">elapsed_ms</span><span class="p">(</span><span class="n">start_ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">now_ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mi">1</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 2 (★★): чи настав час (минуло щонайменше interval_ms)? НЕ пиши now &gt;= start + interval -</span>
+<span class="c1">// при переповненні це зламається. Використай elapsed_ms().</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">is_time_up</span><span class="p">(</span><span class="n">start_ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">now_ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">interval_ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="kc">false</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 3 (★★): неблокуючий періодичний таймер.</span>
+<span class="c1">// due: якщо минуло &gt;= period_ms від last_ms - last_ms += period_ms (без "дрейфу") і true.</span>
+<span class="c1">// (В embassy те саме робить Ticker::every(..) - з .await замість опитування.)</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Every</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">period_ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
+<span class="w">    </span><span class="n">last_ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Every</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">due</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">now_ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// TODO</span>
+<span class="w">        </span><span class="kc">false</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 4 (★★): скільки разів спрацює таймер з періодом period_ms, якщо головний цикл</span>
+<span class="c1">// викликається кожну 1 мс від 0 до total_ms включно (last_ms = 0 на старті). Використай Every.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">count_runs</span><span class="p">(</span><span class="n">period_ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">total_ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mi">99</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 5 (★★★): логіка обробника кнопки - фільтр і лічильник.</span>
+<span class="c1">// on_edge(now) викликається на кожен фронт. Подію приймаємо, лише якщо з попередньої ПРИЙНЯТОЇ</span>
+<span class="c1">// минуло &gt;= debounce_ms (перша подія приймається завжди - для цього last_accepted_ms: Option).</span>
+<span class="c1">// Прийнята подія: count += 1, last_accepted_ms = Some(now), flag = true.</span>
+<span class="c1">// take_event() - "головний цикл": якщо flag - скидає його і повертає true, інакше false.</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">ButtonIsr</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">debounce_ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
+<span class="w">    </span><span class="n">last_accepted_ms</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">count</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
+<span class="w">    </span><span class="n">flag</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">ButtonIsr</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">new</span><span class="p">(</span><span class="n">debounce_ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Self</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">Self</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">debounce_ms</span><span class="p">,</span>
+<span class="w">            </span><span class="n">last_accepted_ms</span><span class="p">:</span><span class="w"> </span><span class="nb">None</span><span class="p">,</span>
+<span class="w">            </span><span class="n">count</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="n">flag</span><span class="p">:</span><span class="w"> </span><span class="nc">false</span><span class="p">,</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">on_edge</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">now_ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">take_event</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// TODO</span>
+<span class="w">        </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 6 (★★): яке переривання NVIC обслуговує лінію EXTI для піна номер pin (0..15)?</span>
+<span class="c1">// У STM32F4: лінії 0..4 мають окремі вектори "EXTI0".."EXTI4", 5..9 - спільний "EXTI9_5",</span>
+<span class="c1">// 10..15 - спільний "EXTI15_10". Інше -&gt; "?".</span>
+<span class="c1">// (Тому для B1 = PC13 ми прив'язуємо обробник до EXTI15_10 у bind_interrupts!.)</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">exti_irq_name</span><span class="p">(</span><span class="n">pin</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="nb">static</span><span class="w"> </span><span class="kt">str</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="s">""</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 7 (★): частота переривань таймера:</span>
+<span class="c1">// f = f_таймера / ((PSC + 1) * (ARR + 1)), у герцах (дробове число).</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">timer_irq_hz</span><span class="p">(</span><span class="n">timer_clock_hz</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">psc</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">arr</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mf">0.0</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">|</span><span class="n">ok</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[OK]   {name}"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[FAIL] {name}"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">failed</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">};</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">elapsed_ms</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="mi">1500</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="s">"1: звичайний випадок"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">elapsed_ms</span><span class="p">(</span><span class="mi">4_294_967_000</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">496</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"1: через переповнення лічильника"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">elapsed_ms</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"1: нуль"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">is_time_up</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">),</span><span class="w"> </span><span class="s">"2: рівно інтервал"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">is_time_up</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">999</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">),</span><span class="w"> </span><span class="s">"2: ще ні"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">is_time_up</span><span class="p">(</span><span class="mi">4_294_967_000</span><span class="p">,</span><span class="w"> </span><span class="mi">800</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"2: інтервал через переповнення - вже так"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">is_time_up</span><span class="p">(</span><span class="mi">4_294_967_000</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">),</span><span class="w"> </span><span class="s">"2: через переповнення - ще ні"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Every</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">period_ms</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<span class="w">        </span><span class="n">last_ms</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">e</span><span class="p">.</span><span class="n">due</span><span class="p">(</span><span class="mi">50</span><span class="p">),</span><span class="w"> </span><span class="s">"3: 50 мс - рано"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">due</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">last_ms</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="s">"3: 100 мс - так, last_ms = 100"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">e</span><span class="p">.</span><span class="n">due</span><span class="p">(</span><span class="mi">150</span><span class="p">),</span><span class="w"> </span><span class="s">"3: 150 мс - ні"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">e</span><span class="p">.</span><span class="n">due</span><span class="p">(</span><span class="mi">230</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="n">last_ms</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">200</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"3: 230 мс - так, last_ms = 200 (без дрейфу)"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">count_runs</span><span class="p">(</span><span class="mi">250</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="s">"4: 250 мс за 1 с - 4 рази"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">count_runs</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="mi">999</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"4: за 999 мс період 1 с не настав"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">count_runs</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="s">"4: період 3 мс за 10 мс"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ButtonIsr</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">50</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">b</span><span class="p">.</span><span class="n">take_event</span><span class="p">(),</span><span class="w"> </span><span class="s">"5: подій ще немає"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">b</span><span class="p">.</span><span class="n">on_edge</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+<span class="w">    </span><span class="n">b</span><span class="p">.</span><span class="n">on_edge</span><span class="p">(</span><span class="mi">12</span><span class="p">);</span>
+<span class="w">    </span><span class="n">b</span><span class="p">.</span><span class="n">on_edge</span><span class="p">(</span><span class="mi">30</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">"5: дребезг 10/12/30 мс - одна подія"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="n">take_event</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">b</span><span class="p">.</span><span class="n">take_event</span><span class="p">(),</span><span class="w"> </span><span class="s">"5: подія забирається рівно один раз"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">b</span><span class="p">.</span><span class="n">on_edge</span><span class="p">(</span><span class="mi">70</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">take_event</span><span class="p">(),</span><span class="w"> </span><span class="s">"5: через 60 мс - нова подія"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ButtonIsr</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">50</span><span class="p">);</span>
+<span class="w">    </span><span class="n">first</span><span class="p">.</span><span class="n">on_edge</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">first</span><span class="p">.</span><span class="n">count</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"5: перша подія на 5 мс приймається (last_accepted_ms = None)"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">exti_irq_name</span><span class="p">(</span><span class="mi">13</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"EXTI15_10"</span><span class="p">,</span><span class="w"> </span><span class="s">"6: PC13 (кнопка B1) -&gt; EXTI15_10"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">exti_irq_name</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"EXTI0"</span><span class="p">,</span><span class="w"> </span><span class="s">"6: пін 0 -&gt; власний вектор"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">exti_irq_name</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"EXTI9_5"</span><span class="p">,</span><span class="w"> </span><span class="s">"6: пін 7 -&gt; EXTI9_5"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">exti_irq_name</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"?"</span><span class="p">,</span><span class="w"> </span><span class="s">"6: пін 16 -&gt; ?"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">near</span><span class="p">(</span><span class="n">timer_irq_hz</span><span class="p">(</span><span class="mi">84_000_000</span><span class="p">,</span><span class="w"> </span><span class="mi">8399</span><span class="p">,</span><span class="w"> </span><span class="mi">999</span><span class="p">),</span><span class="w"> </span><span class="mf">10.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-9</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"7: TIM6 з уроку: 10 Гц"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">timer_irq_hz</span><span class="p">(</span><span class="mi">84_000_000</span><span class="p">,</span><span class="w"> </span><span class="mi">83</span><span class="p">,</span><span class="w"> </span><span class="mi">999</span><span class="p">),</span><span class="w"> </span><span class="mf">1000.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-9</span><span class="p">),</span><span class="w"> </span><span class="s">"7: 1 кГц"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">near</span><span class="p">(</span><span class="n">timer_irq_hz</span><span class="p">(</span><span class="mi">84_000_000</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">65535</span><span class="p">),</span><span class="w"> </span><span class="mf">1281.7</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"7: без подільника, ARR максимум"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Усе зроблено!"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Ще є над чим попрацювати: {failed}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">std</span><span class="p">::</span><span class="n">process</span><span class="p">::</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
 </code></pre></div>
+</details>
 
 </section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
 <table>
@@ -189,46 +417,47 @@ pio<span class="w"> </span>run<span class="w"> </span>-t<span class="w"> </span>
 </thead>
 <tbody>
 <tr>
-<td>Обробник з іменем не з таблиці (<code>EXTI13_IRQHandler</code>)</td>
-<td>Переривання йде в <code>Default_Handler</code>, плата зависає</td>
-<td>Точне ім'я: <code>EXTI15_10_IRQHandler</code></td>
+<td>Ім'я обробника не з таблиці (<code>fn EXTI13()</code>)</td>
+<td><code>error[E0425]: cannot find value ...</code></td>
+<td>Точне ім'я вектора: <code>EXTI15_10</code>, <code>TIM6_DAC</code></td>
 </tr>
 <tr>
-<td>Забули <code>HAL_NVIC_EnableIRQ</code></td>
+<td>Забули <code>NVIC::unmask</code></td>
 <td>Обробник ніколи не викликається</td>
 <td>Пріоритет + дозвіл у NVIC</td>
 </tr>
 <tr>
-<td>Немає <code>HAL_GPIO_EXTI_IRQHandler</code> в обробнику</td>
-<td>Прапорець не скидається — переривання спрацьовує безкінечно, main «завис»</td>
-<td>Обробник викликає функцію HAL</td>
+<td>Не скинули прапорець (<code>set_uif(false)</code>) в обробнику</td>
+<td>Переривання спрацьовує безкінечно, main «завис»</td>
+<td>Перший рядок обробника — скинути прапорець</td>
 </tr>
 <tr>
-<td><code>printf</code> або <code>HAL_Delay</code> у callback</td>
+<td><code>info!</code> або <code>block_for</code> в обробнику</td>
 <td>Довгі паузи або зависання</td>
-<td>Лише прапорець/лічильник, друк — у main</td>
+<td>Лише прапорець/лічильник, друк — у задачі</td>
 </tr>
 <tr>
-<td>Змінна, спільна з ISR, без <code>volatile</code></td>
-<td>main «не бачить» змін (особливо з оптимізацією)</td>
-<td><code>volatile</code></td>
+<td><code>static mut</code> для даних, спільних з ISR</td>
+<td><code>unsafe</code> скрізь і реальні гонки</td>
+<td><code>AtomicU32</code> або <code>critical_section::Mutex</code></td>
 </tr>
 <tr>
-<td><code>now &gt;= last + period</code></td>
-<td>Зависання таймера через ~49.7 доби</td>
-<td><code>now - last &gt;= period</code></td>
+<td><code>now - last</code> на <code>u32</code> через переповнення</td>
+<td>Паніка в debug, дивні числа в release</td>
+<td><code>now.wrapping_sub(last)</code> або <code>Instant</code></td>
 </tr>
 <tr>
-<td>Два <code>HAL_TIM_PeriodElapsedCallback</code> у різних файлах</td>
-<td>«multiple definition» при лінкуванні</td>
-<td>Один callback, усередині перевіряй <code>htim-&gt;Instance</code></td>
+<td>Не той вектор у <code>bind_interrupts!</code></td>
+<td><code>the trait bound Irqs: Binding&lt;...&gt; is not satisfied</code></td>
+<td>Вектор, що обслуговує лінію піна (вправа 6)</td>
 </tr>
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Файл: <code>code/lesson07/exercises.c</code>. Додатково на платі: перенеси блимання LD2 у
-<code>HAL_TIM_PeriodElapsedCallback</code> (перемикати кожен 5-й тік TIM6) і переконайся, що <code>HAL_Delay(300)</code>
-у головному циклі більше не впливає на рівність блимання.</p>
+<p>Файл: <code>code/lesson07/exercises.rs</code>. Додатково на платі: перенеси блимання LD2 в обробник <code>TIM6_DAC</code>
+(перемикати кожен 5-й тік). <code>Output</code> в обробник не передаси — зроби це через PAC (<code>use pac::gpio::vals::Odr;</code>):
+<code>pac::GPIOA.odr().modify(|w| w.set_odr(5, if w.odr(5) == Odr::HIGH { Odr::LOW } else { Odr::HIGH }))</code>.
+Переконайся, що <code>block_for</code> у головному циклі більше не впливає на рівність блимання.</p>
 <table>
 <thead>
 <tr>
@@ -277,39 +506,41 @@ pio<span class="w"> </span>run<span class="w"> </span>-t<span class="w"> </span>
 </table>
 </section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
 <ol>
-<li>Чому змінну-прапорець, яку змінює обробник переривання, оголошують <code>volatile</code>?</li>
+<li>Чому лічильник, який змінює обробник переривання, роблять <code>AtomicU32</code>, а не <code>static mut u32</code>?</li>
 </ol>
-<details><summary>Відповідь</summary>Щоб компілятор щоразу читав її з пам'яті. Інакше він може тримати копію в регістрі, і головний цикл ніколи не побачить зміну, зроблену обробником.</details>
+<details><summary>Відповідь</summary>Атомарне значення компілятор щоразу читає з пам'яті, а операція `fetch_add` не може бути розірвана перериванням. `static mut` вимагає `unsafe` на кожному доступі й не захищає ні від «закешованого» значення, ні від гонки.</details>
 
 <ol start="2">
-<li>Яку функцію HAL треба викликати в <code>EXTI15_10_IRQHandler</code> і навіщо?</li>
+<li>Що робить обробник, який ставить <code>bind_interrupts!</code> для EXTI15_10?</li>
 </ol>
-<details><summary>Відповідь</summary>`HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_13)`: вона скидає прапорець переривання лінії (інакше воно повторюватиметься нескінченно) і викликає `HAL_GPIO_EXTI_Callback`.</details>
+<details><summary>Відповідь</summary>Скидає прапорець переривання лінії (інакше воно повторюватиметься нескінченно) і будить задачу, що чекає в `wait_for_falling_edge().await`. Твоя логіка виконується вже в задачі.</details>
 
 <ol start="3">
-<li>Що не так з <code>HAL_Delay(10)</code> усередині <code>HAL_GPIO_EXTI_Callback</code>?</li>
+<li>Що не так з <code>block_for(Duration::from_millis(10))</code> усередині <code>#[interrupt] fn TIM6_DAC()</code>?</li>
 </ol>
-<details><summary>Відповідь</summary>Обробник EXTI має пріоритет 5, вищий за SysTick (15). Поки виконується обробник, SysTick не може збільшити лічильник, тож `HAL_Delay` чекатиме вічно.</details>
+<details><summary>Відповідь</summary>Обробник займе 10 мс замість мікросекунд. І `block_for` чекає на лічильник часу embassy, який оновлює інше переривання: якщо воно не може перервати наш обробник, чекання буде вічним.</details>
 
 <ol start="4">
-<li>Чим переривання TIM6 краще за <code>every_due()</code> у головному циклі?</li>
+<li>Чим переривання TIM6 краще за перевірку «чи настав час» у головному циклі?</li>
 </ol>
-<details><summary>Відповідь</summary>Воно спрацьовує точно за часом, незалежно від того, чим зайнятий головний цикл (довгий `printf`, обмін з датчиком). `every_due()` перевіряється лише тоді, коли до нього дійде черга.</details>
+<details><summary>Відповідь</summary>Воно спрацьовує точно за часом, незалежно від того, чим зайнятий головний цикл (довгий друк, обмін з датчиком). Перевірка в циклі виконується лише тоді, коли до неї дійде черга.</details>
 
 </section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
 <ul>
-<li><code>HAL_Delay()</code> блокує все; у прошивці — неблокуючі перевірки <code>HAL_GetTick() - last &gt;= period</code>.</li>
-<li>Переривання: вектор у таблиці (<code>startup_*.s</code>) → твій <code>xxx_IRQHandler</code> → функція HAL → твій <code>Callback</code>.</li>
-<li>NVIC: <code>HAL_NVIC_SetPriority</code> + <code>HAL_NVIC_EnableIRQ</code>; менше число — вищий пріоритет.</li>
-<li>EXTI на PC13: <code>GPIO_MODE_IT_FALLING</code>, <code>EXTI15_10_IRQHandler</code>; таймер: <code>HAL_TIM_Base_Start_IT</code>.</li>
-<li>Обробник — короткий, без <code>printf</code>/<code>HAL_Delay</code>; спільні змінні <code>volatile</code>, групове читання — у критичній секції.</li>
+<li>Блокуюча затримка зупиняє все; у прошивці — <code>Ticker</code>/<code>Timer::after(..).await</code> або перевірка
+  <code>last.elapsed() &gt;= period</code>; для <code>u32</code>-лічильника — <code>wrapping_sub</code>.</li>
+<li>Переривання: вектор у таблиці (<code>cortex-m-rt</code>) → <code>#[interrupt] fn ІМ'Я()</code> або обробник embassy через
+  <code>bind_interrupts!</code> → твоя задача прокидається на <code>.await</code>.</li>
+<li>NVIC: <code>set_priority</code> + <code>unmask</code>; менше число — вищий пріоритет; у F4 пріоритет у 4 старших бітах.</li>
+<li>EXTI на PC13: <code>ExtiInput::new(p.PC13, p.EXTI13, Pull::None, Irqs)</code>, вектор <code>EXTI15_10</code>.</li>
+<li>Обробник — короткий, без <code>info!</code>/<code>block_for</code>; спільні дані — <code>Atomic*</code> або <code>critical_section::Mutex</code>.</li>
 </ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="06_acp.html">← Урок 6. АЦП (ADC): вимірювання напруги батареї, потенціометр</a><a class="next" href="08_registry.html">Урок 8. Регістри мікроконтролера, бітові операції →</a></nav>
   </main>
   <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
 </div>
-<script>window.LESSON = {"topic": "tema-3", "id": "07", "title": "Урок 7. Переривання та неблокуючий код (замість HAL_Delay)", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14"]};</script>
+<script>window.LESSON = {"topic": "tema-3", "id": "07", "title": "Урок 7. Переривання та неблокуючий код (замість блокуючих затримок)", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14"]};</script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/runner.js" defer></script>
-<script src="../assets/widgets/t3-interrupt-timeline.js" defer></script>
+
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 13. Надійність: watchdog, обробка збоїв, логування · Embedded Dev C</title>
+<title>Урок 13. Надійність: watchdog, обробка збоїв, логування · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,19 +13,19 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_elektronika.html"><span class="nav-num">1</span><span class="nav-name">Електроніка для програміста: напруга, струм, резистор, макетна плата, мультиметр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_mikrokontroler.html"><span class="nav-num">2</span><span class="nav-name">Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_platformio.html"><span class="nav-num">3</span><span class="nav-name">Середовище PlatformIO, serial monitor, перша прошивка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_gpio.html"><span class="nav-num">4</span><span class="nav-name">GPIO: світлодіод, кнопка, усунення дребезгу</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_taimery_shim.html"><span class="nav-num">5</span><span class="nav-name">Таймери та ШІМ (PWM): яскравість, сервопривід, мотор через ESC</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_acp.html"><span class="nav-num">6</span><span class="nav-name">АЦП (ADC): вимірювання напруги батареї, потенціометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_pereryvannya.html"><span class="nav-num">7</span><span class="nav-name">Переривання та неблокуючий код (замість HAL_Delay)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_registry.html"><span class="nav-num">8</span><span class="nav-name">Регістри мікроконтролера, бітові операції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_protokoly_uart_i2c_spi.html"><span class="nav-num">9</span><span class="nav-name">Протоколи UART, I2C, SPI: підключення датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_datchyky.html"><span class="nav-num">10</span><span class="nav-name">Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pamyat.html"><span class="nav-num">11</span><span class="nav-name">Пам&#x27;ять на мікроконтролері: Flash, RAM, стек</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_freertos.html"><span class="nav-num">12</span><span class="nav-name">Основи RTOS (FreeRTOS): задачі, черги, пріоритети</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_nadiynist.html" aria-current="page"><span class="nav-num">13</span><span class="nav-name">Надійність: watchdog, обробка збоїв, логування</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_mini_proekt_telemetriya.html"><span class="nav-num">14</span><span class="nav-name">Міні-проєкт: телеметрійний модуль (датчики → UART → ПК)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_elektronika.html"><span class="nav-num">1</span><span class="nav-name">Електроніка для програміста: напруга, струм, резистор, макетна плата, мультиметр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_mikrokontroler.html"><span class="nav-num">2</span><span class="nav-name">Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_probe_rs.html"><span class="nav-num">3</span><span class="nav-name">Cargo і probe-rs: крос-компіляція, логи defmt, перша прошивка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_gpio.html"><span class="nav-num">4</span><span class="nav-name">GPIO: світлодіод, кнопка, усунення дребезгу</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_taimery_shim.html"><span class="nav-num">5</span><span class="nav-name">Таймери та ШІМ (PWM): яскравість, сервопривід, мотор через ESC</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_acp.html"><span class="nav-num">6</span><span class="nav-name">АЦП (ADC): вимірювання напруги батареї, потенціометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_pereryvannya.html"><span class="nav-num">7</span><span class="nav-name">Переривання та неблокуючий код (замість блокуючих затримок)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_registry.html"><span class="nav-num">8</span><span class="nav-name">Регістри мікроконтролера, бітові операції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_protokoly_uart_i2c_spi.html"><span class="nav-num">9</span><span class="nav-name">Протоколи UART, I2C, SPI: підключення датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_datchyky.html"><span class="nav-num">10</span><span class="nav-name">Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pamyat.html"><span class="nav-num">11</span><span class="nav-name">Пам&#x27;ять на мікроконтролері: Flash, RAM, стек</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_embassy_zadachi.html"><span class="nav-num">12</span><span class="nav-name">Багатозадачність: задачі embassy, черги, пріоритети</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_nadiynist.html" aria-current="page"><span class="nav-num">13</span><span class="nav-name">Надійність: watchdog, обробка збоїв, логування</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_mini_proekt_telemetriya.html"><span class="nav-num">14</span><span class="nav-name">Міні-проєкт: телеметрійний модуль (датчики → UART → ПК)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
     <p class="crumbs"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><h1><span class="lesson-num">Урок 13</span> Надійність: watchdog, обробка збоїв, логування</h1><p class="lesson-meta">Тема 3 · аудиторія 2 год · самостійно 3 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-3-embedded/code/lesson13" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-3-embedded/13_nadiynist.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
-<li>Що таке незалежний сторожовий таймер IWDG і як його налаштувати в HAL: <code>HAL_IWDG_Init</code>, <code>HAL_IWDG_Refresh</code>.</li>
-<li>Як дізнатися причину останнього скидання: <code>__HAL_RCC_GET_FLAG(RCC_FLAG_IWDGRST)</code> та інші прапорці.</li>
+<li>Що таке незалежний сторожовий таймер IWDG і як його налаштувати в embassy: <code>IndependentWatchdog::new</code>, <code>unleash</code>, <code>pet</code>.</li>
+<li>Як дізнатися причину останнього скидання: регістр <code>RCC_CSR</code> через PAC (<code>pac::RCC.csr()</code>).</li>
 <li>Як пережити збій датчика: стани OK / DEGRADED / FAILED, перевірка правдоподібності, перезапуск I2C.</li>
-<li>Як вести лог з рівнями і часом.</li>
+<li>Як вести лог з рівнями і часом: <code>defmt::debug!/info!/warn!/error!</code> і фільтр <code>DEFMT_LOG</code>.</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
 <p>Дрон у повітрі не можна «перезавантажити кнопкою». Зависла шина I2C, зіпсований пакет, нескінченний
@@ -33,7 +33,7 @@
 перезапусків у логах і failsafe-стани для кожного датчика. Support Engineer, отримавши «дрон дивно
 поводився», першим ділом дивиться лог: причина скидання, стан датчиків, час подій.</p>
 </section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
-<h3 id="watchdog-сторожовий-таймер">Watchdog — сторожовий таймер</h3><div class="widget" data-widget="t3-watchdog"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
+<h3 id="watchdog-сторожовий-таймер">Watchdog — сторожовий таймер</h3>
 <p>Watchdog — апаратний таймер, який рахує до нуля і, дійшовши, <strong>перезапускає мікроконтролер</strong>.
 Програма має регулярно його «підгодовувати», повідомляючи «я жива».</p>
 <div class="hl"><pre><span></span><code class="language-text"> нормальна робота:   цикл → refresh → цикл → refresh → цикл → refresh ...   (таймер не доходить до 0)
@@ -46,19 +46,20 @@
 спрацює, навіть якщо зламалось основне тактування. Увімкнений IWDG вимкнути програмно неможливо —
 лише скиданням. (Є ще віконний WWDG — він вимагає «годувати» не раніше і не пізніше певного вікна;
 нам вистачить IWDG.)</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="n">IWDG_HandleTypeDef</span><span class="w"> </span><span class="n">hiwdg</span><span class="p">;</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">embassy_stm32</span><span class="p">::</span><span class="n">wdg</span><span class="p">::</span><span class="n">IndependentWatchdog</span><span class="p">;</span>
 
-<span class="n">hiwdg</span><span class="p">.</span><span class="n">Instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IWDG</span><span class="p">;</span>
-<span class="n">hiwdg</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">Prescaler</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IWDG_PRESCALER_64</span><span class="p">;</span><span class="w">   </span><span class="cm">/* 32 кГц / 64 = 500 Гц */</span>
-<span class="n">hiwdg</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">Reload</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2000</span><span class="p">;</span><span class="w">                   </span><span class="cm">/* 2000 тіків / 500 Гц = 4 с (максимум 4095) */</span>
-<span class="n">HAL_IWDG_Init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hiwdg</span><span class="p">);</span><span class="w">                      </span><span class="cm">/* з цієї миті IWDG рахує і не зупиниться */</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">wdg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IndependentWatchdog</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">IWDG</span><span class="p">,</span><span class="w"> </span><span class="mi">4_000_000</span><span class="p">);</span><span class="w"> </span><span class="c1">// тайм-аут у мікросекундах: 4 с</span>
+<span class="n">wdg</span><span class="p">.</span><span class="n">unleash</span><span class="p">();</span><span class="w">                     </span><span class="c1">// з цієї миті IWDG рахує і не зупиниться</span>
 
-<span class="k">for</span><span class="w"> </span><span class="p">(;;)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="cm">/* ... уся робота ... */</span>
-<span class="w">    </span><span class="n">HAL_IWDG_Refresh</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hiwdg</span><span class="p">);</span><span class="w">               </span><span class="cm">/* в одному місці, в кінці циклу */</span>
+<span class="k">loop</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// ... уся робота ...</span>
+<span class="w">    </span><span class="n">wdg</span><span class="p">.</span><span class="n">pet</span><span class="p">();</span><span class="w">                     </span><span class="c1">// "погладити": в одному місці, в кінці циклу</span>
+<span class="w">    </span><span class="n">ticker</span><span class="p">.</span><span class="n">next</span><span class="p">().</span><span class="k">await</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
 
+<p><code>new</code> сам підбирає дільник (prescaler) і значення перезавантаження (reload) — найменший дільник, при
+якому тайм-аут влазить у 12-бітний лічильник (вправа 2). Апаратно все зводиться до двох чисел:</p>
 <div class="hl"><pre><span></span><code class="language-text"> тайм-аут = (Reload + 1) × Prescaler / 32000 с
 </code></pre></div>
 
@@ -67,61 +68,69 @@
 стає небезпечним. Увага: частота LSI неточна (за даташитом приблизно 17–47 кГц), тож «4 с» на практиці —
 від ~3 до ~6 с. Закладай запас.</p>
 <p><strong>Налагодження.</strong> Коли налагоджувач зупиняє програму на точці зупинки, IWDG за замовчуванням продовжує
-рахувати і через 4 с перезапустить чип. <code>__HAL_DBGMCU_FREEZE_IWDG()</code> на старті «заморожує» IWDG,
-поки ядро зупинене налагоджувачем.</p>
+рахувати і через 4 с перезапустить чип. Окремої функції для цього в embassy немає, тому пишемо в регістр
+через PAC: <code>pac::DBGMCU.apb1fzr().modify(|w| w.set_iwdg(true))</code> на старті «заморожує» IWDG, поки ядро
+зупинене налагоджувачем.</p>
 <p><strong>Правила:</strong></p>
 <ul>
-<li><code>HAL_IWDG_Refresh</code> — в одному місці головного циклу, а не в кожній функції і <strong>ніколи</strong> в перериванні
-  таймера (інакше переривання «годуватиме» watchdog навіть при завислому головному циклі).</li>
-<li>У FreeRTOS watchdog годує окрема задача низького пріоритету, яка перевіряє, що всі інші задачі
-  «відзвітувались» за період.</li>
+<li><code>wdg.pet()</code> — в одному місці головного циклу, а не в кожній функції і <strong>ніколи</strong> в перериванні
+  таймера чи в окремій задачі на <code>Ticker</code> (вони працюватимуть і тоді, коли головна робота зависла).</li>
+<li>З кількома задачами (<a href="12_embassy_zadachi.html">урок 12</a>) watchdog годує одна задача-сторож, яка
+  перевіряє, що всі інші задачі «відзвітувались» за період (наприклад, лічильники в <code>AtomicU32</code>).</li>
 <li>Після перезапуску через watchdog прошивка має стартувати в <strong>безпечному</strong> стані (мотори вимкнені).</li>
 </ul>
 <h3 id="причина-скидання">Причина скидання</h3>
-<p>Регістр <code>RCC-&gt;CSR</code> запам'ятовує, чому стався останній старт. HAL читає його макросом:</p>
+<p>Регістр <code>RCC_CSR</code> запам'ятовує, чому стався останній старт. Готової функції в embassy немає — читаємо
+регістр через PAC, як в <a href="08_registry.html">уроці 8</a>:</p>
 <table>
 <thead>
 <tr>
-<th>Прапорець</th>
+<th>Біт RM (метод PAC)</th>
 <th>Причина</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>RCC_FLAG_IWDGRST</code></td>
+<td><code>IWDGRSTF</code> (<code>wdgrstf()</code>)</td>
 <td>спрацював IWDG — зависання!</td>
 </tr>
 <tr>
-<td><code>RCC_FLAG_WWDGRST</code></td>
+<td><code>WWDGRSTF</code> (<code>wwdgrstf()</code>)</td>
 <td>спрацював віконний watchdog</td>
 </tr>
 <tr>
-<td><code>RCC_FLAG_SFTRST</code></td>
-<td>програмне скидання <code>NVIC_SystemReset()</code></td>
+<td><code>SFTRSTF</code> (<code>sftrstf()</code>)</td>
+<td>програмне скидання <code>cortex_m::peripheral::SCB::sys_reset()</code></td>
 </tr>
 <tr>
-<td><code>RCC_FLAG_PORRST</code> / <code>RCC_FLAG_BORRST</code></td>
+<td><code>PORRSTF</code> / <code>BORRSTF</code> (<code>porrstf()</code> / <code>borrstf()</code>)</td>
 <td>увімкнення живлення / просідання напруги</td>
 </tr>
 <tr>
-<td><code>RCC_FLAG_PINRST</code></td>
+<td><code>PINRSTF</code> (<code>padrstf()</code>)</td>
 <td>кнопка RESET (пін NRST); часто й перезапуск програматором після прошивки</td>
 </tr>
 <tr>
-<td><code>RCC_FLAG_LPWRRST</code></td>
+<td><code>LPWRRSTF</code> (<code>lpwrrstf()</code>)</td>
 <td>помилка режиму низького споживання</td>
 </tr>
 </tbody>
 </table>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">bool</span><span class="w"> </span><span class="n">by_watchdog</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">__HAL_RCC_GET_FLAG</span><span class="p">(</span><span class="n">RCC_FLAG_IWDGRST</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0U</span><span class="p">;</span>
-<span class="n">__HAL_RCC_CLEAR_RESET_FLAGS</span><span class="p">();</span><span class="w">     </span><span class="cm">/* обов'язково скинути, інакше прапорці «доживуть» до наступного старту */</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">embassy_stm32</span><span class="p">::</span><span class="n">pac</span><span class="p">;</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="n">csr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pac</span><span class="p">::</span><span class="n">RCC</span><span class="p">.</span><span class="n">csr</span><span class="p">().</span><span class="n">read</span><span class="p">();</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">by_watchdog</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">csr</span><span class="p">.</span><span class="n">wdgrstf</span><span class="p">();</span>
+<span class="n">pac</span><span class="p">::</span><span class="n">RCC</span><span class="p">.</span><span class="n">csr</span><span class="p">().</span><span class="n">modify</span><span class="p">(</span><span class="o">|</span><span class="n">w</span><span class="o">|</span><span class="w"> </span><span class="n">w</span><span class="p">.</span><span class="n">set_rmvf</span><span class="p">(</span><span class="kc">true</span><span class="p">));</span><span class="w"> </span><span class="c1">// обов'язково скинути, інакше прапорці «доживуть» до наступного старту</span>
 </code></pre></div>
 
+<p>Назви методів PAC узяті з SVD-файлу виробника і подекуди відрізняються від довідника (reference manual,
+RM): <code>wdgrstf</code> замість <code>IWDGRSTF</code>, <code>padrstf</code> замість <code>PINRSTF</code>. Якщо метод «не знаходиться» —
+шукай за номером біта в RM.</p>
 <p>Дві тонкощі: (1) при скиданні від watchdog або програмі <strong>теж</strong> встановлюється <code>PINRST</code> (внутрішній
 сигнал скидання йде через пін NRST), тому перевіряй спершу IWDG/WWDG/SFT, а PIN — останнім;
-(2) прапорці накопичуються, поки їх не скинути, — тому <code>CLEAR</code> одразу після читання.</p>
+(2) прапорці накопичуються, поки їх не скинути, — тому <code>RMVF</code> одразу після читання.</p>
 <h3 id="обробка-збоїв-датчика">Обробка збоїв датчика</h3>
-<p>Датчик може: (1) не відповідати (I2C NACK → <code>HAL_ERROR</code>), (2) повертати сміття (0, 0xFFFF, фізично
+<p>Датчик може: (1) не відповідати (I2C NACK → <code>Err(i2c::Error::Nack)</code>), (2) повертати сміття (0, 0xFFFF, фізично
 неможливі значення), (3) «замерзнути» (одне й те саме значення). Тому кожен показ перевіряємо:</p>
 <table>
 <thead>
@@ -133,7 +142,7 @@
 <tbody>
 <tr>
 <td>Чи відповів пристрій</td>
-<td><code>bmp280_read(...) == HAL_OK</code></td>
+<td><code>bmp.read(&amp;mut bus)</code> повернув <code>Ok</code></td>
 </tr>
 <tr>
 <td>Чи значення правдоподібне</td>
@@ -165,14 +174,17 @@
 <p>Одиничний збій — не привід панікувати; серія — привід. Лічильник <strong>поспіль</strong> скидається після першого
 доброго читання.</p>
 <p><strong>Перезапуск I2C.</strong> Якщо під час обміну висмикнути дріт, периферія I2C STM32 може «застрягти» в стані
-BUSY, і всі наступні <code>HAL_I2C_Mem_Read</code> повертатимуть помилку, навіть коли дріт повернуто. Перед
-реініціалізацією датчика ми повністю перезапускаємо блок:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="n">HAL_I2C_DeInit</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hi2c1</span><span class="p">);</span>
-<span class="n">__HAL_RCC_I2C1_FORCE_RESET</span><span class="p">();</span><span class="w">      </span><span class="cm">/* апаратне скидання блоку I2C1 */</span>
-<span class="n">__HAL_RCC_I2C1_RELEASE_RESET</span><span class="p">();</span>
-<span class="n">i2c1_init</span><span class="p">();</span>
+BUSY, і всі наступні читання повертатимуть помилку, навіть коли дріт повернуто. Перед реініціалізацією
+датчика ми повністю перезапускаємо блок. В embassy це робить сам драйвер: <code>drop</code> вимикає периферію, а
+<code>I2c::new_blocking</code> вмикає її з апаратним скиданням. Щоб створювати драйвер знову і знову, передаємо
+периферію і піни не назавжди (<code>p.I2C1</code>), а «позиченими» (<code>p.I2C1.reborrow()</code>):</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">bus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">I2c</span><span class="p">::</span><span class="n">new_blocking</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">I2C1</span><span class="p">.</span><span class="n">reborrow</span><span class="p">(),</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">PB8</span><span class="p">.</span><span class="n">reborrow</span><span class="p">(),</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">PB9</span><span class="p">.</span><span class="n">reborrow</span><span class="p">(),</span><span class="w"> </span><span class="n">cfg</span><span class="p">);</span>
+<span class="c1">// ... обрив, датчик у FAILED ...</span>
+<span class="nb">drop</span><span class="p">(</span><span class="n">bus</span><span class="p">);</span><span class="w">                                                     </span><span class="c1">// вимкнути блок I2C1</span>
+<span class="n">bus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">I2c</span><span class="p">::</span><span class="n">new_blocking</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">I2C1</span><span class="p">.</span><span class="n">reborrow</span><span class="p">(),</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">PB8</span><span class="p">.</span><span class="n">reborrow</span><span class="p">(),</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">PB9</span><span class="p">.</span><span class="n">reborrow</span><span class="p">(),</span><span class="w"> </span><span class="n">cfg</span><span class="p">);</span><span class="w"> </span><span class="c1">// скидання + init</span>
 </code></pre></div>
 
+<p>Ще одна страховка — <code>cfg.timeout</code>: блокуючий драйвер чекає на шину не вічно, а повертає <code>Err(Timeout)</code>.</p>
 <p>(Повна процедура відновлення шини ще й «прокачує» SCL 9 імпульсами вручну, щоб датчик, який завис
 посеред байта, відпустив SDA. Для навчального стенда вистачає скидання блоку.)</p>
 <h3 id="логування-з-рівнями">Логування з рівнями</h3>
@@ -207,49 +219,239 @@ BUSY, і всі наступні <code>HAL_I2C_Mem_Read</code> повертат�
 </tr>
 </tbody>
 </table>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">log_msg</span><span class="p">(</span><span class="n">LogLevel</span><span class="w"> </span><span class="n">level</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">fmt</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">level</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">LOG_THRESHOLD</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="k">return</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">text</span><span class="p">[</span><span class="mi">96</span><span class="p">];</span>
-<span class="w">    </span><span class="kt">va_list</span><span class="w"> </span><span class="n">ap</span><span class="p">;</span>
-<span class="w">    </span><span class="n">va_start</span><span class="p">(</span><span class="n">ap</span><span class="p">,</span><span class="w"> </span><span class="n">fmt</span><span class="p">);</span>
-<span class="w">    </span><span class="n">vsnprintf</span><span class="p">(</span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="w"> </span><span class="n">text</span><span class="p">,</span><span class="w"> </span><span class="n">fmt</span><span class="p">,</span><span class="w"> </span><span class="n">ap</span><span class="p">);</span><span class="w">      </span><span class="cm">/* як printf, але в буфер і безпечно */</span>
-<span class="w">    </span><span class="n">va_end</span><span class="p">(</span><span class="n">ap</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HAL_GetTick</span><span class="p">();</span>
-<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"[%6lu.%03lu] %s: %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">ms</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1000U</span><span class="p">,</span><span class="w"> </span><span class="n">ms</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">1000U</span><span class="p">,</span><span class="w"> </span><span class="n">LEVEL_NAMES</span><span class="p">[</span><span class="n">level</span><span class="p">],</span><span class="w"> </span><span class="n">text</span><span class="p">);</span>
-<span class="p">}</span>
+<p>У <code>defmt</code> рівні вже є — це п'ять макросів: <code>trace!</code>, <code>debug!</code>, <code>info!</code>, <code>warn!</code>, <code>error!</code>:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">defmt</span><span class="p">::{</span><span class="n">debug</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="p">,</span><span class="w"> </span><span class="n">info</span><span class="p">,</span><span class="w"> </span><span class="n">warn</span><span class="p">};</span>
+
+<span class="n">debug</span><span class="o">!</span><span class="p">(</span><span class="s">"BMP280: ініціалізація не вдалася"</span><span class="p">);</span>
+<span class="n">warn</span><span class="o">!</span><span class="p">(</span><span class="s">"BMP280: {} -&gt; {}"</span><span class="p">,</span><span class="w"> </span><span class="n">old</span><span class="p">,</span><span class="w"> </span><span class="n">new</span><span class="p">);</span><span class="w">          </span><span class="c1">// SensorState має #[derive(defmt::Format)]</span>
+<span class="n">error</span><span class="o">!</span><span class="p">(</span><span class="s">"Старт. Причина скидання: {=str}"</span><span class="p">,</span><span class="w"> </span><span class="n">cause</span><span class="p">);</span>
 </code></pre></div>
 
-<p>Функція зі змінною кількістю аргументів (<code>...</code>, <code>va_list</code>, <code>vsnprintf</code> з <code>&lt;stdarg.h&gt;</code>) — так влаштований
-і сам <code>printf</code>. Кожен рядок — з часом від старту: без часу лог майже марний. Логи в embedded пишуть у
+<p>Поріг задає змінна <code>DEFMT_LOG</code> у <code>.cargo/config.toml</code> (у нас <code>info</code>). Фільтр працює <strong>під час
+компіляції</strong>: <code>debug!</code> при порозі <code>info</code> просто не потрапляє у прошивку і не займає ні Flash, ні часу.
+Зробити детальніший лог для однієї збірки: <code>DEFMT_LOG=debug cargo run --release --example lesson13_watchdog</code>.</p>
+<p>Мітку часу в кожен рядок додає <code>embassy-time</code> — фіча <code>defmt-timestamp-uptime</code> у <code>Cargo.toml</code> (мікросекунди
+від старту). Без часу лог майже марний. А форматування рядка (<code>{}</code>, ширина, нулі) <code>defmt</code> робить на ПК,
+у <code>probe-rs</code>: плата шле лише номер рядка й сирі аргументи, тому лог дешевий навіть у швидкому циклі. Логи в embedded пишуть у
 консоль (під час налагодження), на SD-карту або у Flash («чорна скринька»), відправляють телеметрією.
-Логування не повинно саме ламати систему: короткі повідомлення, статичний буфер.</p>
+Там, де ПК немає (лог на SD-карту, телеметрія), рядок форматують на самій платі — як у вправі 7, але
+в статичний буфер (<code>heapless::String</code> або <code>core::fmt::Write</code>), а не в <code>String</code> з купи. Логування не
+повинно саме ламати систему: короткі повідомлення, жодних алокацій.</p>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
 <p>Схема: BMP280 на I2C1 (VCC → 3V3, GND → GND, SDA → D14, SCL → D15).</p>
-<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/lesson13
-pio<span class="w"> </span>run<span class="w"> </span>-t<span class="w"> </span>upload<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pio<span class="w"> </span>device<span class="w"> </span>monitor
+<p>Повний код — <code>code/firmware/examples/lesson13_watchdog.rs</code>. Лог іде через defmt у <code>probe-rs</code>, а символ
+<code>h</code> вводимо в терміналі консолі USART2 (<code>tio /dev/ttyACM0</code>, як в уроці 9).</p>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/firmware
+cargo<span class="w"> </span>run<span class="w"> </span>--release<span class="w"> </span>--example<span class="w"> </span>lesson13_watchdog
 </code></pre></div>
 
-<p><strong>Що маєш побачити:</strong> раз на секунду — тиск. Висмикни дріт SDA → DEGRADED → FAILED, встав назад →
-через ≤ 2 с OK. Введи <code>h</code> — через ~4 с плата перезапуститься, і перший рядок скаже про watchdog:</p>
-<div class="hl"><pre><span></span><code class="language-text">[     0.304] INFO: Старт. Причина скидання: кнопка RESET (пін NRST) або перепрошивка
-[     1.304] INFO: тиск 100734 Па, стан OK, збоїв поспіль 0
-[     4.104] WARN: BMP280: OK -&gt; DEGRADED
-[     4.504] ERROR: BMP280: DEGRADED -&gt; FAILED
-[     5.304] WARN: тиск 100734 Па, стан FAILED, збоїв поспіль 5
-[     6.605] INFO: BMP280: FAILED -&gt; OK
-[     9.012] WARN: Імітуємо зависання: нескінченний цикл без HAL_IWDG_Refresh()
-[     0.304] ERROR: Старт. Причина скидання: IWDG (незалежний watchdog — зависання!)
+<p><strong>Що маєш побачити</strong> (очікуваний вивід): раз на секунду — тиск. Висмикни дріт SDA → Degraded → Failed,
+встав назад → через ≤ 2 с Ok. Введи <code>h</code> — через ~4 с плата перезапуститься, і перший рядок скаже про watchdog:</p>
+<div class="hl"><pre><span></span><code class="language-text">0.000030 [INFO ] Старт. Причина скидання: кнопка RESET (пін NRST) або перепрошивка
+1.006104 [INFO ] тиск 100734 Па, стан Ok, збоїв поспіль 0
+4.106323 [WARN ] BMP280: Ok -&gt; Degraded
+4.506347 [ERROR] BMP280: Degraded -&gt; Failed
+5.006378 [WARN ] тиск 100734 Па, стан Failed, збоїв поспіль 5
+6.606445 [INFO ] BMP280: Failed -&gt; Ok
+9.012512 [WARN ] Імітуємо зависання: нескінченний цикл без wdg.pet()
+0.000030 [ERROR] Старт. Причина скидання: IWDG (незалежний watchdog - зависання!)
 </code></pre></div>
 
+<p>Після перезапуску від watchdog <code>probe-rs</code> може втратити зв'язок з RTT — тоді перезапусти
+<code>cargo run</code>, не стираючи прапорців (вони скидаються лише в самій прошивці).</p>
 <p>Одразу після прошивки причина буде «кнопка RESET або перепрошивка» або «програмне скидання» — залежить
 від того, як програматор перезапускає чип; якщо висмикнути й вставити USB — «увімкнення живлення».
-Точні часи в тебе будуть інші (плату під час підготовки курсу не запускали).</p>
+Точні часи і формат мітки часу в тебе будуть інші (плату під час підготовки курсу не запускали).</p>
 <p>Вправи на ПК:</p>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>exercises.c<span class="w"> </span>-o<span class="w"> </span>exercises<span class="w"> </span>-lm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/lesson13
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+</code></pre></div><details class="run-example"><summary>Повний код <code>exercises.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Тема 3, урок 13. Вправи: тайм-аут IWDG, причина скидання, стан датчика, логування.</span>
+<span class="c1">// Плата не потрібна: це логіка embedded-коду, яку перевіряємо на ПК.</span>
+<span class="c1">// Збірка: rustc --edition 2024 exercises.rs &amp;&amp; ./exercises</span>
+<span class="c1">// Заміни заглушки з TODO на код, поки не побачиш "Усе зроблено!".</span>
+<span class="cp">#![allow(unused)]</span>
+
+<span class="k">const</span><span class="w"> </span><span class="n">PRESCALERS</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">u32</span><span class="p">;</span><span class="w"> </span><span class="mi">7</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="mi">64</span><span class="p">,</span><span class="w"> </span><span class="mi">128</span><span class="p">,</span><span class="w"> </span><span class="mi">256</span><span class="p">];</span>
+
+<span class="c1">// Вправа 1 (★★): тайм-аут незалежного watchdog (IWDG) STM32 у мілісекундах.</span>
+<span class="c1">// IWDG рахує від LSI ~32 кГц: тайм-аут = (reload + 1) * prescaler / 32000 с.</span>
+<span class="c1">// prescaler - 4, 8, 16, 32, 64, 128, 256 (PRESCALERS); інше -&gt; 0.0.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">iwdg_timeout_ms</span><span class="p">(</span><span class="n">prescaler</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">reload</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="o">-</span><span class="mf">1.0</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 2 (★★★): підібрати НАЙМЕНШИЙ дільник з PRESCALERS, при якому потрібний тайм-аут влазить</span>
+<span class="c1">// у reload &lt;= 4095: reload = timeout_ms * 32 / prescaler - 1 (цілочисельно, у u64).</span>
+<span class="c1">// Поверни Some((prescaler, reload)). Якщо timeout_ms == 0 або не влазить навіть з 256 - None.</span>
+<span class="c1">// (Те саме робить IndependentWatchdog::new в embassy-stm32, лише в мікросекундах.)</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">choose_iwdg</span><span class="p">(</span><span class="n">timeout_ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="p">(</span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="nb">None</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 3 (★★): причина скидання з регістра RCC_CSR (його читає pac::RCC.csr()).</span>
+<span class="c1">// Біти: 31 LPWRRSTF, 30 WWDGRSTF, 29 IWDGRSTF, 28 SFTRSTF, 27 PORRSTF, 26 PINRSTF, 25 BORRSTF.</span>
+<span class="c1">// (У PAC embassy два з них звуться інакше: wdgrstf() - це IWDGRSTF, padrstf() - це PINRSTF.)</span>
+<span class="c1">// Поверни найважливішу причину в такому порядку перевірки: "IWDG", "WWDG", "SOFTWARE", "LOWPOWER",</span>
+<span class="c1">// "POWER_ON" (PORRSTF або BORRSTF), "PIN"; якщо жодного біта - "UNKNOWN".</span>
+<span class="c1">// Порядок важливий: при будь-якому скиданні від watchdog чи програми теж встановлюється PINRSTF.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">reset_cause</span><span class="p">(</span><span class="n">csr</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="nb">static</span><span class="w"> </span><span class="kt">str</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="s">""</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 4 (★): перевірка правдоподібності показів барометра: від 30000 до 110000 Па (не включно).</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">pressure_plausible</span><span class="p">(</span><span class="n">pa</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="kc">true</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 5 (★★): стан датчика за результатами читань.</span>
+<span class="c1">// update(read_ok): якщо read_ok - fails = 0, стан Ok. Якщо ні - fails += 1, стан Degraded,</span>
+<span class="c1">// а коли fails &gt;= fail_limit - Failed. Поверни новий стан (і збережи його в self.state).</span>
+<span class="cp">#[derive(Clone, Copy, PartialEq, Debug)]</span>
+<span class="k">enum</span><span class="w"> </span><span class="nc">SensorState</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Degraded</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Failed</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">SensorHealth</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">fail_limit</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
+<span class="w">    </span><span class="n">fails</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
+<span class="w">    </span><span class="n">state</span><span class="p">:</span><span class="w"> </span><span class="nc">SensorState</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">SensorHealth</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">read_ok</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">SensorState</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// TODO</span>
+<span class="w">        </span><span class="n">SensorState</span><span class="p">::</span><span class="nb">Ok</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 6 (★): рівні логу. Чи друкувати повідомлення рівня level, якщо поріг threshold?</span>
+<span class="c1">// Друкуємо все, що не нижче порога. Підказка: derive(PartialOrd) порівнює варіанти в порядку оголошення.</span>
+<span class="c1">// (defmt робить це під час компіляції: DEFMT_LOG=info просто не вкладає debug! у прошивку.)</span>
+<span class="cp">#[derive(Clone, Copy, PartialEq, PartialOrd, Debug)]</span>
+<span class="k">enum</span><span class="w"> </span><span class="nc">Level</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Debug</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Info</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Warn</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Error</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">should_log</span><span class="p">(</span><span class="n">level</span><span class="p">:</span><span class="w"> </span><span class="nc">Level</span><span class="p">,</span><span class="w"> </span><span class="n">threshold</span><span class="p">:</span><span class="w"> </span><span class="nc">Level</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="kc">false</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 7 (★★): рядок логу у форматі "[    12.345] WARN: текст" - секунди шириною 6 символів,</span>
+<span class="c1">// крапка, мілісекунди 3 цифри з нулями. Назви рівнів: DEBUG, INFO, WARN, ERROR.</span>
+<span class="c1">// Підказка: format!("{:6}.{:03}", ...).</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">format_log</span><span class="p">(</span><span class="n">level</span><span class="p">:</span><span class="w"> </span><span class="nc">Level</span><span class="p">,</span><span class="w"> </span><span class="n">ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">text</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="nb">String</span><span class="p">::</span><span class="n">new</span><span class="p">()</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">near</span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">).</span><span class="n">abs</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">1e-9</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">|</span><span class="n">ok</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[OK]   {name}"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[FAIL] {name}"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">failed</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">};</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">near</span><span class="p">(</span><span class="n">iwdg_timeout_ms</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="mi">3999</span><span class="p">),</span><span class="w"> </span><span class="mf">4000.0</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"1: дільник 32, reload 3999 -&gt; 4 с"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">near</span><span class="p">(</span><span class="n">iwdg_timeout_ms</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span><span class="w"> </span><span class="mi">1999</span><span class="p">),</span><span class="w"> </span><span class="mf">4000.0</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"1: дільник 64, reload 1999 -&gt; теж 4 с"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">iwdg_timeout_ms</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="mf">0.125</span><span class="p">),</span><span class="w"> </span><span class="s">"1: мінімум 0.125 мс"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">iwdg_timeout_ms</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span><span class="w"> </span><span class="mi">4095</span><span class="p">),</span><span class="w"> </span><span class="mf">32768.0</span><span class="p">),</span><span class="w"> </span><span class="s">"1: максимум ~32.8 с"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">iwdg_timeout_ms</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">iwdg_timeout_ms</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"1: неправильний дільник -&gt; 0"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">choose_iwdg</span><span class="p">(</span><span class="mi">4000</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">Some</span><span class="p">((</span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="mi">3999</span><span class="p">)),</span>
+<span class="w">        </span><span class="s">"2: 4 с -&gt; дільник 32, reload 3999"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">choose_iwdg</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">Some</span><span class="p">((</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">799</span><span class="p">)),</span><span class="w"> </span><span class="s">"2: 100 мс -&gt; дільник 4"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">choose_iwdg</span><span class="p">(</span><span class="mi">32768</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">Some</span><span class="p">((</span><span class="mi">256</span><span class="p">,</span><span class="w"> </span><span class="mi">4095</span><span class="p">)),</span><span class="w"> </span><span class="s">"2: 32.768 с - рівно максимум"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">choose_iwdg</span><span class="p">(</span><span class="mi">40000</span><span class="p">).</span><span class="n">is_none</span><span class="p">(),</span><span class="w"> </span><span class="s">"2: 40 с - забагато -&gt; None"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">choose_iwdg</span><span class="p">(</span><span class="mi">0</span><span class="p">).</span><span class="n">is_none</span><span class="p">(),</span><span class="w"> </span><span class="s">"2: 0 -&gt; None"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">reset_cause</span><span class="p">(</span><span class="mh">0x2400_0000</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"IWDG"</span><span class="p">,</span><span class="w"> </span><span class="s">"3: IWDGRSTF + PINRSTF -&gt; IWDG"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">reset_cause</span><span class="p">(</span><span class="mh">0x0C00_0000</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"POWER_ON"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"3: PORRSTF + PINRSTF -&gt; увімкнення живлення"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">reset_cause</span><span class="p">(</span><span class="mh">0x0400_0000</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"PIN"</span><span class="p">,</span><span class="w"> </span><span class="s">"3: лише PINRSTF -&gt; кнопка RESET"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">reset_cause</span><span class="p">(</span><span class="mh">0x1400_0000</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"SOFTWARE"</span><span class="p">,</span><span class="w"> </span><span class="s">"3: SFTRSTF -&gt; SCB::sys_reset()"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">reset_cause</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"UNKNOWN"</span><span class="p">,</span><span class="w"> </span><span class="s">"3: прапорці вже скинуті -&gt; UNKNOWN"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">pressure_plausible</span><span class="p">(</span><span class="mf">101_325.0</span><span class="p">),</span><span class="w"> </span><span class="s">"4: нормальний тиск"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">pressure_plausible</span><span class="p">(</span><span class="mf">0.0</span><span class="p">),</span><span class="w"> </span><span class="s">"4: 0 Па - датчик відвалився"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">pressure_plausible</span><span class="p">(</span><span class="mf">1.0e6</span><span class="p">),</span><span class="w"> </span><span class="s">"4: 1 МПа - сміття з шини"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SensorHealth</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">fail_limit</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">        </span><span class="n">fails</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="n">state</span><span class="p">:</span><span class="w"> </span><span class="nc">SensorState</span><span class="p">::</span><span class="nb">Ok</span><span class="p">,</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">h</span><span class="p">.</span><span class="n">update</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">SensorState</span><span class="p">::</span><span class="nb">Ok</span><span class="p">,</span><span class="w"> </span><span class="s">"5: добре читання -&gt; Ok"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">h</span><span class="p">.</span><span class="n">update</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">SensorState</span><span class="p">::</span><span class="n">Degraded</span><span class="p">,</span><span class="w"> </span><span class="s">"5: 1 збій -&gt; Degraded"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">h</span><span class="p">.</span><span class="n">update</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">SensorState</span><span class="p">::</span><span class="n">Degraded</span><span class="p">,</span><span class="w"> </span><span class="s">"5: 2 збої -&gt; Degraded"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">h</span><span class="p">.</span><span class="n">update</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">SensorState</span><span class="p">::</span><span class="n">Failed</span><span class="p">,</span><span class="w"> </span><span class="s">"5: 3 збої поспіль -&gt; Failed"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">h</span><span class="p">.</span><span class="n">update</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">SensorState</span><span class="p">::</span><span class="nb">Ok</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">h</span><span class="p">.</span><span class="n">fails</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"5: відновився -&gt; Ok, лічильник скинуто"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">h</span><span class="p">.</span><span class="n">update</span><span class="p">(</span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">SensorState</span><span class="p">::</span><span class="n">Degraded</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">h</span><span class="p">.</span><span class="n">state</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">SensorState</span><span class="p">::</span><span class="n">Degraded</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"5: після відновлення лічимо заново"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">should_log</span><span class="p">(</span><span class="n">Level</span><span class="p">::</span><span class="n">Error</span><span class="p">,</span><span class="w"> </span><span class="n">Level</span><span class="p">::</span><span class="n">Info</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">should_log</span><span class="p">(</span><span class="n">Level</span><span class="p">::</span><span class="n">Info</span><span class="p">,</span><span class="w"> </span><span class="n">Level</span><span class="p">::</span><span class="n">Info</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"6: ERROR і INFO при порозі INFO"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">should_log</span><span class="p">(</span><span class="n">Level</span><span class="p">::</span><span class="n">Debug</span><span class="p">,</span><span class="w"> </span><span class="n">Level</span><span class="p">::</span><span class="n">Info</span><span class="p">),</span><span class="w"> </span><span class="s">"6: DEBUG при порозі INFO - ні"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">format_log</span><span class="p">(</span><span class="n">Level</span><span class="p">::</span><span class="n">Warn</span><span class="p">,</span><span class="w"> </span><span class="mi">12345</span><span class="p">,</span><span class="w"> </span><span class="s">"GPS lost"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"[    12.345] WARN: GPS lost"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"7: WARN"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">format_log</span><span class="p">(</span><span class="n">Level</span><span class="p">::</span><span class="n">Error</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="s">"x"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"[     0.007] ERROR: x"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"7: мілісекунди з нулями"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">format_log</span><span class="p">(</span><span class="n">Level</span><span class="p">::</span><span class="n">Debug</span><span class="p">,</span><span class="w"> </span><span class="mi">100_000_000</span><span class="p">,</span><span class="w"> </span><span class="s">"y"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"[100000.000] DEBUG: y"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"7: шість цифр секунд"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Усе зроблено!"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Ще є над чим попрацювати: {failed}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">std</span><span class="p">::</span><span class="n">process</span><span class="p">::</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
 </code></pre></div>
+</details>
 
 </section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
 <table>
@@ -262,9 +464,9 @@ pio<span class="w"> </span>run<span class="w"> </span>-t<span class="w"> </span>
 </thead>
 <tbody>
 <tr>
-<td><code>HAL_IWDG_Refresh</code> у перериванні таймера</td>
+<td><code>wdg.pet()</code> у перериванні таймера чи окремій задачі на <code>Ticker</code></td>
 <td>Watchdog не ловить зависання головного циклу</td>
-<td>Лише в головному циклі (або задачі-сторожі)</td>
+<td>Лише в головному циклі (або задачі-сторожі, що перевіряє інших)</td>
 </tr>
 <tr>
 <td>Тайм-аут менший за нормальний прохід циклу</td>
@@ -272,35 +474,50 @@ pio<span class="w"> </span>run<span class="w"> </span>-t<span class="w"> </span>
 <td>Тайм-аут з запасом (LSI неточний!)</td>
 </tr>
 <tr>
-<td><code>HAL_IWDG_Init</code> до довгої ініціалізації (чекання GPS, калібрування)</td>
+<td><code>wdg.unleash()</code> до довгої ініціалізації (чекання GPS, калібрування)</td>
 <td>Перезапуск ще на старті</td>
 <td>Запускай IWDG після ініціалізації або «годуй» під час неї</td>
 </tr>
 <tr>
-<td>Не скидають прапорці <code>__HAL_RCC_CLEAR_RESET_FLAGS()</code></td>
+<td>Забули <code>wdg.unleash()</code></td>
+<td><code>new</code> лише налаштовує IWDG — він не рахує і нічого не ловить</td>
+<td><code>unleash()</code> одразу після <code>new</code></td>
+</tr>
+<tr>
+<td>Не скидають прапорці (<code>set_rmvf(true)</code>)</td>
 <td>Наступний старт знову «через watchdog»</td>
 <td>Читати і одразу скидати</td>
 </tr>
 <tr>
-<td>Перевіряють <code>PINRST</code> першим</td>
+<td>Перевіряють <code>padrstf()</code> першим</td>
 <td>Скидання від watchdog показується як «кнопка»</td>
 <td>Порядок: IWDG, WWDG, SFT, ..., PIN</td>
 </tr>
 <tr>
 <td>Після обриву I2C лише повторюють читання</td>
 <td>Помилка назавжди (периферія BUSY)</td>
-<td><code>DeInit</code> + <code>FORCE_RESET</code> + <code>Init</code></td>
+<td><code>drop(bus)</code> + <code>I2c::new_blocking(...reborrow()...)</code></td>
+</tr>
+<tr>
+<td><code>I2c::new_blocking(p.I2C1, ...)</code> без <code>reborrow()</code></td>
+<td><code>error[E0382]: use of moved value: `p.I2C1`</code> при повторному створенні</td>
+<td>Передавай <code>p.I2C1.reborrow()</code></td>
 </tr>
 <tr>
 <td>Лог без часу</td>
 <td>Неможливо відновити послідовність подій</td>
-<td>Мітка часу в кожному рядку</td>
+<td>Мітка часу в кожному рядку (<code>defmt-timestamp-uptime</code>)</td>
+</tr>
+<tr>
+<td><code>debug!</code> «не друкується»</td>
+<td><code>DEFMT_LOG=info</code> вирізав його під час компіляції</td>
+<td><code>DEFMT_LOG=debug cargo run ...</code></td>
 </tr>
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Файл: <code>code/lesson13/exercises.c</code>. Додатково на платі: додай команду <code>r</code> — програмне скидання
-<code>NVIC_SystemReset()</code> — і переконайся, що після нього причина показується як «програмне скидання».</p>
+<p>Файл: <code>code/lesson13/exercises.rs</code>. Додатково на платі: додай команду <code>r</code> — програмне скидання
+<code>cortex_m::peripheral::SCB::sys_reset()</code> — і переконайся, що після нього причина показується як «програмне скидання».</p>
 <table>
 <thead>
 <tr>
@@ -322,7 +539,7 @@ pio<span class="w"> </span>run<span class="w"> </span>-t<span class="w"> </span>
 </tr>
 <tr>
 <td>3</td>
-<td>Причина скидання з бітів <code>RCC-&gt;CSR</code></td>
+<td>Причина скидання з бітів <code>RCC_CSR</code></td>
 <td>★★</td>
 </tr>
 <tr>
@@ -354,12 +571,12 @@ pio<span class="w"> </span>run<span class="w"> </span>-t<span class="w"> </span>
 <details><summary>Відповідь</summary>(999 + 1) × 32 / 32000 = 1 с (а з урахуванням неточності LSI — приблизно 0.7–1.5 с).</details>
 
 <ol start="2">
-<li>Чому IWDG не годують у перериванні таймера?</li>
+<li>Чому IWDG не годують у перериванні таймера або в окремій задачі на <code>Ticker</code>?</li>
 </ol>
-<details><summary>Відповідь</summary>Переривання таймера продовжує працювати, навіть коли головний цикл завис. Watchdog годувався б завжди і ніколи б не спрацював.</details>
+<details><summary>Відповідь</summary>Переривання таймера (і задача на вищому пріоритеті) продовжує працювати, навіть коли головний цикл завис. Watchdog годувався б завжди і ніколи б не спрацював.</details>
 
 <ol start="3">
-<li>Чому при скиданні від watchdog встановлений і прапорець PINRST?</li>
+<li>Чому при скиданні від watchdog встановлений і прапорець PINRSTF (<code>padrstf()</code>)?</li>
 </ol>
 <details><summary>Відповідь</summary>Внутрішні джерела скидання (watchdog, програмне) теж формують імпульс на виводі NRST, тому PINRST встановлюється разом з ними. Тому PIN перевіряють останнім.</details>
 
@@ -370,18 +587,18 @@ pio<span class="w"> </span>run<span class="w"> </span>-t<span class="w"> </span>
 
 </section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
 <ul>
-<li>IWDG: <code>HAL_IWDG_Init</code> (Prescaler, Reload), тайм-аут = (Reload+1) × Prescaler / 32000 с; зупинити не можна.</li>
-<li><code>HAL_IWDG_Refresh</code> — в одному місці головного циклу; <code>__HAL_DBGMCU_FREEZE_IWDG()</code> для налагодження.</li>
-<li>Причина скидання: <code>__HAL_RCC_GET_FLAG(RCC_FLAG_IWDGRST)</code> та ін., PIN — останнім, потім <code>CLEAR_RESET_FLAGS</code>.</li>
-<li>Датчик: перевіряй відповідь і правдоподібність; стани OK / DEGRADED / FAILED; I2C — повний перезапуск блоку.</li>
-<li>Лог: рівні DEBUG/INFO/WARN/ERROR, час у кожному рядку, <code>vsnprintf</code> у статичний буфер.</li>
-</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="12_freertos.html">← Урок 12. Основи RTOS (FreeRTOS): задачі, черги, пріоритети</a><a class="next" href="14_mini_proekt_telemetriya.html">Урок 14. Міні-проєкт: телеметрійний модуль (датчики → UART → ПК) →</a></nav>
+<li>IWDG: <code>IndependentWatchdog::new(p.IWDG, мкс)</code> + <code>unleash()</code>; тайм-аут = (Reload+1) × Prescaler / 32000 с; зупинити не можна.</li>
+<li><code>wdg.pet()</code> — в одному місці головного циклу; <code>DBGMCU.apb1fzr().set_iwdg(true)</code> для налагодження.</li>
+<li>Причина скидання: <code>pac::RCC.csr()</code> — <code>wdgrstf()</code> та ін., PIN — останнім, потім <code>set_rmvf(true)</code>.</li>
+<li>Датчик: перевіряй відповідь і правдоподібність; стани Ok / Degraded / Failed; I2C — <code>drop</code> + <code>new_blocking</code> з <code>reborrow()</code>.</li>
+<li>Лог: <code>defmt</code> з рівнями <code>debug!</code>..<code>error!</code>, поріг <code>DEFMT_LOG</code> під час компіляції, мітка часу від <code>embassy-time</code>.</li>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="12_embassy_zadachi.html">← Урок 12. Багатозадачність: задачі embassy, черги, пріоритети</a><a class="next" href="14_mini_proekt_telemetriya.html">Урок 14. Міні-проєкт: телеметрійний модуль (датчики → UART → ПК) →</a></nav>
   </main>
   <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
 </div>
 <script>window.LESSON = {"topic": "tema-3", "id": "13", "title": "Урок 13. Надійність: watchdog, обробка збоїв, логування", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14"]};</script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/runner.js" defer></script>
-<script src="../assets/widgets/t3-watchdog.js" defer></script>
+
 </body>
 </html>

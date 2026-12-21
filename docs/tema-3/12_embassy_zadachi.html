@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 12. Багатозадачність: задачі embassy, черги, пріоритети · Embedded Dev Rust</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/code.css">
+<link rel="stylesheet" href="../assets/runner.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">До змісту</a>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
+  <div class="progress-mini" aria-live="polite"></div>
+  <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_elektronika.html"><span class="nav-num">1</span><span class="nav-name">Електроніка для програміста: напруга, струм, резистор, макетна плата, мультиметр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_mikrokontroler.html"><span class="nav-num">2</span><span class="nav-name">Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_probe_rs.html"><span class="nav-num">3</span><span class="nav-name">Cargo і probe-rs: крос-компіляція, логи defmt, перша прошивка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_gpio.html"><span class="nav-num">4</span><span class="nav-name">GPIO: світлодіод, кнопка, усунення дребезгу</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_taimery_shim.html"><span class="nav-num">5</span><span class="nav-name">Таймери та ШІМ (PWM): яскравість, сервопривід, мотор через ESC</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_acp.html"><span class="nav-num">6</span><span class="nav-name">АЦП (ADC): вимірювання напруги батареї, потенціометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_pereryvannya.html"><span class="nav-num">7</span><span class="nav-name">Переривання та неблокуючий код (замість блокуючих затримок)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_registry.html"><span class="nav-num">8</span><span class="nav-name">Регістри мікроконтролера, бітові операції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_protokoly_uart_i2c_spi.html"><span class="nav-num">9</span><span class="nav-name">Протоколи UART, I2C, SPI: підключення датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_datchyky.html"><span class="nav-num">10</span><span class="nav-name">Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pamyat.html"><span class="nav-num">11</span><span class="nav-name">Пам&#x27;ять на мікроконтролері: Flash, RAM, стек</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_embassy_zadachi.html" aria-current="page"><span class="nav-num">12</span><span class="nav-name">Багатозадачність: задачі embassy, черги, пріоритети</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_nadiynist.html"><span class="nav-num">13</span><span class="nav-name">Надійність: watchdog, обробка збоїв, логування</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_mini_proekt_telemetriya.html"><span class="nav-num">14</span><span class="nav-name">Міні-проєкт: телеметрійний модуль (датчики → UART → ПК)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <main id="main" class="content">
+    <p class="crumbs"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><h1><span class="lesson-num">Урок 12</span> Багатозадачність: задачі embassy, черги, пріоритети</h1><p class="lesson-meta">Тема 3 · аудиторія 4 год · самостійно 6 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-3-embedded/code/lesson12" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-3-embedded/12_embassy_zadachi.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
+<ul>
+<li>Чим RTOS і async-виконавець відрізняються від суперциклу і як вони перемикають задачі.</li>
+<li>Задачі embassy: <code>#[embassy_executor::task]</code>, <code>Spawner</code>, <code>Ticker</code>, <code>Timer</code>, <code>with_timeout</code>.</li>
+<li>Пріоритети: виконавець у перериванні <code>InterruptExecutor</code> поверх звичайного.</li>
+<li>Обмін даними між задачами: <code>Channel</code> (черга), <code>Mutex</code>, і чому <code>CriticalSectionRawMutex</code>.</li>
+<li>Скільки пам'яті з'їдає задача і де її видно.</li>
+<li>Альтернативи: RTIC і FreeRTOS — коли що обирати.</li>
+</ul>
+</section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
+<p>ArduPilot на STM32 працює поверх ChibiOS — це RTOS: окремі потоки для IMU (кілька кГц), головного
+циклу, телеметрії, логування на SD-карту, кожен зі своїм пріоритетом. PX4 працює на NuttX, сотні
+комерційних пристроїв — на FreeRTOS, а нові прошивки на Rust — на embassy або RTIC. Розуміння задач,
+пріоритетів і черг — обов'язкова база для вакансії embedded-розробника, а помилки на кшталт
+«задача ніколи не віддає процесор» чи «низькопріоритетна задача голодує» — класика налагодження.</p>
+</section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
+<h3 id="суперцикл-rtos-і-async">Суперцикл, RTOS і async</h3>
+<p>У <a href="07_pereryvannya.html">уроці 7</a> ми писали неблокуючий головний цикл: кожна «задача» перевіряє, чи
+настав її час. Це <strong>суперцикл</strong> (super loop). Він простий, але: якщо одна частина працює довго
+(обчислення на 20 мс), решта чекає; немає пріоритетів; кожну задачу доводиться писати як скінченний
+автомат, не можна просто сказати «зачекай».</p>
+<p>Є два способи писати кожну задачу як окрему маленьку програму з власним <code>loop</code>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Класична RTOS (FreeRTOS, ChibiOS)</th>
+<th>async-виконавець (embassy)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Задача — це</td>
+<td>функція з <strong>власним стеком</strong></td>
+<td><code>async fn</code>, стан якої — статична структура</td>
+</tr>
+<tr>
+<td>Перемикання</td>
+<td>планувальник зберігає/відновлює регістри (PendSV) у будь-який момент</td>
+<td>задача сама віддає керування на кожному <code>.await</code></td>
+</tr>
+<tr>
+<td>Пам'ять</td>
+<td>стек на кожну задачу (сотні байтів – КБ), підбирати розмір вручну</td>
+<td>точний розмір стану відомий компілятору</td>
+</tr>
+<tr>
+<td>Витіснення</td>
+<td>будь-яка задача з вищим пріоритетом витісняє нижчу</td>
+<td>лише між виконавцями різних пріоритетів</td>
+</tr>
+</tbody>
+</table>
+<div class="hl"><pre><span></span><code class="language-text"> Час →     0     1     2     3     4     5   мс
+ sensor   [██]        [██]        [██]          вищий пріоритет: прокидається, працює, засинає
+ telem         [████]      [██]        [███]    працює, коли sensor спить
+ blink                         [█]              найнижчий
+ сон                                      [...] нікому не треба процесор — ядро в WFE
+</code></pre></div>
+
+<h3 id="задачі-embassy">Задачі embassy</h3>
+<p>Ти вже бачив їх в уроках 7 і 10. Задача — <code>async fn</code> з атрибутом і нескінченним циклом:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="cp">#[embassy_executor::task]</span>
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">blink</span><span class="p">(</span><span class="k">mut</span><span class="w"> </span><span class="n">led</span><span class="p">:</span><span class="w"> </span><span class="nc">Output</span><span class="o">&lt;'</span><span class="nb">static</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">ticker</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ticker</span><span class="p">::</span><span class="n">every</span><span class="p">(</span><span class="n">Duration</span><span class="p">::</span><span class="n">from_millis</span><span class="p">(</span><span class="mi">250</span><span class="p">));</span>
+<span class="w">    </span><span class="k">loop</span><span class="w"> </span><span class="p">{</span><span class="w">                    </span><span class="c1">// задача ніколи не виходить з функції</span>
+<span class="w">        </span><span class="n">led</span><span class="p">.</span><span class="n">toggle</span><span class="p">();</span>
+<span class="w">        </span><span class="n">ticker</span><span class="p">.</span><span class="n">next</span><span class="p">().</span><span class="k">await</span><span class="p">;</span><span class="w">  </span><span class="c1">// заснути до наступного «тіку», віддати процесор іншим</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="cp">#[embassy_executor::main]</span>
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">spawner</span><span class="p">:</span><span class="w"> </span><span class="nc">Spawner</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">board</span><span class="p">::</span><span class="n">init</span><span class="p">();</span>
+<span class="w">    </span><span class="n">spawner</span><span class="p">.</span><span class="n">spawn</span><span class="p">(</span><span class="n">blink</span><span class="p">(</span><span class="n">Output</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">PA5</span><span class="p">,</span><span class="w"> </span><span class="n">Level</span><span class="p">::</span><span class="n">Low</span><span class="p">,</span><span class="w"> </span><span class="n">Speed</span><span class="p">::</span><span class="n">Low</span><span class="p">)).</span><span class="n">expect</span><span class="p">(</span><span class="s">"задача blink"</span><span class="p">));</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Що</th>
+<th>Навіщо</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Timer::after_millis(20).await</code></td>
+<td>заснути на заданий час (від «зараз»)</td>
+</tr>
+<tr>
+<td><code>Ticker::every(..)</code> + <code>ticker.next().await</code></td>
+<td>рівний період без дрейфу: будить кожні N мс від попереднього пробудження</td>
+</tr>
+<tr>
+<td><code>with_timeout(Duration, future).await</code></td>
+<td>чекати щось, але не довше заданого часу: <code>Err(TimeoutError)</code></td>
+</tr>
+<tr>
+<td><code>Instant::now()</code></td>
+<td>поточний час (тіки <code>embassy-time</code>, у нас 32 768 за секунду)</td>
+</tr>
+</tbody>
+</table>
+<p>Аргументи задачі мають бути <code>'static</code>: задача живе вічно, тож і все, що їй передали. Піни (<code>Peri&lt;'static, PA0&gt;</code>)
+і драйвери з <code>board::init()</code> саме такі. Виклик <code>blink(..)</code> не запускає задачу, а повертає <code>Result</code> з
+«квитком» на запуск: помилка означає, що всі екземпляри задачі вже запущені (за замовчуванням одна
+задача — один екземпляр; більше — <code>#[task(pool_size = 4)]</code>).</p>
+<p><strong><code>.await</code> — не блокуюча затримка.</strong> <code>embassy_time::block_for</code> крутить процесор вхолосту, а <code>.await</code>
+переводить задачу в стан «чекає», і процесор отримує інша задача.</p>
+<h3 id="стан-задачі-і-виконавець">Стан задачі і виконавець</h3>
+<div class="hl"><pre><span></span><code class="language-text">         spawner.spawn
+              │
+              ▼        виконавець опитує (poll) задачі з черги готових
+         ┌─────────┐ ─────────────────────────────►  ┌─────────┐
+         │ Готова  │                                 │ Працює  │
+         │ (Ready) │                                 │(Running)│
+         └─────────┘                                 └─────────┘
+              ▲                                          │ .await: таймер, черга,
+              │  waker: минув час / прийшли дані /       ▼ переривання ще не настало
+              │  переривання                         ┌─────────┐
+              └───────────────────────────────────── │ Чекає   │
+                                                     └─────────┘
+</code></pre></div>
+
+<p>Задача, що чекає, нічого не коштує процесору. Коли подія сталася (переривання таймера, EXTI, UART),
+обробник embassy викликає <strong>waker</strong> задачі — і вона знову стає готовою. Якщо готових задач немає,
+виконавець присипляє ядро (<code>WFE</code>) до наступного переривання — так прошивка економить енергію сама.</p>
+<p>Правило кооперативної багатозадачності: <strong>задача працює, доки сама не дійде до <code>.await</code>.</strong> Задача з
+довгим обчисленням без <code>.await</code> (або з <code>block_for</code>) затримує всі інші задачі на тому самому виконавці —
+«голодування» (starvation, вправа 5). Довгу роботу ділять на шматки з <code>embassy_futures::yield_now().await</code>
+між ними або виносять на окремий виконавець.</p>
+<h3 id="пріоритети-interruptexecutor">Пріоритети: InterruptExecutor</h3>
+<p>Один виконавець — один пріоритет. Щоб критична задача (опитування IMU) витісняла некритичні (друк
+телеметрії), заводять <strong>другий виконавець</strong>, який працює в обробнику переривання. Переривання з вищим
+пріоритетом NVIC (<a href="07_pereryvannya.html">урок 7</a>) перериває звичайний код — отже, задачі цього виконавця
+витісняють задачі головного:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">static</span><span class="w"> </span><span class="n">EXECUTOR_HIGH</span><span class="p">:</span><span class="w"> </span><span class="nc">InterruptExecutor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">InterruptExecutor</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+
+<span class="cp">#[interrupt]</span>
+<span class="k">unsafe</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">UART4</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w">                           </span><span class="c1">// «позичаємо» вектор периферії, якою не користуємось</span>
+<span class="w">    </span><span class="k">unsafe</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">EXECUTOR_HIGH</span><span class="p">.</span><span class="n">on_interrupt</span><span class="p">()</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// у main:</span>
+<span class="n">interrupt</span><span class="p">::</span><span class="n">UART4</span><span class="p">.</span><span class="n">set_priority</span><span class="p">(</span><span class="n">Priority</span><span class="p">::</span><span class="n">P6</span><span class="p">);</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">high</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EXECUTOR_HIGH</span><span class="p">.</span><span class="n">start</span><span class="p">(</span><span class="n">interrupt</span><span class="p">::</span><span class="n">UART4</span><span class="p">);</span><span class="w">   </span><span class="c1">// повертає SendSpawner</span>
+<span class="n">high</span><span class="p">.</span><span class="n">spawn</span><span class="p">(</span><span class="n">sensor</span><span class="p">(</span><span class="n">adc</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">PA0</span><span class="p">).</span><span class="n">expect</span><span class="p">(</span><span class="s">"задача sensor"</span><span class="p">));</span>
+</code></pre></div>
+
+<p>Таких виконавців може бути кілька, на різних перериваннях і пріоритетах. Задачі одного виконавця
+між собою не витісняють одна одну — лише по черзі на <code>.await</code>.</p>
+<h3 id="черги-передати-дані-між-задачами">Черги: передати дані між задачами</h3>
+<p>Глобальна змінна, яку пишуть і читають дві задачі, — джерело гонок. Крейт <code>embassy-sync</code> дає
+<strong><code>Channel</code></strong> — FIFO фіксованого розміру, яка ще й будить задачу, коли приходять дані:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="cp">#[derive(Clone, Copy)]</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Sample</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">tick_ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="p">,</span><span class="w"> </span><span class="n">raw</span><span class="p">:</span><span class="w"> </span><span class="kt">u16</span><span class="w"> </span><span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">SAMPLES</span><span class="p">:</span><span class="w"> </span><span class="nc">Channel</span><span class="o">&lt;</span><span class="n">CriticalSectionRawMutex</span><span class="p">,</span><span class="w"> </span><span class="n">Sample</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Channel</span><span class="p">::</span><span class="n">new</span><span class="p">();</span><span class="w"> </span><span class="c1">// 16 елементів</span>
+
+<span class="c1">// виробник (sensor):</span>
+<span class="k">if</span><span class="w"> </span><span class="n">SAMPLES</span><span class="p">.</span><span class="n">try_send</span><span class="p">(</span><span class="n">s</span><span class="p">).</span><span class="n">is_err</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* черга повна — споживач не встигає */</span><span class="w"> </span><span class="p">}</span>
+
+<span class="c1">// споживач (telemetry): спить до 100 мс, поки черга порожня</span>
+<span class="k">match</span><span class="w"> </span><span class="n">with_timeout</span><span class="p">(</span><span class="n">Duration</span><span class="p">::</span><span class="n">from_millis</span><span class="p">(</span><span class="mi">100</span><span class="p">),</span><span class="w"> </span><span class="n">SAMPLES</span><span class="p">.</span><span class="n">receive</span><span class="p">()).</span><span class="k">await</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nb">Ok</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{},</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{}</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<p>Є і <code>send(s).await</code> — чекати, поки в черзі звільниться місце. Перший параметр — тип «сирого» м'ютексу,
+яким <code>Channel</code> захищає себе:</p>
+<table>
+<thead>
+<tr>
+<th>Тип (<code>embassy_sync::blocking_mutex::raw</code>)</th>
+<th>Коли</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CriticalSectionRawMutex</code></td>
+<td>об'єкт <code>static</code>, користувачі — будь-де: різні задачі, виконавці, переривання (наш випадок: sensor на <code>InterruptExecutor</code>)</td>
+</tr>
+<tr>
+<td><code>NoopRawMutex</code></td>
+<td>об'єкт не <code>static</code> і не покидає одного виконавця; захисту немає, тому й <code>Sync</code> він не дасть</td>
+</tr>
+</tbody>
+</table>
+<p><code>static</code> з <code>NoopRawMutex</code> компілятор не пропустить: такий тип не <code>Sync</code>. Інші примітиви <code>embassy-sync</code>: <code>Signal</code> (остання подія, як «прапорець з
+будильником»), <code>Watch</code>, <code>PubSubChannel</code>, <code>Pipe</code>.</p>
+<h3 id="мютекс-для-спільних-даних">М'ютекс для спільних даних</h3>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">static</span><span class="w"> </span><span class="n">STATS</span><span class="p">:</span><span class="w"> </span><span class="nc">Mutex</span><span class="o">&lt;</span><span class="n">CriticalSectionRawMutex</span><span class="p">,</span><span class="w"> </span><span class="n">Stats</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Mutex</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">Stats</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">printed</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">dropped</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">});</span>
+
+<span class="n">STATS</span><span class="p">.</span><span class="n">lock</span><span class="p">().</span><span class="k">await</span><span class="p">.</span><span class="n">printed</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">   </span><span class="c1">// замок знімається, коли тимчасове значення зникає</span>
+</code></pre></div>
+
+<p>Асинхронний <code>Mutex</code> не крутить процесор: якщо замок зайнятий, задача засинає на <code>.await</code>. Тримай його
+якомога коротше і <strong>не роби <code>.await</code> на чомусь іншому, тримаючи замок</strong> — інша задача, якій він потрібен,
+стоятиме весь цей час.</p>
+<p>А друк? У C з FreeRTOS <code>printf</code> з двох задач треба було захищати м'ютексом, інакше рядки
+перемішувались. <code>defmt-rtt</code> захищає кожен <code>info!</code> критичною секцією сам — рядки ніколи не змішаються.</p>
+<h3 id="скільки-памяті-зїдає-задача">Скільки пам'яті з'їдає задача</h3>
+<p>У FreeRTOS кожна задача має власний стек, і розмір доводиться вгадувати й міряти. В embassy усі
+задачі працюють на одному стеку (як звичайні функції), а <strong>стан</strong> задачі — змінні, що живуть через
+<code>.await</code>, — компілятор кладе у статичну структуру <code>POOL</code>. Її розмір видно у <code>.bss</code>:</p>
+<div class="hl"><pre><span></span><code class="language-text">$ llvm-nm --size-sort -S -C target/thumbv7em-none-eabihf/release/examples/lesson12_tasks | grep POOL
+200001d0 00000048 b lesson12_tasks::blink::POOL
+20000258 00000048 b lesson12_tasks::sensor::POOL
+200002a0 00000050 b lesson12_tasks::telemetry::POOL
+</code></pre></div>
+
+<p>72–80 байтів на задачу — проти 512–1536 байтів стека на задачу у FreeRTOS-версії цього уроку.
+Великий масив, оголошений у задачі до <code>.await</code>, роздуває її <code>POOL</code> — тому великі буфери виносять у
+<code>static</code>. Глибину спільного стека міряють фарбуванням, як в <a href="11_pamyat.html">уроці 11</a>.</p>
+<h3 id="альтернативи-rtic-і-freertos">Альтернативи: RTIC і FreeRTOS</h3>
+<ul>
+<li><strong>RTIC</strong> (Real-Time Interrupt-driven Concurrency) — фреймворк для Rust, де задачі — це обробники
+  переривань з пріоритетами NVIC, а спільні ресурси компілятор захищає сам (протокол SRP: без
+  взаємоблокувань і з точно обчислюваним часом реакції). Обирають там, де важлива гарантована реакція
+  в мікросекунди. RTIC 2 підтримує і <code>async</code>-задачі, і може працювати разом з драйверами embassy.</li>
+<li><strong>FreeRTOS</strong> — найпоширеніша RTOS у світі C (і через неї — у більшості прикладів у мережі). Задачі
+  з власними стеками, черги <code>xQueueSend</code>/<code>xQueueReceive</code>, семафори <code>...FromISR</code>, м'ютекси з успадкуванням
+  пріоритету. З Rust її використовують через біндинги (наприклад, крейт <code>freertos-rust</code>), коли прошивка
+  змішана з наявним C-кодом. Ідеї ті самі: витіснення за пріоритетом, черги замість глобальних змінних,
+  жодних очікувань в обробнику переривання.</li>
+<li><strong>embassy</strong> (наш вибір) — найпростіший старт: драйвери, таймери й задачі в одному стеку, мінімум RAM.</li>
+</ul>
+</section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
+<p>Схема: потенціометр на A0 (як в <a href="06_acp.html">уроці 6</a>). Повний код — <code>code/firmware/examples/lesson12_tasks.rs</code>.</p>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/firmware
+cargo<span class="w"> </span>run<span class="w"> </span>--release<span class="w"> </span>--example<span class="w"> </span>lesson12_tasks
+</code></pre></div>
+
+<p><strong>Що маєш побачити</strong> (очікуваний вивід): LD2 блимає 2 рази на секунду; 5 разів на секунду — середнє
+значення потенціометра; на натискання B1 — статистика:</p>
+<div class="hl"><pre><span></span><code class="language-text">Урок 12: задачі embassy
+[telemetry] t=180 мс  POT=2047  U=1649 мВ
+[telemetry] t=380 мс  POT=2049  U=1651 мВ
+[button] B1! рядків телеметрії: 2, втрачено відліків: 0, у черзі зараз: 3
+[telemetry] t=580 мс  POT=2048  U=1650 мВ
+</code></pre></div>
+
+<p>Експеримент 1: додай у цикл telemetry <code>embassy_time::block_for(Duration::from_millis(500));</code> — blink і
+button «замруть» (той самий виконавець), а sensor на <code>InterruptExecutor</code> працюватиме далі, і з'являться
+<code>[sensor] черга повна!</code>. Експеримент 2: перенеси sensor на звичайний <code>spawner</code> — тепер і він стоїть.</p>
+<p>Вправи на ПК:</p>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/lesson12
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+</code></pre></div><details class="run-example"><summary>Повний код <code>exercises.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Тема 3, урок 12. Вправи: тіки, пам'ять задач, планувальник, черга, пріоритети переривань.</span>
+<span class="c1">// Збірка: rustc --edition 2024 exercises.rs &amp;&amp; ./exercises</span>
+<span class="c1">// Заміни заглушки з TODO на код, поки не побачиш "Усе зроблено!".</span>
+<span class="cp">#![allow(unused)]</span>
+
+<span class="c1">// Вправа 1 (★): мілісекунди в тіки при частоті tick_hz (тіків за секунду):</span>
+<span class="c1">// ticks = ms * tick_hz / 1000 (дріб відкидається; рахуй у u64, щоб не переповнилось).</span>
+<span class="c1">// embassy-time у нас тікає 32768 разів на секунду (фіча tick-hz-32_768), FreeRTOS зазвичай - 1000.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">ms_to_ticks</span><span class="p">(</span><span class="n">ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">tick_hz</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mi">1</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 2 (★): у RTOS з окремими стеками (FreeRTOS, ChibiOS) кожна задача має свій стек.</span>
+<span class="c1">// xTaskCreate приймає розмір стека в СЛОВАХ (на STM32 слово = 4 байти). Скільки байтів RAM з'їдять</span>
+<span class="c1">// задачі зі стеками stack_words, якщо на кожну ще tcb_bytes (службова структура задачі TCB)?</span>
+<span class="c1">// (В embassy окремих стеків немає: задача - це статичний стан async fn, його розмір видно в llvm-nm.)</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">tasks_ram_bytes</span><span class="p">(</span><span class="n">stack_words</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">u32</span><span class="p">],</span><span class="w"> </span><span class="n">tcb_bytes</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mi">1</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 3 (★★): яку задачу запустить планувальник: серед ГОТОВИХ (ready == true) - з найбільшим</span>
+<span class="c1">// пріоритетом; якщо таких кілька - першу в списку. Нікого немає - None (ядро спить у WFE / idle).</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">TaskInfo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="nb">static</span><span class="w"> </span><span class="kt">str</span><span class="p">,</span>
+<span class="w">    </span><span class="n">priority</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span>
+<span class="w">    </span><span class="n">ready</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">pick_task</span><span class="p">(</span><span class="n">tasks</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="n">TaskInfo</span><span class="p">])</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="nb">Some</span><span class="p">(</span><span class="mi">99</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 4 (★★): черга фіксованого розміру (як Channel&lt;_, i32, 4&gt; в embassy-sync) - на масиві.</span>
+<span class="c1">// try_send(v): якщо черга повна - Err(v) (значення повертається назад, як у Channel::try_send),</span>
+<span class="c1">// інакше покласти в хвіст. try_receive(): якщо порожня - None, інакше забрати з голови (FIFO).</span>
+<span class="c1">// Хвіст = (head + count) % QUEUE_LEN.</span>
+<span class="k">const</span><span class="w"> </span><span class="n">QUEUE_LEN</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+
+<span class="cp">#[derive(Default)]</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">IntQueue</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">items</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">i32</span><span class="p">;</span><span class="w"> </span><span class="n">QUEUE_LEN</span><span class="p">],</span>
+<span class="w">    </span><span class="n">head</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span><span class="w">  </span><span class="c1">// звідки читати</span>
+<span class="w">    </span><span class="n">count</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span><span class="w"> </span><span class="c1">// скільки зараз елементів</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">IntQueue</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">try_send</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">(),</span><span class="w"> </span><span class="kt">i32</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// TODO</span>
+<span class="w">        </span><span class="nb">Ok</span><span class="p">(())</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">try_receive</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">i32</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// TODO</span>
+<span class="w">        </span><span class="nb">Some</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 5 (★★★): змоделювати витісняльний планувальник на total_ticks тіків.</span>
+<span class="c1">// Кожна задача "прокидається" на тіках, кратних її period (0, period, 2*period...): pending += 1.</span>
+<span class="c1">// На кожному тіку (після пробудження) виконується ОДНА одиниця роботи задачі з найбільшим</span>
+<span class="c1">// пріоритетом серед тих, у кого pending &gt; 0 (рівні пріоритети - перша в списку), pending -= 1.</span>
+<span class="c1">// Поверни рядок: на кожен тік - перша літера імені задачі, що працювала, або '.' якщо ніхто.</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">PeriodicTask</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="nb">static</span><span class="w"> </span><span class="kt">str</span><span class="p">,</span>
+<span class="w">    </span><span class="n">period</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
+<span class="w">    </span><span class="n">priority</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">simulate</span><span class="p">(</span><span class="n">tasks</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="n">PeriodicTask</span><span class="p">],</span><span class="w"> </span><span class="n">total_ticks</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="nb">String</span><span class="p">::</span><span class="n">new</span><span class="p">()</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 6 (★★): пріоритети переривань Cortex-M: МЕНШЕ число = ВИЩИЙ пріоритет (0 - найвищий).</span>
+<span class="c1">// preempts(new, running): чи перерве переривання з пріоритетом new код, що зараз виконується з</span>
+<span class="c1">// пріоритетом running? running = None - звичайний код (thread mode, main-виконавець embassy): його</span>
+<span class="c1">// перериває будь-яке дозволене переривання. Рівний пріоритет НЕ перериває - чекає своєї черги.</span>
+<span class="c1">// nvic_byte(p): STM32F4 зберігає лише 4 старші біти пріоритету - яке значення записати в регістр NVIC?</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">preempts</span><span class="p">(</span><span class="n">new</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span><span class="w"> </span><span class="n">running</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">u8</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="kc">false</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">nvic_byte</span><span class="p">(</span><span class="n">priority</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u8</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mi">0</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">|</span><span class="n">ok</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[OK]   {name}"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[FAIL] {name}"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">failed</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">};</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">ms_to_ticks</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="s">"1: 50 мс при 1000 Гц = 50 тіків"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">ms_to_ticks</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="s">"1: 50 мс при 100 Гц = 5 тіків"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">ms_to_ticks</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"1: 5 мс при 100 Гц = 0 (менше за тік!)"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">ms_to_ticks</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="mi">32_768</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1638</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"1: 50 мс в embassy-time (32768 Гц) = 1638 тіків"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">ms_to_ticks</span><span class="p">(</span><span class="mi">4_000_000</span><span class="p">,</span><span class="w"> </span><span class="mi">32_768</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">131_072_000</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"1: великі числа без переповнення"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">stacks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">256</span><span class="p">,</span><span class="w"> </span><span class="mi">384</span><span class="p">,</span><span class="w"> </span><span class="mi">384</span><span class="p">,</span><span class="w"> </span><span class="mi">128</span><span class="p">];</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">tasks_ram_bytes</span><span class="p">(</span><span class="o">&amp;</span><span class="n">stacks</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">4608</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"2: задачі FreeRTOS-версії уроку: 1152 слова = 4608 байтів"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">tasks_ram_bytes</span><span class="p">(</span><span class="o">&amp;</span><span class="n">stacks</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">5008</span><span class="p">,</span><span class="w"> </span><span class="s">"2: + TCB по 100 байтів"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">tasks_ram_bytes</span><span class="p">(</span><span class="o">&amp;</span><span class="p">[],</span><span class="w"> </span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"2: немає задач"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="n">TaskInfo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"blink"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">priority</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">            </span><span class="n">ready</span><span class="p">:</span><span class="w"> </span><span class="nc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="n">TaskInfo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"sensor"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">priority</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">            </span><span class="n">ready</span><span class="p">:</span><span class="w"> </span><span class="nc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="n">TaskInfo</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"telemetry"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">priority</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">            </span><span class="n">ready</span><span class="p">:</span><span class="w"> </span><span class="nc">true</span><span class="p">,</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">    </span><span class="p">];</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">pick_task</span><span class="p">(</span><span class="o">&amp;</span><span class="n">t</span><span class="p">).</span><span class="n">and_then</span><span class="p">(</span><span class="o">|</span><span class="n">i</span><span class="o">|</span><span class="w"> </span><span class="n">t</span><span class="p">.</span><span class="n">get</span><span class="p">(</span><span class="n">i</span><span class="p">)).</span><span class="n">map</span><span class="p">(</span><span class="o">|</span><span class="n">x</span><span class="o">|</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="s">"sensor"</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"3: sensor має найвищий пріоритет"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">t</span><span class="p">[</span><span class="mi">1</span><span class="p">].</span><span class="n">ready</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">pick_task</span><span class="p">(</span><span class="o">&amp;</span><span class="n">t</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"3: sensor спить -&gt; blink (перший з пріоритетом 1)"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">t</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">ready</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">    </span><span class="n">t</span><span class="p">[</span><span class="mi">2</span><span class="p">].</span><span class="n">ready</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">pick_task</span><span class="p">(</span><span class="o">&amp;</span><span class="n">t</span><span class="p">).</span><span class="n">is_none</span><span class="p">(),</span><span class="w"> </span><span class="s">"3: усі сплять -&gt; None"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">pick_task</span><span class="p">(</span><span class="o">&amp;</span><span class="p">[]).</span><span class="n">is_none</span><span class="p">(),</span><span class="w"> </span><span class="s">"3: порожній список"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">q</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IntQueue</span><span class="p">::</span><span class="n">default</span><span class="p">();</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">q</span><span class="p">.</span><span class="n">try_receive</span><span class="p">().</span><span class="n">is_none</span><span class="p">(),</span><span class="w"> </span><span class="s">"4: порожня черга -&gt; None"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">((</span><span class="mi">1</span><span class="o">..=</span><span class="mi">4</span><span class="p">).</span><span class="n">all</span><span class="p">(</span><span class="o">|</span><span class="n">v</span><span class="o">|</span><span class="w"> </span><span class="n">q</span><span class="p">.</span><span class="n">try_send</span><span class="p">(</span><span class="n">v</span><span class="p">).</span><span class="n">is_ok</span><span class="p">()),</span><span class="w"> </span><span class="s">"4: чотири елементи влізли"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">q</span><span class="p">.</span><span class="n">try_send</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span><span class="w"> </span><span class="s">"4: п'ятий - черга повна -&gt; Err(5)"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">q</span><span class="p">.</span><span class="n">try_receive</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="s">"4: FIFO: першим виходить 1"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">q</span><span class="p">.</span><span class="n">try_send</span><span class="p">(</span><span class="mi">5</span><span class="p">).</span><span class="n">is_ok</span><span class="p">(),</span>
+<span class="w">        </span><span class="s">"4: звільнилось місце -&gt; 5 влізло (хвіст загорнувся)"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">rest</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">i32</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">iter</span><span class="p">::</span><span class="n">from_fn</span><span class="p">(</span><span class="o">||</span><span class="w"> </span><span class="n">q</span><span class="p">.</span><span class="n">try_receive</span><span class="p">()).</span><span class="n">take</span><span class="p">(</span><span class="mi">5</span><span class="p">).</span><span class="n">collect</span><span class="p">();</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">rest</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">],</span><span class="w"> </span><span class="s">"4: далі 2, 3, 4, 5, потім порожньо"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">s1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="n">PeriodicTask</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"A"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">period</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">            </span><span class="n">priority</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="n">PeriodicTask</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"B"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">period</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">            </span><span class="n">priority</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">    </span><span class="p">];</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">simulate</span><span class="p">(</span><span class="o">&amp;</span><span class="n">s1</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"ABABA."</span><span class="p">,</span><span class="w"> </span><span class="s">"5: A важливіша, B - коли A вільна"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">s2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="n">PeriodicTask</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"A"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">period</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">            </span><span class="n">priority</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="n">PeriodicTask</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"B"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">period</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">            </span><span class="n">priority</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">    </span><span class="p">];</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">simulate</span><span class="p">(</span><span class="o">&amp;</span><span class="n">s2</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"BAABA."</span><span class="p">,</span><span class="w"> </span><span class="s">"5: тепер B важливіша"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">s3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="n">PeriodicTask</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"A"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">period</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">            </span><span class="n">priority</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="n">PeriodicTask</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="s">"B"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">period</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">            </span><span class="n">priority</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">    </span><span class="p">];</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">simulate</span><span class="p">(</span><span class="o">&amp;</span><span class="n">s3</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"AAAA"</span><span class="p">,</span><span class="w"> </span><span class="s">"5: A займає все - B </span><span class="se">\"</span><span class="s">голодує</span><span class="se">\"</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">simulate</span><span class="p">(</span><span class="o">&amp;</span><span class="p">[],</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"..."</span><span class="p">,</span><span class="w"> </span><span class="s">"5: немає задач -&gt; idle"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">preempts</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nb">None</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"6: виконавець на P6 перериває thread mode (main-виконавець)"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">preempts</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mi">6</span><span class="p">)),</span><span class="w"> </span><span class="s">"6: рівний пріоритет не перериває"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">preempts</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mi">6</span><span class="p">)),</span><span class="w"> </span><span class="s">"6: пріоритет 2 важливіший за 6 - перериває"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">preempts</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mi">6</span><span class="p">)),</span><span class="w"> </span><span class="s">"6: найнижчий пріоритет 15 чекає"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">nvic_byte</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x60</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">nvic_byte</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0xF0</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"6: у регістр NVIC - пріоритет &lt;&lt; 4"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Усе зроблено!"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Ще є над чим попрацювати: {failed}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">std</span><span class="p">::</span><span class="n">process</span><span class="p">::</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+
+</section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
+<table>
+<thead>
+<tr>
+<th>Помилка</th>
+<th>Що буде</th>
+<th>Як виправити</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>block_for</code> або довгий цикл без <code>.await</code> у задачі</td>
+<td>Інші задачі цього виконавця «замерзають»</td>
+<td><code>Timer</code>/<code>Ticker</code> + <code>.await</code>; довгу роботу — шматками з <code>yield_now()</code></td>
+</tr>
+<tr>
+<td>Задача виходить з функції (немає <code>loop</code>)</td>
+<td>Задача просто закінчується, її робота зникає</td>
+<td>Вічний <code>loop</code></td>
+</tr>
+<tr>
+<td>Другий <code>spawn</code> тієї самої задачі</td>
+<td><code>expect</code> спрацює: <code>SpawnError</code> (пул задачі заповнений)</td>
+<td><code>#[task(pool_size = N)]</code></td>
+</tr>
+<tr>
+<td>Аргумент задачі не <code>'static</code> (посилання на локальну змінну)</td>
+<td>Помилка компіляції</td>
+<td>Передавай власні значення або <code>&amp;'static</code> (<code>StaticCell</code>)</td>
+</tr>
+<tr>
+<td><code>static</code> черга з <code>NoopRawMutex</code></td>
+<td>Помилка компіляції: тип не <code>Sync</code></td>
+<td><code>CriticalSectionRawMutex</code></td>
+</tr>
+<tr>
+<td><code>.await</code> на іншому, тримаючи <code>Mutex</code></td>
+<td>Інші задачі чекають замок</td>
+<td>Візьми, зміни, відпусти — без <code>.await</code> всередині</td>
+</tr>
+<tr>
+<td>Великий масив у задачі</td>
+<td>Роздутий <code>POOL</code> у <code>.bss</code></td>
+<td><code>static</code> буфер</td>
+</tr>
+<tr>
+<td><code>InterruptExecutor</code> на перериванні, яке реально використовує периферія</td>
+<td>Задачі опитуються «зайвий» раз або драйвер ламається</td>
+<td>Вектор периферії, якої немає в проєкті</td>
+</tr>
+</tbody>
+</table>
+</section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
+<p>Файл: <code>code/lesson12/exercises.rs</code>. Додатково на платі: додай задачу <code>battery</code>, яка раз на секунду
+міряє A1 (як в уроці 6) і через окремий <code>Channel</code> шле значення в telemetry. Подумай, на якому
+виконавці їй місце і який <code>RawMutex</code> потрібен її черзі.</p>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Що зробити</th>
+<th>Складність</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Мілісекунди → тіки</td>
+<td>★</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Скільки RAM з'їдять стеки задач класичної RTOS</td>
+<td>★</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Яку задачу вибере планувальник</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Черга на масиві (FIFO), як <code>Channel::try_send</code></td>
+<td>★★</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Симуляція витісняльного планувальника</td>
+<td>★★★</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Яке переривання кого витісняє; пріоритет у регістрі NVIC</td>
+<td>★★</td>
+</tr>
+</tbody>
+</table>
+</section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
+<ol>
+<li>Чим <code>.await</code> на <code>Timer</code> відрізняється від <code>block_for</code>?</li>
+</ol>
+<details><summary>Відповідь</summary>`block_for` крутить процесор у циклі, доки не мине час, і ніхто інший на цьому виконавці не працює. `.await` віддає керування виконавцю: той запускає інші готові задачі або присипляє ядро, а таймер розбудить задачу вчасно.</details>
+
+<ol start="2">
+<li>Задача на головному виконавці крутить <code>loop { обчислення; }</code> без <code>.await</code>. Що з іншими задачами?</li>
+</ol>
+<details><summary>Відповідь</summary>Задачі того самого виконавця ніколи не отримають процесор (голодування). Задачі на `InterruptExecutor` з вищим пріоритетом працюватимуть далі — вони перебивають головний виконавець перериванням.</details>
+
+<ol start="3">
+<li>Чому <code>Ticker</code> кращий за <code>Timer::after</code> у циклі для опитування датчика 50 Гц?</li>
+</ol>
+<details><summary>Відповідь</summary>`Timer::after_millis(20)` рахує 20 мс від моменту виклику, тож час роботи самої задачі додається до періоду і він «пливе». `Ticker` будить рівно кожні 20 мс від попереднього тіку.</details>
+
+<ol start="4">
+<li>Чому <code>SAMPLES</code> у прикладі має тип <code>Channel&lt;CriticalSectionRawMutex, ..&gt;</code>, а не <code>NoopRawMutex</code>?</li>
+</ol>
+<details><summary>Відповідь</summary>У чергу пише задача на `InterruptExecutor` (у перериванні), а читає задача на головному виконавці. Щоб доступ з різних пріоритетів не перетнувся, потрібна критична секція; `NoopRawMutex` нічого не захищає, і `static` з ним компілятор не прийме.</details>
+
+<ol start="5">
+<li>Де подивитися, скільки RAM займає задача embassy?</li>
+</ol>
+<details><summary>Відповідь</summary>Її стан — статична змінна `POOL` у `.bss`: `llvm-nm --size-sort -S -C` на ELF-файлі показує розмір. Окремого стека в задачі немає; спільний стек міряють фарбуванням.</details>
+
+</section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
+<ul>
+<li>Задача embassy — <code>async fn</code> з <code>loop</code>; <code>.await</code> віддає процесор, задача без <code>.await</code> голодить сусідів.</li>
+<li><code>Ticker</code> — рівний період, <code>with_timeout</code> — очікування з межею, <code>block_for</code> у задачах — ніколи.</li>
+<li>Пріоритети — окремі виконавці: <code>InterruptExecutor</code> на вільному перериванні витісняє головний.</li>
+<li>Дані між задачами — <code>Channel</code>, спільний стан — <code>Mutex</code>; для <code>static</code> — <code>CriticalSectionRawMutex</code>.</li>
+<li>Пам'ять задачі — її <code>POOL</code> у <code>.bss</code>; альтернативи — RTIC (пріоритети NVIC) і FreeRTOS (стеки задач).</li>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="11_pamyat.html">← Урок 11. Пам&#x27;ять на мікроконтролері: Flash, RAM, стек</a><a class="next" href="13_nadiynist.html">Урок 13. Надійність: watchdog, обробка збоїв, логування →</a></nav>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
+</div>
+<script>window.LESSON = {"topic": "tema-3", "id": "12", "title": "Урок 12. Багатозадачність: задачі embassy, черги, пріоритети", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14"]};</script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/runner.js" defer></script>
+
+</body>
+</html>

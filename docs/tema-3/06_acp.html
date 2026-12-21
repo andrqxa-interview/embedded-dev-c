@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 6. АЦП (ADC): вимірювання напруги батареї, потенціометр · Embedded Dev C</title>
+<title>Урок 6. АЦП (ADC): вимірювання напруги батареї, потенціометр · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,20 +13,19 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_elektronika.html"><span class="nav-num">1</span><span class="nav-name">Електроніка для програміста: напруга, струм, резистор, макетна плата, мультиметр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_mikrokontroler.html"><span class="nav-num">2</span><span class="nav-name">Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_platformio.html"><span class="nav-num">3</span><span class="nav-name">Середовище PlatformIO, serial monitor, перша прошивка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_gpio.html"><span class="nav-num">4</span><span class="nav-name">GPIO: світлодіод, кнопка, усунення дребезгу</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_taimery_shim.html"><span class="nav-num">5</span><span class="nav-name">Таймери та ШІМ (PWM): яскравість, сервопривід, мотор через ESC</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_acp.html" aria-current="page"><span class="nav-num">6</span><span class="nav-name">АЦП (ADC): вимірювання напруги батареї, потенціометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_pereryvannya.html"><span class="nav-num">7</span><span class="nav-name">Переривання та неблокуючий код (замість HAL_Delay)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_registry.html"><span class="nav-num">8</span><span class="nav-name">Регістри мікроконтролера, бітові операції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_protokoly_uart_i2c_spi.html"><span class="nav-num">9</span><span class="nav-name">Протоколи UART, I2C, SPI: підключення датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_datchyky.html"><span class="nav-num">10</span><span class="nav-name">Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pamyat.html"><span class="nav-num">11</span><span class="nav-name">Пам&#x27;ять на мікроконтролері: Flash, RAM, стек</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_freertos.html"><span class="nav-num">12</span><span class="nav-name">Основи RTOS (FreeRTOS): задачі, черги, пріоритети</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_nadiynist.html"><span class="nav-num">13</span><span class="nav-name">Надійність: watchdog, обробка збоїв, логування</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_mini_proekt_telemetriya.html"><span class="nav-num">14</span><span class="nav-name">Міні-проєкт: телеметрійний модуль (датчики → UART → ПК)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_elektronika.html"><span class="nav-num">1</span><span class="nav-name">Електроніка для програміста: напруга, струм, резистор, макетна плата, мультиметр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_mikrokontroler.html"><span class="nav-num">2</span><span class="nav-name">Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_probe_rs.html"><span class="nav-num">3</span><span class="nav-name">Cargo і probe-rs: крос-компіляція, логи defmt, перша прошивка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_gpio.html"><span class="nav-num">4</span><span class="nav-name">GPIO: світлодіод, кнопка, усунення дребезгу</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_taimery_shim.html"><span class="nav-num">5</span><span class="nav-name">Таймери та ШІМ (PWM): яскравість, сервопривід, мотор через ESC</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_acp.html" aria-current="page"><span class="nav-num">6</span><span class="nav-name">АЦП (ADC): вимірювання напруги батареї, потенціометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_pereryvannya.html"><span class="nav-num">7</span><span class="nav-name">Переривання та неблокуючий код (замість блокуючих затримок)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_registry.html"><span class="nav-num">8</span><span class="nav-name">Регістри мікроконтролера, бітові операції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_protokoly_uart_i2c_spi.html"><span class="nav-num">9</span><span class="nav-name">Протоколи UART, I2C, SPI: підключення датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_datchyky.html"><span class="nav-num">10</span><span class="nav-name">Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pamyat.html"><span class="nav-num">11</span><span class="nav-name">Пам&#x27;ять на мікроконтролері: Flash, RAM, стек</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_embassy_zadachi.html"><span class="nav-num">12</span><span class="nav-name">Багатозадачність: задачі embassy, черги, пріоритети</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_nadiynist.html"><span class="nav-num">13</span><span class="nav-name">Надійність: watchdog, обробка збоїв, логування</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_mini_proekt_telemetriya.html"><span class="nav-num">14</span><span class="nav-name">Міні-проєкт: телеметрійний модуль (датчики → UART → ПК)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
     <p class="crumbs"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><h1><span class="lesson-num">Урок 6</span> АЦП (ADC): вимірювання напруги батареї, потенціометр</h1><p class="lesson-meta">Тема 3 · аудиторія 3 год · самостійно 4 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-3-embedded/code/lesson06" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-3-embedded/06_acp.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
 <li>Як працює 12-бітний АЦП STM32F446 і як перевести «сире» число у вольти.</li>
-<li>HAL: <code>ADC_HandleTypeDef</code>, <code>HAL_ADC_Init</code>, <code>HAL_ADC_ConfigChannel</code>, <code>HAL_ADC_Start</code>,
-  <code>HAL_ADC_PollForConversion</code>, <code>HAL_ADC_GetValue</code>.</li>
+<li>embassy: <code>Adc::new</code>, <code>blocking_read(&amp;mut pin, SampleTime::CYCLES480)</code>.</li>
 <li>Як безпечно міряти батарею 3S LiPo (до 12.6 В) через дільник напруги.</li>
-<li>Як рахувати в цілих мілівольтах без <code>float</code>.</li>
+<li>Як рахувати в цілих мілівольтах без <code>f32</code>.</li>
 <li>Як прибрати шум: ковзне середнє, експоненційний фільтр, гістерезис для попередження.</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
@@ -60,7 +59,7 @@
 <td>12 біт</td>
 <td>0…4095</td>
 <td>0.8 мВ</td>
-<td>АЦП STM32F446 (<code>ADC_RESOLUTION_12B</code>)</td>
+<td>АЦП STM32F446 (<code>Resolution::BITS12</code>, за замовчуванням)</td>
 </tr>
 </tbody>
 </table>
@@ -72,75 +71,19 @@
 виміряй 3V3 мультиметром і підстав у константу <code>VREF_MV</code>.</p>
 <p>Аналогові входи Nucleo і канали ADC1: A0 = PA0 = <strong>IN0</strong>, A1 = PA1 = <strong>IN1</strong>, A2 = PA4 = IN4,
 A3 = PB0 = IN8, A4 = PC1 = IN11, A5 = PC0 = IN10. <strong>Більше 3.3 В на аналоговий вхід подавати не можна.</strong></p>
-<h3 id="ацп-у-hal">АЦП у HAL</h3>
-<p>Пін переводимо в аналоговий режим (цифровий вхід вимикається, пін іде прямо на АЦП):</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="n">__HAL_RCC_GPIOA_CLK_ENABLE</span><span class="p">();</span>
-<span class="n">__HAL_RCC_ADC1_CLK_ENABLE</span><span class="p">();</span>
-<span class="n">gpio</span><span class="p">.</span><span class="n">Pin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GPIO_PIN_0</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">GPIO_PIN_1</span><span class="p">;</span>
-<span class="n">gpio</span><span class="p">.</span><span class="n">Mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GPIO_MODE_ANALOG</span><span class="p">;</span>
-<span class="n">HAL_GPIO_Init</span><span class="p">(</span><span class="n">GPIOA</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">gpio</span><span class="p">);</span>
+<h3 id="ацп-в-embassy">АЦП в embassy</h3>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">embassy_stm32</span><span class="p">::</span><span class="n">adc</span><span class="p">::{</span><span class="n">Adc</span><span class="p">,</span><span class="w"> </span><span class="n">SampleTime</span><span class="p">};</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">adc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Adc</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">ADC1</span><span class="p">);</span><span class="w">          </span><span class="c1">// тактування, 12 біт, частота АЦП</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">pot_pin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">PA0</span><span class="p">;</span><span class="w">                 </span><span class="c1">// A0 = ADC1_IN0</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">raw</span><span class="p">:</span><span class="w"> </span><span class="kt">u16</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adc</span><span class="p">.</span><span class="n">blocking_read</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">pot_pin</span><span class="p">,</span><span class="w"> </span><span class="n">SampleTime</span><span class="p">::</span><span class="n">CYCLES480</span><span class="p">);</span>
 </code></pre></div>
 
-<p>Сам АЦП (повний код — <code>adc_init()</code> у прикладі):</p>
-<table>
-<thead>
-<tr>
-<th>Поле <code>hadc1.Init</code></th>
-<th>Значення</th>
-<th>Чому</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>ClockPrescaler</code></td>
-<td><code>ADC_CLOCK_SYNC_PCLK_DIV4</code></td>
-<td>APB2 84 МГц / 4 = 21 МГц (максимум для АЦП — 36 МГц)</td>
-</tr>
-<tr>
-<td><code>Resolution</code></td>
-<td><code>ADC_RESOLUTION_12B</code></td>
-<td>повні 12 біт</td>
-</tr>
-<tr>
-<td><code>ScanConvMode</code> / <code>ContinuousConvMode</code></td>
-<td><code>DISABLE</code></td>
-<td>один канал, одне перетворення на запуск</td>
-</tr>
-<tr>
-<td><code>ExternalTrigConv</code></td>
-<td><code>ADC_SOFTWARE_START</code></td>
-<td>запускаємо самі з програми</td>
-</tr>
-<tr>
-<td><code>DataAlign</code></td>
-<td><code>ADC_DATAALIGN_RIGHT</code></td>
-<td>число в молодших 12 бітах</td>
-</tr>
-<tr>
-<td><code>NbrOfConversion</code></td>
-<td>1</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<p>Одне вимірювання — чотири кроки: вибрати канал, запустити, дочекатися, прочитати.</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">static</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="nf">adc_read</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">channel</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">ADC_ChannelConfTypeDef</span><span class="w"> </span><span class="n">ch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
-<span class="w">    </span><span class="n">ch</span><span class="p">.</span><span class="n">Channel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">channel</span><span class="p">;</span><span class="w">                          </span><span class="cm">/* ADC_CHANNEL_0 = A0 */</span>
-<span class="w">    </span><span class="n">ch</span><span class="p">.</span><span class="n">Rank</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-<span class="w">    </span><span class="n">ch</span><span class="p">.</span><span class="n">SamplingTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ADC_SAMPLETIME_480CYCLES</span><span class="p">;</span><span class="w">    </span><span class="cm">/* довга вибірка */</span>
-<span class="w">    </span><span class="n">HAL_ADC_ConfigChannel</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hadc1</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ch</span><span class="p">);</span>
-<span class="w">    </span><span class="n">HAL_ADC_Start</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hadc1</span><span class="p">);</span>
-<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">HAL_ADC_PollForConversion</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hadc1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">HAL_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="cm">/* тайм-аут 10 мс */</span>
-<span class="w">        </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint16_t</span><span class="p">)</span><span class="n">HAL_ADC_GetValue</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hadc1</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">HAL_ADC_Stop</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hadc1</span><span class="p">);</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">raw</span><span class="p">;</span>
-<span class="p">}</span>
-</code></pre></div>
-
+<p><code>Adc::new</code> вмикає тактування ADC1 і сам вибирає подільник: APB2 84 МГц / 4 = <strong>21 МГц</strong> (максимум
+для АЦП — 36 МГц). <code>blocking_read</code> робить одне вимірювання за чотири кроки: переводить пін в
+аналоговий режим (цифровий вхід вимикається, пін іде прямо на АЦП), вибирає канал, запускає
+перетворення і чекає результату. Канал за піном embassy знає сам: передати пін, який не підключений
+до ADC1, не дасть компілятор. Число — у молодших 12 бітах <code>u16</code>.</p>
 <p><strong>Час вибірки.</strong> Усередині АЦП є маленький конденсатор, який за час вибірки заряджається від піна.
 Через дільник 33 кОм / 10 кОм струм малий — конденсатор треба заряджати довше. 480 тактів при 21 МГц
 + 12 тактів на саме перетворення ≈ 23 мкс (вправа 6) — для батареї це миттєво, зате точно.</p>
@@ -155,7 +98,7 @@ A3 = PB0 = IN8, A4 = PC1 = IN11, A5 = PC0 = IN10. <strong>Більше 3.3 В н
   GND ────┘
 </code></pre></div>
 
-<p>Крутиш ручку — на A0 від 0 до 3.3 В — <code>adc_read(ADC_CHANNEL_0)</code> від 0 до 4095.</p>
+<p>Крутиш ручку — на A0 від 0 до 3.3 В — <code>blocking_read(&amp;mut pot_pin, ...)</code> від 0 до 4095.</p>
 <h3 id="батарея-3s-через-дільник">Батарея 3S через дільник</h3><div class="widget" data-widget="t3-adc-divider"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
 <p>3S LiPo: 3 банки по 3.0–4.2 В, разом до <strong>12.6 В</strong>. Напряму на пін — миттєва смерть входу.
 Дільник з <a href="01_elektronika.html">уроку 1</a>: R1 = 33 кОм, R2 = 10 кОм.</p>
@@ -172,14 +115,16 @@ A3 = PB0 = IN8, A4 = PC1 = IN11, A5 = PC0 = IN10. <strong>Більше 3.3 В н
 підключай до A1. GND батареї і GND Nucleo мають бути з'єднані. Робота з LiPo — на груповому стенді
 з викладачем; самостійно можна «імітувати батарею» потенціометром.</p>
 <h3 id="рахуємо-в-мілівольтах">Рахуємо в мілівольтах</h3>
-<p>На Cortex-M4F <code>float</code> апаратний, але в прошивках напругу часто зберігають цілими мілівольтами:
-точно, швидко, і <code>printf</code> не потребує підтримки дробових чисел.</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">uint32_t</span><span class="w"> </span><span class="n">mv</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="p">)</span><span class="n">raw</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3300U</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4095U</span><span class="p">;</span><span class="w">        </span><span class="cm">/* 2048 -&gt; 1650 мВ */</span>
-<span class="kt">uint32_t</span><span class="w"> </span><span class="n">bat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mv</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">33000U</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">10000U</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">10000U</span><span class="p">;</span><span class="w">       </span><span class="cm">/* x4.3 */</span>
-<span class="n">printf</span><span class="p">(</span><span class="s">"%lu.%02lu В</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">bat</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1000U</span><span class="p">,</span><span class="w"> </span><span class="n">bat</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">1000U</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">10U</span><span class="p">);</span><span class="w">   </span><span class="cm">/* 12599 мВ -&gt; "12.59 В" */</span>
+<p>На Cortex-M4F <code>f32</code> апаратний, але в прошивках напругу часто зберігають цілими мілівольтами:
+точно, швидко і однаково на чипах без FPU (Cortex-M0, M3).</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">mv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">u32</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="n">raw</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">3300</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4095</span><span class="p">;</span><span class="w">              </span><span class="c1">// 2048 -&gt; 1650 мВ</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">bat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mv</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">33_000</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">10_000</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">10_000</span><span class="p">;</span><span class="w">          </span><span class="c1">// x4.3</span>
+<span class="n">info</span><span class="o">!</span><span class="p">(</span><span class="s">"{}.{:02} В"</span><span class="p">,</span><span class="w"> </span><span class="n">bat</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="n">bat</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">1000</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span><span class="w">   </span><span class="c1">// 12599 мВ -&gt; "12.59 В"</span>
 </code></pre></div>
 
-<p>Стеж за переповненням: 4095 × 3300 = 13.5 млн — у <code>uint32_t</code> (до 4.29 млрд) влазить з запасом.</p>
+<p>Стеж за переповненням: 4095 × 3300 = 13.5 млн — у <code>u32</code> (до 4.29 млрд) влазить з запасом. Переповнення
+в <code>--release</code> у Rust мовчки «загортається» (<a href="../tema-1/04_zminni_i_typy.html">тема 1, урок 4</a>),
+тож межі рахуй заздалегідь.</p>
 <h3 id="відсоток-заряду">Відсоток заряду</h3>
 <p>Залежність заряду від напруги нелінійна, але для навчання спростимо до лінійної по одній банці:</p>
 <table>
@@ -228,11 +173,11 @@ A3 = PB0 = IN8, A4 = PC1 = IN11, A5 = PC0 = IN10. <strong>Більше 3.3 В н
  без батареї: A1 з'єднай перемичкою з GND
 </code></pre></div>
 
-<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/lesson06
-pio<span class="w"> </span>run<span class="w"> </span>-t<span class="w"> </span>upload<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pio<span class="w"> </span>device<span class="w"> </span>monitor
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/firmware
+cargo<span class="w"> </span>run<span class="w"> </span>--release<span class="w"> </span>--example<span class="w"> </span>lesson06_adc
 </code></pre></div>
 
-<p><strong>Що маєш побачити</strong> (крутиш потенціометр; A1 на GND):</p>
+<p><strong>Що маєш побачити</strong> (очікуваний вивід; крутиш потенціометр, A1 на GND):</p>
 <div class="hl"><pre><span></span><code class="language-text">Урок 6: АЦП
 POT raw=   0 U=0.00 В | BAT raw=   0 U=0.00 В (0 мВ/банка) 0%
 POT raw=2047 U=1.64 В | BAT raw=   1 U=0.00 В (0 мВ/банка) 0%
@@ -242,8 +187,139 @@ POT raw=4095 U=3.30 В | BAT raw=   0 U=0.00 В (0 мВ/банка) 0%
 <p>З батареєю 3S на 12.2 В приблизно: <code>BAT raw=3520 U=12.19 В (4064 мВ/банка) 81%</code>. Значення
 можуть «гуляти» на одиницю-дві — це залишки шуму після фільтра.</p>
 <p>Вправи на ПК:</p>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>exercises.c<span class="w"> </span>-o<span class="w"> </span>exercises<span class="w"> </span>-lm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/lesson06
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+</code></pre></div><details class="run-example"><summary>Повний код <code>exercises.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Тема 3, урок 6. Вправи: АЦП, дільник батареї, заряд LiPo, фільтр, гістерезис.</span>
+<span class="c1">// Збірка: rustc --edition 2024 exercises.rs &amp;&amp; ./exercises</span>
+<span class="c1">// Заміни заглушки з TODO на код, поки не побачиш "Усе зроблено!".</span>
+<span class="cp">#![allow(unused)]</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">near</span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">eps</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">).</span><span class="n">abs</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">eps</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 1 (★): сире значення АЦП -&gt; вольти. Роздільність bits (12 -&gt; максимум 4095):</span>
+<span class="c1">// U = raw * vref / (2^bits - 1). Підказка: 2^bits - 1 = (1u32 &lt;&lt; bits) - 1.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">adc_to_volts</span><span class="p">(</span><span class="n">raw</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">bits</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">vref</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="o">-</span><span class="mf">1.0</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 2 (★★): напруга батареї за напругою на виході дільника (r_top зверху, r_bottom знизу):</span>
+<span class="c1">// Uбат = Uвих * (r_top + r_bottom) / r_bottom. Якщо r_bottom &lt;= 0 - поверни 0.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">battery_volts</span><span class="p">(</span><span class="n">v_out</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">r_top</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">r_bottom</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="o">-</span><span class="mf">1.0</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 3 (★★): відсоток заряду LiPo (спрощено, лінійно за напругою однієї банки):</span>
+<span class="c1">// 3.5 В на банку = 0 %, 4.2 В = 100 %, обмеж 0..100, округли до найближчого цілого (f64::round).</span>
+<span class="c1">// cells == 0 -&gt; 0.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">lipo_percent</span><span class="p">(</span><span class="n">pack_volts</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">cells</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mi">999</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 4 (★★): експоненційний фільтр (EMA) - ще простіший за ковзне середнє, без буфера:</span>
+<span class="c1">// нове = старе + alpha * (вимір - старе), alpha 0..1.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">ema_step</span><span class="p">(</span><span class="n">prev</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">sample</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">alpha</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="o">-</span><span class="mf">1.0</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 5 (★★★): попередження "низький заряд" з гістерезисом (щоб не "блимало" на межі).</span>
+<span class="c1">// Якщо попередження НЕ горить - вмикаємо, коли напруга банки &lt; threshold.</span>
+<span class="c1">// Якщо горить - вимикаємо лише коли напруга &gt;= threshold + hysteresis. Поверни новий стан.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">low_battery_warning</span><span class="p">(</span><span class="n">active</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="n">cell_v</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">threshold</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">hysteresis</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="kc">false</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 6 (★★): час одного перетворення АЦП STM32F4 у мікросекундах:</span>
+<span class="c1">// (sampling_cycles + 12) / f_adc. Наприклад, SampleTime::CYCLES480 при 21 МГц.</span>
+<span class="c1">// Якщо f_adc == 0 - поверни 0.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">adc_conversion_us</span><span class="p">(</span><span class="n">sampling_cycles</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">f_adc_hz</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="o">-</span><span class="mf">1.0</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">|</span><span class="n">ok</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[OK]   {name}"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[FAIL] {name}"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">failed</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">};</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">adc_to_volts</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mf">3.3</span><span class="p">),</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-9</span><span class="p">),</span><span class="w"> </span><span class="s">"1: 0 -&gt; 0 В"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">adc_to_volts</span><span class="p">(</span><span class="mi">4095</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mf">3.3</span><span class="p">),</span><span class="w"> </span><span class="mf">3.3</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-9</span><span class="p">),</span><span class="w"> </span><span class="s">"1: 4095 -&gt; 3.3 В"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">adc_to_volts</span><span class="p">(</span><span class="mi">2048</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mf">3.3</span><span class="p">),</span><span class="w"> </span><span class="mf">1.6504</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-3</span><span class="p">),</span><span class="w"> </span><span class="s">"1: 2048 -&gt; ~1.65 В"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">near</span><span class="p">(</span><span class="n">adc_to_volts</span><span class="p">(</span><span class="mi">1023</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mf">5.0</span><span class="p">),</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-9</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"1: Arduino Uno 10 біт, 5 В"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">near</span><span class="p">(</span><span class="n">battery_volts</span><span class="p">(</span><span class="mf">2.93</span><span class="p">,</span><span class="w"> </span><span class="mf">33000.0</span><span class="p">,</span><span class="w"> </span><span class="mf">10000.0</span><span class="p">),</span><span class="w"> </span><span class="mf">12.599</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-3</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"2: 2.93 В на дільнику 33к/10к -&gt; 12.6 В"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">near</span><span class="p">(</span><span class="n">battery_volts</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">10000.0</span><span class="p">,</span><span class="w"> </span><span class="mf">10000.0</span><span class="p">),</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-9</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"2: дільник навпіл"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">battery_volts</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">10000.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="s">"2: r_bottom 0 -&gt; 0"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">lipo_percent</span><span class="p">(</span><span class="mf">12.6</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="s">"3: 12.6 В (3S) = 100%"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">lipo_percent</span><span class="p">(</span><span class="mf">10.5</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"3: 10.5 В (3.5 В/банка) = 0%"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">lipo_percent</span><span class="p">(</span><span class="mf">11.55</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="s">"3: 3.85 В/банка = 50%"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">lipo_percent</span><span class="p">(</span><span class="mf">9.0</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">lipo_percent</span><span class="p">(</span><span class="mf">13.0</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"3: межі обмежуються"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">lipo_percent</span><span class="p">(</span><span class="mf">12.0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"3: 0 банок -&gt; 0"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">ema_step</span><span class="p">(</span><span class="mf">10.0</span><span class="p">,</span><span class="w"> </span><span class="mf">20.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">),</span><span class="w"> </span><span class="mf">15.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-9</span><span class="p">),</span><span class="w"> </span><span class="s">"4: alpha 0.5 - посередині"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">near</span><span class="p">(</span><span class="n">ema_step</span><span class="p">(</span><span class="mf">10.0</span><span class="p">,</span><span class="w"> </span><span class="mf">20.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">),</span><span class="w"> </span><span class="mf">10.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-9</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"4: alpha 0 - нове значення ігнорується"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">ema_step</span><span class="p">(</span><span class="mf">10.0</span><span class="p">,</span><span class="w"> </span><span class="mf">20.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">),</span><span class="w"> </span><span class="mf">20.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-9</span><span class="p">),</span><span class="w"> </span><span class="s">"4: alpha 1 - без фільтра"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="o">..</span><span class="mi">50</span><span class="p">).</span><span class="n">fold</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="o">|</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="o">|</span><span class="w"> </span><span class="n">ema_step</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="mf">12.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.2</span><span class="p">));</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="mf">12.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1</span><span class="p">),</span><span class="w"> </span><span class="s">"4: за 50 кроків фільтр </span><span class="se">\"</span><span class="s">доходить</span><span class="se">\"</span><span class="s"> до 12"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">low_battery_warning</span><span class="p">(</span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="mf">3.45</span><span class="p">,</span><span class="w"> </span><span class="mf">3.5</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1</span><span class="p">),</span><span class="w"> </span><span class="s">"5: 3.45 &lt; 3.5 -&gt; увімкнути"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">low_battery_warning</span><span class="p">(</span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="mf">3.55</span><span class="p">,</span><span class="w"> </span><span class="mf">3.5</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1</span><span class="p">),</span><span class="w"> </span><span class="s">"5: 3.55 - ще норма"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">low_battery_warning</span><span class="p">(</span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="mf">3.55</span><span class="p">,</span><span class="w"> </span><span class="mf">3.5</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"5: вже горить, 3.55 &lt; 3.6 -&gt; лишається"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="o">!</span><span class="n">low_battery_warning</span><span class="p">(</span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="mf">3.65</span><span class="p">,</span><span class="w"> </span><span class="mf">3.5</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"5: піднялася до 3.65 -&gt; вимкнути"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">near</span><span class="p">(</span><span class="n">adc_conversion_us</span><span class="p">(</span><span class="mi">480</span><span class="p">,</span><span class="w"> </span><span class="mi">21_000_000</span><span class="p">),</span><span class="w"> </span><span class="mf">23.43</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"6: 480 тактів при 21 МГц ~ 23.4 мкс"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">near</span><span class="p">(</span><span class="n">adc_conversion_us</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">21_000_000</span><span class="p">),</span><span class="w"> </span><span class="mf">0.714</span><span class="p">,</span><span class="w"> </span><span class="mf">0.001</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"6: найкоротша вибірка 3 такти ~ 0.71 мкс"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">adc_conversion_us</span><span class="p">(</span><span class="mi">480</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="s">"6: f = 0 -&gt; 0"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Усе зроблено!"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Ще є над чим попрацювати: {failed}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">std</span><span class="p">::</span><span class="n">process</span><span class="p">::</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
 </code></pre></div>
+</details>
 
 </section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
 <table>
@@ -261,14 +337,9 @@ POT raw=4095 U=3.30 В | BAT raw=   0 U=0.00 В (0 мВ/банка) 0%
 <td>Тільки через дільник; перевір вихід мультиметром</td>
 </tr>
 <tr>
-<td>Пін не в <code>GPIO_MODE_ANALOG</code></td>
-<td>Покази спотворені, зайвий струм через цифровий вхід</td>
-<td>Аналоговий режим для входів АЦП</td>
-</tr>
-<tr>
-<td>Канал не той: A1 — це <code>ADC_CHANNEL_1</code>, а не <code>ADC_CHANNEL_A1</code></td>
+<td>Пін не той: A1 — це <code>p.PA1</code>, а A2 — <code>p.PA4</code>, а не <code>p.PA2</code></td>
 <td>Міряєш інший пін</td>
-<td>Звір таблицю «пін → канал»</td>
+<td>Звір таблицю «Arduino → STM32»</td>
 </tr>
 <tr>
 <td>Немає спільного GND батареї і плати</td>
@@ -286,6 +357,11 @@ POT raw=4095 U=3.30 В | BAT raw=   0 U=0.00 В (0 мВ/банка) 0%
 <td>Спочатку множ, потім діли</td>
 </tr>
 <tr>
+<td><code>raw * 3300</code> у <code>u16</code></td>
+<td>Переповнення: у <code>--release</code> число мовчки «загортається»</td>
+<td>Спершу <code>u32::from(raw)</code></td>
+</tr>
+<tr>
 <td>Попередження без гістерезису</td>
 <td>Мигає на межі порогу</td>
 <td>Два пороги: увімкнення і вимкнення</td>
@@ -293,7 +369,7 @@ POT raw=4095 U=3.30 В | BAT raw=   0 U=0.00 В (0 мВ/банка) 0%
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Файл: <code>code/lesson06/exercises.c</code>. Додатково на платі: додай поріг «низька батарея» з
+<p>Файл: <code>code/lesson06/exercises.rs</code>. Додатково на платі: додай поріг «низька батарея» з
 гістерезисом (вправа 5) — LD2 світиться, поки попередження активне.</p>
 <table>
 <thead>
@@ -348,7 +424,7 @@ POT raw=4095 U=3.30 В | BAT raw=   0 U=0.00 В (0 мВ/банка) 0%
 <details><summary>Відповідь</summary>Через дільник постійно тече струм. З кілоомами це ≈ 0.3 мА (не розряджає батарею), з омами — ≈ 0.3 А і нагрів резисторів.</details>
 
 <ol start="3">
-<li>Навіщо <code>ADC_SAMPLETIME_480CYCLES</code>, якщо є коротші варіанти?</li>
+<li>Навіщо <code>SampleTime::CYCLES480</code>, якщо є коротші варіанти?</li>
 </ol>
 <details><summary>Відповідь</summary>Через великий опір дільника конденсатор вибірки АЦП заряджається повільно. Довша вибірка дає точне значення; для батареї 23 мкс на вимірювання — не проблема.</details>
 
@@ -359,12 +435,12 @@ POT raw=4095 U=3.30 В | BAT raw=   0 U=0.00 В (0 мВ/банка) 0%
 
 </section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
 <ul>
-<li>АЦП STM32F446: 12 біт, 0…4095 ↔ 0…3.3 В; A0 = PA0 = <code>ADC_CHANNEL_0</code>.</li>
-<li>HAL: <code>ConfigChannel</code> → <code>Start</code> → <code>PollForConversion</code> → <code>GetValue</code> → <code>Stop</code>.</li>
+<li>АЦП STM32F446: 12 біт, 0…4095 ↔ 0…3.3 В; A0 = PA0 = канал IN0.</li>
+<li>embassy: <code>Adc::new(p.ADC1)</code> → <code>adc.blocking_read(&amp;mut p.PA0, SampleTime::CYCLES480)</code>.</li>
 <li>Батарея 3S — лише через дільник 33к/10к; Uбат = Uпіна × 4.3; спільний GND.</li>
 <li>Рахуй у цілих мілівольтах: спершу множ, потім діли; стеж за діапазоном типу.</li>
 <li>Шум: ковзне середнє або EMA; попередження про розряд — з гістерезисом.</li>
-</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="05_taimery_shim.html">← Урок 5. Таймери та ШІМ (PWM): яскравість, сервопривід, мотор через ESC</a><a class="next" href="07_pereryvannya.html">Урок 7. Переривання та неблокуючий код (замість HAL_Delay) →</a></nav>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="05_taimery_shim.html">← Урок 5. Таймери та ШІМ (PWM): яскравість, сервопривід, мотор через ESC</a><a class="next" href="07_pereryvannya.html">Урок 7. Переривання та неблокуючий код (замість блокуючих затримок) →</a></nav>
   </main>
   <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
 </div>

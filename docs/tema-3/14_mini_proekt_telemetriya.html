@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 14. Міні-проєкт: телеметрійний модуль (датчики → UART → ПК) · Embedded Dev C</title>
+<title>Урок 14. Міні-проєкт: телеметрійний модуль (датчики → UART → ПК) · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,20 +13,20 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_elektronika.html"><span class="nav-num">1</span><span class="nav-name">Електроніка для програміста: напруга, струм, резистор, макетна плата, мультиметр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_mikrokontroler.html"><span class="nav-num">2</span><span class="nav-name">Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_platformio.html"><span class="nav-num">3</span><span class="nav-name">Середовище PlatformIO, serial monitor, перша прошивка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_gpio.html"><span class="nav-num">4</span><span class="nav-name">GPIO: світлодіод, кнопка, усунення дребезгу</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_taimery_shim.html"><span class="nav-num">5</span><span class="nav-name">Таймери та ШІМ (PWM): яскравість, сервопривід, мотор через ESC</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_acp.html"><span class="nav-num">6</span><span class="nav-name">АЦП (ADC): вимірювання напруги батареї, потенціометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_pereryvannya.html"><span class="nav-num">7</span><span class="nav-name">Переривання та неблокуючий код (замість HAL_Delay)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_registry.html"><span class="nav-num">8</span><span class="nav-name">Регістри мікроконтролера, бітові операції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_protokoly_uart_i2c_spi.html"><span class="nav-num">9</span><span class="nav-name">Протоколи UART, I2C, SPI: підключення датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_datchyky.html"><span class="nav-num">10</span><span class="nav-name">Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pamyat.html"><span class="nav-num">11</span><span class="nav-name">Пам&#x27;ять на мікроконтролері: Flash, RAM, стек</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_freertos.html"><span class="nav-num">12</span><span class="nav-name">Основи RTOS (FreeRTOS): задачі, черги, пріоритети</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_nadiynist.html"><span class="nav-num">13</span><span class="nav-name">Надійність: watchdog, обробка збоїв, логування</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_mini_proekt_telemetriya.html" aria-current="page"><span class="nav-num">14</span><span class="nav-name">Міні-проєкт: телеметрійний модуль (датчики → UART → ПК)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_elektronika.html"><span class="nav-num">1</span><span class="nav-name">Електроніка для програміста: напруга, струм, резистор, макетна плата, мультиметр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_mikrokontroler.html"><span class="nav-num">2</span><span class="nav-name">Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_probe_rs.html"><span class="nav-num">3</span><span class="nav-name">Cargo і probe-rs: крос-компіляція, логи defmt, перша прошивка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_gpio.html"><span class="nav-num">4</span><span class="nav-name">GPIO: світлодіод, кнопка, усунення дребезгу</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_taimery_shim.html"><span class="nav-num">5</span><span class="nav-name">Таймери та ШІМ (PWM): яскравість, сервопривід, мотор через ESC</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_acp.html"><span class="nav-num">6</span><span class="nav-name">АЦП (ADC): вимірювання напруги батареї, потенціометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_pereryvannya.html"><span class="nav-num">7</span><span class="nav-name">Переривання та неблокуючий код (замість блокуючих затримок)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_registry.html"><span class="nav-num">8</span><span class="nav-name">Регістри мікроконтролера, бітові операції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_protokoly_uart_i2c_spi.html"><span class="nav-num">9</span><span class="nav-name">Протоколи UART, I2C, SPI: підключення датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_datchyky.html"><span class="nav-num">10</span><span class="nav-name">Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pamyat.html"><span class="nav-num">11</span><span class="nav-name">Пам&#x27;ять на мікроконтролері: Flash, RAM, стек</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_embassy_zadachi.html"><span class="nav-num">12</span><span class="nav-name">Багатозадачність: задачі embassy, черги, пріоритети</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_nadiynist.html"><span class="nav-num">13</span><span class="nav-name">Надійність: watchdog, обробка збоїв, логування</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_mini_proekt_telemetriya.html" aria-current="page"><span class="nav-num">14</span><span class="nav-name">Міні-проєкт: телеметрійний модуль (датчики → UART → ПК)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
     <p class="crumbs"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><h1><span class="lesson-num">Урок 14</span> Міні-проєкт: телеметрійний модуль (датчики → UART → ПК)</h1><p class="lesson-meta">Тема 3 · аудиторія 5 год · самостійно 8 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-3-embedded/code/lesson14" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-3-embedded/14_mini_proekt_telemetriya.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
-<li>Зберемо в один проєкт усе з теми: HAL, неблокуючий код, переривання UART, власні драйвери датчиків,
-  фільтр, watchdog.</li>
+<li>Зберемо в один проєкт усе з теми: embassy, неблокуючий код, буферизований UART на перериваннях,
+  власні драйвери датчиків, фільтр, watchdog.</li>
 <li>Спроєктуємо протокол телеметрії: текстовий CSV-рядок і бінарний пакет на 28 байтів з CRC8.</li>
-<li>Напишемо модуль протоколу на чистому C, який збирається і в прошивку, і в тест на ПК.</li>
-<li>Запустимо приймач на ПК на C (POSIX termios, CMake), отримаємо CSV-файл «польоту».</li>
+<li>Напишемо крейт протоколу <code>no_std</code>, який збирається і в прошивку, і в тести та приймач на ПК.</li>
+<li>Запустимо приймач на ПК на Rust (крейт <code>serialport</code>), отримаємо CSV-файл «польоту».</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
 <p>Це зменшена копія того, що робить польотний контролер з телеметрійним модемом: збирає дані датчиків,
@@ -38,10 +38,10 @@
 <div class="hl"><pre><span></span><code class="language-text"> ┌──────────── Nucleo-F446RE ──────────────┐                     ┌────────── ПК ────────────┐
  │ MPU-6050 ─I2C1─┐                         │                     │                          │
  │ BMP280  ─I2C1─┼─► читання ─► фільтр ─►  │  USART1 (D8, TX)    │  telemetry_rx            │
- │ GPS ─UART4 IT─┘   (100/20 Гц) (ковзне   │ ──────► CP2102 ─USB─►│  (termios) ─► екран      │
- │   ↓ кільцевий буфер           середнє)  │   115200 бод        │            └─► telemetry.csv
+ │ GPS ─UART4 IT─┘   (100/20 Гц) (ковзне   │ ──────► CP2102 ─USB─►│(serialport) ─► екран     │
+ │   ↓ BufferedUart              середнє)  │   115200 бод        │            └─► telemetry.csv
  │      ─► пакет 10 Гц (CSV або бінарний)  │                     │                          │
- │ USART2 (ST-LINK) ─► службовий лог 1 Гц  │                     │                          │
+ │ defmt (ST-LINK) ─► службовий лог 1 Гц   │                     │                          │
  └──────────────────────────────────────────┘                     └──────────────────────────┘
 </code></pre></div>
 
@@ -56,12 +56,12 @@
 <tbody>
 <tr>
 <td>GPS</td>
-<td>кожен прохід циклу</td>
-<td>забирає байти з кільцевого буфера (їх кладе переривання UART4) → парсер NMEA</td>
+<td>окрема задача embassy</td>
+<td>спить на <code>rx.read().await</code>, доки переривання UART4 не накладе байтів у буфер <code>BufferedUart</code> → парсер NMEA</td>
 </tr>
 <tr>
 <td>IMU</td>
-<td>10 мс (100 Гц)</td>
+<td>10 мс (100 Гц), кожен тік <code>Ticker</code></td>
 <td>крен і тангаж з акселерометра → ковзне середнє з 8</td>
 </tr>
 <tr>
@@ -72,42 +72,45 @@
 <tr>
 <td>Телеметрія</td>
 <td>100 мс (10 Гц)</td>
-<td>кадр → <code>tel_format_csv</code> або <code>tel_pack_frame</code> → USART1</td>
+<td>кадр → <code>format_csv</code> або <code>pack_frame</code> → USART1</td>
 </tr>
 <tr>
 <td>Статус</td>
 <td>1000 мс</td>
-<td>рядок <code>printf</code> у USART2, блимання LD2</td>
+<td>рядок <code>info!</code> через defmt, блимання LD2</td>
 </tr>
 <tr>
 <td>Відновлення</td>
 <td>2000 мс</td>
-<td>якщо датчик відвалився — перезапуск I2C і спроба <code>init</code></td>
+<td>якщо датчик відвалився — перезапуск I2C і спроба <code>init</code> (<a href="13_nadiynist.html">урок 13</a>)</td>
 </tr>
 <tr>
 <td>Watchdog</td>
-<td>кожен прохід</td>
-<td><code>HAL_IWDG_Refresh</code>, тайм-аут ~2 с</td>
+<td>кожен тік</td>
+<td><code>wdg.pet()</code>, тайм-аут ~2 с</td>
 </tr>
 </tbody>
 </table>
-<p>Усе — неблокуюче, на <code>HAL_GetTick()</code> (<a href="07_pereryvannya.html">урок 7</a>). Варіант на FreeRTOS — у додаткових завданнях.</p>
+<p>Головний цикл — один <code>Ticker</code> на 10 мс і лічильник тіків: «раз на 5 тіків — барометр», «раз на 10 —
+телеметрія». Розкласти все на окремі задачі (<a href="12_embassy_zadachi.html">урок 12</a>) — додаткове завдання Д2.</p>
 <h3 id="структура-проєкту">Структура проєкту</h3>
-<div class="hl"><pre><span></span><code class="language-text">lesson14/
-├── firmware/                     PlatformIO-проєкт (framework = stm32cube)
-│   ├── platformio.ini
-│   ├── include/  board.h stm32f4xx_hal_conf.h links.h telemetry.h mpu6050.h bmp280.h nmea.h ringbuf.h
-│   ├── src/      main.c board.c links.c telemetry.c (TODO!) mpu6050.c bmp280.c nmea.c ringbuf.c
-│   └── pc_test/  test_telemetry.c — тест telemetry.c на ПК
-└── pc/                           приймач для ПК (CMake)
-    ├── CMakeLists.txt
-    ├── src/      main.c (termios) protocol.c protocol.h
-    └── tests/    test_protocol.c (ctest)
+<div class="hl"><pre><span></span><code class="language-text">code/
+├── firmware/examples/lesson14_telemetry.rs   прошивка (спільний крейт прошивок теми)
+├── drivers/                                  драйвери MPU-6050, BMP280, NMEA з уроку 10 — без змін
+└── lesson14/
+    ├── protocol/                             крейт `telemetry`, no_std — протокол
+    │   ├── src/lib.rs                        Frame, crc8, MovingAverage, pack_frame, format_csv (TODO!) + розбір
+    │   └── tests/protocol.rs                 cargo test — еталонні пакети
+    └── pc/                                   приймач для ПК (крейт `telemetry_rx`)
+        └── src/main.rs                       serialport, два розбирачі, CSV-файл
 </code></pre></div>
 
-<p>Драйвери датчиків, NMEA і кільцевий буфер — з <a href="10_datchyky.html">уроку 10</a>, без змін. <code>links.c</code> налаштовує
-I2C1, USART1 (телеметрія) і UART4 (GPS, прийом по перериванню). <code>telemetry.c</code> <strong>не залежить від HAL</strong> —
-тому його можна перевірити на ПК, а потім той самий файл зібрати в прошивку.</p>
+<p>Головна ідея: <strong>один крейт протоколу на обидві сторони.</strong> <code>telemetry</code> не залежить від embassy і не
+використовує купу (<code>#![no_std]</code>), тому його підключають і прошивка (<code>telemetry = { path =
+"../lesson14/protocol" }</code> у <code>firmware/Cargo.toml</code>), і приймач на ПК. Формат описано в одному місці —
+розійтися стороні передавання і стороні приймання просто ніде. Перевіряється він <code>cargo test</code> на ПК,
+без плати. (У C-версії курсу були два окремі модулі <code>telemetry.c</code> і <code>protocol.c</code> з однаковими
+еталонами в тестах — саме щоб ловити такі розбіжності.)</p>
 <h3 id="обладнання-і-підключення">Обладнання і підключення</h3>
 <table>
 <thead>
@@ -146,7 +149,7 @@ I2C1, USART1 (телеметрія) і UART4 (GPS, прийом по перер�
 <tr>
 <td>GPS TX</td>
 <td>A1 (PA1)</td>
-<td>UART4 RX (<code>GPIO_AF8_UART4</code>), 9600 бод</td>
+<td>UART4 RX, 9600 бод</td>
 </tr>
 <tr>
 <td>GPS RX</td>
@@ -156,7 +159,7 @@ I2C1, USART1 (телеметрія) і UART4 (GPS, прийом по перер�
 <tr>
 <td>CP2102 RXD</td>
 <td>D8 (PA9)</td>
-<td>USART1 TX (<code>GPIO_AF7_USART1</code>), 115200 бод</td>
+<td>USART1 TX, 115200 бод</td>
 </tr>
 <tr>
 <td>CP2102 TXD</td>
@@ -171,8 +174,9 @@ I2C1, USART1 (телеметрія) і UART4 (GPS, прийом по перер�
 </tbody>
 </table>
 <p>Перемичку/вивід живлення CP2102 (3V3/5V) до Nucleo <strong>не підключай</strong> — плата живиться від свого USB.
-Якщо A0/A1 у тебе зайняті, GPS можна посадити на USART6 (PC6 = TX, PC7 = RX, <code>GPIO_AF8_USART6</code>,
-роз'єм Morpho) — тоді зміни <code>links.c</code> і обробник на <code>USART6_IRQHandler</code>.</p>
+Якщо A0/A1 у тебе зайняті, GPS можна посадити на USART6 (PC6 = TX, PC7 = RX, роз'єм Morpho) — тоді
+в прошивці заміни <code>p.UART4, p.PA1, p.PA0</code> на <code>p.USART6, p.PC7, p.PC6</code> і рядок у <code>bind_interrupts!</code>.
+Неправильну пару пінів компілятор не пропустить (<a href="09_protokoly_uart_i2c_spi.html">урок 9</a>).</p>
 <h3 id="протокол-чому-цілі-числа">Протокол: чому цілі числа</h3>
 <p><code>float</code> у пакеті — погана ідея: 4 байти, незручно в тексті, а на іншій платформі можуть бути інші
 правила. Тому, як у MAVLink, передаємо <strong>цілі числа у фіксованих одиницях</strong>:</p>
@@ -188,43 +192,43 @@ I2C1, USART1 (телеметрія) і UART4 (GPS, прийом по перер�
 <tbody>
 <tr>
 <td><code>seq</code></td>
-<td><code>uint16_t</code></td>
+<td><code>u16</code></td>
 <td>номер пакета (0…65535, далі знову 0)</td>
 <td>17</td>
 </tr>
 <tr>
 <td><code>time_ms</code></td>
-<td><code>uint32_t</code></td>
-<td>мс від старту (<code>HAL_GetTick()</code>)</td>
+<td><code>u32</code></td>
+<td>мс від старту (<code>Instant::now()</code>)</td>
 <td>123456</td>
 </tr>
 <tr>
 <td><code>roll_cdeg</code>, <code>pitch_cdeg</code></td>
-<td><code>int16_t</code></td>
+<td><code>i16</code></td>
 <td>соті градуса</td>
 <td>-150 = −1.50°</td>
 </tr>
 <tr>
 <td><code>alt_cm</code></td>
-<td><code>int32_t</code></td>
+<td><code>i32</code></td>
 <td>см від точки старту</td>
 <td>15230 = 152.30 м</td>
 </tr>
 <tr>
 <td><code>lat_e7</code>, <code>lon_e7</code></td>
-<td><code>int32_t</code></td>
+<td><code>i32</code></td>
 <td>градуси × 10⁷ (точність ~1 см)</td>
 <td>504501000 = 50.4501°</td>
 </tr>
 <tr>
 <td><code>sats</code></td>
-<td><code>uint8_t</code></td>
+<td><code>u8</code></td>
 <td>кількість супутників</td>
 <td>9</td>
 </tr>
 <tr>
 <td><code>flags</code></td>
-<td><code>uint8_t</code></td>
+<td><code>u8</code></td>
 <td>біт 0 — IMU OK, біт 1 — барометр OK, біт 2 — GPS-фікс</td>
 <td>7</td>
 </tr>
@@ -237,10 +241,11 @@ I2C1, USART1 (телеметрія) і UART4 (GPS, прийом по перер�
 
 <p>Зручно: видно в будь-якому моніторі порту, легко налагоджувати. <code>*3A</code> — CRC8 усіх символів до <code>*</code>
 (як контрольна сума в NMEA з <a href="10_datchyky.html">уроку 10</a>, тільки надійніша). Мінус: ~55 байтів замість 28.</p>
-<p><code>snprintf</code> і типи: на ARM <code>int32_t</code> — це <code>long</code>, а на ПК (Linux x86-64) — <code>int</code>. Формат <code>%d</code> для
-<code>int32_t</code> на одній платформі правильний, на іншій — ні. Тому приводимо явно: <code>(long)f-&gt;alt_cm</code> з <code>%ld</code>,
-<code>(unsigned long)f-&gt;time_ms</code> з <code>%lu</code>. (Є й макроси <code>PRId32</code> з <code>&lt;inttypes.h&gt;</code> — теж правильний шлях.)</p>
-<h3 id="бінарний-формат-28-байтів">Бінарний формат (28 байтів)</h3><div class="widget" data-widget="t3-telemetry-frame"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
+<p>Рядок збираємо без купи: <code>heapless::String&lt;96&gt;</code> — рядок з місткістю, відомою під час компіляції, у
+статичній пам'яті. Він реалізує <code>core::fmt::Write</code>, тож працює звичайний <code>write!</code>, а коли місце
+закінчилося, <code>write!</code> повертає <code>Err</code> — і <code>format_csv</code> повертає <code>None</code> замість обрізаного рядка. Проблеми
+C з <code>%d</code>/<code>%ld</code> для <code>int32_t</code> на різних платформах тут немає: <code>{}</code> знає тип кожного поля.</p>
+<h3 id="бінарний-формат-28-байтів">Бінарний формат (28 байтів)</h3>
 <div class="hl"><pre><span></span><code class="language-text"> ┌──────┬──────┬──────┬───────────────────── 24 байти даних ──────────────────────┬──────┐
  │ 0xAA │ 0x55 │ LEN  │ seq │time_ms │roll│pitch│alt_cm │lat_e7 │lon_e7 │sats│flags│ CRC8 │
  │      │      │ =24  │  2  │   4    │ 2  │  2  │   4   │   4   │   4   │ 1  │  1  │      │
@@ -252,9 +257,12 @@ I2C1, USART1 (телеметрія) і UART4 (GPS, прийом по перер�
 <li><strong>0xAA 0x55</strong> — «маркер початку»: приймач, що підключився посередині потоку, шукає цю пару.</li>
 <li><strong>LEN</strong> — довжина даних; якщо не 24 — це не початок пакета, шукаємо далі.</li>
 <li><strong>Little-endian</strong>: молодший байт першим (так зберігають числа і STM32, і x86/ARM на ПК).</li>
-<li>Пакуємо <strong>вручну</strong> по байтах (<code>tel_put_u16</code>, <code>tel_put_u32</code>), а не <code>memcpy(out, &amp;frame, sizeof frame)</code>:
-  компілятор може вставити «дірки» вирівнювання між полями <code>struct</code> (після <code>uint16_t seq</code> перед <code>uint32_t</code>
-  — 2 байти), і на різних платформах вони різні.</li>
+<li>Пакуємо <strong>вручну</strong> по полях: <code>f.seq.to_le_bytes()</code>, <code>f.alt_cm.to_le_bytes()</code>, а не «перетворити
+  структуру на байти як вона лежить у пам'яті» (<code>transmute</code>, <code>#[repr(C)]</code> + копія). Звичайну <code>struct</code>
+  Rust переставляє як зручно (<code>size_of::&lt;Frame&gt;()</code> — 24, але порядок полів не гарантовано), а з
+  <code>#[repr(C)]</code> порядок зберігається, зате з'являються «дірки» вирівнювання (після <code>u16 seq</code> перед <code>u32</code> —
+  2 байти): <code>size_of</code> — 28 замість 24 (<a href="11_pamyat.html">урок 11</a>, вправа 1). До того ж порядок байтів
+  у пам'яті залежить від процесора.</li>
 </ul>
 <h3 id="crc8">CRC8</h3>
 <p>Контрольна сума XOR (як у NMEA) не помітить, якщо два однакові біти зіпсуються в різних байтах.
@@ -267,31 +275,30 @@ I2C1, USART1 (телеметрія) і UART4 (GPS, прийом по перер�
 </code></pre></div>
 
 <h3 id="відправлення-з-прошивки">Відправлення з прошивки</h3>
-<p><code>telemetry_send()</code> у <code>links.c</code> — це <code>HAL_UART_Transmit(&amp;huart1, data, len, 20)</code>. На 115200 бод 55 байтів
-займають ~4.8 мс, і весь цей час цикл стоїть. Для 10 Гц це прийнятно (байти GPS тим часом складає
-переривання в кільцевий буфер — нічого не губиться). Кращий варіант — <code>HAL_UART_Transmit_DMA</code>:
-DMA передає буфер сам, а процесор вільний (додаткове завдання).</p>
+<p><code>tx.blocking_write(line.as_bytes())</code> — блокуючий UART (<a href="09_protokoly_uart_i2c_spi.html">урок 9</a>). На
+115200 бод 55 байтів займають ~4.8 мс, і весь цей час цикл стоїть. Для 10 Гц це прийнятно (байти GPS тим
+часом складає переривання в буфер <code>BufferedUart</code> — нічого не губиться). Кращий варіант — асинхронний
+<code>Uart::new(..., dma)</code> і <code>tx.write(..).await</code>: DMA передає буфер сам, а процесор вільний (додаткове завдання).</p>
 <h3 id="приймач-на-пк">Приймач на ПК</h3>
-<p><code>pc/src/main.c</code> відкриває порт через POSIX <code>termios</code> — той самий API на Linux, macOS і в WSL:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">int</span><span class="w"> </span><span class="n">fd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">open</span><span class="p">(</span><span class="s">"/dev/ttyUSB0"</span><span class="p">,</span><span class="w"> </span><span class="n">O_RDWR</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">O_NOCTTY</span><span class="p">);</span>
-<span class="k">struct</span><span class="w"> </span><span class="nc">termios</span><span class="w"> </span><span class="n">tty</span><span class="p">;</span>
-<span class="n">tcgetattr</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tty</span><span class="p">);</span>
-<span class="n">cfmakeraw</span><span class="p">(</span><span class="o">&amp;</span><span class="n">tty</span><span class="p">);</span><span class="w">                  </span><span class="cm">/* «сирий» режим: байти як є, без луни і перетворень */</span>
-<span class="n">cfsetispeed</span><span class="p">(</span><span class="o">&amp;</span><span class="n">tty</span><span class="p">,</span><span class="w"> </span><span class="n">B115200</span><span class="p">);</span>
-<span class="n">cfsetospeed</span><span class="p">(</span><span class="o">&amp;</span><span class="n">tty</span><span class="p">,</span><span class="w"> </span><span class="n">B115200</span><span class="p">);</span>
-<span class="n">tty</span><span class="p">.</span><span class="n">c_cc</span><span class="p">[</span><span class="n">VMIN</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">               </span><span class="cm">/* read() не зависає назавжди... */</span>
-<span class="n">tty</span><span class="p">.</span><span class="n">c_cc</span><span class="p">[</span><span class="n">VTIME</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w">              </span><span class="cm">/* ...а повертається через 0.2 с, щоб обробити Ctrl+C */</span>
-<span class="n">tcsetattr</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="n">TCSANOW</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">tty</span><span class="p">);</span>
+<p><code>pc/src/main.rs</code> відкриває порт крейтом <code>serialport</code> — однаково на Linux, macOS, WSL і навіть Windows:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">serialport</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="s">"/dev/ttyUSB0"</span><span class="p">,</span><span class="w"> </span><span class="mi">115_200</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="n">timeout</span><span class="p">(</span><span class="n">Duration</span><span class="p">::</span><span class="n">from_millis</span><span class="p">(</span><span class="mi">200</span><span class="p">))</span><span class="w"> </span><span class="c1">// read() не зависає назавжди, а повертає TimedOut</span>
+<span class="w">    </span><span class="p">.</span><span class="n">open</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
 </code></pre></div>
 
-<p><code>cfmakeraw</code> — розширення BSD/GNU, тому на початку файла <code>#define _DEFAULT_SOURCE</code> (у glibc без нього
-функція не оголошена при <code>-std=c11</code>). Ctrl+C ловить <code>sigaction</code> і прапорець <code>volatile sig_atomic_t</code>.</p>
-<p>Далі кожен байт іде у <strong>два розбирачі</strong>: бінарний автомат <code>rx_binary_feed()</code> шукає <code>0xAA 0x55</code>, а
-текстовий збирає рядки до <code>\n</code> і розбирає <code>rx_parse_text_line()</code>. У тексті байта 0xAA не буває, тож
-приймач сам розпізнає формат. Якщо бінарний автомат розпізнав пакет, текстовий буфер очищується, а в
-рядку шукається останнє входження <code>TEL,</code> — тому шматки бінарних даних чи логу завантаження перед
-рядком не заважають. Розбір винесено в <code>protocol.c</code> з модульним тестом <code>tests/test_protocol.c</code>
-(запуск — <code>ctest</code>, як у <a href="../tema-5/09_modulni_testy_c.html">темі 5, урок 9</a>).</p>
+<p>Порт відкривається в «сирому» режимі 8N1: байти як є, без луни і перетворень. <code>default-features =
+false</code> у <code>Cargo.toml</code> вимикає автопошук портів через libudev — шлях до порту ми вказуємо самі, а збірка
+не потребує системних бібліотек. Ctrl+C ловить крейт <code>ctrlc</code>: обробник ставить <code>AtomicBool</code>, цикл
+помічає його після чергового тайм-ауту і друкує статистику.</p>
+<p>Далі кожен байт іде у <strong>два розбирачі</strong>: бінарний автомат <code>BinaryParser::feed()</code> шукає <code>0xAA 0x55</code>, а
+текстовий збирає рядки до <code>\n</code> і розбирає <code>parse_text_line()</code>. Обидва повертають
+<code>Option&lt;Result&lt;Frame, Corrupt&gt;&gt;</code>: <code>None</code> — ще збираємо (або це не телеметрія), <code>Some(Err(Corrupt))</code> —
+пошкоджений пакет, <code>Some(Ok(frame))</code> — готовий кадр. У тексті байта 0xAA не буває, тож приймач сам
+розпізнає формат. Якщо бінарний автомат розпізнав пакет, текстовий буфер очищується, а в рядку шукається
+останнє входження <code>TEL,</code> (<code>rfind</code>) — тому шматки бінарних даних чи логу завантаження перед рядком не
+заважають. Розбір живе в крейті <code>telemetry</code> разом з тестами (<a href="../tema-1/13_cargo.html">тема 1, урок 13</a>).</p>
+<p>Числа з тексту розбираються одразу у свій тип (<code>"70000".parse::&lt;u16&gt;()</code> — помилка), тож рядок з
+неможливим значенням теж вважається пошкодженим.</p>
 <table>
 <thead>
 <tr>
@@ -302,7 +309,7 @@ DMA передає буфер сам, а процесор вільний (дод
 <tbody>
 <tr>
 <td><strong>Linux</strong></td>
-<td><code>/dev/ttyUSB0</code> (перевір <code>ls /dev/ttyUSB*</code>; потрібна група dialout, <a href="03_platformio.html">урок 3</a>)</td>
+<td><code>/dev/ttyUSB0</code> (перевір <code>ls /dev/ttyUSB*</code>; потрібна група dialout, <a href="03_probe_rs.html">урок 3</a>)</td>
 </tr>
 <tr>
 <td><strong>macOS</strong></td>
@@ -312,12 +319,16 @@ DMA передає буфер сам, а процесор вільний (дод
 <td><strong>WSL</strong></td>
 <td>прокинь CP2102 через <code>usbipd attach --wsl --busid X-Y</code> (як ST-LINK в уроці 3) → <code>/dev/ttyUSB0</code></td>
 </tr>
+<tr>
+<td><strong>Windows</strong></td>
+<td><code>COM5</code> тощо (Диспетчер пристроїв → Порти)</td>
+</tr>
 </tbody>
 </table>
 </section><section class="lesson-section "><h2 id="завдання">Завдання</h2>
-<p>Прошивка вже вміє читати датчики й відправляти дані, але функції протоколу в <code>firmware/src/telemetry.c</code>
-порожні (повертають 0 — і нічого не відправляється). Твоє завдання — TODO 1–4, а потім залізо і
-перевірка «наскрізь».</p>
+<p>Прошивка вже вміє читати датчики й відправляти дані, але функції протоколу в <code>lesson14/protocol/src/lib.rs</code>
+порожні (<code>format_csv</code> повертає <code>None</code> — і нічого не відправляється). Твоє завдання — TODO 1–4, а потім
+залізо і перевірка «наскрізь».</p>
 <table>
 <thead>
 <tr>
@@ -328,19 +339,19 @@ DMA передає буфер сам, а процесор вільний (дод
 <tbody>
 <tr>
 <td>1</td>
-<td>TODO 1–4 у <code>telemetry.c</code>; перевірити на ПК тестом <code>pc_test/test_telemetry.c</code></td>
+<td>TODO 1–4 у <code>protocol/src/lib.rs</code>; перевірити на ПК: <code>cargo test</code></td>
 </tr>
 <tr>
 <td>2</td>
-<td>Зібрати схему, I2C-сканером (<a href="09_protokoly_uart_i2c_spi.html">урок 9</a>) переконатися, що бачиш 0x68 і 0x76</td>
+<td>Зібрати схему, I2C-сканером (<code>lesson09_i2c_scan</code>, <a href="09_protokoly_uart_i2c_spi.html">урок 9</a>) переконатися, що бачиш 0x68 і 0x76</td>
 </tr>
 <tr>
 <td>3</td>
-<td>Прошити <code>firmware/</code>, у моніторі (ST-LINK) побачити статус <code>IMU:OK BARO:OK</code></td>
+<td>Прошити <code>lesson14_telemetry</code>, у лозі defmt побачити статус <code>IMU:OK BARO:OK</code></td>
 </tr>
 <tr>
 <td>4</td>
-<td>Відкрити порт CP2102 монітором (<code>pio device monitor -p /dev/ttyUSB0 -b 115200</code>) — рядки <code>TEL,...</code></td>
+<td>Відкрити порт CP2102 терміналом (<code>tio -b 115200 /dev/ttyUSB0</code>) — рядки <code>TEL,...</code></td>
 </tr>
 <tr>
 <td>5</td>
@@ -348,7 +359,7 @@ DMA передає буфер сам, а процесор вільний (дод
 </tr>
 <tr>
 <td>6</td>
-<td>Переключити <code>#define USE_BINARY 1</code> у <code>main.c</code>, повторити кроки 3–5 (у моніторі тепер «сміття» — це бінарні дані)</td>
+<td>Переключити <code>const USE_BINARY: bool = true;</code> у прошивці, повторити кроки 3–5 (у терміналі тепер «сміття» — це бінарні дані)</td>
 </tr>
 <tr>
 <td>7</td>
@@ -358,39 +369,38 @@ DMA передає буфер сам, а процесор вільний (дод
 </table>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
 <p><strong>Крок 1 — логіка протоколу на ПК</strong> (без плати):</p>
-<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/lesson14/firmware
-gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>-Iinclude<span class="w"> </span>pc_test/test_telemetry.c<span class="w"> </span>src/telemetry.c<span class="w"> </span>-o<span class="w"> </span>test_telemetry<span class="w"> </span>-lm
-./test_telemetry
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/lesson14/protocol
+cargo<span class="w"> </span><span class="nb">test</span>
 </code></pre></div>
 
-<p>Поки TODO не зроблено — рядки <code>[FAIL]</code> (<code>Ще є над чим попрацювати: 11</code>); коли все правильно — 15 <code>[OK]</code>
-і <code>Усе зроблено!</code>.</p>
+<p>Поки TODO не зроблено — <code>test result: FAILED. 0 passed; 7 failed</code> (розбирачі теж падають: вони
+перевіряють CRC через <code>crc8</code> з TODO 1); коли все правильно — <code>test result: ok. 7 passed</code>.</p>
 <p><strong>Кроки 3–4 — прошивка:</strong></p>
-<div class="hl"><pre><span></span><code class="language-bash">pio<span class="w"> </span>run<span class="w"> </span>-t<span class="w"> </span>upload<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pio<span class="w"> </span>device<span class="w"> </span>monitor<span class="w">          </span><span class="c1"># службовий лог через ST-LINK</span>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/firmware
+cargo<span class="w"> </span>run<span class="w"> </span>--release<span class="w"> </span>--example<span class="w"> </span>lesson14_telemetry<span class="w">     </span><span class="c1"># службовий лог через defmt</span>
 </code></pre></div>
 
-<p><strong>Що маєш побачити</strong> у службовому лозі (раз на секунду; без GPS-фіксу LD2 блимає, з фіксом — горить):</p>
-<div class="hl"><pre><span></span><code class="language-text">Телеметрія: текст CSV, IMU OK, BARO OK
-[1102] IMU:OK BARO:OK GPS: sats=0 fix=no lost=0 | roll=-12 pitch=31 alt_cm=2
-[2102] IMU:OK BARO:OK GPS: sats=7 fix=yes lost=0 | roll=-11 pitch=30 alt_cm=-3
+<p><strong>Що маєш побачити</strong> (очікуваний вивід) у службовому лозі — раз на секунду; без GPS-фіксу LD2 блимає,
+з фіксом — горить:</p>
+<div class="hl"><pre><span></span><code class="language-text">0.104486 [INFO ] Телеметрія: текст CSV, IMU OK, BARO OK
+1.105102 [INFO ] IMU:OK BARO:OK GPS: sats=0 fix=no | roll=-12 pitch=31 alt_cm=2
+2.105102 [INFO ] IMU:OK BARO:OK GPS: sats=7 fix=yes | roll=-11 pitch=30 alt_cm=-3
 </code></pre></div>
 
-<p>У другому моніторі на порту CP2102 (115200) — 10 рядків на секунду:</p>
+<p>У терміналі на порту CP2102 (115200) — 10 рядків на секунду:</p>
 <div class="hl"><pre><span></span><code class="language-text">TEL,18,1902,-12,31,2,0,0,0,3*9C
 TEL,19,2002,-11,30,-3,504501012,305233987,7,7*17
 </code></pre></div>
 
 <p><strong>Крок 5 — приймач на ПК:</strong></p>
 <div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/lesson14/pc
-cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>cmake<span class="w"> </span>--build<span class="w"> </span>build
-ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w">                                    </span><span class="c1"># модульні тести розбору</span>
-./build/telemetry_rx<span class="w"> </span>/dev/ttyUSB0<span class="w"> </span>--out<span class="w"> </span>flight1.csv<span class="w">       </span><span class="c1"># macOS: /dev/cu.SLAB_USBtoUART</span>
+cargo<span class="w"> </span>run<span class="w"> </span>--release<span class="w"> </span>--<span class="w"> </span>/dev/ttyUSB0<span class="w"> </span>--out<span class="w"> </span>flight1.csv<span class="w">     </span><span class="c1"># macOS: /dev/cu.SLAB_USBtoUART, Windows: COM5</span>
 </code></pre></div>
 
-<p><strong>Що маєш побачити</strong> — ось реальний вивід приймача, перевірений на псевдотерміналі (програма-імітатор
-слала через <code>/dev/pts</code> пакети, згенеровані тим самим <code>telemetry.c</code>: текстові й бінарні, один рядок з
+<p><strong>Що маєш побачити</strong> — ось реальний вивід приймача, перевірений на псевдотерміналі (<code>socat</code> видавав
+себе за порт і слав пакети, згенеровані тим самим крейтом <code>telemetry</code>: текстові й бінарні, один рядок з
 поганою CRC, один зіпсований бінарний пакет і рядок «сміття»; запуск з <code>--count 5</code>):</p>
-<div class="hl"><pre><span></span><code class="language-text">Слухаю /dev/pts/2 на 115200 бод, пишу в flight1.csv (Ctrl+C — стоп)
+<div class="hl"><pre><span></span><code class="language-text">Слухаю /tmp/.../ttyB на 115200 бод, пишу в flight1.csv (Ctrl+C - стоп)
 #1 t=123456 мс  крен -1.50  тангаж 2.75  висота 152.30 м  GPS 50.4501000, 30.5234000  супутн. 9
 #2 t=123556 мс  крен -1.50  тангаж 2.75  висота 152.30 м  GPS 50.4501000, 30.5234000  супутн. 9
 #5 t=123556 мс  крен -1.50  тангаж 2.75  висота 152.30 м  GPS (немає фіксу) 50.4501000, 30.5234000  супутн. 9
@@ -420,32 +430,32 @@ ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class=
 <tbody>
 <tr>
 <td>Д1</td>
-<td>Додати в пакет напругу батареї (АЦП, <a href="06_acp.html">урок 6</a>) — поле <code>uint16_t bat_mv</code>, LEN = 26; оновити тести й приймач</td>
+<td>Додати в пакет напругу батареї (АЦП, <a href="06_acp.html">урок 6</a>) — поле <code>bat_mv: u16</code>, LEN = 26; оновити тести (приймач підхопить зміни сам — крейт спільний)</td>
 <td>★★</td>
 </tr>
 <tr>
 <td>Д2</td>
-<td>Переписати прошивку на FreeRTOS (<a href="12_freertos.html">урок 12</a>): задачі IMU, BARO, GPS, TX і черга кадрів</td>
+<td>Розкласти прошивку на задачі embassy (<a href="12_embassy_zadachi.html">урок 12</a>): задачі IMU, BARO, GPS, TX і черга кадрів</td>
 <td>★★★</td>
 </tr>
 <tr>
 <td>Д3</td>
-<td>Додати магнітометр QMC5883L і поле курсу <code>uint16_t heading_cdeg</code></td>
+<td>Додати магнітометр QMC5883L і поле курсу <code>heading_cdeg: u16</code></td>
 <td>★★</td>
 </tr>
 <tr>
 <td>Д4</td>
-<td>Команди з ПК → плата по тому ж USART1 (прийом по перериванню): <code>RATE,5</code> змінює частоту телеметрії (1–20 Гц)</td>
+<td>Команди з ПК → плата по тому ж USART1 (<code>BufferedUart</code> замість блокуючого): <code>RATE,5</code> змінює частоту телеметрії (1–20 Гц)</td>
 <td>★★★</td>
 </tr>
 <tr>
 <td>Д5</td>
-<td>Відправлення через <code>HAL_UART_Transmit_DMA</code> (DMA2 Stream7 Channel4 для USART1_TX)</td>
+<td>Відправлення через DMA: <code>UartTx::new(p.USART1, p.PA9, p.DMA2_CH7, Irqs, cfg)</code> і <code>tx.write(..).await</code></td>
 <td>★★★</td>
 </tr>
 <tr>
 <td>Д6</td>
-<td>Утиліта на C, що читає CSV і друкує мінімальну/максимальну висоту і середній крен</td>
+<td>Утиліта на Rust, що читає CSV і друкує мінімальну/максимальну висоту і середній крен</td>
 <td>★★</td>
 </tr>
 </tbody>
@@ -460,7 +470,7 @@ ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class=
 </thead>
 <tbody>
 <tr>
-<td>TODO 1–4 виконано, <code>test_telemetry</code> — «Усе зроблено!»</td>
+<td>TODO 1–4 виконано, <code>cargo test</code> — <code>7 passed</code></td>
 <td>20</td>
 </tr>
 <tr>
@@ -484,7 +494,7 @@ ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class=
 <td>10</td>
 </tr>
 <tr>
-<td>Код: зрозумілі імена, без <code>HAL_Delay</code> у циклі, без <code>malloc</code>, без попереджень <code>-Wall -Wextra</code></td>
+<td>Код: зрозумілі імена, без <code>block_for</code> у циклі, без купи, <code>cargo clippy</code> без попереджень</td>
 <td>10</td>
 </tr>
 <tr>
@@ -495,11 +505,11 @@ ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class=
 </table>
 <p><strong>Захист</strong> (5–7 хвилин): показати роботу наживо; пояснити схему; відповісти на 2–3 питання, наприклад:</p>
 <ul>
-<li>Чому координати передаються як <code>int32_t</code> × 10⁷, а не <code>double</code>?</li>
+<li>Чому координати передаються як <code>i32</code> × 10⁷, а не <code>f64</code>?</li>
 <li>Що станеться, якщо приймач запустити посередині потоку бінарних пакетів? Як він знайде початок?</li>
 <li>Чому <code>seq</code> 16-бітний і як рахуються втрати після 65535?</li>
 <li>Як прошивка поводиться, якщо барометр повернув сміття або відвалився?</li>
-<li>Чому байти GPS не губляться, поки <code>HAL_UART_Transmit</code> шле телеметрію?</li>
+<li>Чому байти GPS не губляться, поки <code>blocking_write</code> шле телеметрію?</li>
 </ul>
 </section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
 <table>
@@ -512,19 +522,19 @@ ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class=
 </thead>
 <tbody>
 <tr>
-<td><code>memcpy(out, &amp;frame, sizeof frame)</code></td>
-<td>Приймач отримує зсунуті поля (вирівнювання)</td>
-<td>Пакувати по байтах <code>tel_put_u16</code>/<code>tel_put_u32</code></td>
+<td>Байти структури «як у пам'яті» (<code>transmute</code>)</td>
+<td>Приймач отримує зсунуті поля (вирівнювання, порядок полів)</td>
+<td>Пакувати по полях: <code>to_le_bytes()</code></td>
 </tr>
 <tr>
-<td>Різний порядок полів у прошивці й приймачі</td>
+<td><code>to_be_bytes()</code> замість <code>to_le_bytes()</code> в одному полі</td>
 <td>«Дивні» числа при правильній CRC</td>
-<td>Один опис формату; тести на еталонний пакет з обох боків</td>
+<td>Один крейт на обидві сторони; тест на еталонний пакет</td>
 </tr>
 <tr>
-<td><code>%d</code> для <code>int32_t</code> у <code>snprintf</code></td>
-<td>На ARM <code>int32_t</code> — <code>long</code>: попередження і сміття</td>
-<td>Явне приведення <code>(long)</code> + <code>%ld</code></td>
+<td>Замалий <code>heapless::String&lt;N&gt;</code></td>
+<td><code>format_csv</code> повертає <code>None</code> — і рядок мовчки не відправляється</td>
+<td>N з запасом (найдовший можливий рядок — 82 байти); тест на крайні значення</td>
 </tr>
 <tr>
 <td>CP2102 TXD → TX Nucleo</td>
@@ -537,29 +547,29 @@ ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class=
 <td>GND до GND</td>
 </tr>
 <tr>
-<td>Монітор PlatformIO і приймач на одному порту</td>
-<td><code>Device or resource busy</code></td>
-<td>Закрий монітор перед запуском приймача</td>
+<td>Термінал (<code>tio</code>) і приймач на одному порту</td>
+<td>Приймач не відкриває порт або «краде» в нього байти</td>
+<td>Закрий термінал перед запуском приймача</td>
 </tr>
 <tr>
-<td><code>HAL_Delay(100)</code> у циклі для «10 Гц»</td>
-<td>Частота «пливе», датчики опитуються рідше</td>
-<td>Неблокуючі таймери <code>Every</code></td>
+<td><code>Timer::after_millis(100)</code> у циклі для «10 Гц»</td>
+<td>Частота «пливе» на час роботи циклу</td>
+<td><code>Ticker::every</code></td>
 </tr>
 <tr>
 <td>Опорний тиск перезаписується після відновлення барометра</td>
 <td>Висота стрибає в 0 посеред польоту</td>
-<td>Запам'ятовувати опору лише раз (<code>have_p0</code>)</td>
+<td>Запам'ятовувати опору лише раз (<code>p0_pa.get_or_insert(p)</code>)</td>
 </tr>
 <tr>
-<td>Два <code>HAL_UART_RxCpltCallback</code> (з <code>links.c</code> і свій)</td>
-<td><code>multiple definition</code></td>
-<td>Один callback, гілки за <code>huart-&gt;Instance</code></td>
+<td><code>I2c::new_blocking(p.I2C1, ...)</code> без <code>reborrow()</code></td>
+<td><code>error[E0382]: use of moved value:</code>p.I2C1`` при перезапуску шини</td>
+<td><code>p.I2C1.reborrow()</code> (<a href="13_nadiynist.html">урок 13</a>)</td>
 </tr>
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Вправи цього уроку — TODO у <code>firmware/src/telemetry.c</code>, перевірка — <code>firmware/pc_test/test_telemetry.c</code>.</p>
+<p>Вправи цього уроку — TODO у <code>lesson14/protocol/src/lib.rs</code>, перевірка — <code>cargo test</code> (<code>tests/protocol.rs</code>).</p>
 <table>
 <thead>
 <tr>
@@ -571,22 +581,22 @@ ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class=
 <tbody>
 <tr>
 <td>1</td>
-<td><code>tel_crc8()</code> — CRC-8 з поліномом 0x07</td>
+<td><code>crc8()</code> — CRC-8 з поліномом 0x07</td>
 <td>★★</td>
 </tr>
 <tr>
 <td>2</td>
-<td><code>ma_add()</code> — ковзне середнє на кільцевому буфері</td>
+<td><code>MovingAverage::add()</code> — ковзне середнє на кільцевому буфері</td>
 <td>★★</td>
 </tr>
 <tr>
 <td>3</td>
-<td><code>tel_pack_frame()</code> — бінарний пакет 28 байтів</td>
+<td><code>pack_frame()</code> — бінарний пакет 28 байтів</td>
 <td>★★</td>
 </tr>
 <tr>
 <td>4</td>
-<td><code>tel_format_csv()</code> — текстовий рядок з CRC і перевіркою розміру буфера</td>
+<td><code>format_csv()</code> — текстовий рядок з CRC у <code>heapless::String</code></td>
 <td>★★★</td>
 </tr>
 </tbody>
@@ -605,12 +615,12 @@ ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class=
 <ol start="3">
 <li>Широта 50.4501234°. Що буде в полі <code>lat_e7</code>?</li>
 </ol>
-<details><summary>Відповідь</summary>504501234 (× 10⁷, ціле). Влазить в `int32_t`, бо 180 × 10⁷ < 2³¹.</details>
+<details><summary>Відповідь</summary>504501234 (× 10⁷, ціле). Влазить в `i32`, бо 180 × 10⁷ < 2³¹.</details>
 
 <ol start="4">
-<li>Чому <code>telemetry.c</code> не підключає <code>stm32f4xx_hal.h</code>?</li>
+<li>Чому крейт <code>telemetry</code> не залежить від <code>embassy-stm32</code> і має <code>#![no_std]</code>?</li>
 </ol>
-<details><summary>Відповідь</summary>Щоб модуль протоколу збирався і на ПК: його перевіряє тест `pc_test/test_telemetry.c`, а той самий формат розуміє приймач. Залежність від заліза — лише в `links.c` і `main.c`.</details>
+<details><summary>Відповідь</summary>Щоб той самий код збирався і в прошивку, і на ПК: його перевіряє `cargo test`, а приймач розбирає пакети тими самими функціями. Залежність від заліза — лише в `lesson14_telemetry.rs`.</details>
 
 <ol start="5">
 <li>Приймач показує «втрачено 3». Що це означає?</li>
@@ -620,10 +630,10 @@ ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class=
 </section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
 <ul>
 <li>Телеметрійний модуль = датчики → фільтр → пакет → UART → приймач → CSV; усе неблокуюче, з watchdog.</li>
-<li>GPS приймається перериванням у кільцевий буфер, тому довгі операції в циклі не гублять байти.</li>
-<li>У пакеті — цілі числа у фіксованих одиницях, номер пакета, синхробайти, довжина і CRC8; little-endian, без <code>memcpy</code> структури.</li>
-<li>Модуль протоколу — чистий C: тест на ПК + той самий код у прошивці.</li>
-<li>Приймач на C: POSIX termios, CMake, ctest; працює на Linux, macOS і WSL.</li>
+<li>GPS приймається перериванням у буфер <code>BufferedUart</code>, тому довгі операції в циклі не гублять байти.</li>
+<li>У пакеті — цілі числа у фіксованих одиницях, номер пакета, синхробайти, довжина і CRC8; little-endian, <code>to_le_bytes()</code> по полях.</li>
+<li>Протокол — один <code>no_std</code>-крейт: <code>cargo test</code> на ПК + той самий код у прошивці й приймачі.</li>
+<li>Приймач на Rust: <code>serialport</code> + <code>ctrlc</code>; працює на Linux, macOS, WSL і Windows.</li>
 </ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="13_nadiynist.html">← Урок 13. Надійність: watchdog, обробка збоїв, логування</a><span></span></nav>
   </main>
   <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#завдання">Завдання</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#додаткові-завдання-обери-щонайменше-одне">Додаткові завдання (обери щонайменше одне)</a></li><li><a href="#критерії-оцінки-і-захист">Критерії оцінки і захист</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
@@ -631,6 +641,6 @@ ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class=
 <script>window.LESSON = {"topic": "tema-3", "id": "14", "title": "Урок 14. Міні-проєкт: телеметрійний модуль (датчики → UART → ПК)", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14"]};</script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/runner.js" defer></script>
-<script src="../assets/widgets/t3-telemetry-frame.js" defer></script>
+
 </body>
 </html>

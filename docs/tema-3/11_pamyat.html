@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 11. Пам&#x27;ять на мікроконтролері: Flash, RAM, стек · Embedded Dev C</title>
+<title>Урок 11. Пам&#x27;ять на мікроконтролері: Flash, RAM, стек · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,48 +13,51 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_elektronika.html"><span class="nav-num">1</span><span class="nav-name">Електроніка для програміста: напруга, струм, резистор, макетна плата, мультиметр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_mikrokontroler.html"><span class="nav-num">2</span><span class="nav-name">Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_platformio.html"><span class="nav-num">3</span><span class="nav-name">Середовище PlatformIO, serial monitor, перша прошивка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_gpio.html"><span class="nav-num">4</span><span class="nav-name">GPIO: світлодіод, кнопка, усунення дребезгу</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_taimery_shim.html"><span class="nav-num">5</span><span class="nav-name">Таймери та ШІМ (PWM): яскравість, сервопривід, мотор через ESC</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_acp.html"><span class="nav-num">6</span><span class="nav-name">АЦП (ADC): вимірювання напруги батареї, потенціометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_pereryvannya.html"><span class="nav-num">7</span><span class="nav-name">Переривання та неблокуючий код (замість HAL_Delay)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_registry.html"><span class="nav-num">8</span><span class="nav-name">Регістри мікроконтролера, бітові операції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_protokoly_uart_i2c_spi.html"><span class="nav-num">9</span><span class="nav-name">Протоколи UART, I2C, SPI: підключення датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_datchyky.html"><span class="nav-num">10</span><span class="nav-name">Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pamyat.html" aria-current="page"><span class="nav-num">11</span><span class="nav-name">Пам&#x27;ять на мікроконтролері: Flash, RAM, стек</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_freertos.html"><span class="nav-num">12</span><span class="nav-name">Основи RTOS (FreeRTOS): задачі, черги, пріоритети</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_nadiynist.html"><span class="nav-num">13</span><span class="nav-name">Надійність: watchdog, обробка збоїв, логування</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_mini_proekt_telemetriya.html"><span class="nav-num">14</span><span class="nav-name">Міні-проєкт: телеметрійний модуль (датчики → UART → ПК)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_elektronika.html"><span class="nav-num">1</span><span class="nav-name">Електроніка для програміста: напруга, струм, резистор, макетна плата, мультиметр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_mikrokontroler.html"><span class="nav-num">2</span><span class="nav-name">Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_probe_rs.html"><span class="nav-num">3</span><span class="nav-name">Cargo і probe-rs: крос-компіляція, логи defmt, перша прошивка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_gpio.html"><span class="nav-num">4</span><span class="nav-name">GPIO: світлодіод, кнопка, усунення дребезгу</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_taimery_shim.html"><span class="nav-num">5</span><span class="nav-name">Таймери та ШІМ (PWM): яскравість, сервопривід, мотор через ESC</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_acp.html"><span class="nav-num">6</span><span class="nav-name">АЦП (ADC): вимірювання напруги батареї, потенціометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_pereryvannya.html"><span class="nav-num">7</span><span class="nav-name">Переривання та неблокуючий код (замість блокуючих затримок)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_registry.html"><span class="nav-num">8</span><span class="nav-name">Регістри мікроконтролера, бітові операції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_protokoly_uart_i2c_spi.html"><span class="nav-num">9</span><span class="nav-name">Протоколи UART, I2C, SPI: підключення датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_datchyky.html"><span class="nav-num">10</span><span class="nav-name">Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pamyat.html" aria-current="page"><span class="nav-num">11</span><span class="nav-name">Пам&#x27;ять на мікроконтролері: Flash, RAM, стек</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_embassy_zadachi.html"><span class="nav-num">12</span><span class="nav-name">Багатозадачність: задачі embassy, черги, пріоритети</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_nadiynist.html"><span class="nav-num">13</span><span class="nav-name">Надійність: watchdog, обробка збоїв, логування</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_mini_proekt_telemetriya.html"><span class="nav-num">14</span><span class="nav-name">Міні-проєкт: телеметрійний модуль (датчики → UART → ПК)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
     <p class="crumbs"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><h1><span class="lesson-num">Урок 11</span> Пам&#x27;ять на мікроконтролері: Flash, RAM, стек</h1><p class="lesson-meta">Тема 3 · аудиторія 2 год · самостійно 3 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-3-embedded/code/lesson11" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-3-embedded/11_pamyat.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
 <li>Карту пам'яті STM32F446RE: 512 КБ Flash, 128 КБ RAM і що де лежить.</li>
-<li>Секції <code>.text</code>, <code>.rodata</code>, <code>.data</code>, <code>.bss</code> і як їх розкладає лінкер-скрипт.</li>
-<li>Як читати звіт <code>arm-none-eabi-size</code> і звіт PlatformIO.</li>
-<li>Чому <code>const</code> економить RAM, як міряти глибину стека «фарбуванням».</li>
-<li>Що таке <code>_sbrk</code>, чому в прошивках обходяться без <code>malloc</code> і чим його замінити.</li>
+<li>Секції <code>.text</code>, <code>.rodata</code>, <code>.data</code>, <code>.bss</code> і як їх розкладають <code>memory.x</code> і лінкер-скрипт <code>link.x</code>.</li>
+<li>Як читати звіт <code>llvm-size</code> (<code>cargo size</code>).</li>
+<li>Де в Rust опиняються <code>const</code>, <code>static</code> і <code>static</code> з атомарним типом, як міряти глибину стека «фарбуванням».</li>
+<li>Чому в прошивках на Rust за замовчуванням немає купи, чим її замінити і як підключити, якщо треба.</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
 <p>У польотного контролера немає swap-файлу й операційної системи, яка «прибере» за програмою.
 Переповнення стека чи нестача пам'яті в польоті — це HardFault і перезавантаження в повітрі.
-ArduPilot має окремий параметр і звіт про вільну пам'ять, а FreeRTOS-задачі мають жорстко задані
-стеки. Розуміння, де лежить кожна змінна, — обов'язкове для Software Engineer у embedded.</p>
+ArduPilot має окремий параметр і звіт про вільну пам'ять, а задачі RTOS мають жорстко задані
+стеки. Розуміння, де лежить кожна змінна, — обов'язкове для Software Engineer у embedded. Rust захищає
+від багатьох помилок з пам'яттю, але розмір стека і RAM він не знає — це на тобі.</p>
 </section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
 <h3 id="карта-памяті-stm32f446re">Карта пам'яті STM32F446RE</h3><div class="widget" data-widget="t3-memory-map"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
 <div class="hl"><pre><span></span><code class="language-text"> 0x0800 0000 ┌─────────────────────┐  Flash 512 КБ (не стирається без живлення)
-             │ .isr_vector         │  &lt;- таблиця переривань (першою!)
+             │ .vector_table       │  &lt;- таблиця переривань (першою!)
              │ .text   — код       │
-             │ .rodata — const     │  &lt;- const-таблиці, рядки "..."
-             │ копія .data         │  &lt;- початкові значення глобальних змінних
+             │ .rodata — незмінне  │  &lt;- static-таблиці, рядки "..."
+             │ копія .data         │  &lt;- початкові значення змінних static
  0x0808 0000 └─────────────────────┘
 
  0x2000 0000 ┌─────────────────────┐  RAM 128 КБ (стирається при вимкненні)
-             │ .data — глобальні з │  static uint32_t g_boot_count = 42;
-             │         ініціалізацією
-             │ .bss  — глобальні   │  static uint8_t g_log_buffer[1024];  (обнуляються при старті)
-             │         без неї     │
-             │ купа (heap)  ↓ росте│  malloc
+             │ .data — static з    │  static BOOT_COUNT: AtomicU32 = AtomicU32::new(42);
+             │         ненульовим значенням
+             │ .bss  — static з    │  static LOG_BUFFER: Mutex&lt;RefCell&lt;[u8; 1024]&gt;&gt;  (обнуляються при старті)
+             │         нулями      │
+             │ .uninit             │  &lt;- не обнуляється (буфер defmt-rtt)
+             │ купа (heap), якщо є │
              │    вільне місце     │
-             │ стек (stack) ↑ росте│  локальні змінні, адреси повернення
- 0x2002 0000 └─────────────────────┘  _estack — вершина стека
+             │ стек (stack) ↓ росте│  локальні змінні, адреси повернення
+ 0x2002 0000 └─────────────────────┘  _stack_start — вершина стека
 </code></pre></div>
 
-<p>Купа росте вгору від кінця <code>.bss</code> (символ <code>end</code>), стек — вниз від кінця RAM. Якщо вони зустрілися —
-пам'ять скінчилася, і програма почне псувати власні дані.</p>
+<p>Стек росте вниз від кінця RAM. Нижче за <code>_stack_end</code> (кінець <code>.bss</code>/<code>.uninit</code>) його ніщо не зупиняє:
+якщо стек туди дійшов — він почне псувати статичні змінні. Апаратного захисту в цій схемі немає (див.
+<code>flip-link</code> нижче).</p>
 <table>
 <thead>
 <tr>
@@ -70,22 +73,27 @@ ArduPilot має окремий параметр і звіт про вільну
 <td>Flash</td>
 </tr>
 <tr>
-<td><code>static const uint16_t TABLE[] = {...};</code></td>
+<td><code>static TABLE: [u16; 8] = [...];</code> (незмінний)</td>
 <td><code>.rodata</code></td>
 <td>Flash, RAM не займає</td>
 </tr>
 <tr>
-<td><code>"рядок"</code> у <code>printf("...")</code></td>
-<td><code>.rodata</code></td>
+<td><code>const TABLE: [u16; 8] = [...];</code></td>
+<td>вбудовується в код там, де використовується</td>
 <td>Flash</td>
 </tr>
 <tr>
-<td><code>static uint32_t x = 42;</code> (глобальна з ініціалізацією)</td>
+<td><code>"рядок"</code>; рядки <code>info!</code></td>
+<td><code>.rodata</code> / <code>.defmt</code></td>
+<td>Flash (рядки defmt — навіть не у Flash, а лише в ELF на ПК)</td>
+</tr>
+<tr>
+<td><code>static X: AtomicU32 = AtomicU32::new(42);</code></td>
 <td><code>.data</code></td>
 <td>RAM, а початкове значення 42 — у Flash</td>
 </tr>
 <tr>
-<td><code>static uint8_t buf[1024];</code> (без ініціалізації або <code>= {0}</code>)</td>
+<td><code>static BUF: Mutex&lt;RefCell&lt;[u8; 1024]&gt;&gt;</code> з нулями</td>
 <td><code>.bss</code></td>
 <td>RAM, обнуляється при старті</td>
 </tr>
@@ -95,49 +103,71 @@ ArduPilot має окремий параметр і звіт про вільну
 <td>RAM, поки функція виконується</td>
 </tr>
 <tr>
-<td><code>malloc</code></td>
+<td><code>Vec</code>, <code>Box</code>, <code>String</code></td>
 <td>купа</td>
-<td>RAM, розмір невідомий при збірці</td>
+<td>RAM, лише якщо підключено алокатор</td>
 </tr>
 </tbody>
 </table>
-<h3 id="хто-розкладає-секції-лінкер-скрипт">Хто розкладає секції: лінкер-скрипт</h3>
-<p>Компілятор кладе кожну функцію й змінну у секцію, а <strong>лінкер</strong> за <strong>лінкер-скриптом</strong> (<code>.ld</code>) вирішує,
-за якою адресою кожна секція житиме. PlatformIO бере готовий скрипт для плати; у CubeMX-проєкті це
-<code>STM32F446RETx_FLASH.ld</code>. Спрощено він виглядає так:</p>
-<div class="hl"><pre><span></span><code class="language-text">MEMORY
+<p>Важлива відмінність від C: у Rust незмінний <code>static</code> — це вже «<code>static const</code>», він живе у Flash.
+Змінювати <code>static</code> можна лише через типи з внутрішньою змінністю (<code>AtomicU32</code>, <code>Mutex&lt;RefCell&lt;..&gt;&gt;</code>,
+<a href="07_pereryvannya.html">урок 7</a>) — і тоді він переїжджає в RAM.</p>
+<h3 id="хто-розкладає-секції-memoryx-і-linkx">Хто розкладає секції: memory.x і link.x</h3>
+<p>Компілятор кладе кожну функцію й змінну у секцію, а <strong>лінкер</strong> за <strong>лінкер-скриптом</strong> вирішує,
+за якою адресою кожна секція житиме. У Rust-прошивці скрипт складається з двох частин:</p>
+<ul>
+<li><code>memory.x</code> — <strong>де</strong> пам'ять: адреси й розміри Flash і RAM конкретного чипа. Його згенерував
+  embassy-stm32 (фіча <code>memory-x</code> у <code>Cargo.toml</code>); для іншої плати пишуть свій файл у корені крейта.</li>
+<li><code>link.x</code> — <strong>як</strong> розкладати секції. Його дає <code>cortex-m-rt</code>, а <code>-Tlink.x</code> у <code>.cargo/config.toml</code>
+  (<a href="03_probe_rs.html">урок 3</a>) каже лінкеру його використати.</li>
+</ul>
+<div class="hl"><pre><span></span><code class="language-text">/* memory.x для STM32F446RE (згенерований embassy-stm32) */
+MEMORY
 {
-  FLASH (rx)  : ORIGIN = 0x08000000, LENGTH = 512K
-  RAM   (xrw) : ORIGIN = 0x20000000, LENGTH = 128K
+    FLASH : ORIGIN = 0x08000000, LENGTH =  512K
+    RAM   : ORIGIN = 0x20000000, LENGTH =  128K
 }
-_estack = ORIGIN(RAM) + LENGTH(RAM);        /* вершина стека */
+</code></pre></div>
+
+<p><code>link.x</code> спрощено (повний — у <code>~/.cargo/registry/src/*/cortex-m-rt-*/link.x.in</code>):</p>
+<div class="hl"><pre><span></span><code class="language-text">PROVIDE(_stack_start = ORIGIN(RAM) + LENGTH(RAM));     /* вершина стека */
 
 SECTIONS
 {
-  .isr_vector : { KEEP(*(.isr_vector)) } &gt;FLASH
-  .text       : { *(.text*) } &gt;FLASH
-  .rodata     : { *(.rodata*) } &gt;FLASH
-  _sidata = LOADADDR(.data);                 /* де у Flash лежать початкові значення */
-  .data : { _sdata = .; *(.data*) _edata = .; } &gt;RAM AT&gt; FLASH
-  .bss  : { _sbss = .;  *(.bss*) *(COMMON) _ebss = .; } &gt;RAM
-  ._user_heap_stack : { PROVIDE(end = .); . = . + _Min_Heap_Size + _Min_Stack_Size; } &gt;RAM
+  .vector_table ORIGIN(FLASH) : { LONG(_stack_start); KEEP(*(.vector_table.reset_vector)); ... } &gt; FLASH
+  .text   : { *(.text .text.*); } &gt; FLASH
+  .rodata : { *(.rodata .rodata.*); } &gt; FLASH
+  .data   : { __sdata = .; *(.data .data.*); __edata = .; } &gt; RAM AT&gt;FLASH
+  __sidata = LOADADDR(.data);                            /* де у Flash лежать початкові значення */
+  .bss (NOLOAD)    : { __sbss = .; *(.bss .bss.*); __ebss = .; } &gt; RAM
+  .uninit (NOLOAD) : { *(.uninit .uninit.*); } &gt; RAM
+  PROVIDE(__sheap = .);                                  /* тут могла б починатися купа */
+  PROVIDE(_stack_end = .);                               /* нижня межа стека */
 }
 </code></pre></div>
 
-<p><code>&gt;RAM AT&gt; FLASH</code> для <code>.data</code> означає: «працює в RAM, але зберігається у Flash». Стартовий код
-(<code>Reset_Handler</code> у <code>startup_stm32f446xx.s</code>) до виклику <code>main()</code> копіює <code>.data</code> з <code>_sidata</code> у RAM і
-обнуляє <code>.bss</code> від <code>_sbss</code> до <code>_ebss</code>. Тому глобальні змінні вже мають свої значення, коли стартує
-<code>main()</code>. Секція <code>._user_heap_stack</code> нічого не містить — вона лише перевіряє, що після <code>.bss</code> лишилося
-щонайменше <code>_Min_Heap_Size + _Min_Stack_Size</code> байтів, інакше лінкер видасть помилку «region RAM overflowed».</p>
-<p>Символи <code>_sdata</code>, <code>_ebss</code>, <code>_estack</code>, <code>end</code> — це не змінні, а <strong>адреси</strong>. У C їх оголошують так:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">extern</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">_sdata</span><span class="p">[],</span><span class="w"> </span><span class="n">_edata</span><span class="p">[],</span><span class="w"> </span><span class="n">_sbss</span><span class="p">[],</span><span class="w"> </span><span class="n">_ebss</span><span class="p">[],</span><span class="w"> </span><span class="n">_estack</span><span class="p">[],</span><span class="w"> </span><span class="n">end</span><span class="p">[];</span>
-<span class="n">printf</span><span class="p">(</span><span class="s">".bss %lu байт</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">long</span><span class="p">)((</span><span class="kt">uintptr_t</span><span class="p">)</span><span class="n">_ebss</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="kt">uintptr_t</span><span class="p">)</span><span class="n">_sbss</span><span class="p">));</span>
+<p><code>&gt; RAM AT&gt;FLASH</code> для <code>.data</code> означає: «працює в RAM, але зберігається у Flash». Стартовий код
+<code>cortex-m-rt</code> (обробник Reset) до виклику твого <code>main</code> копіює <code>.data</code> з <code>__sidata</code> у RAM і обнуляє <code>.bss</code>
+від <code>__sbss</code> до <code>__ebss</code>. Тому статичні змінні вже мають свої значення, коли стартує <code>main</code>. Не влізе
+програма — лінкер скаже, наприклад (статичний буфер на 200 000 байтів):</p>
+<div class="hl"><pre><span></span><code class="language-text">rust-lld: error: section '.bss' will not fit in region 'RAM': overflowed by 70164 bytes
 </code></pre></div>
 
-<h3 id="звіт-arm-none-eabi-size-і-platformio">Звіт arm-none-eabi-size і PlatformIO</h3>
-<div class="hl"><pre><span></span><code class="language-text">$ arm-none-eabi-size .pio/build/nucleo_f446re/firmware.elf
+<p>Символи <code>__sdata</code>, <code>__ebss</code>, <code>_stack_start</code> — це не змінні, а <strong>адреси</strong>. У Rust їх оголошують через
+<code>extern</code> і беруть адресу <code>&amp;raw const</code>, нічого не читаючи:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">unsafe</span><span class="w"> </span><span class="k">extern</span><span class="w"> </span><span class="s">"C"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">__sbss</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">;</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">__ebss</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">bss</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">raw</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">__ebss</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="o">&amp;</span><span class="n">raw</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">__sbss</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">u32</span><span class="p">;</span><span class="w"> </span><span class="c1">// розмір .bss у байтах</span>
+</code></pre></div>
+
+<h3 id="звіт-size">Звіт size</h3>
+<p><code>cargo size</code> з крейта <code>cargo-binutils</code> (<code>cargo install cargo-binutils</code>, <code>rustup component add llvm-tools</code>)
+або просто <code>llvm-size</code> на ELF-файлі. Числа нижче — з реальної збірки прикладу уроку:</p>
+<div class="hl"><pre><span></span><code class="language-text">$ llvm-size target/thumbv7em-none-eabihf/release/examples/lesson11_memory
    text    data     bss     dec     hex filename
-  13288     116    3000   16404    4014 firmware.elf
+  11860      88    3196   15144    3b28 target/thumbv7em-none-eabihf/release/examples/lesson11_memory
 </code></pre></div>
 
 <table>
@@ -151,7 +181,7 @@ SECTIONS
 <tbody>
 <tr>
 <td><code>text</code></td>
-<td>код + <code>.rodata</code> + таблиця переривань</td>
+<td>таблиця векторів + код + <code>.rodata</code></td>
 <td>Flash</td>
 </tr>
 <tr>
@@ -161,76 +191,74 @@ SECTIONS
 </tr>
 <tr>
 <td><code>bss</code></td>
-<td><code>.bss</code> (+ резерв <code>._user_heap_stack</code>)</td>
+<td><code>.bss</code> + <code>.uninit</code></td>
 <td>RAM</td>
 </tr>
 </tbody>
 </table>
-<p>Flash = text + data, статична RAM = data + bss (вправа 6). У колонку <code>bss</code> потрапляє і порожній резерв
-<code>._user_heap_stack</code> (у нашому скрипті 0x200 + 0x400 = 1536 байтів): з 3000 байтів власне <code>.bss</code> — 1464. PlatformIO після збірки друкує те саме
-у відсотках (<code>pio run -t size</code> — докладніше):</p>
-<div class="hl"><pre><span></span><code class="language-text">RAM:   [          ]   2.4% (used 3116 bytes from 131072 bytes)
-Flash: [          ]   2.6% (used 13404 bytes from 524288 bytes)
+<p>Flash = text + data, статична RAM = data + bss (вправа 6). Розбивку по секціях дає <code>llvm-size -A</code>:
+тут <code>.bss</code> = 2172 байти (з них 1024 — наша купа і 1024 — <code>LOG_BUFFER</code>), а <code>.uninit</code> = 1024 — буфер defmt-rtt.</p>
+<p><strong>RAM</strong> у звіті — лише статичні дані. Стек <strong>не входить</strong>: він займає решту під час роботи. Яка
+функція чи змінна скільки займає — <code>llvm-nm --size-sort -S</code> на ELF-файлі (або <code>cargo nm</code> з <code>cargo-binutils</code>). Розмір коду помітно залежить від профілю: у нас <code>[profile.release]</code>
+з <code>opt-level = "s"</code> і <code>lto = true</code> — без них прошивка буде в рази більшою.</p>
+<h3 id="const-static-і-ram-вільна">const, static — і RAM вільна</h3>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">static</span><span class="w"> </span><span class="n">SINE_TABLE</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">u16</span><span class="p">;</span><span class="w"> </span><span class="mi">8</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1253</span><span class="p">,</span><span class="w"> </span><span class="mi">2317</span><span class="p">,</span><span class="w"> </span><span class="mi">3027</span><span class="p">,</span><span class="w"> </span><span class="mi">3276</span><span class="p">,</span><span class="w"> </span><span class="mi">3027</span><span class="p">,</span><span class="w"> </span><span class="mi">2317</span><span class="p">,</span><span class="w"> </span><span class="mi">1253</span><span class="p">];</span><span class="w"> </span><span class="c1">// Flash (.rodata)</span>
+<span class="k">static</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">SINE_RAM</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">u16</span><span class="p">;</span><span class="w"> </span><span class="mi">8</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1253</span><span class="p">,</span><span class="w"> </span><span class="mi">2317</span><span class="p">,</span><span class="w"> </span><span class="mi">3027</span><span class="p">,</span><span class="w"> </span><span class="mi">3276</span><span class="p">,</span><span class="w"> </span><span class="mi">3027</span><span class="p">,</span><span class="w"> </span><span class="mi">2317</span><span class="p">,</span><span class="w"> </span><span class="mi">1253</span><span class="p">];</span><span class="w"> </span><span class="c1">// RAM + Flash</span>
 </code></pre></div>
 
-<p><strong>RAM</strong> тут — лише <code>.data</code> + <code>.bss</code>. Стек і купа сюди <strong>не входять</strong>: вони займають решту під час роботи.
-(Числа вище — з нашої перевірочної збірки уроку 11; у PlatformIO будуть трохи інші.) Детальніше,
-яка функція чи змінна скільки займає: PIO Home → Project Inspect, або
-<code>arm-none-eabi-nm --size-sort -S firmware.elf | tail</code>.</p>
-<h3 id="const-і-ram-вільна">const — і RAM вільна</h3>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">g_sine_table</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1253</span><span class="p">,</span><span class="w"> </span><span class="mi">2317</span><span class="p">,</span><span class="w"> </span><span class="mi">3027</span><span class="p">,</span><span class="w"> </span><span class="mi">3276</span><span class="p">,</span><span class="w"> </span><span class="mi">3027</span><span class="p">,</span><span class="w"> </span><span class="mi">2317</span><span class="p">,</span><span class="w"> </span><span class="mi">1253</span><span class="p">};</span><span class="w">   </span><span class="cm">/* Flash */</span>
-<span class="k">static</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">g_sine_ram</span><span class="p">[</span><span class="mi">8</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1253</span><span class="p">,</span><span class="w"> </span><span class="mi">2317</span><span class="p">,</span><span class="w"> </span><span class="mi">3027</span><span class="p">,</span><span class="w"> </span><span class="mi">3276</span><span class="p">,</span><span class="w"> </span><span class="mi">3027</span><span class="p">,</span><span class="w"> </span><span class="mi">2317</span><span class="p">,</span><span class="w"> </span><span class="mi">1253</span><span class="p">};</span><span class="w">           </span><span class="cm">/* RAM + Flash */</span>
-</code></pre></div>
-
-<p>Друга таблиця займає місце двічі: у Flash (початкові значення) і в RAM. Таблиці, рядки, налаштування,
-які не змінюються, — завжди <code>const</code>. У прикладі адреса <code>g_sine_table</code> починається з <code>0x08...</code> — Flash.</p>
+<p>Друга таблиця займає місце двічі: у Flash (початкові значення) і в RAM. (І ще вимагає <code>unsafe</code> на
+кожному доступі — тож у Rust таку таблицю не напишеш випадково.) Таблиці, рядки, налаштування, які не
+змінюються, — звичайний <code>static</code> або <code>const</code>. У прикладі адреса <code>SINE_TABLE</code> починається з <code>0x08...</code> —
+Flash.</p>
 <h3 id="стек">Стек</h3>
 <p>Кожен виклик функції кладе на стек свій <strong>кадр</strong>: локальні змінні, параметри, адресу повернення.</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">void</span><span class="w"> </span><span class="nf">read_sensor</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">samples</span><span class="p">[</span><span class="mi">256</span><span class="p">];</span><span class="w">   </span><span class="cm">/* 1 КБ на стеку на час виклику — небезпечно у глибоких викликах */</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">fn</span><span class="w"> </span><span class="nf">read_sensor</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">samples</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="k">f32</span><span class="p">;</span><span class="w"> </span><span class="mi">256</span><span class="p">];</span><span class="w"> </span><span class="c1">// 1 КБ на стеку на час виклику - небезпечно у глибоких викликах</span>
 <span class="p">}</span>
 </code></pre></div>
 
 <p><strong>Переповнення стека</strong> (stack overflow): глибока рекурсія, великі локальні масиви, багато вкладених
-викликів. Стек «наїжджає» на купу і глобальні змінні: дивні значення змінних, HardFault (у курсі
-<code>HardFault_Handler</code> у <code>board.c</code> швидко блимає LD2), перезавантаження. Компілятор не попередить.</p>
-<p><strong>Як виміряти глибину стека «фарбуванням».</strong> На старті заповнюємо вільну RAM між купою і стеком
-відомим шаблоном (0xA5). Потім програма працює. Пізніше шукаємо знизу перший байт, що вже не 0xA5, —
-до нього стек колись доходив. Так само FreeRTOS рахує <code>uxTaskGetStackHighWaterMark</code> (урок 12).
-Код — функції <code>stack_paint()</code> і <code>stack_used_max()</code> у прикладі.</p>
-<p>Правила: великі буфери — <code>static</code> (тоді їх видно у звіті RAM); рекурсії в прошивці уникаємо;
-у FreeRTOS кожна задача має свій окремий маленький стек.</p>
-<h3 id="купа-sbrk-і-чому-без-malloc">Купа, <code>_sbrk</code> і чому без malloc</h3>
-<p><code>malloc</code> бере пам'ять у купи через системну функцію <strong><code>_sbrk(increment)</code></strong>: «відсунь межу купи на
-increment байтів і поверни стару межу». У <code>nosys</code>-версії newlib <code>_sbrk</code> просто рухає межу від символу
-<code>end</code>, <strong>не перевіряючи</strong>, чи не залізла купа в стек. У прикладі ми пишемо власну:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="nf">_sbrk</span><span class="p">(</span><span class="kt">ptrdiff_t</span><span class="w"> </span><span class="n">increment</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="kt">uintptr_t</span><span class="w"> </span><span class="n">stack_limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uintptr_t</span><span class="p">)</span><span class="n">_estack</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">STACK_RESERVE</span><span class="p">;</span><span class="w">   </span><span class="cm">/* 2 КБ лишаємо стеку */</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">s_heap_end</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">s_heap_end</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">end</span><span class="p">;</span><span class="w">                        </span><span class="cm">/* купа починається одразу після .bss */</span>
+викликів, великі <code>async</code>-задачі. Стек «наїжджає» на <code>.bss</code> і <code>.data</code>: дивні значення змінних,
+HardFault, перезавантаження. Компілятор не попередить, а Rust у <code>no_std</code> не перевіряє межу стека.
+Інструмент <strong><code>flip-link</code></strong> від Knurling (<code>cargo install flip-link</code>, потім <code>linker = "flip-link"</code> у
+<code>.cargo/config.toml</code>) переставляє стек <strong>під</strong> <code>.bss</code>: переповнення тоді впирається в початок RAM і дає
+одразу HardFault (<code>panic-probe</code> покаже місце), а не тиху порчу даних.</p>
+<p><strong>Як виміряти глибину стека «фарбуванням».</strong> На старті заповнюємо весь стек відомим шаблоном. Потім
+програма працює. Пізніше шукаємо знизу перше слово, що вже не шаблон, — до нього стек колись доходив.
+<code>cortex-m-rt</code> уміє фарбувати сам: фіча <code>paint-stack</code> (у нас увімкнена в <code>Cargo.toml</code>) до виклику <code>main</code>
+заливає RAM від <code>_stack_end</code> до <code>_stack_start</code> значенням <code>0xCCCC_CCCC</code>. Нам лишається порахувати:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">fn</span><span class="w"> </span><span class="nf">stack_used_max</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">bottom</span><span class="p">,</span><span class="w"> </span><span class="n">top</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="o">&amp;</span><span class="n">raw</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">_stack_end</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">raw</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">_stack_start</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="kt">u32</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bottom</span><span class="p">;</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">top</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="k">unsafe</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">core</span><span class="p">::</span><span class="n">ptr</span><span class="p">::</span><span class="n">read_volatile</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="o">*</span><span class="k">const</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0xCCCC_CCCC</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">a</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="o">*</span><span class="n">prev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s_heap_end</span><span class="p">;</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="kt">uintptr_t</span><span class="p">)</span><span class="n">s_heap_end</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="kt">uintptr_t</span><span class="p">)</span><span class="n">increment</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">stack_limit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">errno</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ENOMEM</span><span class="p">;</span>
-<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="mi">-1</span><span class="p">;</span><span class="w">                       </span><span class="cm">/* malloc поверне NULL */</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="n">s_heap_end</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">increment</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">prev</span><span class="p">;</span>
+<span class="w">    </span><span class="n">top</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">a</span>
 <span class="p">}</span>
 </code></pre></div>
 
-<p>Але навіть з безпечним <code>_sbrk</code> динамічна пам'ять у прошивці — ризик:</p>
-<div class="hl"><pre><span></span><code class="language-text"> Купа після годин роботи з malloc/free різних розмірів:
- [зайн 40][віл 24][зайн 100][віл 30][зайн 12][віл 28][зайн 60]
- Вільно разом 82 байти, але malloc(64) — ВІДМОВА: немає 64 байтів поспіль.
+<p>Так само RTOS рахують «найвищу воду» стека задачі (FreeRTOS — <code>uxTaskGetStackHighWaterMark</code>).
+В embassy задачі не мають окремих стеків: стан кожної <code>async fn</code> — статична змінна в <code>.bss</code>, і її розмір
+видно у звіті size (<a href="12_embassy_zadachi.html">урок 12</a>).</p>
+<p>Правила: великі буфери — <code>static</code> (тоді їх видно у звіті RAM); рекурсії в прошивці уникаємо; великі
+локальні масиви в <code>async fn</code> теж роздувають <code>.bss</code>.</p>
+<h3 id="купа-її-немає-і-це-добре">Купа: її немає, і це добре</h3>
+<p>У <code>no_std</code> немає <code>Vec</code>, <code>Box</code>, <code>String</code>: вони з крейта <code>alloc</code> і потребують <strong>глобального алокатора</strong>,
+якого за замовчуванням немає. Спробуєш <code>Vec::new()</code> без нього — програма не збереться:</p>
+<div class="hl"><pre><span></span><code class="language-text">error: no global memory allocator found but one is required; link to std or add `#[global_allocator]` to a static item that implements the GlobalAlloc trait
 </code></pre></div>
 
-<p>Це <strong>фрагментація</strong>. Додатково <code>malloc</code> триває непередбачуваний час (погано для реального часу) і
-може повернути NULL посеред польоту. Тому стандарти безпечного коду (MISRA C, правила NASA/JPL)
-забороняють динамічну пам'ять після старту. <strong>Правило курсу:</strong> <code>malloc</code> — лише при ініціалізації або
-ніколи. У головному циклі, в перериваннях, у задачах — тільки статичні буфери і стек.</p>
+<p>Це не недолік, а захист: динамічна пам'ять у прошивці — ризик.</p>
+<div class="hl"><pre><span></span><code class="language-text"> Купа після годин роботи з виділенням і звільненням різних розмірів:
+ [зайн 40][віл 24][зайн 100][віл 30][зайн 12][віл 28][зайн 60]
+ Вільно разом 82 байти, але виділити 64 — ВІДМОВА: немає 64 байтів поспіль.
+</code></pre></div>
+
+<p>Це <strong>фрагментація</strong>. Додатково виділення пам'яті триває непередбачуваний час (погано для реального
+часу) і може не вдатися посеред польоту — а в Rust невдале <code>Vec::push</code> за замовчуванням означає паніку.
+Тому стандарти безпечного коду (MISRA, правила NASA/JPL) забороняють динамічну пам'ять після старту.
+<strong>Правило курсу:</strong> купа — лише при ініціалізації або ніколи. У головному циклі, в перериваннях, у задачах —
+тільки статичні буфери і стек.</p>
 <table>
 <thead>
 <tr>
@@ -240,51 +268,260 @@ increment байтів і поверни стару межу». У <code>nosys</
 </thead>
 <tbody>
 <tr>
-<td><code>malloc</code> під кожне повідомлення</td>
+<td><code>Vec</code> під кожне повідомлення</td>
 <td>пул блоків однакового розміру (вправа 5)</td>
 </tr>
 <tr>
-<td>динамічний масив, що росте</td>
-<td>кільцевий буфер фіксованого розміру (<a href="../tema-2/04_stek_cherga_kilcevyi_bufer.html">тема 2, урок 4</a>)</td>
+<td><code>Vec</code>, що росте</td>
+<td><code>heapless::Vec&lt;T, N&gt;</code> або кільцевий буфер фіксованого розміру (<a href="../tema-2/04_stek_cherga_kilcevyi_bufer.html">тема 2, урок 4</a>)</td>
 </tr>
 <tr>
-<td>склеювання рядків з виділенням пам'яті</td>
-<td><code>char buf[32]; snprintf(buf, sizeof buf, ...)</code></td>
+<td><code>String</code> і <code>format!</code></td>
+<td><code>heapless::String&lt;N&gt;</code> + <code>write!</code>, або свій запис у <code>[u8; N]</code> (вправа 4)</td>
 </tr>
 <tr>
 <td>великий локальний масив</td>
-<td><code>static</code> масив</td>
+<td><code>static</code> масив (<code>StaticCell</code>, <code>Mutex&lt;RefCell&lt;..&gt;&gt;</code>)</td>
 </tr>
 </tbody>
 </table>
-<p>Увага: <code>printf</code> у newlib-nano сам один раз викликає <code>malloc</code> під внутрішній буфер <code>stdout</code> — це
-одноразово при першому виклику, і після <code>setvbuf(stdout, NULL, _IONBF, 0)</code> буфер не потрібен.</p>
+<p>Крейт <strong><code>heapless</code></strong> дає <code>Vec</code>, <code>String</code>, черги з місткістю, заданою під час компіляції: пам'ять
+виділена наперед, а переповнення — це <code>Err</code>, а не паніка.</p>
+<p>Якщо купа все ж потрібна (наприклад, для чужої бібліотеки), її підключають крейтом <code>embedded-alloc</code>:
+статичний масив стає купою, і <code>alloc::vec::Vec</code> починає працювати. У прикладі уроку купа — 1 КБ:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="cp">#[global_allocator]</span>
+<span class="k">static</span><span class="w"> </span><span class="n">HEAP</span><span class="p">:</span><span class="w"> </span><span class="nc">embedded_alloc</span><span class="p">::</span><span class="n">LlffHeap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">embedded_alloc</span><span class="p">::</span><span class="n">LlffHeap</span><span class="p">::</span><span class="n">empty</span><span class="p">();</span>
+
+<span class="k">unsafe</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">embedded_alloc</span><span class="p">::</span><span class="n">init</span><span class="o">!</span><span class="p">(</span><span class="n">HEAP</span><span class="p">,</span><span class="w"> </span><span class="mi">1024</span><span class="p">);</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="c1">// один раз на старті</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">v</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="kt">u8</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="k">if</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">try_reserve</span><span class="p">(</span><span class="mi">200</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">).</span><span class="n">is_err</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* пам'яті немає - обробляємо, а не панікуємо */</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<p><code>try_reserve</code> повертає помилку замість паніки — так і треба виділяти пам'ять у прошивці.</p>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
-<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/lesson11
-pio<span class="w"> </span>run<span class="w"> </span>-t<span class="w"> </span>upload<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pio<span class="w"> </span>device<span class="w"> </span>monitor
-pio<span class="w"> </span>run<span class="w"> </span>-t<span class="w"> </span>size<span class="w">                       </span><span class="c1"># розміри секцій</span>
+<p>Повний код — <code>code/firmware/examples/lesson11_memory.rs</code>.</p>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/firmware
+cargo<span class="w"> </span>run<span class="w"> </span>--release<span class="w"> </span>--example<span class="w"> </span>lesson11_memory
+llvm-size<span class="w"> </span>target/thumbv7em-none-eabihf/release/examples/lesson11_memory<span class="w">   </span><span class="c1"># розміри секцій</span>
 </code></pre></div>
 
-<p><strong>Що маєш побачити</strong> (адреси — з нашої перевірочної збірки; у PlatformIO вони будуть інші):</p>
+<p><strong>Що маєш побачити</strong> (очікуваний вивід; адреси Flash, <code>.data</code> і <code>.bss</code> — з реальної збірки, адреси
+стека, купи і глибина стека — приблизні):</p>
 <div class="hl"><pre><span></span><code class="language-text">Урок 11: пам'ять
-const таблиця      0x80033c4  (Flash)
-main() (код)       0x800230d  (Flash)
-.data g_boot_count 0x2000005c = 42
-.bss  g_log_buffer 0x20000224
-стек  local_var    0x2001ffe4 = 7
-.data 108 байт, .bss 1464 байт, купа починається з 0x20000628, вершина стека 0x20020000
-Початкові значення .data лежать у Flash за адресою 0x80033fc
-malloc(1024)   -&gt; 0x20000630
-malloc(200 КБ) -&gt; 0x0 (NULL = пам'яті немає, і програма має це обробити)
-Результат 21; максимальна глибина стека: 1912 байт
+static таблиця     0x08002ac4  (Flash)
+deep_function (код) 0x08000235  (Flash)
+.data BOOT_COUNT   0x20000000 = 42
+.bss  LOG_BUFFER   0x20000458
+стек  local_var    0x2001ffc4 = 7
+.data 88 байт, .bss 2172 байт, стек від 0x20000cd4 до 0x20020000
+Початкові значення .data лежать у Flash за адресою 0x08002e58
+Vec на 512 байт: true, адреса 0x20000058
+Vec на 200 КБ: false (помилку треба обробити)
+Результат 210; максимальна глибина стека: 1900 байт
 </code></pre></div>
 
-<p>Зверни увагу: <code>0x08...</code> — Flash, <code>0x2000...</code> — RAM; адреса <code>main()</code> непарна (<code>...01</code>) — це позначка
+<p>Зверни увагу: <code>0x08...</code> — Flash, <code>0x2000...</code> — RAM; адреса функції непарна (<code>...35</code>) — це позначка
 режиму Thumb для ядра Cortex-M, а не помилка. Локальна змінна — біля самої вершини RAM (стек росте вниз).
-Плату під час підготовки курсу не запускали: конкретні адреси й глибина стека в тебе будуть свої.</p>
+<code>Vec</code> отримав адресу всередині купи <code>HEAP_MEM</code>, яка сама лежить у <code>.bss</code>. Після зміни коду адреси зсунуться —
+перевір їх командою <code>llvm-nm -n</code> на ELF-файлі.</p>
 <p>Вправи на ПК:</p>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>exercises.c<span class="w"> </span>-o<span class="w"> </span>exercises<span class="w"> </span>-lm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/lesson11
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+</code></pre></div><details class="run-example"><summary>Повний код <code>exercises.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Тема 3, урок 11. Вправи: бюджет RAM, глибина стека, буфер без купи, пул блоків, звіт size.</span>
+<span class="c1">// Збірка: rustc --edition 2024 exercises.rs &amp;&amp; ./exercises</span>
+<span class="c1">// Заміни заглушки з TODO на код, поки не побачиш "Усе зроблено!".</span>
+<span class="cp">#![allow(unused)]</span>
+
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">fmt</span><span class="p">::{</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">Write</span><span class="p">};</span>
+
+<span class="k">const</span><span class="w"> </span><span class="n">F446_RAM</span><span class="p">:</span><span class="w"> </span><span class="kt">i64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">128</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">;</span>
+
+<span class="c1">// Вправа 1 (★): скільки байтів займе масив з count елементів типу T. Підказка: std::mem::size_of::&lt;T&gt;().</span>
+<span class="c1">// (Компілятор може додати вирівнювання: додай у TelemetryPacket поле u16 - розмір стане 32, а не 30.)</span>
+<span class="cp">#[derive(Clone, Copy)]</span>
+<span class="cp">#[allow(dead_code)]</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">TelemetryPacket</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">time_ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span>
+<span class="w">    </span><span class="n">lat_e7</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">,</span>
+<span class="w">    </span><span class="n">lon_e7</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">,</span>
+<span class="w">    </span><span class="n">alt_cm</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">,</span>
+<span class="w">    </span><span class="n">speed</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">i16</span><span class="p">;</span><span class="w"> </span><span class="mi">3</span><span class="p">],</span>
+<span class="w">    </span><span class="n">attitude</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">i16</span><span class="p">;</span><span class="w"> </span><span class="mi">3</span><span class="p">],</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">buffer_bytes</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">(</span><span class="n">count</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mi">1</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 2 (★★): бюджет RAM. total_ram - уся RAM, reserved_stack - скільки лишаємо під стек,</span>
+<span class="c1">// alloc - розміри всіх статичних буферів. Поверни, скільки байтів залишиться</span>
+<span class="c1">// (може бути від'ємним - тоді прошивка не влізе).</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">ram_left</span><span class="p">(</span><span class="n">total_ram</span><span class="p">:</span><span class="w"> </span><span class="kt">i64</span><span class="p">,</span><span class="w"> </span><span class="n">reserved_stack</span><span class="p">:</span><span class="w"> </span><span class="kt">i64</span><span class="p">,</span><span class="w"> </span><span class="n">alloc</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">[</span><span class="kt">i64</span><span class="p">])</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">i64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mi">0</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 3 (★★): на яку глибину можна рекурсивно викликати функцію, якщо кожен виклик з'їдає</span>
+<span class="c1">// frame_bytes стека, а reserve_bytes треба лишити для переривань і решти програми.</span>
+<span class="c1">// Глибина = (stack_bytes - reserve_bytes) / frame_bytes; якщо frame == 0 або запас &gt;= стека - 0.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">max_recursion_depth</span><span class="p">(</span><span class="n">stack_bytes</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">frame_bytes</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">reserve_bytes</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mi">99</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 4 (★★): сформувати рядок "ALT,&lt;висота з 1 знаком&gt;,BAT,&lt;мілівольти&gt;" у буфер buf БЕЗ купи</span>
+<span class="c1">// (String в прошивці без alloc немає). Допиши write_str для SliceWriter: копіює, скільки влазить,</span>
+<span class="c1">// і повертає Err(fmt::Error), якщо щось не вмістилося. Тоді write!(w, ...) теж поверне Err.</span>
+<span class="c1">// format_telemetry повертає (скільки байтів записано, чи вмістився рядок повністю).</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">SliceWriter</span><span class="o">&lt;'</span><span class="na">a</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">buf</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="na">a</span><span class="w"> </span><span class="nc">mut</span><span class="w"> </span><span class="p">[</span><span class="kt">u8</span><span class="p">],</span>
+<span class="w">    </span><span class="n">len</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Write</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">SliceWriter</span><span class="o">&lt;'</span><span class="nb">_</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">write_str</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">s</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">fmt</span><span class="p">::</span><span class="nb">Result</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// TODO</span>
+<span class="w">        </span><span class="nb">Ok</span><span class="p">(())</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">format_telemetry</span><span class="p">(</span><span class="n">buf</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="p">[</span><span class="kt">u8</span><span class="p">],</span><span class="w"> </span><span class="n">alt_m</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">bat_mv</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p">(</span><span class="kt">usize</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">w</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SliceWriter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">len</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">fit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">write!</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="s">"ALT,{alt_m:.1},BAT,{bat_mv}"</span><span class="p">).</span><span class="n">is_ok</span><span class="p">();</span>
+<span class="w">    </span><span class="p">(</span><span class="n">w</span><span class="p">.</span><span class="n">len</span><span class="p">,</span><span class="w"> </span><span class="n">fit</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 5 (★★★): пул блоків фіксованого розміру - заміна виділенню пам'яті в embedded.</span>
+<span class="c1">// Пам'ять виділена заздалегідь (масив used), фрагментації немає: усі блоки однакові.</span>
+<span class="c1">// alloc - знайти перший вільний блок, позначити зайнятим, повернути номер; немає - None.</span>
+<span class="c1">// release(i) - звільнити блок i; false, якщо i поза межами або блок і так вільний (подвійне звільнення!).</span>
+<span class="c1">// free_count - кількість вільних блоків.</span>
+<span class="k">const</span><span class="w"> </span><span class="n">POOL_BLOCKS</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+
+<span class="cp">#[derive(Default)]</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">BlockPool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">used</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">bool</span><span class="p">;</span><span class="w"> </span><span class="n">POOL_BLOCKS</span><span class="p">],</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">BlockPool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">alloc</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="kt">usize</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// TODO</span>
+<span class="w">        </span><span class="nb">Some</span><span class="p">(</span><span class="mi">99</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">release</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">index</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// TODO</span>
+<span class="w">        </span><span class="kc">true</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">free_count</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// TODO</span>
+<span class="w">        </span><span class="mi">99</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 6 (★★): розібрати рядок звіту llvm-size (або arm-none-eabi-size), наприклад</span>
+<span class="c1">//   "  11860      88    3196   15144    3b28 lesson11_memory"   (text data bss dec hex ім'я)</span>
+<span class="c1">// і порахувати: Flash = text + data (початкові значення .data теж лежать у Flash),</span>
+<span class="c1">// RAM = data + bss (статично, без стека й купи). None, якщо не вдалося прочитати три числа.</span>
+<span class="c1">// Підказка: split_whitespace() і parse::&lt;u32&gt;().</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">parse_size_line</span><span class="p">(</span><span class="n">line</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="p">(</span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="nb">None</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">|</span><span class="n">ok</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[OK]   {name}"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[FAIL] {name}"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">failed</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">};</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">buffer_bytes</span><span class="p">::</span><span class="o">&lt;</span><span class="n">TelemetryPacket</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2800</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"1: 100 пакетів телеметрії по 28 байтів = 2800 байтів"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">buffer_bytes</span><span class="p">::</span><span class="o">&lt;</span><span class="n">TelemetryPacket</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"1: 0 елементів"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">buffer_bytes</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="p">(</span><span class="mi">256</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1024</span><span class="p">,</span><span class="w"> </span><span class="s">"1: 256 u32 = 1 КБ"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">ram_left</span><span class="p">(</span><span class="n">F446_RAM</span><span class="p">,</span><span class="w"> </span><span class="mi">8192</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="p">[</span><span class="mi">2800</span><span class="p">,</span><span class="w"> </span><span class="mi">1024</span><span class="p">,</span><span class="w"> </span><span class="mi">512</span><span class="p">])</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">118_544</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"2: F446 - місця досить"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">ram_left</span><span class="p">(</span><span class="mi">2048</span><span class="p">,</span><span class="w"> </span><span class="mi">512</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="p">[</span><span class="mi">1024</span><span class="p">,</span><span class="w"> </span><span class="mi">600</span><span class="p">])</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">-</span><span class="mi">88</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"2: Arduino Uno - не влазить (від'ємне)"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">ram_left</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="p">[])</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">900</span><span class="p">,</span><span class="w"> </span><span class="s">"2: без буферів"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">max_recursion_depth</span><span class="p">(</span><span class="mi">4096</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">1024</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"3: 4 КБ стеку, кадр 100 байтів"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">max_recursion_depth</span><span class="p">(</span><span class="mi">1024</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">2048</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"3: запас більший за стек -&gt; 0"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">max_recursion_depth</span><span class="p">(</span><span class="mi">1024</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"3: кадр 0 -&gt; 0"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="k">u8</span><span class="p">;</span><span class="w"> </span><span class="mi">32</span><span class="p">];</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">fit</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">format_telemetry</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="mf">123.46</span><span class="p">,</span><span class="w"> </span><span class="mi">11850</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">fit</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">&amp;</span><span class="n">buf</span><span class="p">[</span><span class="o">..</span><span class="n">n</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">b"ALT,123.5,BAT,11850"</span><span class="p">,</span><span class="w"> </span><span class="s">"4: рядок вмістився"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">small</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="k">u8</span><span class="p">;</span><span class="w"> </span><span class="mi">9</span><span class="p">];</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">fit</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">format_telemetry</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">small</span><span class="p">,</span><span class="w"> </span><span class="mf">123.46</span><span class="p">,</span><span class="w"> </span><span class="mi">11850</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">fit</span><span class="p">,</span><span class="w"> </span><span class="s">"4: маленький буфер -&gt; false"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="o">&amp;</span><span class="n">small</span><span class="p">[</span><span class="o">..</span><span class="n">n</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">b"ALT,123.5"</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"4: обрізали, але не вийшли за межі (9 байтів)"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">pool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BlockPool</span><span class="p">::</span><span class="n">default</span><span class="p">();</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">pool</span><span class="p">.</span><span class="n">free_count</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="s">"5: спочатку 4 вільні"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pool</span><span class="p">.</span><span class="n">alloc</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pool</span><span class="p">.</span><span class="n">alloc</span><span class="p">();</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">a</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">pool</span><span class="p">.</span><span class="n">free_count</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"5: видали блоки 0 і 1"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">pool</span><span class="p">.</span><span class="n">release</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">pool</span><span class="p">.</span><span class="n">free_count</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="s">"5: звільнили 0"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">pool</span><span class="p">.</span><span class="n">release</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="s">"5: подвійне звільнення -&gt; false"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">pool</span><span class="p">.</span><span class="n">alloc</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="s">"5: звільнений блок використовується знову"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">pool</span><span class="p">.</span><span class="n">alloc</span><span class="p">();</span>
+<span class="w">    </span><span class="n">pool</span><span class="p">.</span><span class="n">alloc</span><span class="p">();</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">pool</span><span class="p">.</span><span class="n">alloc</span><span class="p">().</span><span class="n">is_none</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">pool</span><span class="p">.</span><span class="n">free_count</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"5: пул вичерпано -&gt; None"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">pool</span><span class="p">.</span><span class="n">release</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span><span class="w"> </span><span class="s">"5: номер поза межами -&gt; false"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">parse_size_line</span><span class="p">(</span><span class="s">"  11860      88    3196   15144    3b28 lesson11_memory"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">Some</span><span class="p">((</span><span class="mi">11948</span><span class="p">,</span><span class="w"> </span><span class="mi">3284</span><span class="p">)),</span>
+<span class="w">        </span><span class="s">"6: Flash = 11948, RAM = 3284"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">parse_size_line</span><span class="p">(</span><span class="s">"22692 116 18808 41616 a290 lesson12.elf"</span><span class="p">).</span><span class="n">is_some_and</span><span class="p">(</span><span class="o">|</span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">ram</span><span class="p">)</span><span class="o">|</span><span class="w"> </span><span class="n">ram</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">18924</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"6: великий статичний буфер теж сидить у .bss"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">parse_size_line</span><span class="p">(</span><span class="s">"   text    data     bss     dec     hex filename"</span><span class="p">).</span><span class="n">is_none</span><span class="p">(),</span>
+<span class="w">        </span><span class="s">"6: рядок заголовка -&gt; None"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Усе зроблено!"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Ще є над чим попрацювати: {failed}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">std</span><span class="p">::</span><span class="n">process</span><span class="p">::</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
 </code></pre></div>
+</details>
 
 </section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
 <table>
@@ -297,24 +534,24 @@ malloc(200 КБ) -&gt; 0x0 (NULL = пам'яті немає, і програма
 </thead>
 <tbody>
 <tr>
-<td>Великий масив локально у функції</td>
-<td>Переповнення стека, HardFault</td>
-<td><code>static</code> або глобальний</td>
+<td>Великий масив локально у функції чи <code>async fn</code></td>
+<td>Переповнення стека або роздутий <code>.bss</code></td>
+<td><code>static</code> буфер; міряй стек фарбуванням</td>
 </tr>
 <tr>
-<td>Таблиця без <code>const</code></td>
-<td>Займає RAM двічі (і Flash)</td>
-<td><code>static const</code></td>
+<td><code>static mut</code> для таблиці, що не змінюється</td>
+<td>Займає RAM двічі (і Flash) + <code>unsafe</code></td>
+<td>Звичайний <code>static</code> або <code>const</code></td>
 </tr>
 <tr>
-<td><code>malloc</code> у головному циклі</td>
-<td>Фрагментація, через години — NULL і збій</td>
-<td>Статичні буфери, пул блоків</td>
+<td><code>Vec</code> у головному циклі</td>
+<td>Фрагментація, через години — помилка виділення і паніка</td>
+<td><code>heapless</code>, статичні буфери, пул блоків</td>
 </tr>
 <tr>
-<td>Не перевіряють результат <code>malloc</code></td>
-<td>Запис за адресою 0 → HardFault</td>
-<td>Завжди <code>if (p == NULL)</code></td>
+<td><code>push</code> замість <code>try_reserve</code> при підключеній купі</td>
+<td>Нестача пам'яті = паніка</td>
+<td><code>try_reserve</code>, перевіряй результат</td>
 </tr>
 <tr>
 <td>Глибока рекурсія</td>
@@ -322,19 +559,19 @@ malloc(200 КБ) -&gt; 0x0 (NULL = пам'яті немає, і програма
 <td>Цикл замість рекурсії</td>
 </tr>
 <tr>
-<td><code>extern uint32_t _estack;</code> і <code>&amp;_estack - 2048</code></td>
-<td>Попередження компілятора, арифметика в словах, а не байтах</td>
-<td><code>extern uint8_t _estack[];</code> + <code>uintptr_t</code></td>
+<td>Вірять, що «RAM у звіті size» — уся використана пам'ять</td>
+<td>Стек не врахований</td>
+<td>Міряй стек; <code>flip-link</code> проти тихого переповнення</td>
 </tr>
 <tr>
-<td>Вірять, що «RAM 2.4%» — уся використана пам'ять</td>
-<td>Стек і купа не враховані</td>
-<td>Міряй стек фарбуванням</td>
+<td>Забули <code>--release</code> для оцінки розміру</td>
+<td>Debug-збірка в рази більша</td>
+<td>Міряй <code>--release</code> з <code>opt-level = "s"</code></td>
 </tr>
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Файл: <code>code/lesson11/exercises.c</code>.</p>
+<p>Файл: <code>code/lesson11/exercises.rs</code>.</p>
 <table>
 <thead>
 <tr>
@@ -361,50 +598,51 @@ malloc(200 КБ) -&gt; 0x0 (NULL = пам'яті немає, і програма
 </tr>
 <tr>
 <td>4</td>
-<td>Безпечне форматування в буфер через <code>snprintf</code></td>
+<td>Форматування в буфер без купи (<code>fmt::Write</code>)</td>
 <td>★★</td>
 </tr>
 <tr>
 <td>5</td>
-<td>Пул блоків фіксованого розміру замість malloc/free</td>
+<td>Пул блоків фіксованого розміру замість купи</td>
 <td>★★★</td>
 </tr>
 <tr>
 <td>6</td>
-<td>Розібрати рядок <code>arm-none-eabi-size</code>: Flash і RAM</td>
+<td>Розібрати рядок <code>llvm-size</code>: Flash і RAM</td>
 <td>★★</td>
 </tr>
 </tbody>
 </table>
 </section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
 <ol>
-<li>Де лежить <code>static int x = 5;</code> і де <code>static int y;</code>?</li>
+<li>Де лежить <code>static X: AtomicU32 = AtomicU32::new(5);</code>, де <code>static Y: AtomicU32 = AtomicU32::new(0);</code>, а де <code>static Z: u32 = 5;</code>?</li>
 </ol>
-<details><summary>Відповідь</summary>`x` — у `.data`: в RAM, а значення 5 зберігається у Flash і копіюється при старті. `y` — у `.bss`: тільки в RAM, обнуляється стартовим кодом.</details>
+<details><summary>Відповідь</summary>`X` — у `.data`: в RAM, а значення 5 зберігається у Flash і копіюється при старті. `Y` — у `.bss`: тільки в RAM, обнуляється стартовим кодом. `Z` незмінний — у `.rodata`, тобто у Flash, RAM не займає.</details>
 
 <ol start="2">
 <li>У звіті <code>text 20000, data 400, bss 6000</code>. Скільки Flash і статичної RAM?</li>
 </ol>
-<details><summary>Відповідь</summary>Flash = 20000 + 400 = 20400 байтів, RAM = 400 + 6000 = 6400 байтів (плюс стек і купа під час роботи).</details>
+<details><summary>Відповідь</summary>Flash = 20000 + 400 = 20400 байтів, RAM = 400 + 6000 = 6400 байтів (плюс стек під час роботи).</details>
 
 <ol start="3">
-<li>Що робить <code>_sbrk</code> і чому стандартна версія з <code>nosys</code> небезпечна?</li>
+<li>Чому <code>Vec::new()</code> у прошивці без додаткових налаштувань не збирається?</li>
 </ol>
-<details><summary>Відповідь</summary>`_sbrk` відсуває межу купи для `malloc`. Версія з nosys не знає, де стек, і може віддати пам'ять, яку вже використовує стек, — дані тихо зіпсуються.</details>
+<details><summary>Відповідь</summary>`Vec` — з крейта `alloc`, а йому потрібен глобальний алокатор (`#[global_allocator]`). У `no_std` його за замовчуванням немає; підключають крейтом `embedded-alloc` або обходяться `heapless`.</details>
 
 <ol start="4">
-<li>Чому в прошивках уникають <code>malloc</code> після старту?</li>
+<li>Чому в прошивках уникають динамічної пам'яті після старту?</li>
 </ol>
-<details><summary>Відповідь</summary>Фрагментація купи, непередбачуваний час виконання і можливість отримати NULL у найнепідходящий момент. Статичні буфери і пули дають гарантований результат.</details>
+<details><summary>Відповідь</summary>Фрагментація купи, непередбачуваний час виконання і можливість не отримати пам'ять у найнепідходящий момент. Статичні буфери, `heapless` і пули дають гарантований результат.</details>
 
 </section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
 <ul>
-<li>Flash 512 КБ: <code>.isr_vector</code>, <code>.text</code>, <code>.rodata</code>, копія <code>.data</code>. RAM 128 КБ: <code>.data</code>, <code>.bss</code>, купа ↓, стек ↑.</li>
-<li>Лінкер-скрипт задає адреси секцій і символи <code>_sdata</code>, <code>_ebss</code>, <code>_estack</code>, <code>end</code>; startup копіює <code>.data</code> і обнуляє <code>.bss</code>.</li>
-<li><code>arm-none-eabi-size</code>: Flash = text + data, статична RAM = data + bss; стек і купа — поза звітом.</li>
-<li><code>const</code> — у Flash; великі буфери — <code>static</code>; стек міряй фарбуванням.</li>
-<li><code>malloc</code> → <code>_sbrk</code>; у прошивці — статичні буфери, кільцеві буфери, пули блоків.</li>
-</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="10_datchyky.html">← Урок 10. Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр</a><a class="next" href="12_freertos.html">Урок 12. Основи RTOS (FreeRTOS): задачі, черги, пріоритети →</a></nav>
+<li>Flash 512 КБ: <code>.vector_table</code>, <code>.text</code>, <code>.rodata</code>, копія <code>.data</code>. RAM 128 КБ: <code>.data</code>, <code>.bss</code>, <code>.uninit</code>, стек ↓.</li>
+<li><code>memory.x</code> (де пам'ять) + <code>link.x</code> з <code>cortex-m-rt</code> (як розкласти) задають адреси секцій і символи
+  <code>__sdata</code>, <code>__ebss</code>, <code>_stack_start</code>; стартовий код копіює <code>.data</code> і обнуляє <code>.bss</code>.</li>
+<li><code>llvm-size</code>/<code>cargo size</code>: Flash = text + data, статична RAM = data + bss; стек — поза звітом.</li>
+<li>Незмінний <code>static</code> і <code>const</code> — у Flash; великі буфери — <code>static</code>; стек міряй фарбуванням (<code>paint-stack</code>).</li>
+<li>Купи за замовчуванням немає: <code>heapless</code>, пули блоків; якщо треба — <code>embedded-alloc</code> і <code>try_reserve</code>.</li>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="10_datchyky.html">← Урок 10. Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр</a><a class="next" href="12_embassy_zadachi.html">Урок 12. Багатозадачність: задачі embassy, черги, пріоритети →</a></nav>
   </main>
   <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
 </div>

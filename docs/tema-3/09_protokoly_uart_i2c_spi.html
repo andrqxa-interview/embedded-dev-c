@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 9. Протоколи UART, I2C, SPI: підключення датчиків · Embedded Dev C</title>
+<title>Урок 9. Протоколи UART, I2C, SPI: підключення датчиків · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,20 +13,20 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_elektronika.html"><span class="nav-num">1</span><span class="nav-name">Електроніка для програміста: напруга, струм, резистор, макетна плата, мультиметр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_mikrokontroler.html"><span class="nav-num">2</span><span class="nav-name">Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_platformio.html"><span class="nav-num">3</span><span class="nav-name">Середовище PlatformIO, serial monitor, перша прошивка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_gpio.html"><span class="nav-num">4</span><span class="nav-name">GPIO: світлодіод, кнопка, усунення дребезгу</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_taimery_shim.html"><span class="nav-num">5</span><span class="nav-name">Таймери та ШІМ (PWM): яскравість, сервопривід, мотор через ESC</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_acp.html"><span class="nav-num">6</span><span class="nav-name">АЦП (ADC): вимірювання напруги батареї, потенціометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_pereryvannya.html"><span class="nav-num">7</span><span class="nav-name">Переривання та неблокуючий код (замість HAL_Delay)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_registry.html"><span class="nav-num">8</span><span class="nav-name">Регістри мікроконтролера, бітові операції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_protokoly_uart_i2c_spi.html" aria-current="page"><span class="nav-num">9</span><span class="nav-name">Протоколи UART, I2C, SPI: підключення датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_datchyky.html"><span class="nav-num">10</span><span class="nav-name">Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pamyat.html"><span class="nav-num">11</span><span class="nav-name">Пам&#x27;ять на мікроконтролері: Flash, RAM, стек</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_freertos.html"><span class="nav-num">12</span><span class="nav-name">Основи RTOS (FreeRTOS): задачі, черги, пріоритети</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_nadiynist.html"><span class="nav-num">13</span><span class="nav-name">Надійність: watchdog, обробка збоїв, логування</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_mini_proekt_telemetriya.html"><span class="nav-num">14</span><span class="nav-name">Міні-проєкт: телеметрійний модуль (датчики → UART → ПК)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_elektronika.html"><span class="nav-num">1</span><span class="nav-name">Електроніка для програміста: напруга, струм, резистор, макетна плата, мультиметр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_mikrokontroler.html"><span class="nav-num">2</span><span class="nav-name">Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_probe_rs.html"><span class="nav-num">3</span><span class="nav-name">Cargo і probe-rs: крос-компіляція, логи defmt, перша прошивка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_gpio.html"><span class="nav-num">4</span><span class="nav-name">GPIO: світлодіод, кнопка, усунення дребезгу</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_taimery_shim.html"><span class="nav-num">5</span><span class="nav-name">Таймери та ШІМ (PWM): яскравість, сервопривід, мотор через ESC</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_acp.html"><span class="nav-num">6</span><span class="nav-name">АЦП (ADC): вимірювання напруги батареї, потенціометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_pereryvannya.html"><span class="nav-num">7</span><span class="nav-name">Переривання та неблокуючий код (замість блокуючих затримок)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_registry.html"><span class="nav-num">8</span><span class="nav-name">Регістри мікроконтролера, бітові операції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_protokoly_uart_i2c_spi.html" aria-current="page"><span class="nav-num">9</span><span class="nav-name">Протоколи UART, I2C, SPI: підключення датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_datchyky.html"><span class="nav-num">10</span><span class="nav-name">Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pamyat.html"><span class="nav-num">11</span><span class="nav-name">Пам&#x27;ять на мікроконтролері: Flash, RAM, стек</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_embassy_zadachi.html"><span class="nav-num">12</span><span class="nav-name">Багатозадачність: задачі embassy, черги, пріоритети</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_nadiynist.html"><span class="nav-num">13</span><span class="nav-name">Надійність: watchdog, обробка збоїв, логування</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_mini_proekt_telemetriya.html"><span class="nav-num">14</span><span class="nav-name">Міні-проєкт: телеметрійний модуль (датчики → UART → ПК)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
     <p class="crumbs"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><h1><span class="lesson-num">Урок 9</span> Протоколи UART, I2C, SPI: підключення датчиків</h1><p class="lesson-meta">Тема 3 · аудиторія 4 год · самостійно 6 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-3-embedded/code/lesson09" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-3-embedded/09_protokoly_uart_i2c_spi.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
 <li>Чим відрізняються UART, I2C і SPI і де кожен стоїть у дроні.</li>
-<li>UART у HAL: USART2 (консоль через ST-LINK) і USART1 для зовнішнього модуля, <code>HAL_UART_Transmit</code> /
-  <code>HAL_UART_Receive</code>, адаптер CP2102.</li>
-<li>I2C у HAL: I2C1 на D14/D15, адреса «зі зсувом», <code>HAL_I2C_IsDeviceReady</code> (сканер), <code>HAL_I2C_Mem_Read</code> / <code>Mem_Write</code>.</li>
-<li>SPI у HAL: SPI1, ручний CS, <code>HAL_SPI_TransmitReceive</code>, конфлікт SCK з LD2.</li>
+<li>UART в embassy: USART2 (консоль через ST-LINK) і USART1 для зовнішнього модуля, <code>blocking_write</code>,
+  неблокуюче читання, адаптер CP2102.</li>
+<li>I2C в embassy: I2C1 на D14/D15, 7-бітна адреса, сканер, <code>blocking_write_read</code> (читання регістра).</li>
+<li>SPI в embassy: SPI1, ручний CS, <code>blocking_transfer_in_place</code>, конфлікт SCK з LD2.</li>
 <li>Як «побачити» протокол логічним аналізатором у PulseView.</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
@@ -35,7 +35,7 @@
 I2C і дивиться логічним аналізатором, чи є ACK. У вимогах партнера курсу — Debugging / Troubleshooting:
 цей урок — його практична основа для заліза.</p>
 </section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
-<h3 id="порівняння">Порівняння</h3><div class="widget" data-widget="t3-protocol-wave"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
+<h3 id="порівняння">Порівняння</h3>
 <table>
 <thead>
 <tr>
@@ -121,49 +121,48 @@ TX одного — до RX іншого (хрест-навхрест), обов
 <tr>
 <td>USART2</td>
 <td>PA2 (TX), PA3 (RX)</td>
-<td><code>GPIO_AF7_USART2</code></td>
-<td>консоль, віртуальний COM-порт ST-LINK (<code>board.c</code>)</td>
+<td>AF7</td>
+<td>консоль, віртуальний COM-порт ST-LINK (<code>board::console</code>)</td>
 </tr>
 <tr>
 <td>USART1</td>
 <td>PA9 = D8 (TX), PA10 = D2 (RX)</td>
-<td><code>GPIO_AF7_USART1</code></td>
+<td>AF7</td>
 <td>GPS або CP2102 (уроки 9, 10, 14)</td>
 </tr>
 <tr>
 <td>UART4</td>
 <td>PA0 = A0 (TX), PA1 = A1 (RX)</td>
-<td><code>GPIO_AF8_UART4</code></td>
+<td>AF8</td>
 <td>GPS у міні-проєкті (урок 14)</td>
 </tr>
 <tr>
 <td>USART6</td>
 <td>PC6 (TX), PC7 (RX) — роз'єм Morpho</td>
-<td><code>GPIO_AF8_USART6</code></td>
+<td>AF8</td>
 <td>запасний (PC7 = D9 зайнятий сервоприводом)</td>
 </tr>
 </tbody>
 </table>
-<p>Налаштування USART1 — як USART2 в уроці 3, лише інші піни, AF і ручка (<code>examples/uart_bridge.c</code>):</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="n">UART_HandleTypeDef</span><span class="w"> </span><span class="n">huart1</span><span class="p">;</span>
-<span class="n">huart1</span><span class="p">.</span><span class="n">Instance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">USART1</span><span class="p">;</span>
-<span class="n">huart1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">BaudRate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9600</span><span class="p">;</span><span class="w">                  </span><span class="cm">/* NEO-M8N за замовчуванням */</span>
-<span class="n">huart1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">WordLength</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UART_WORDLENGTH_8B</span><span class="p">;</span>
-<span class="n">huart1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">StopBits</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UART_STOPBITS_1</span><span class="p">;</span>
-<span class="n">huart1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">Parity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UART_PARITY_NONE</span><span class="p">;</span>
-<span class="n">huart1</span><span class="p">.</span><span class="n">Init</span><span class="p">.</span><span class="n">Mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">UART_MODE_TX_RX</span><span class="p">;</span>
-<span class="n">HAL_UART_Init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">huart1</span><span class="p">);</span>
+<p>Номер AF писати не треба: embassy знає його з опису чипа, а передати пін, який не є TX цього UART,
+не дасть компілятор (як з таймерами в <a href="05_taimery_shim.html">уроці 5</a>). Налаштування USART1 — як
+консоль USART2, лише інші піни і швидкість (<code>examples/lesson09_uart_bridge.rs</code>):</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">usart</span><span class="p">::</span><span class="n">Config</span><span class="p">::</span><span class="n">default</span><span class="p">();</span><span class="w"> </span><span class="c1">// 115200 8N1</span>
+<span class="n">config</span><span class="p">.</span><span class="n">baudrate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9600</span><span class="p">;</span><span class="w">                     </span><span class="c1">// NEO-M8N за замовчуванням</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">gps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Uart</span><span class="p">::</span><span class="n">new_blocking</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">USART1</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">PA10</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">PA9</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">).</span><span class="n">unwrap</span><span class="p">();</span><span class="w"> </span><span class="c1">// RX, потім TX</span>
 
-<span class="kt">uint8_t</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">HAL_UART_Receive</span><span class="p">(</span><span class="o">&amp;</span><span class="n">huart1</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">HAL_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">   </span><span class="cm">/* тайм-аут 0: «є байт — бери, немає — далі» */</span>
-<span class="w">    </span><span class="n">HAL_UART_Transmit</span><span class="p">(</span><span class="o">&amp;</span><span class="n">huart2</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span><span class="w">              </span><span class="cm">/* переслати в консоль */</span>
+<span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">board</span><span class="p">::</span><span class="n">try_read</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">gps</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// «є байт — бери, немає — далі»</span>
+<span class="w">    </span><span class="n">console</span><span class="p">.</span><span class="n">blocking_write</span><span class="p">(</span><span class="o">&amp;</span><span class="p">[</span><span class="n">b</span><span class="p">]).</span><span class="n">ok</span><span class="p">();</span><span class="w">       </span><span class="c1">// переслати в консоль</span>
 <span class="p">}</span>
 </code></pre></div>
 
-<p><code>HAL_UART_Receive</code> з тайм-аутом 0 — опитування (polling). Апаратний буфер UART — <strong>один байт</strong>: якщо
-головний цикл не забрав його до приходу наступного, байт втрачено (помилка переповнення ORE). На 9600
-бод байт приходить раз на ~1 мс — простий цикл встигає. На 115200 і з довгими <code>printf</code> — ні; тоді
-приймають по перериванню в кільцевий буфер (<a href="10_datchyky.html">урок 10</a>).</p>
+<p><code>board::try_read</code> — опитування (polling) без очікування. Апаратний буфер UART — <strong>один байт</strong>: якщо
+головний цикл не забрав його до приходу наступного, байт втрачено (помилка переповнення, <code>Error::Overrun</code>).
+На 9600 бод байт приходить раз на ~1 мс — простий цикл встигає. На 115200 і з довгою роботою в циклі —
+ні; тоді приймають через DMA (контролер прямого доступу до пам'яті сам складає байти в буфер) або
+по перериванню в кільцевий буфер. В embassy це <code>Uart::new(..)</code> з <code>Irqs</code> і каналами DMA та
+<code>uart.read(&amp;mut buf).await</code>, або <code>BufferedUart</code> з кільцевим буфером усередині
+(<a href="10_datchyky.html">урок 10</a>, <a href="14_mini_proekt_telemetriya.html">урок 14</a>).</p>
 <p><strong>Адаптер CP2102</strong> — USB-UART «перехідник»: на ПК з'являється ще один порт (<code>/dev/ttyUSB0</code> у Linux,
 <code>/dev/cu.SLAB_USBtoUART</code> або <code>/dev/cu.usbserial-XXXX</code> у macOS, <code>COMx</code> у Windows). Так з'єднується
 телеметрійний порт дрона з ноутбуком. Рівні CP2102 — 3.3 В, Nucleo-сумісні.</p>
@@ -183,49 +182,55 @@ TX одного — до RX іншого (хрест-навхрест), обов
 
 <p>Транзакція: START → байт адреси (<code>адреса &lt;&lt; 1 | R/W</code>) → пристрій відповідає ACK → байти даних → STOP.
 Якщо пристрою з такою адресою немає — NACK.</p>
-<p>Налаштування I2C1: піни PB8 (SCL) і PB9 (SDA) у режимі <strong><code>GPIO_MODE_AF_OD</code></strong> (відкритий стік!),
-<code>GPIO_AF4_I2C1</code>, потім <code>hi2c1.Init.ClockSpeed = 100000</code> і <code>HAL_I2C_Init(&amp;hi2c1)</code> (повний код — у
-<code>src/main.c</code> уроку).</p>
-<p><strong>Головна пастка HAL I2C: адресу передають ЗСУНУТОЮ на 1 біт вліво.</strong> MPU-6050 має адресу 0x68,
-а в HAL пишемо <code>0x68 &lt;&lt; 1</code> = 0xD0. Передаси 0x68 — HAL звернеться до пристрою 0x34, і отримаєш
-<code>HAL_ERROR</code> (NACK).</p>
+<p>Налаштування I2C1 (<code>examples/lesson09_i2c_scan.rs</code>):</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i2c</span><span class="p">::</span><span class="n">Config</span><span class="p">::</span><span class="n">default</span><span class="p">();</span><span class="w"> </span><span class="c1">// 100 кГц - стандартна швидкість</span>
+<span class="n">config</span><span class="p">.</span><span class="n">scl_pullup</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span><span class="w">                 </span><span class="c1">// слабка внутрішня підтяжка, на модулях є свої</span>
+<span class="n">config</span><span class="p">.</span><span class="n">sda_pullup</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">true</span><span class="p">;</span>
+<span class="n">config</span><span class="p">.</span><span class="n">timeout</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Duration</span><span class="p">::</span><span class="n">from_millis</span><span class="p">(</span><span class="mi">5</span><span class="p">);</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">i2c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">I2c</span><span class="p">::</span><span class="n">new_blocking</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">I2C1</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">PB8</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">PB9</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">);</span><span class="w"> </span><span class="c1">// SCL, SDA</span>
+</code></pre></div>
+
+<p>Режим <strong>відкритого стоку</strong> і AF4 embassy вмикає сам — у C це була типова помилка (<code>GPIO_MODE_AF_PP</code>
+замість <code>AF_OD</code>).</p>
+<p><strong>Адреса — 7-бітна, як у документації.</strong> MPU-6050 — це <code>0x68</code>, і саме 0x68 ти передаєш у embassy;
+зсув і біт R/W драйвер додасть сам (вправа 1). У HAL для C було навпаки: туди передавали вже зсунуту
+адресу <code>0x68 &lt;&lt; 1</code> = 0xD0, і це була головна пастка. Читаючи чужий C-код або даташит з «8-бітною
+адресою» 0xD0/0xD1, діли на 2.</p>
 <table>
 <thead>
 <tr>
-<th>Функція HAL</th>
+<th>Метод embassy</th>
 <th>Що робить на шині</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>HAL_I2C_IsDeviceReady(&amp;hi2c1, addr &lt;&lt; 1, trials, timeout)</code></td>
-<td>START, адреса, чи є ACK, STOP — для сканера</td>
+<td><code>i2c.blocking_read(addr, &amp;mut buf)</code></td>
+<td>START, адреса+R, n байтів, STOP; <code>Ok</code> = пристрій відповів ACK — для сканера</td>
 </tr>
 <tr>
-<td><code>HAL_I2C_Mem_Read(&amp;hi2c1, addr &lt;&lt; 1, reg, I2C_MEMADD_SIZE_8BIT, buf, n, timeout)</code></td>
+<td><code>i2c.blocking_write_read(addr, &amp;[reg], &amp;mut buf)</code></td>
 <td>START, адреса+W, номер регістра, repeated START, адреса+R, n байтів, STOP</td>
 </tr>
 <tr>
-<td><code>HAL_I2C_Mem_Write(&amp;hi2c1, addr &lt;&lt; 1, reg, I2C_MEMADD_SIZE_8BIT, buf, n, timeout)</code></td>
-<td>START, адреса+W, номер регістра, n байтів, STOP</td>
-</tr>
-<tr>
-<td><code>HAL_I2C_Master_Transmit</code> / <code>Master_Receive</code></td>
-<td>«сирі» байти без номера регістра</td>
+<td><code>i2c.blocking_write(addr, &amp;[reg, value])</code></td>
+<td>START, адреса+W, номер регістра, дані, STOP</td>
 </tr>
 </tbody>
 </table>
 <p>Сканер — пробуємо всі адреси 1…126:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">addr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">addr</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">127</span><span class="p">;</span><span class="w"> </span><span class="n">addr</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">HAL_I2C_IsDeviceReady</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hi2c1</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">uint16_t</span><span class="p">)(</span><span class="n">addr</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">HAL_OK</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"  0x%02X  %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">addr</span><span class="p">,</span><span class="w"> </span><span class="n">device_name</span><span class="p">(</span><span class="n">addr</span><span class="p">));</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">for</span><span class="w"> </span><span class="n">addr</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="mi">1</span><span class="o">..</span><span class="mi">127</span><span class="k">u8</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">i2c</span><span class="p">.</span><span class="n">blocking_read</span><span class="p">(</span><span class="n">addr</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="k">u8</span><span class="p">;</span><span class="w"> </span><span class="mi">1</span><span class="p">]).</span><span class="n">is_ok</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">info</span><span class="o">!</span><span class="p">(</span><span class="s">"  {=u8:#04x}  {}"</span><span class="p">,</span><span class="w"> </span><span class="n">addr</span><span class="p">,</span><span class="w"> </span><span class="n">device_name</span><span class="p">(</span><span class="n">addr</span><span class="p">));</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 
+<p>Читання в порожній буфер драйвер embassy не виконує (одразу поверне помилку), тому читаємо один
+байт — пристроям це не шкодить. Помилка <code>Nack</code> означає «за цією адресою нікого немає».</p>
 <p>Читання регістра ідентифікатора (так починаються всі драйвери уроку 10):</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">uint8_t</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="n">HAL_I2C_Mem_Read</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hi2c1</span><span class="p">,</span><span class="w"> </span><span class="mh">0x68</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mh">0x75</span><span class="p">,</span><span class="w"> </span><span class="n">I2C_MEMADD_SIZE_8BIT</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span><span class="w">  </span><span class="cm">/* WHO_AM_I -&gt; 0x68 */</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="k">u8</span><span class="p">;</span><span class="w"> </span><span class="mi">1</span><span class="p">];</span>
+<span class="n">i2c</span><span class="p">.</span><span class="n">blocking_write_read</span><span class="p">(</span><span class="mh">0x68</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="p">[</span><span class="mh">0x75</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="o">?</span><span class="p">;</span><span class="w"> </span><span class="c1">// WHO_AM_I -&gt; 0x68</span>
 </code></pre></div>
 
 <p>Адреси нашого набору: MPU-6050 — 0x68 (0x69, якщо AD0 = 1), BMP280 — 0x76 або 0x77 (залежить від SDO),
@@ -240,21 +245,27 @@ QMC5883L — 0x0D (HMC5883L — 0x1E), SSD1306 — 0x3C.</p>
   D10 CS   (PB6) ───────►  CS/CSB     (для кожного пристрою — свій CS)
 </code></pre></div>
 
-<p>Налаштування (<code>examples/spi_bmp280_id.c</code>): PA5/PA6/PA7 — <code>GPIO_MODE_AF_PP</code>, <code>GPIO_AF5_SPI1</code>; CS — звичайний
-вихід GPIO, у спокої HIGH; <code>hspi1.Init</code>: <code>SPI_MODE_MASTER</code>, <code>SPI_DIRECTION_2LINES</code>, <code>SPI_DATASIZE_8BIT</code>,
-режим 0 (<code>SPI_POLARITY_LOW</code>, <code>SPI_PHASE_1EDGE</code>), <code>SPI_NSS_SOFT</code> (CS керуємо самі), <code>SPI_FIRSTBIT_MSB</code>
-і подільник частоти <code>SPI_BAUDRATEPRESCALER_128</code> (SPI1 на APB2: 84 МГц / 128 ≈ 656 кГц).</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">uint8_t</span><span class="w"> </span><span class="n">tx</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mh">0xD0</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mh">0x80</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">};</span><span class="w">   </span><span class="cm">/* «читати регістр 0xD0» + байт-заповнювач */</span>
-<span class="kt">uint8_t</span><span class="w"> </span><span class="n">rx</span><span class="p">[</span><span class="mi">2</span><span class="p">];</span>
-<span class="n">HAL_GPIO_WritePin</span><span class="p">(</span><span class="n">GPIOB</span><span class="p">,</span><span class="w"> </span><span class="n">GPIO_PIN_6</span><span class="p">,</span><span class="w"> </span><span class="n">GPIO_PIN_RESET</span><span class="p">);</span><span class="w">   </span><span class="cm">/* CS = 0: вибрали датчик */</span>
-<span class="n">HAL_SPI_TransmitReceive</span><span class="p">(</span><span class="o">&amp;</span><span class="n">hspi1</span><span class="p">,</span><span class="w"> </span><span class="n">tx</span><span class="p">,</span><span class="w"> </span><span class="n">rx</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span><span class="w">         </span><span class="cm">/* 2 байти туди і 2 назад одночасно */</span>
-<span class="n">HAL_GPIO_WritePin</span><span class="p">(</span><span class="n">GPIOB</span><span class="p">,</span><span class="w"> </span><span class="n">GPIO_PIN_6</span><span class="p">,</span><span class="w"> </span><span class="n">GPIO_PIN_SET</span><span class="p">);</span><span class="w">     </span><span class="cm">/* CS = 1 */</span>
-<span class="kt">uint8_t</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rx</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span><span class="w">                                     </span><span class="cm">/* rx[0] — сміття, поки йшла адреса */</span>
+<p>Налаштування (<code>examples/lesson09_spi_bmp280_id.rs</code>): <code>spi::Config::default()</code> — це вже ведучий
+(master), 8 бітів, режим 0 (CPOL = 0, CPHA = 0), старший біт першим. CS — звичайний <code>Output</code>, у спокої
+HIGH: керуємо ним самі.</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">spi</span><span class="p">::</span><span class="n">Config</span><span class="p">::</span><span class="n">default</span><span class="p">();</span>
+<span class="n">config</span><span class="p">.</span><span class="n">frequency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Hertz</span><span class="p">::</span><span class="n">khz</span><span class="p">(</span><span class="mi">700</span><span class="p">);</span><span class="w">                               </span><span class="c1">// SPI1 на APB2: 84 МГц / 128 = 656 кГц</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">spi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Spi</span><span class="p">::</span><span class="n">new_blocking</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">SPI1</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">PA5</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">PA7</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">PA6</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">);</span><span class="w"> </span><span class="c1">// SCK, MOSI, MISO</span>
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">cs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Output</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">PB6</span><span class="p">,</span><span class="w"> </span><span class="n">Level</span><span class="p">::</span><span class="n">High</span><span class="p">,</span><span class="w"> </span><span class="n">Speed</span><span class="p">::</span><span class="n">High</span><span class="p">);</span>
+
+<span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mh">0xD0</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="mh">0x80</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">];</span><span class="w"> </span><span class="c1">// «читати регістр 0xD0» + байт-заповнювач</span>
+<span class="n">cs</span><span class="p">.</span><span class="n">set_low</span><span class="p">();</span><span class="w">                      </span><span class="c1">// CS = 0: вибрали датчик</span>
+<span class="n">spi</span><span class="p">.</span><span class="n">blocking_transfer_in_place</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">buf</span><span class="p">)</span><span class="o">?</span><span class="p">;</span><span class="w"> </span><span class="c1">// 2 байти туди і 2 назад одночасно, на місці відправлених</span>
+<span class="n">cs</span><span class="p">.</span><span class="n">set_high</span><span class="p">();</span><span class="w">                     </span><span class="c1">// CS = 1</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">buf</span><span class="p">[</span><span class="mi">1</span><span class="p">];</span><span class="w">                   </span><span class="c1">// buf[0] — сміття, поки йшла адреса</span>
 </code></pre></div>
 
+<p>Частоту embassy перетворює на подільник 2…256 з <strong>округленням до найближчого</strong>, а не вниз:
+<code>Hertz::mhz(1)</code> дасть 84 / 64 = 1.31 МГц. Для датчика з межею «не більше 1 МГц» проси частоту з запасом
+і перевіряй результат (вправа 6 рахує правильний подільник).</p>
 <p><strong>Увага: PA5 — це і SCK SPI1, і світлодіод LD2.</strong> Коли PA5 віддано SPI, LD2 блиматиме під час обміну
-(це нормально), а керувати ним як GPIO не можна. Якщо LD2 потрібен — у SPI1 є інший варіант SCK:
-PB3 (D3), теж <code>GPIO_AF5_SPI1</code>.</p>
+(це нормально), а керувати ним як GPIO не можна: <code>p.PA5</code> уже віддано <code>Spi</code>, і другий раз компілятор
+його не дасть. Якщо LD2 потрібен — у SPI1 є інший варіант SCK: PB3 (D3), теж AF5.</p>
 <h3 id="логічний-аналізатор-і-pulseview">Логічний аналізатор і PulseView</h3>
 <p>Логічний аналізатор (8 каналів, 24 МГц) записує рівні на дротах, а програма <strong>PulseView</strong> (проєкт sigrok)
 показує їх і <strong>декодує</strong> протоколи — підписує байти, адреси, ACK/NACK.</p>
@@ -288,13 +299,13 @@ PB3 (D3), теж <code>GPIO_AF5_SPI1</code>.</p>
 <li>Натисни Run, потім додай декодер: UART (вкажи швидкість), I2C (SDA/SCL), SPI (CLK/MOSI/MISO/CS).</li>
 </ol>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
-<p><strong>I2C-сканер</strong> (<code>src/main.c</code>). Підключи один або кілька модулів (при відключеному USB):
-VCC → 3V3, GND → GND, SDA → D14, SCL → D15.</p>
-<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/lesson09
-pio<span class="w"> </span>run<span class="w"> </span>-t<span class="w"> </span>upload<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pio<span class="w"> </span>device<span class="w"> </span>monitor
+<p><strong>I2C-сканер</strong> (<code>examples/lesson09_i2c_scan.rs</code>). Підключи один або кілька модулів (при
+відключеному USB): VCC → 3V3, GND → GND, SDA → D14, SCL → D15.</p>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/firmware
+cargo<span class="w"> </span>run<span class="w"> </span>--release<span class="w"> </span>--example<span class="w"> </span>lesson09_i2c_scan
 </code></pre></div>
 
-<p><strong>Що маєш побачити</strong> (з MPU-6050 і BMP280 на шині), раз на 5 секунд:</p>
+<p><strong>Що маєш побачити</strong> (очікуваний вивід з MPU-6050 і BMP280 на шині), раз на 5 секунд:</p>
 <div class="hl"><pre><span></span><code class="language-text">Урок 9: I2C-сканер
 Сканую I2C...
   0x68  MPU-6050 (IMU)
@@ -303,19 +314,173 @@ pio<span class="w"> </span>run<span class="w"> </span>-t<span class="w"> </span>
 </code></pre></div>
 
 <p>Висмикни SDA — <code>Знайдено пристроїв: 0</code> і підказка перевірити дроти.</p>
-<p><strong>UART-міст</strong> (<code>examples/uart_bridge.c</code>, тимчасово заміни ним <code>src/main.c</code>): GPS TX → D2, GPS RX → D8,
-VCC → 3V3, GND → GND. У моніторі побачиш «сирі» NMEA-рядки раз на секунду, без фіксу приблизно так:</p>
+<p><strong>UART-міст</strong> (<code>cargo run --release --example lesson09_uart_bridge</code>): GPS TX → D2, GPS RX → D8,
+VCC → 3V3, GND → GND. NMEA-рядки йдуть не в defmt, а в консоль USART2 — відкрий у другому терміналі
+<code>tio /dev/ttyACM0</code>. Очікуваний вивід — «сирі» NMEA-рядки раз на секунду, без фіксу приблизно так:</p>
 <div class="hl"><pre><span></span><code class="language-text">$GNRMC,,V,,,,,,,,,,N*4D
 $GNGGA,,,,,,0,00,99.99,,,,,,*56
 </code></pre></div>
 
-<p><strong>SPI</strong> (<code>examples/spi_bmp280_id.c</code>): 6-контактний модуль BMP280 за схемою з коментаря у файлі.
-Раз на секунду: <code>BMP280 chip id = 0x58 (OK)</code>.</p>
+<p><strong>SPI</strong> (<code>cargo run --release --example lesson09_spi_bmp280_id</code>): 6-контактний модуль BMP280 за схемою
+з коментаря у файлі. Очікуваний вивід раз на секунду: <code>BMP280 chip id = 0x58 (OK)</code>.</p>
 <p><strong>Логічний аналізатор:</strong> запусти сканер, CH0 → SDA, CH1 → SCL, GND → GND, 4 МГц. У декодері I2C
 побачиш <code>Address write: 68</code>, <code>ACK</code> для існуючих пристроїв і <code>NACK</code> для решти.</p>
 <p>Вправи на ПК:</p>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>exercises.c<span class="w"> </span>-o<span class="w"> </span>exercises<span class="w"> </span>-lm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/lesson09
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+</code></pre></div><details class="run-example"><summary>Повний код <code>exercises.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Тема 3, урок 9. Вправи: байти протоколів I2C, SPI, UART і збирач рядків.</span>
+<span class="c1">// Збірка: rustc --edition 2024 exercises.rs &amp;&amp; ./exercises</span>
+<span class="c1">// Заміни заглушки з TODO на код, поки не побачиш "Усе зроблено!".</span>
+<span class="cp">#![allow(unused)]</span>
+
+<span class="c1">// Вправа 1 (★): I2C-адреса 7-бітна (0x68), але на дроті перший байт = адреса &lt;&lt; 1 | біт R/W</span>
+<span class="c1">// (1 = читання). embassy робить це сам - ти передаєш 0x68, а HAL у C чекав (0x68 &lt;&lt; 1).</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">i2c_address_byte</span><span class="p">(</span><span class="n">addr7</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span><span class="w"> </span><span class="n">read</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u8</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mi">0</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 2 (★): у SPI-датчиків (BMP280, MPU-9250...) біт 7 адреси регістра означає "читання" (1)</span>
+<span class="c1">// або "запис" (0). Сформуй перший байт команди.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">spi_command</span><span class="p">(</span><span class="n">reg</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span><span class="w"> </span><span class="n">read</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u8</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mi">0</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 3 (★★): MPU-6050 віддає 16-бітні значення двома байтами: спочатку старший (high),</span>
+<span class="c1">// потім молодший (low) - "big-endian". Число знакове (i16). Підказка: i16::from_be_bytes.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">from_big_endian</span><span class="p">(</span><span class="n">high</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">,</span><span class="w"> </span><span class="n">low</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">i16</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mi">1</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 4 (★★): кадр UART 8N1: 1 стартовий біт (0), 8 бітів даних МОЛОДШИМ БІТОМ ВПЕРЕД,</span>
+<span class="c1">// 1 стоповий (1). Поверни 10 рівнів лінії по черзі - так кадр виглядає в PulseView.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">uart_frame</span><span class="p">(</span><span class="n">byte</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p">[</span><span class="kt">u8</span><span class="p">;</span><span class="w"> </span><span class="mi">10</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="p">[</span><span class="mi">9</span><span class="p">;</span><span class="w"> </span><span class="mi">10</span><span class="p">]</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 5 (★★★): збирач рядків з UART. Байти приходять по одному.</span>
+<span class="c1">// feed(c) додає символ у buf; '\r' ігнорує; на '\n' - рядок готовий: повернути його (без '\r' і '\n')</span>
+<span class="c1">// і очистити buf (наступний feed почне новий рядок). Якщо в buf уже max_len символів, а '\n' ще</span>
+<span class="c1">// немає - це сміття: очистити buf, overflow = true і skipping = true - пропускати всі символи до</span>
+<span class="c1">// найближчого '\n' (хвіст зіпсованого рядка теж сміття). На '\n' в режимі skipping -</span>
+<span class="c1">// skipping = false, рядок не повертати. Порожній рядок (одразу '\n') - не повертати.</span>
+<span class="c1">// Буфер фіксований, як у прошивці без купи: max_len &lt;= LINE_CAP.</span>
+<span class="k">const</span><span class="w"> </span><span class="n">LINE_CAP</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">32</span><span class="p">;</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">LineAssembler</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">max_len</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span>
+<span class="w">    </span><span class="n">buf</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="kt">u8</span><span class="p">;</span><span class="w"> </span><span class="n">LINE_CAP</span><span class="p">],</span>
+<span class="w">    </span><span class="n">len</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">,</span>
+<span class="w">    </span><span class="n">overflow</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span>
+<span class="w">    </span><span class="n">skipping</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">LineAssembler</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">new</span><span class="p">(</span><span class="n">max_len</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Self</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="bp">Self</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">max_len</span><span class="p">,</span>
+<span class="w">            </span><span class="n">buf</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">LINE_CAP</span><span class="p">],</span>
+<span class="w">            </span><span class="n">len</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">            </span><span class="n">overflow</span><span class="p">:</span><span class="w"> </span><span class="nc">false</span><span class="p">,</span>
+<span class="w">            </span><span class="n">skipping</span><span class="p">:</span><span class="w"> </span><span class="nc">false</span><span class="p">,</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">feed</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="kt">u8</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;&amp;</span><span class="kt">str</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// TODO</span>
+<span class="w">        </span><span class="nb">None</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 6 (★★): подільник SPI - це 2, 4, 8, ... 256 від частоти шини (SPI1 сидить на APB2 = 84 МГц).</span>
+<span class="c1">// Знайди НАЙМЕНШИЙ подільник, при якому f_шини / подільник &lt;= max_hz</span>
+<span class="c1">// (тобто найшвидший дозволений датчиком). Якщо навіть 256 замало - поверни 0.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">spi_prescaler</span><span class="p">(</span><span class="n">pclk_hz</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">max_hz</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mi">1</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">|</span><span class="n">ok</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[OK]   {name}"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[FAIL] {name}"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">failed</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">};</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">i2c_address_byte</span><span class="p">(</span><span class="mh">0x68</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0xD0</span><span class="p">,</span><span class="w"> </span><span class="s">"1: MPU-6050 запис = 0xD0"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">i2c_address_byte</span><span class="p">(</span><span class="mh">0x68</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0xD1</span><span class="p">,</span><span class="w"> </span><span class="s">"1: MPU-6050 читання = 0xD1"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">i2c_address_byte</span><span class="p">(</span><span class="mh">0x76</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0xEC</span><span class="p">,</span><span class="w"> </span><span class="s">"1: BMP280 запис = 0xEC"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">spi_command</span><span class="p">(</span><span class="mh">0xD0</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0xD0</span><span class="p">,</span><span class="w"> </span><span class="s">"2: 0xD0 вже має біт 7 - читання 0xD0"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">spi_command</span><span class="p">(</span><span class="mh">0x75</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0xF5</span><span class="p">,</span><span class="w"> </span><span class="s">"2: WHO_AM_I 0x75, читання = 0xF5"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">spi_command</span><span class="p">(</span><span class="mh">0xF4</span><span class="p">,</span><span class="w"> </span><span class="kc">false</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x74</span><span class="p">,</span><span class="w"> </span><span class="s">"2: запис у 0xF4 = 0x74"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">from_big_endian</span><span class="p">(</span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">256</span><span class="p">,</span><span class="w"> </span><span class="s">"3: 0x0100 = 256"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">from_big_endian</span><span class="p">(</span><span class="mh">0xFF</span><span class="p">,</span><span class="w"> </span><span class="mh">0xFE</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s">"3: 0xFFFE = -2"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">from_big_endian</span><span class="p">(</span><span class="mh">0x40</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">16384</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"3: 16384 = 1 g при діапазоні ±2 g"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">from_big_endian</span><span class="p">(</span><span class="mh">0x80</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">-</span><span class="mi">32768</span><span class="p">,</span><span class="w"> </span><span class="s">"3: мінімальне значення"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">uart_frame</span><span class="p">(</span><span class="mh">0x41</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="s">"4: 'A' = 0x41"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">uart_frame</span><span class="p">(</span><span class="mh">0x00</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="s">"4: 0x00"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uart_frame</span><span class="p">(</span><span class="mh">0xFF</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">f</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="mi">9</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">f</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="s">"4: старт 0, стоп 1"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LineAssembler</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">16</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">lines</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="o">&amp;</span><span class="n">c</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s">b"$GNGGA,1</span><span class="se">\r\n\n</span><span class="s">$GNRMC,2</span><span class="se">\r\n</span><span class="s">"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">line</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">feed</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">lines</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">line</span><span class="p">.</span><span class="n">to_string</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">lines</span><span class="p">.</span><span class="n">len</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="s">"5: два рядки (порожній пропущено)"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">lines</span><span class="p">.</span><span class="n">last</span><span class="p">().</span><span class="n">map</span><span class="p">(</span><span class="nb">String</span><span class="p">::</span><span class="n">as_str</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="s">"$GNRMC,2"</span><span class="p">),</span><span class="w"> </span><span class="s">"5: без </span><span class="se">\\</span><span class="s">r і </span><span class="se">\\</span><span class="s">n"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">a</span><span class="p">.</span><span class="n">overflow</span><span class="p">,</span><span class="w"> </span><span class="s">"5: переповнення не було"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LineAssembler</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">4</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">got</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="o">&amp;</span><span class="n">c</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="s">b"123456</span><span class="se">\n</span><span class="s">ok</span><span class="se">\n</span><span class="s">"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">line</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">feed</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">got</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">line</span><span class="p">.</span><span class="n">to_string</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="n">overflow</span><span class="p">,</span><span class="w"> </span><span class="s">"5: довгий рядок -&gt; overflow"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">got</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="p">[</span><span class="s">"ok"</span><span class="p">],</span><span class="w"> </span><span class="s">"5: хвіст '56' викинуто, наступний рядок 'ok' прийнято"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">spi_prescaler</span><span class="p">(</span><span class="mi">84_000_000</span><span class="p">,</span><span class="w"> </span><span class="mi">10_000_000</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"6: BMP280 до 10 МГц: 84/16 = 5.25 МГц"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">spi_prescaler</span><span class="p">(</span><span class="mi">84_000_000</span><span class="p">,</span><span class="w"> </span><span class="mi">1_000_000</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">128</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"6: до 1 МГц: 84/128 = 656 кГц"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">spi_prescaler</span><span class="p">(</span><span class="mi">84_000_000</span><span class="p">,</span><span class="w"> </span><span class="mi">50_000_000</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"6: швидкий датчик - мінімальний подільник 2"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">spi_prescaler</span><span class="p">(</span><span class="mi">84_000_000</span><span class="p">,</span><span class="w"> </span><span class="mi">100_000</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"6: 100 кГц недосяжно навіть з 256 -&gt; 0"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Усе зроблено!"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Ще є над чим попрацювати: {failed}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">std</span><span class="p">::</span><span class="n">process</span><span class="p">::</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
 </code></pre></div>
+</details>
 
 </section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
 <table>
@@ -338,14 +503,14 @@ $GNGGA,,,,,,0,00,99.99,,,,,,*56
 <td>GPS NEO-M8N — 9600 за замовчуванням</td>
 </tr>
 <tr>
-<td>I2C: адреса без зсуву (<code>0x68</code> замість <code>0x68 &lt;&lt; 1</code>)</td>
-<td>Сканер нічого не знаходить, <code>HAL_ERROR</code></td>
-<td>HAL чекає 8-бітний формат: <code>addr &lt;&lt; 1</code></td>
+<td>I2C: «8-бітна» адреса з C-коду (<code>0xD0</code> замість <code>0x68</code>)</td>
+<td><code>Err(Nack)</code>, пристрій «не знайдено»</td>
+<td>embassy чекає 7-бітну адресу: <code>0x68</code></td>
 </tr>
 <tr>
-<td>I2C: піни в <code>GPIO_MODE_AF_PP</code> замість <code>AF_OD</code></td>
-<td>Шина не працює або конфлікт рівнів</td>
-<td>Для I2C — відкритий стік</td>
+<td>I2C: великий <code>timeout</code> у сканері</td>
+<td>Скан 126 адрес триває вічність, якщо шина зависла</td>
+<td><code>config.timeout</code> кілька мс</td>
 </tr>
 <tr>
 <td>I2C: переплутані SDA і SCL</td>
@@ -363,9 +528,14 @@ $GNGGA,,,,,,0,00,99.99,,,,,,*56
 <td>CS = LOW на час обміну</td>
 </tr>
 <tr>
-<td>SPI: керують LD2, коли PA5 віддано SPI</td>
-<td>LD2 «не слухається», обмін ламається</td>
-<td>Не чіпай PA5 або переведи SCK на PB3</td>
+<td>SPI: <code>Hertz::mhz(1)</code> для датчика «до 1 МГц»</td>
+<td>Реально 1.31 МГц, датчик відповідає через раз</td>
+<td>Частота з запасом (вправа 6)</td>
+</tr>
+<tr>
+<td>SPI: CS не повернули в HIGH після помилки (<code>?</code> до <code>cs.set_high()</code>)</td>
+<td>Датчик «завис» у транзакції</td>
+<td>Спершу <code>cs.set_high()</code>, потім перевірка результату</td>
 </tr>
 <tr>
 <td>Немає спільного GND з аналізатором/модулем</td>
@@ -375,8 +545,8 @@ $GNGGA,,,,,,0,00,99.99,,,,,,*56
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Файл: <code>code/lesson09/exercises.c</code>. Додатково на платі: доповни сканер — для знайдених 0x68 і 0x76
-прочитай <code>HAL_I2C_Mem_Read</code> регістри WHO_AM_I (0x75) і chip id (0xD0) і надрукуй їх.</p>
+<p>Файл: <code>code/lesson09/exercises.rs</code>. Додатково на платі: доповни сканер — для знайдених 0x68 і 0x76
+прочитай <code>blocking_write_read</code> регістри WHO_AM_I (0x75) і chip id (0xD0) і надрукуй їх.</p>
 <table>
 <thead>
 <tr>
@@ -398,7 +568,7 @@ $GNGGA,,,,,,0,00,99.99,,,,,,*56
 </tr>
 <tr>
 <td>3</td>
-<td>Два байти big-endian → <code>int16_t</code></td>
+<td>Два байти big-endian → <code>i16</code></td>
 <td>★★</td>
 </tr>
 <tr>
@@ -420,9 +590,9 @@ $GNGGA,,,,,,0,00,99.99,,,,,,*56
 </table>
 </section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
 <ol>
-<li>Чому в <code>HAL_I2C_Mem_Read</code> для MPU-6050 передають <code>0xD0</code>, а не <code>0x68</code>?</li>
+<li>У C-прикладі з інтернету MPU-6050 читають за адресою <code>0xD0</code>. Що передати в <code>i2c.blocking_write_read</code>?</li>
 </ol>
-<details><summary>Відповідь</summary>HAL чекає адресу у 8-бітному форматі, вже зсунуту на 1 біт вліво (молодший біт — R/W, його HAL підставить сам). 0x68 << 1 = 0xD0.</details>
+<details><summary>Відповідь</summary>`0x68`. 0xD0 — це 7-бітна адреса 0x68, вже зсунута на 1 біт вліво (молодший біт — R/W). HAL для C чекав такий формат, embassy чекає 7-бітну адресу і зсуває сам.</details>
 
 <ol start="2">
 <li>Скільки дротів потрібно для трьох датчиків на SPI і на I2C?</li>
@@ -430,9 +600,9 @@ $GNGGA,,,,,,0,00,99.99,,,,,,*56
 <details><summary>Відповідь</summary>SPI: SCK, MOSI, MISO спільні + 3 окремі CS = 6 (+GND). I2C: SDA і SCL для всіх = 2 (+GND).</details>
 
 <ol start="3">
-<li>Чому <code>HAL_UART_Receive</code> у циклі опитування може губити байти?</li>
+<li>Чому читання UART опитуванням (<code>board::try_read</code> у циклі) може губити байти?</li>
 </ol>
-<details><summary>Відповідь</summary>У UART апаратний буфер на один байт. Якщо програма зайнята (наприклад, `printf` на кілька мілісекунд) і не забрала байт до приходу наступного, станеться переповнення і байт загубиться. Рішення — прийом по перериванню або DMA.</details>
+<details><summary>Відповідь</summary>У UART апаратний буфер на один байт. Якщо програма зайнята (наприклад, друкує кілька мілісекунд) і не забрала байт до приходу наступного, станеться переповнення (`Overrun`) і байт загубиться. Рішення — прийом через DMA (`uart.read(..).await`) або по перериванню в кільцевий буфер (`BufferedUart`).</details>
 
 <ol start="4">
 <li>Чому LD2 блимає, коли працює SPI1?</li>
@@ -442,9 +612,9 @@ $GNGGA,,,,,,0,00,99.99,,,,,,*56
 </section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
 <ul>
 <li>UART: 2 дроти хрест-навхрест, однакова швидкість; USART2 — консоль, USART1 (D8/D2) — зовнішній модуль.</li>
-<li>I2C: SDA/SCL, <code>AF_OD</code> + підтяжки, адреса в HAL — <code>addr &lt;&lt; 1</code>; сканер = <code>HAL_I2C_IsDeviceReady</code>.</li>
-<li>Регістри датчиків: <code>HAL_I2C_Mem_Read</code> / <code>HAL_I2C_Mem_Write</code>.</li>
-<li>SPI: SCK/MOSI/MISO + CS вручну, <code>HAL_SPI_TransmitReceive</code>; PA5 = SCK = LD2.</li>
+<li>I2C: SDA/SCL, відкритий стік + підтяжки, адреса в embassy — 7-бітна (<code>0x68</code>); сканер = <code>blocking_read</code> по всіх адресах.</li>
+<li>Регістри датчиків: <code>blocking_write_read(addr, &amp;[reg], &amp;mut buf)</code> / <code>blocking_write(addr, &amp;[reg, value])</code>.</li>
+<li>SPI: SCK/MOSI/MISO + CS вручну, <code>blocking_transfer_in_place</code>; PA5 = SCK = LD2.</li>
 <li>Логічний аналізатор + PulseView показують, що реально йде по дроту.</li>
 </ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="08_registry.html">← Урок 8. Регістри мікроконтролера, бітові операції</a><a class="next" href="10_datchyky.html">Урок 10. Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр →</a></nav>
   </main>
@@ -453,6 +623,6 @@ $GNGGA,,,,,,0,00,99.99,,,,,,*56
 <script>window.LESSON = {"topic": "tema-3", "id": "09", "title": "Урок 9. Протоколи UART, I2C, SPI: підключення датчиків", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14"]};</script>
 <script src="../assets/site.js" defer></script>
 <script src="../assets/runner.js" defer></script>
-<script src="../assets/widgets/t3-protocol-wave.js" defer></script>
+
 </body>
 </html>

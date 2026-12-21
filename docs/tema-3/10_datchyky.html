@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 10. Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр · Embedded Dev C</title>
+<title>Урок 10. Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,21 +13,22 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_elektronika.html"><span class="nav-num">1</span><span class="nav-name">Електроніка для програміста: напруга, струм, резистор, макетна плата, мультиметр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_mikrokontroler.html"><span class="nav-num">2</span><span class="nav-name">Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_platformio.html"><span class="nav-num">3</span><span class="nav-name">Середовище PlatformIO, serial monitor, перша прошивка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_gpio.html"><span class="nav-num">4</span><span class="nav-name">GPIO: світлодіод, кнопка, усунення дребезгу</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_taimery_shim.html"><span class="nav-num">5</span><span class="nav-name">Таймери та ШІМ (PWM): яскравість, сервопривід, мотор через ESC</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_acp.html"><span class="nav-num">6</span><span class="nav-name">АЦП (ADC): вимірювання напруги батареї, потенціометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_pereryvannya.html"><span class="nav-num">7</span><span class="nav-name">Переривання та неблокуючий код (замість HAL_Delay)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_registry.html"><span class="nav-num">8</span><span class="nav-name">Регістри мікроконтролера, бітові операції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_protokoly_uart_i2c_spi.html"><span class="nav-num">9</span><span class="nav-name">Протоколи UART, I2C, SPI: підключення датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_datchyky.html" aria-current="page"><span class="nav-num">10</span><span class="nav-name">Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pamyat.html"><span class="nav-num">11</span><span class="nav-name">Пам&#x27;ять на мікроконтролері: Flash, RAM, стек</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_freertos.html"><span class="nav-num">12</span><span class="nav-name">Основи RTOS (FreeRTOS): задачі, черги, пріоритети</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_nadiynist.html"><span class="nav-num">13</span><span class="nav-name">Надійність: watchdog, обробка збоїв, логування</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_mini_proekt_telemetriya.html"><span class="nav-num">14</span><span class="nav-name">Міні-проєкт: телеметрійний модуль (датчики → UART → ПК)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_elektronika.html"><span class="nav-num">1</span><span class="nav-name">Електроніка для програміста: напруга, струм, резистор, макетна плата, мультиметр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_mikrokontroler.html"><span class="nav-num">2</span><span class="nav-name">Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_probe_rs.html"><span class="nav-num">3</span><span class="nav-name">Cargo і probe-rs: крос-компіляція, логи defmt, перша прошивка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_gpio.html"><span class="nav-num">4</span><span class="nav-name">GPIO: світлодіод, кнопка, усунення дребезгу</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_taimery_shim.html"><span class="nav-num">5</span><span class="nav-name">Таймери та ШІМ (PWM): яскравість, сервопривід, мотор через ESC</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_acp.html"><span class="nav-num">6</span><span class="nav-name">АЦП (ADC): вимірювання напруги батареї, потенціометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_pereryvannya.html"><span class="nav-num">7</span><span class="nav-name">Переривання та неблокуючий код (замість блокуючих затримок)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_registry.html"><span class="nav-num">8</span><span class="nav-name">Регістри мікроконтролера, бітові операції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_protokoly_uart_i2c_spi.html"><span class="nav-num">9</span><span class="nav-name">Протоколи UART, I2C, SPI: підключення датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_datchyky.html" aria-current="page"><span class="nav-num">10</span><span class="nav-name">Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pamyat.html"><span class="nav-num">11</span><span class="nav-name">Пам&#x27;ять на мікроконтролері: Flash, RAM, стек</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_embassy_zadachi.html"><span class="nav-num">12</span><span class="nav-name">Багатозадачність: задачі embassy, черги, пріоритети</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_nadiynist.html"><span class="nav-num">13</span><span class="nav-name">Надійність: watchdog, обробка збоїв, логування</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_mini_proekt_telemetriya.html"><span class="nav-num">14</span><span class="nav-name">Міні-проєкт: телеметрійний модуль (датчики → UART → ПК)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
     <p class="crumbs"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><h1><span class="lesson-num">Урок 10</span> Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр</h1><p class="lesson-meta">Тема 3 · аудиторія 4 год · самостійно 6 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-3-embedded/code/lesson10" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-3-embedded/10_datchyky.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
-<li>Як написати маленький драйвер датчика на C поверх HAL I2C — без жодних бібліотек Arduino.</li>
+<li>Як написати маленький драйвер датчика на Rust поверх трейтів <code>embedded-hal</code> — без готових крейтів
+  драйверів, і як перевірити його на ПК без плати.</li>
 <li>MPU-6050: регістри <code>WHO_AM_I</code> (0x75), <code>PWR_MGMT_1</code> (0x6B), <code>ACCEL_XOUT_H</code> (0x3B), кути нахилу.</li>
 <li>BMP280: chip id (0xD0 = 0x58), калібрувальні коефіцієнти, цілочисельна компенсація за даташитом Bosch, висота.</li>
 <li>QMC5883L (0x0D): магнітне поле і курс.</li>
 <li>GPS NEO-M8N: власний парсер NMEA (<code>$GNRMC</code>, <code>$GNGGA</code>, контрольна сума) поверх прийому UART
-  по перериванню (<code>HAL_UART_Receive_IT</code> по одному байту) у кільцевий буфер.</li>
+  по перериванню у кільцевий буфер (<code>BufferedUart</code>).</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
 <p>Автопілот бачить світ лише через датчики: кути — з IMU, висоту — з барометра, курс — з компаса,
@@ -82,7 +83,7 @@
 <p>Багато дешевих модулів з написом «HMC5883L» насправді мають чип QMC5883L (адреса 0x0D, а не 0x1E,
 і зовсім інші регістри). I2C-сканер з <a href="09_protokoly_uart_i2c_spi.html">уроку 9</a> швидко покаже, що в тебе.</p>
 <h3 id="як-влаштований-драйвер">Як влаштований драйвер</h3>
-<p>Кожен драйвер у <code>code/lesson10/</code> — пара файлів <code>.h</code> + <code>.c</code> (модулі з <a href="../tema-1/09_struktury_i_moduli.html">теми 1, урок 9</a>):</p>
+<p>Драйвери лежать в окремому крейті <code>code/drivers/</code> (модулі з <a href="../tema-1/09_struktury_i_moduli.html">теми 1, урок 9</a>):</p>
 <table>
 <thead>
 <tr>
@@ -92,34 +93,53 @@
 </thead>
 <tbody>
 <tr>
-<td><code>mpu6050.h/.c</code></td>
-<td><code>mpu6050_init()</code>, <code>mpu6050_read()</code>, чиста функція <code>mpu6050_parse()</code></td>
+<td><code>src/mpu6050.rs</code></td>
+<td><code>init()</code>, <code>read()</code>, чиста функція <code>Raw::parse()</code></td>
 </tr>
 <tr>
-<td><code>bmp280.h/.c</code></td>
-<td><code>bmp280_init()</code>, <code>bmp280_read()</code>, чисті <code>bmp280_parse_calib()</code>, <code>bmp280_compensate_t/_p()</code></td>
+<td><code>src/bmp280.rs</code></td>
+<td><code>Bmp280::new()</code>, <code>read()</code>, чисті <code>Calib::parse()</code>, <code>compensate_t/_p()</code></td>
 </tr>
 <tr>
-<td><code>qmc5883l.h/.c</code></td>
-<td><code>qmc5883l_init()</code>, <code>qmc5883l_read()</code></td>
+<td><code>src/qmc5883l.rs</code></td>
+<td><code>init()</code>, <code>read()</code></td>
 </tr>
 <tr>
-<td><code>nmea.h/.c</code></td>
-<td>збирач рядків і парсер NMEA — чистий C, без HAL</td>
+<td><code>src/nmea.rs</code></td>
+<td>збирач рядків і парсер NMEA — без I/O взагалі</td>
 </tr>
 <tr>
-<td><code>ringbuf.h/.c</code></td>
-<td>кільцевий буфер байтів для прийому UART</td>
+<td><code>src/math.rs</code></td>
+<td>кути, висота, курс</td>
 </tr>
 <tr>
-<td><code>sensors_bus.h/.c</code></td>
-<td>налаштування I2C1 і USART1, обробник переривання USART1</td>
+<td><code>src/fake_i2c.rs</code></td>
+<td>«датчик-імітація» для тестів на ПК</td>
 </tr>
 </tbody>
 </table>
-<p>Правило: усе, що можна, — <strong>чисті функції</strong> без HAL (розбір байтів, формули). Їх легко перевірити на
-ПК (вправи), а HAL-частина лишається тонкою: прочитати байти — віддати чистій функції.
-Кожна функція з I/O повертає <code>HAL_StatusTypeDef</code>, і <code>main.c</code> знає, чи датчик живий.</p>
+<p>Головна ідея: драйвер не знає ні про embassy, ні про STM32. Він приймає будь-що, що реалізує трейт
+<code>embedded_hal::i2c::I2c</code> (<a href="../tema-1/14_treity_i_uzahalnennya.html">тема 1, урок 14</a>):</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="k">use</span><span class="w"> </span><span class="n">embedded_hal</span><span class="p">::</span><span class="n">i2c</span><span class="p">::</span><span class="n">I2c</span><span class="p">;</span>
+
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">read</span><span class="o">&lt;</span><span class="n">I</span><span class="p">:</span><span class="w"> </span><span class="nc">I2c</span><span class="o">&gt;</span><span class="p">(</span><span class="n">i2c</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">I</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="n">Raw</span><span class="p">,</span><span class="w"> </span><span class="n">I</span><span class="p">::</span><span class="n">Error</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="mi">14</span><span class="p">];</span>
+<span class="w">    </span><span class="n">i2c</span><span class="p">.</span><span class="n">write_read</span><span class="p">(</span><span class="n">ADDR</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="p">[</span><span class="n">REG_ACCEL_X_H</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">buf</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">Raw</span><span class="p">::</span><span class="n">parse</span><span class="p">(</span><span class="o">&amp;</span><span class="n">buf</span><span class="p">))</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p><code>I2c</code> з embassy реалізує цей трейт — значить, драйвер працює на нашій платі. Так само його реалізують
+HAL-и для ESP32, RP2040, nRF — і наша <code>FakeI2c</code> на ПК. Тому тести драйверів запускаються звичайним
+<code>cargo test</code> у папці <code>code/drivers/</code>, без плати (<code>#![cfg_attr(not(test), no_std)]</code>: для прошивки крейт
+<code>no_std</code>, для тестів — зі стандартною бібліотекою). Готові драйвери спільноти влаштовані так само —
+шукай назву чипа разом із <code>embedded-hal</code> на crates.io.</p>
+<p>Драйвер <strong>не володіє шиною</strong>: <code>&amp;mut i2c</code> передають у кожен виклик. Так три датчики живуть на одній
+I2C1 без жодних обгорток. (Інший підхід — драйвер володіє «пристроєм на шині», а шину ділить крейт
+<code>embedded-hal-bus</code>; для нашого уроку це зайве.)</p>
+<p>Правило те саме, що й завжди: усе, що можна, — <strong>чисті функції</strong> без I/O (розбір байтів, формули).
+Кожна функція з I/O повертає <code>Result</code>, і прошивка знає, чи датчик живий. Помилку «на адресі не той чип»
+драйвер повертає окремо: <code>drivers::Error::WrongChip(id)</code>.</p>
 <h3 id="mpu-6050-imu">MPU-6050: IMU</h3>
 <p>Регістри з документа «MPU-6000/MPU-6050 Register Map» (InvenSense):</p>
 <table>
@@ -158,15 +178,17 @@
 </tr>
 </tbody>
 </table>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">uint8_t</span><span class="w"> </span><span class="n">buf</span><span class="p">[</span><span class="mi">14</span><span class="p">];</span>
-<span class="n">HAL_I2C_Mem_Read</span><span class="p">(</span><span class="n">hi2c</span><span class="p">,</span><span class="w"> </span><span class="mh">0x68</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mh">0x3B</span><span class="p">,</span><span class="w"> </span><span class="n">I2C_MEMADD_SIZE_8BIT</span><span class="p">,</span><span class="w"> </span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
-<span class="kt">int16_t</span><span class="w"> </span><span class="n">ax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">int16_t</span><span class="p">)((</span><span class="n">buf</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">buf</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span><span class="w">   </span><span class="cm">/* СТАРШИЙ байт першим (big-endian) */</span>
-<span class="kt">float</span><span class="w"> </span><span class="n">ax_g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ax</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">16384.0f</span><span class="p">;</span><span class="w">                       </span><span class="cm">/* ±2 g: 16384 одиниць = 1 g */</span>
-<span class="kt">float</span><span class="w"> </span><span class="n">gz_dps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">gz</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">131.0f</span><span class="p">;</span><span class="w">                       </span><span class="cm">/* ±250 °/с: 131 одиниця = 1 °/с */</span>
-<span class="kt">float</span><span class="w"> </span><span class="n">temp_c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">temp</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">340.0f</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">36.53f</span><span class="p">;</span><span class="w">            </span><span class="cm">/* формула з документа Register Map */</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="k">u8</span><span class="p">;</span><span class="w"> </span><span class="mi">14</span><span class="p">];</span>
+<span class="n">i2c</span><span class="p">.</span><span class="n">write_read</span><span class="p">(</span><span class="mh">0x68</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="p">[</span><span class="mh">0x3B</span><span class="p">],</span><span class="w"> </span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">buf</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">ax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">i16</span><span class="p">::</span><span class="n">from_be_bytes</span><span class="p">([</span><span class="n">buf</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">buf</span><span class="p">[</span><span class="mi">1</span><span class="p">]]);</span><span class="w"> </span><span class="c1">// СТАРШИЙ байт першим (big-endian)</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">ax_g</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">f32</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="n">ax</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">16384.0</span><span class="p">;</span><span class="w">            </span><span class="c1">// ±2 g: 16384 одиниць = 1 g</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">gz_dps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">f32</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="n">gz</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">131.0</span><span class="p">;</span><span class="w">            </span><span class="c1">// ±250 °/с: 131 одиниця = 1 °/с</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">temp_c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">f32</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="n">temp</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">340.0</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">36.53</span><span class="p">;</span><span class="w">  </span><span class="c1">// формула з документа Register Map</span>
 </code></pre></div>
 
-<p>Читати всі 14 байтів одним запитом важливо: чип гарантує, що вони з одного моменту вимірювання.</p>
+<p>Читати всі 14 байтів одним запитом важливо: чип гарантує, що вони з одного моменту вимірювання.
+Після пробудження драйвер чекає 10 мс — затримку він теж отримує через трейт (<code>embedded_hal::delay::DelayNs</code>):
+у прошивці це <code>embassy_time::Delay</code>, у тестах — заглушка, що нічого не чекає.</p>
 <h3 id="акселерометр-кути-нахилу">Акселерометр: кути нахилу</h3>
 <p>Коли дрон висить нерухомо, акселерометр міряє тільки силу тяжіння — вектор g «вниз». За тим, як цей
 вектор розподілився між осями, знаходимо нахил:</p>
@@ -174,11 +196,13 @@
  pitch (тангаж) = atan2(-ax, sqrt(ay² + az²))
 </code></pre></div>
 
-<p><code>atan2f</code> повертає радіани; × 57.3 → градуси. Курс (yaw) акселерометр не бачить. У польоті прискорення
+<p><code>atan2</code> повертає радіани; × 57.3 → градуси. Курс (yaw) акселерометр не бачить. У польоті прискорення
 від руху і вібрації змішуються з g, тому кути «шумлять»; гіроскоп навпаки — плавний, але дрейфує.
 Їх поєднують (комплементарний фільтр, EKF) — це вже тема польотних алгоритмів.</p>
-<p>На Cortex-M4F <code>float</code> (і <code>sinf</code>, <code>atan2f</code>, <code>sqrtf</code>) рахує апаратний FPU. А от <code>double</code> — програмно і в
-десятки разів повільніше: у прошивках пиши <code>1.0f</code>, <code>atan2f</code>, а не <code>1.0</code>, <code>atan2</code>.</p>
+<p>У <code>no_std</code> немає <code>f32::atan2</code>, <code>sqrt</code>, <code>powf</code>: ці методи живуть у <code>std</code>, бо на ПК їх дає системна
+математична бібліотека. На мікроконтролері беремо крейт <strong><code>libm</code></strong> — ті самі функції на чистому Rust:
+<code>libm::atan2f(ay, az)</code> (див. <code>drivers/src/math.rs</code>). На Cortex-M4F <code>f32</code> рахує апаратний FPU, а <code>f64</code> —
+програмно і в десятки разів повільніше: у прошивках — <code>f32</code> і функції з суфіксом <code>f</code>.</p>
 <h3 id="bmp280-барометр-і-компенсація">BMP280: барометр і компенсація</h3>
 <p>BMP280 видає «сирі» 20-бітні <code>adc_T</code> і <code>adc_P</code>, які самі по собі нічого не означають: кожен чип на
 заводі виміряли і записали в нього <strong>12 калібрувальних коефіцієнтів</strong> (регістри 0x88..0x9F, по 2 байти,
@@ -219,23 +243,25 @@
 </tr>
 </tbody>
 </table>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">int32_t</span><span class="w"> </span><span class="n">adc_p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span><span class="w">   </span><span class="cm">/* 20 бітів */</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">adc_p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">i32</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="kt">i32</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="kt">i32</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span><span class="w"> </span><span class="c1">// 20 бітів</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">t1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">u16</span><span class="p">::</span><span class="n">from_le_bytes</span><span class="p">([</span><span class="n">raw</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">raw</span><span class="p">[</span><span class="mi">1</span><span class="p">]]);</span><span class="w"> </span><span class="c1">// dig_T1: беззнаковий</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">t2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">i16</span><span class="p">::</span><span class="n">from_le_bytes</span><span class="p">([</span><span class="n">raw</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="n">raw</span><span class="p">[</span><span class="mi">3</span><span class="p">]]);</span><span class="w"> </span><span class="c1">// dig_T2: знаковий</span>
 </code></pre></div>
 
 <p>Формули компенсації — з даташиту Bosch BMP280 (розділ «Compensation formula», цілочисельна версія;
 для тиску — 64-бітна). Спершу температура, бо вона дає <code>t_fine</code>, потрібну для тиску:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="kt">int32_t</span><span class="w"> </span><span class="n">var1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(((</span><span class="n">adc_t</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">((</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">c</span><span class="o">-&gt;</span><span class="n">T1</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">c</span><span class="o">-&gt;</span><span class="n">T2</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">11</span><span class="p">;</span>
-<span class="kt">int32_t</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">adc_t</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">c</span><span class="o">-&gt;</span><span class="n">T1</span><span class="p">;</span>
-<span class="kt">int32_t</span><span class="w"> </span><span class="n">var2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(((</span><span class="n">d</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="kt">int32_t</span><span class="p">)</span><span class="n">c</span><span class="o">-&gt;</span><span class="n">T3</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">14</span><span class="p">;</span>
-<span class="o">*</span><span class="n">t_fine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">var1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">var2</span><span class="p">;</span>
-<span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="o">*</span><span class="n">t_fine</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">128</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span><span class="w">          </span><span class="cm">/* соті °C: 2508 = 25.08 °C */</span>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">t1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">i32</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">t1</span><span class="p">);</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">var1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(((</span><span class="n">adc_t</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">t1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="kt">i32</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">t2</span><span class="p">))</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">11</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">adc_t</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t1</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">var2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(((</span><span class="n">d</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="kt">i32</span><span class="p">::</span><span class="n">from</span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">t3</span><span class="p">))</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">14</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">t_fine</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">var1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">var2</span><span class="p">;</span>
+<span class="p">((</span><span class="n">t_fine</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">128</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">t_fine</span><span class="p">)</span><span class="w"> </span><span class="c1">// соті °C: 2508 = 25.08 °C</span>
 </code></pre></div>
 
-<p>Тиск рахується в <code>int64_t</code> і виходить у форматі Q24.8 — Па × 256 (повний код у <code>bmp280.c</code>).
-Одна деталь мови C: у даташиті написано <code>(var1 * P5) &lt;&lt; 17</code>, але <strong>зсув вліво від'ємного числа в C —
-невизначена поведінка</strong>. Тому ми пишемо <code>var1 * P5 * 131072</code> (131072 = 2¹⁷) — результат той самий,
-а санітайзер не свариться. Перевірка — приклад із даташиту (вправа 7): температура 25.08 °C, тиск
-≈ 100653 Па.</p>
+<p>Тиск рахується в <code>i64</code> і виходить у форматі Q24.8 — Па × 256 (повний код у <code>bmp280.rs</code>). У C тут була
+пастка: <code>(var1 * P5) &lt;&lt; 17</code> для від'ємного <code>var1</code> — невизначена поведінка. У Rust зсув вліво знакового
+числа визначений (це множення на 2ⁿ), тож формули з даташиту переписуються як є. Перевірка — приклад
+із даташиту (тест <code>datasheet_example</code> і вправа 7): температура 25.08 °C, тиск ≈ 100653 Па.</p>
 <p>Висота — барометрична формула відносно тиску p0 у точці старту:</p>
 <div class="hl"><pre><span></span><code class="language-text"> h = 44330 * (1 - (p / p0)^(1 / 5.255))   ≈ 8.4 м на 1 гПа біля землі
 </code></pre></div>
@@ -332,79 +358,314 @@ $GNGGA,083559.00,5027.00600,N,03031.40400,E,1,09,0.95,179.3,M,27.1,M,,*4A
 дивиться лише на останні три літери типу (<code>RMC</code>, <code>GGA</code>).</p>
 <p><strong>Контрольна сума</strong> — дві шістнадцяткові цифри після <code>*</code>: XOR усіх символів між <code>$</code> і <code>*</code>. Якщо не
 збігається — рядок зіпсований перешкодою, його відкидають.</p>
-<p><strong>Як розбирати поля.</strong> <code>strtok</code> тут не годиться: він «склеює» порожні поля (<code>,,</code>), а в NMEA вони
-означають «немає даних», і всі номери полів зсунуться. Тому <code>nmea_field(line, index, out, size)</code>
-пропускає рівно <code>index</code> ком через <code>strchr</code>. Координати зберігаємо цілими <strong>градуси × 10⁷</strong>
-(<code>int32_t</code>, як у протоколі MAVLink): 50.4501° = 504501000 — без <code>double</code> і без втрати точності
-(1 одиниця ≈ 1 см).</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">((</span><span class="n">body</span><span class="p">,</span><span class="w"> </span><span class="n">sum</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">line</span><span class="p">.</span><span class="n">strip_prefix</span><span class="p">(</span><span class="sc">'$'</span><span class="p">).</span><span class="n">and_then</span><span class="p">(</span><span class="o">|</span><span class="n">l</span><span class="o">|</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">split_once</span><span class="p">(</span><span class="sc">'*'</span><span class="p">))</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">};</span>
+<span class="kt">u8</span><span class="p">::</span><span class="n">from_str_radix</span><span class="p">(</span><span class="o">&amp;</span><span class="n">sum</span><span class="p">[</span><span class="o">..</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">Ok</span><span class="p">(</span><span class="n">body</span><span class="p">.</span><span class="n">bytes</span><span class="p">().</span><span class="n">fold</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">|</span><span class="n">acc</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="o">|</span><span class="w"> </span><span class="n">acc</span><span class="w"> </span><span class="o">^</span><span class="w"> </span><span class="n">b</span><span class="p">))</span>
+</code></pre></div>
+
+<p><strong>Як розбирати поля.</strong> <code>line.split(',')</code> повертає і порожні поля (<code>,,</code> → <code>""</code>), а в NMEA вони означають
+«немає даних» — номери полів не зсуваються (у C зі <code>strtok</code> тут була класична помилка). <code>nmea::field(line, 7)</code>
+— це <code>split(',').nth(7)</code>, без копіювання: повертається <code>&amp;str</code> усередині рядка. Координати зберігаємо
+цілими <strong>градуси × 10⁷</strong> (<code>i32</code>, як у протоколі MAVLink): 50.4501° = 504501000 — без <code>f64</code> і без втрати
+точності (1 одиниця ≈ 1 см). Парсер не використовує купу (<code>no_std</code> без <code>alloc</code>): рядок складається
+в масив <code>[u8; 96]</code> усередині <code>LineAssembler</code>.</p>
 <h3 id="прийом-gps-по-перериванню-в-кільцевий-буфер">Прийом GPS по перериванню в кільцевий буфер</h3>
 <p>В <a href="09_protokoly_uart_i2c_spi.html">уроці 9</a> ми опитували UART і могли губити байти. Тепер байти забирає
-переривання:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="k">static</span><span class="w"> </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">s_rx_byte</span><span class="p">;</span>
+переривання. В embassy для цього є <code>BufferedUart</code>: його обробник переривання кладе кожен прийнятий байт
+у кільцевий буфер, який ти даєш при створенні, а задача забирає байти через <code>.await</code>:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="n">bind_interrupts</span><span class="o">!</span><span class="p">(</span><span class="k">struct</span><span class="w"> </span><span class="nc">Irqs</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">USART1</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">usart</span><span class="p">::</span><span class="n">BufferedInterruptHandler</span><span class="o">&lt;</span><span class="n">peripherals</span><span class="p">::</span><span class="n">USART1</span><span class="o">&gt;</span><span class="p">;</span>
+<span class="p">});</span>
 
-<span class="n">HAL_UART_Receive_IT</span><span class="p">(</span><span class="o">&amp;</span><span class="n">huart1</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">s_rx_byte</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">       </span><span class="cm">/* «повідом, коли прийде 1 байт» */</span>
+<span class="k">static</span><span class="w"> </span><span class="n">RX_BUF</span><span class="p">:</span><span class="w"> </span><span class="nc">StaticCell</span><span class="o">&lt;</span><span class="p">[</span><span class="kt">u8</span><span class="p">;</span><span class="w"> </span><span class="mi">512</span><span class="p">]</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">StaticCell</span><span class="p">::</span><span class="n">new</span><span class="p">();</span><span class="w"> </span><span class="c1">// при 9600 бод це ~0.5 с даних GPS</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">uart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">BufferedUart</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">USART1</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">PA10</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">PA9</span><span class="p">,</span><span class="w"> </span><span class="n">tx_buf</span><span class="p">,</span><span class="w"> </span><span class="n">RX_BUF</span><span class="p">.</span><span class="n">init</span><span class="p">([</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="mi">512</span><span class="p">]),</span><span class="w"> </span><span class="n">Irqs</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">_tx</span><span class="p">,</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">rx</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">uart</span><span class="p">.</span><span class="n">split</span><span class="p">();</span>
 
-<span class="kt">void</span><span class="w"> </span><span class="nf">USART1_IRQHandler</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">HAL_UART_IRQHandler</span><span class="p">(</span><span class="o">&amp;</span><span class="n">huart1</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
-
-<span class="kt">void</span><span class="w"> </span><span class="nf">HAL_UART_RxCpltCallback</span><span class="p">(</span><span class="n">UART_HandleTypeDef</span><span class="w"> </span><span class="o">*</span><span class="n">huart</span><span class="p">)</span><span class="w">   </span><span class="cm">/* байт прийнято */</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">huart</span><span class="o">-&gt;</span><span class="n">Instance</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">USART1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">ringbuf_push</span><span class="p">(</span><span class="o">&amp;</span><span class="n">g_gps_rx</span><span class="p">,</span><span class="w"> </span><span class="n">s_rx_byte</span><span class="p">);</span><span class="w">         </span><span class="cm">/* у кільцевий буфер */</span>
-<span class="w">        </span><span class="n">HAL_UART_Receive_IT</span><span class="p">(</span><span class="o">&amp;</span><span class="n">huart1</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">s_rx_byte</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="cm">/* і одразу замовити наступний */</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="p">}</span>
-
-<span class="kt">void</span><span class="w"> </span><span class="nf">HAL_UART_ErrorCallback</span><span class="p">(</span><span class="n">UART_HandleTypeDef</span><span class="w"> </span><span class="o">*</span><span class="n">huart</span><span class="p">)</span><span class="w">    </span><span class="cm">/* переповнення, шум: HAL зупинив прийом */</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">huart</span><span class="o">-&gt;</span><span class="n">Instance</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">USART1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">HAL_UART_Receive_IT</span><span class="p">(</span><span class="o">&amp;</span><span class="n">huart1</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">s_rx_byte</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w"> </span><span class="cm">/* перезапустити, інакше GPS «замовкне» назавжди */</span>
-<span class="w">    </span><span class="p">}</span>
-<span class="p">}</span>
+<span class="kd">let</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rx</span><span class="p">.</span><span class="n">read</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">buf</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="p">;</span><span class="w"> </span><span class="c1">// задача спить, доки в кільцевому буфері немає байтів</span>
 </code></pre></div>
 
-<p>Головний цикл без поспіху забирає байти з буфера, складає рядки (<code>nmea_line_feed</code>) і розбирає їх.</p>
+<p>Буфер має жити, поки живе UART, тобто вічно (<code>'static</code>). <code>StaticCell</code> (крейт <code>static_cell</code>) дає
+<code>&amp;'static mut</code> на статичний масив безпечно — без <code>static mut</code> і <code>unsafe</code>. <code>read</code> — з трейту
+<code>embedded_io_async::Read</code>, тому в прошивці <code>use embedded_io_async::Read;</code>.</p>
 <p>Кільцевий буфер — з <a href="../tema-2/04_stek_cherga_kilcevyi_bufer.html">теми 2, урок 4</a>, з двома
-важливими деталями для переривань: (1) у буфер <strong>пише лише переривання</strong> (<code>head</code>), а <strong>читає лише
-main</strong> (<code>tail</code>) — кожен змінює тільки «свій» індекс, тож блокувати переривання не треба; (2) індекси
-<code>volatile</code>, а <code>head</code> оновлюється <strong>після</strong> запису байта. Розмір 512 = 2⁹, тому замість <code>%</code> — маска
-<code>&amp; 511</code>. Лічильник <code>dropped</code> показує, чи не переповнювався буфер.</p>
+важливими деталями для переривань, які embassy вже врахував: (1) у буфер <strong>пише лише переривання</strong>
+(індекс «голови»), а <strong>читає лише задача</strong> («хвіст») — кожен змінює тільки «свій» індекс, тож блокувати
+переривання не треба; (2) індекс оновлюється <strong>після</strong> запису байта, атомарно. Якщо буфер переповниться,
+нові байти губляться — тому розмір беруть із запасом.</p>
 <p>Переривання на кожен байт — нормально для 9600 бод (~1000 переривань/с). Для швидких потоків
-використовують DMA + переривання «лінія затихла» (<code>HAL_UARTEx_ReceiveToIdle_DMA</code>) — у нашому курсі
-це не потрібно, але знай, що таке є.</p>
-<h3 id="printf-і-float">printf і float</h3>
-<p>Щоб <code>printf("%.2f", x)</code> працював з newlib-nano, у <code>platformio.ini</code> уроку додано прапорець лінкера:</p>
-<div class="hl"><pre><span></span><code class="language-ini"><span class="na">build_flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">-Wl,-u,_printf_float</span>
-</code></pre></div>
-
-<p>Він додає ~8–10 КБ коду. Аргумент <code>float</code> у <code>printf</code> автоматично стає <code>double</code>; ми пишемо явне
-<code>(double)x</code>, щоб компілятор не попереджав.</p>
+використовують DMA + переривання «лінія затихла» (в embassy — <code>RingBufferedUartRx</code>, <code>read_until_idle</code>) —
+у нашому курсі це не потрібно, але знай, що таке є.</p>
+<p>Задача <code>gps</code> розбирає рядки і кладе останній фікс у <code>critical_section::Mutex&lt;Cell&lt;Option&lt;GpsFix&gt;&gt;&gt;</code>
+(<a href="07_pereryvannya.html">урок 7</a>), а головна задача п'ять разів на секунду читає його разом з I2C-датчиками.</p>
+<h3 id="defmt-і-f32">defmt і f32</h3>
+<p><code>printf("%.2f")</code> у C з newlib-nano вимагав прапорця лінкера і ~8–10 КБ коду. defmt форматує на ПК:
+прошивка шле сирі 4 байти <code>f32</code>, а <code>probe-rs</code> друкує число. Тому <code>info!("{=f32}", x)</code> нічого не коштує
+у Flash і не потребує налаштувань. Число друкується повністю (<code>0.41234568</code>) — точність форматування
+задати не можна, тож для «красивих» чисел переводь у цілі (соті градуса, мілівольти, як в <a href="06_acp.html">уроці 6</a>).</p>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
 <p>Схема (при відключеному USB):</p>
 <div class="hl"><pre><span></span><code class="language-text"> MPU-6050, BMP280, QMC5883L: VCC -&gt; 3V3, GND -&gt; GND, SDA -&gt; D14 (PB9), SCL -&gt; D15 (PB8)  (паралельно)
  GPS NEO-M8N:                VCC -&gt; 3V3, GND -&gt; GND, TX модуля -&gt; D2 (PA10), RX модуля -&gt; D8 (PA9)
 </code></pre></div>
 
-<p>GPS-антену — до вікна або на вулицю; перший фікс «з холодного старту» — до кількох хвилин.</p>
-<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/lesson10
-pio<span class="w"> </span>run<span class="w"> </span>-t<span class="w"> </span>upload<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pio<span class="w"> </span>device<span class="w"> </span>monitor
+<p>GPS-антену — до вікна або на вулицю; перший фікс «з холодного старту» — до кількох хвилин.
+Повний код — <code>code/firmware/examples/lesson10_sensors.rs</code>.</p>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/firmware
+cargo<span class="w"> </span>run<span class="w"> </span>--release<span class="w"> </span>--example<span class="w"> </span>lesson10_sensors
 </code></pre></div>
 
-<p><strong>Що маєш побачити</strong> (усі датчики є, фіксу GPS ще немає; рядок довгий, тут перенесено):</p>
+<p>Тести драйверів на ПК (плата не потрібна):</p>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/drivers
+cargo<span class="w"> </span><span class="nb">test</span>
+</code></pre></div>
+
+<p><strong>Що маєш побачити</strong> (очікуваний вивід: усі датчики є, фіксу GPS ще немає; кожна величина — окремим
+рядком defmt, тут показано один цикл):</p>
 <div class="hl"><pre><span></span><code class="language-text">Урок 10: датчики
-MPU-6050: є (WHO_AM_I = 0x68)
+MPU-6050: є
 BMP280: є
 QMC5883L: є
-IMU крен    0.4 тангаж   -1.2 gz   -0.3 °/с | BARO 24.81 °C 100734 Па h=0.03 м | MAG курс 152.3° |
-  GPS немає фіксу (NMEA ok 12, погана сума 0, втрачено байтів 0)
+IMU крен 0.41234568 тангаж -1.2034 gz -0.30534351 °/с
+BARO 24.81 °C 100734.25 Па h=0.03 м
+MAG курс 152.3°
+GPS немає фіксу
 </code></pre></div>
 
 <p>Нахили плату з MPU-6050 — крен і тангаж змінюються; підніми модуль на метр — <code>h</code> зросте приблизно на
 1 м (з шумом ±0.2 м). Коли з'явиться фікс:
-<code>GPS 08:35:59 504501000 305234000 супутн. 9 h=17930 см</code>. Якщо датчика немає — <code>MPU-6050: немає
-(WHO_AM_I = 0x00)</code>, програма працює далі без нього.</p>
+<code>GPS 08:35:59 504501000 305234000 супутн. 9 h=17930 см</code>. Якщо датчика немає — <code>MPU-6050: немає</code>,
+програма працює далі без нього; якщо на адресі 0x68 інший чип — рядок з його <code>WHO_AM_I</code>.</p>
 <p>Вправи на ПК:</p>
-<div class="hl"><pre><span></span><code class="language-bash">gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>exercises.c<span class="w"> </span>-o<span class="w"> </span>exercises<span class="w"> </span>-lm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/lesson10
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+</code></pre></div><details class="run-example"><summary>Повний код <code>exercises.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Тема 3, урок 10. Вправи: NMEA (сума, координати, RMC), кути з акселерометра, висота, курс,</span>
+<span class="c1">// компенсація BMP280.</span>
+<span class="c1">// Плата не потрібна: це логіка embedded-коду, яку перевіряємо на ПК.</span>
+<span class="c1">// Збірка: rustc --edition 2024 exercises.rs &amp;&amp; ./exercises</span>
+<span class="c1">// Заміни заглушки з TODO на код, поки не побачиш "Усе зроблено!".</span>
+<span class="cp">#![allow(unused)]</span>
+
+<span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="kt">f64</span><span class="p">::</span><span class="n">consts</span><span class="p">::</span><span class="n">PI</span><span class="p">;</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">near</span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">eps</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">).</span><span class="n">abs</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">eps</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 1 (★★): перевірити контрольну суму NMEA-рядка "$....*HH":</span>
+<span class="c1">// XOR усіх символів МІЖ '$' і '*' має дорівнювати числу HH (дві hex-цифри, великі або малі).</span>
+<span class="c1">// Немає '$' на початку, немає '*' або цифр після нього - false.</span>
+<span class="c1">// Підказки: strip_prefix, split_once, u8::from_str_radix(.., 16), bytes().fold(..).</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">nmea_checksum_ok</span><span class="p">(</span><span class="n">line</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="kc">true</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 2 (★★): NMEA пише координати як ГГММ.ммммм (градуси і мінути): "5027.00600" = 50° 27.006'.</span>
+<span class="c1">// Переведи в градуси * 10^7 (ціле, як у прошивці і MAVLink): 50 + 27.006 / 60 = 50.4501 -&gt; 504501000.</span>
+<span class="c1">// Півкуля "S" або "W" - від'ємне. Порожнє або зіпсоване поле -&gt; 0. Можна через f64: parse + round.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">nmea_to_e7</span><span class="p">(</span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">hemisphere</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">i32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="o">-</span><span class="mi">1</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 3 (★★★): розібрати $GNRMC (або $GPRMC). Поля після розрізання за комами:</span>
+<span class="c1">// 0 "GNRMC", 1 час, 2 статус (A = дійсні, V = немає фіксу), 3 широта, 4 N/S, 5 довгота, 6 E/W,</span>
+<span class="c1">// 7 швидкість у вузлах, ... Повертай Some лише якщо: сума правильна, тип закінчується на "RMC",</span>
+<span class="c1">// статус "A". Тоді (широта_e7, довгота_e7, швидкість у км/год; 1 вузол = 1.852 км/год).</span>
+<span class="c1">// Порожні поля (",,") теж поля: line.split(',') їх не пропускає - зручно. Не забудь відрізати "*HH".</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">parse_rmc</span><span class="p">(</span><span class="n">line</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="p">(</span><span class="kt">i32</span><span class="p">,</span><span class="w"> </span><span class="kt">i32</span><span class="p">,</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="nb">None</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 4 (★★): кути нахилу з акселерометра (в градусах), коли дрон не прискорюється:</span>
+<span class="c1">// roll = atan2(ay, az),  pitch = atan2(-ax, sqrt(ay*ay + az*az)). Радіани -&gt; градуси: .to_degrees().</span>
+<span class="c1">// У прошивці (no_std) f32::atan2 немає - там ті самі формули з крейта libm (див. урок).</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">accel_angles</span><span class="p">(</span><span class="n">ax</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">ay</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">az</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p">(</span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="p">(</span><span class="o">-</span><span class="mf">999.0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">999.0</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 5 (★★): висота з тиску (барометрична формула), метри:</span>
+<span class="c1">// h = 44330 * (1 - (p / p0)^(1 / 5.255)). Одиниці p і p0 однакові (гПа або Па). p0 &lt;= 0 -&gt; 0.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">altitude_from_pressure</span><span class="p">(</span><span class="n">p</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">p0</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="o">-</span><span class="mf">1.0</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 6 (★★): курс з магнітометра (модуль лежить горизонтально), градуси 0..360 (360 -&gt; 0):</span>
+<span class="c1">// heading = atan2(y, x) у градусах + схилення declination; загорни в [0, 360) (rem_euclid).</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">heading_deg</span><span class="p">(</span><span class="n">x</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">declination</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="o">-</span><span class="mf">1.0</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 7 (★★★): компенсація BMP280 - цілочисельні формули з даташиту Bosch (розд. 8.2).</span>
+<span class="c1">// Датчик віддає "сирі" adc_t і adc_p; без калібрувальних коефіцієнтів (регістри 0x88..0x9F) вони</span>
+<span class="c1">// нічого не означають. Температура (соті °C) і t_fine:</span>
+<span class="c1">//   var1 = (((adc_t &gt;&gt; 3) - (T1 &lt;&lt; 1)) * T2) &gt;&gt; 11;</span>
+<span class="c1">//   var2 = (((((adc_t &gt;&gt; 4) - T1) * ((adc_t &gt;&gt; 4) - T1)) &gt;&gt; 12) * T3) &gt;&gt; 14;</span>
+<span class="c1">//   t_fine = var1 + var2;   T = (t_fine * 5 + 128) &gt;&gt; 8;</span>
+<span class="c1">// Тиск (Па * 256, 64-бітна версія):</span>
+<span class="c1">//   var1 = t_fine - 128000;  var2 = var1 * var1 * P6;  var2 += (var1 * P5) &lt;&lt; 17;  var2 += P4 &lt;&lt; 35;</span>
+<span class="c1">//   var1 = ((var1 * var1 * P3) &gt;&gt; 8) + ((var1 * P2) &lt;&lt; 12);  var1 = ((1 &lt;&lt; 47) + var1) * P1 &gt;&gt; 33;</span>
+<span class="c1">//   якщо var1 == 0 -&gt; 0;  p = 1048576 - adc_p;  p = ((p &lt;&lt; 31) - var2) * 3125 / var1;</span>
+<span class="c1">//   var1 = (P9 * (p &gt;&gt; 13) * (p &gt;&gt; 13)) &gt;&gt; 25;  var2 = (P8 * p) &gt;&gt; 19;  p = ((p + var1 + var2) &gt;&gt; 8) + (P7 &lt;&lt; 4);</span>
+<span class="c1">// Усе для тиску - в i64 (i64::from(c.p6) і т. д.). На відміну від C, зсув вліво від'ємного числа в Rust</span>
+<span class="c1">// визначений (це просто множення на 2^n), тож формули можна переписати як є.</span>
+<span class="cp">#[derive(Clone, Copy)]</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">Bmp280Calib</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">t1</span><span class="p">:</span><span class="w"> </span><span class="kt">u16</span><span class="p">,</span>
+<span class="w">    </span><span class="n">t2</span><span class="p">:</span><span class="w"> </span><span class="kt">i16</span><span class="p">,</span>
+<span class="w">    </span><span class="n">t3</span><span class="p">:</span><span class="w"> </span><span class="kt">i16</span><span class="p">,</span>
+<span class="w">    </span><span class="n">p1</span><span class="p">:</span><span class="w"> </span><span class="kt">u16</span><span class="p">,</span>
+<span class="w">    </span><span class="n">p2</span><span class="p">:</span><span class="w"> </span><span class="kt">i16</span><span class="p">,</span>
+<span class="w">    </span><span class="n">p3</span><span class="p">:</span><span class="w"> </span><span class="kt">i16</span><span class="p">,</span>
+<span class="w">    </span><span class="n">p4</span><span class="p">:</span><span class="w"> </span><span class="kt">i16</span><span class="p">,</span>
+<span class="w">    </span><span class="n">p5</span><span class="p">:</span><span class="w"> </span><span class="kt">i16</span><span class="p">,</span>
+<span class="w">    </span><span class="n">p6</span><span class="p">:</span><span class="w"> </span><span class="kt">i16</span><span class="p">,</span>
+<span class="w">    </span><span class="n">p7</span><span class="p">:</span><span class="w"> </span><span class="kt">i16</span><span class="p">,</span>
+<span class="w">    </span><span class="n">p8</span><span class="p">:</span><span class="w"> </span><span class="kt">i16</span><span class="p">,</span>
+<span class="w">    </span><span class="n">p9</span><span class="p">:</span><span class="w"> </span><span class="kt">i16</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="c1">// Повертає (температура в сотих °C, t_fine).</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">bmp280_temp</span><span class="p">(</span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Bmp280Calib</span><span class="p">,</span><span class="w"> </span><span class="n">adc_t</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="p">(</span><span class="kt">i32</span><span class="p">,</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">bmp280_pressure</span><span class="p">(</span><span class="n">c</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Bmp280Calib</span><span class="p">,</span><span class="w"> </span><span class="n">adc_p</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">,</span><span class="w"> </span><span class="n">t_fine</span><span class="p">:</span><span class="w"> </span><span class="kt">i32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mi">0</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">|</span><span class="n">ok</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[OK]   {name}"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[FAIL] {name}"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">failed</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">};</span>
+
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">RMC</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"$GNRMC,083559.00,A,5027.00600,N,03031.40400,E,0.052,,291126,,,A*63"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">nmea_checksum_ok</span><span class="p">(</span><span class="s">"$GPGGA,123519,4807.038,N,01131.000,E,1,08,0.9,545.4,M,46.9,M,,*47"</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"1: класичний GGA *47"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">nmea_checksum_ok</span><span class="p">(</span><span class="n">RMC</span><span class="p">),</span><span class="w"> </span><span class="s">"1: GNRMC *63"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">nmea_checksum_ok</span><span class="p">(</span><span class="o">&amp;</span><span class="n">RMC</span><span class="p">.</span><span class="n">replace</span><span class="p">(</span><span class="s">"*63"</span><span class="p">,</span><span class="w"> </span><span class="s">"*64"</span><span class="p">)),</span><span class="w"> </span><span class="s">"1: зіпсована сума"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="o">!</span><span class="n">nmea_checksum_ok</span><span class="p">(</span><span class="o">&amp;</span><span class="n">RMC</span><span class="p">.</span><span class="n">replace</span><span class="p">(</span><span class="s">"5027.006"</span><span class="p">,</span><span class="w"> </span><span class="s">"5027.007"</span><span class="p">)),</span>
+<span class="w">        </span><span class="s">"1: зіпсований символ даних"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">nmea_checksum_ok</span><span class="p">(</span><span class="s">"GNRMC,083559.00*63"</span><span class="p">),</span><span class="w"> </span><span class="s">"1: немає '$'"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">nmea_checksum_ok</span><span class="p">(</span><span class="s">"$GNRMC,083559.00"</span><span class="p">),</span><span class="w"> </span><span class="s">"1: немає '*'"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">nmea_checksum_ok</span><span class="p">(</span><span class="s">""</span><span class="p">),</span><span class="w"> </span><span class="s">"1: порожній рядок"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">nmea_to_e7</span><span class="p">(</span><span class="s">"5027.00600"</span><span class="p">,</span><span class="w"> </span><span class="s">"N"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">504_501_000</span><span class="p">,</span><span class="w"> </span><span class="s">"2: широта Києва"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">nmea_to_e7</span><span class="p">(</span><span class="s">"03031.40400"</span><span class="p">,</span><span class="w"> </span><span class="s">"E"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">305_234_000</span><span class="p">,</span><span class="w"> </span><span class="s">"2: довгота Києва"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">nmea_to_e7</span><span class="p">(</span><span class="s">"3352.12800"</span><span class="p">,</span><span class="w"> </span><span class="s">"S"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="o">-</span><span class="mi">338_688_000</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"2: південна півкуля - мінус"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">nmea_to_e7</span><span class="p">(</span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="s">"N"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"2: порожньо -&gt; 0"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">parse_rmc</span><span class="p">(</span><span class="n">RMC</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="fm">matches!</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="nb">Some</span><span class="p">((</span><span class="mi">504_501_000</span><span class="p">,</span><span class="w"> </span><span class="mi">305_234_000</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">))),</span><span class="w"> </span><span class="s">"3: координати з RMC"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">r</span><span class="p">.</span><span class="n">is_some_and</span><span class="p">(</span><span class="o">|</span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">kmh</span><span class="p">)</span><span class="o">|</span><span class="w"> </span><span class="n">near</span><span class="p">(</span><span class="n">kmh</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0963</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-3</span><span class="p">)),</span>
+<span class="w">        </span><span class="s">"3: 0.052 вузла = 0.096 км/год"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">parse_rmc</span><span class="p">(</span><span class="s">"$GNRMC,083600.00,V,,,,,,,291126,,,N*61"</span><span class="p">).</span><span class="n">is_none</span><span class="p">(),</span>
+<span class="w">        </span><span class="s">"3: статус V (немає фіксу) -&gt; None"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">parse_rmc</span><span class="p">(</span><span class="o">&amp;</span><span class="n">RMC</span><span class="p">.</span><span class="n">replace</span><span class="p">(</span><span class="s">"*63"</span><span class="p">,</span><span class="w"> </span><span class="s">"*00"</span><span class="p">)).</span><span class="n">is_none</span><span class="p">(),</span>
+<span class="w">        </span><span class="s">"3: погана сума -&gt; None"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">parse_rmc</span><span class="p">(</span><span class="s">"$GNGGA,083559.00,5027.00600,N,03031.40400,E,1,09,0.95,179.3,M,27.1,M,,*4A"</span><span class="p">).</span><span class="n">is_none</span><span class="p">(),</span>
+<span class="w">        </span><span class="s">"3: це GGA, а не RMC -&gt; None"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">roll</span><span class="p">,</span><span class="w"> </span><span class="n">pitch</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">accel_angles</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">near</span><span class="p">(</span><span class="n">roll</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-6</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">near</span><span class="p">(</span><span class="n">pitch</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-6</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"4: лежить рівно -&gt; 0, 0"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">accel_angles</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">).</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mf">90.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-6</span><span class="p">),</span><span class="w"> </span><span class="s">"4: на боці -&gt; крен 90"</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">roll</span><span class="p">,</span><span class="w"> </span><span class="n">pitch</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">accel_angles</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.866_025_4</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">near</span><span class="p">(</span><span class="n">pitch</span><span class="p">,</span><span class="w"> </span><span class="mf">30.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">near</span><span class="p">(</span><span class="n">roll</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-6</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"4: ніс угору на 30 градусів"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">near</span><span class="p">(</span><span class="n">altitude_from_pressure</span><span class="p">(</span><span class="mf">1013.25</span><span class="p">,</span><span class="w"> </span><span class="mf">1013.25</span><span class="p">),</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-9</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"5: той самий тиск -&gt; 0 м"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">near</span><span class="p">(</span><span class="n">altitude_from_pressure</span><span class="p">(</span><span class="mf">1001.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1013.25</span><span class="p">),</span><span class="w"> </span><span class="mf">102.49</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"5: мінус 12.25 гПа ~ +102 м"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">near</span><span class="p">(</span><span class="n">altitude_from_pressure</span><span class="p">(</span><span class="mf">89900.0</span><span class="p">,</span><span class="w"> </span><span class="mf">101_325.0</span><span class="p">),</span><span class="w"> </span><span class="mf">997.8</span><span class="p">,</span><span class="w"> </span><span class="mf">0.5</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"5: у Па: ~1 км"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">altitude_from_pressure</span><span class="p">(</span><span class="mf">1000.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="s">"5: p0 = 0 -&gt; 0"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">heading_deg</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">),</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-9</span><span class="p">),</span><span class="w"> </span><span class="s">"6: x вперед -&gt; 0"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">heading_deg</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">),</span><span class="w"> </span><span class="mf">90.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-9</span><span class="p">),</span><span class="w"> </span><span class="s">"6: 90"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">heading_deg</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">),</span><span class="w"> </span><span class="mf">270.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-9</span><span class="p">),</span><span class="w"> </span><span class="s">"6: -90 -&gt; 270"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">heading_deg</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">0.01</span><span class="p">,</span><span class="w"> </span><span class="mf">8.0</span><span class="p">),</span><span class="w"> </span><span class="mf">7.427</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01</span><span class="p">),</span><span class="w"> </span><span class="s">"6: схилення +8"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">near</span><span class="p">(</span><span class="n">heading_deg</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">8.0</span><span class="p">),</span><span class="w"> </span><span class="mf">352.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-9</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"6: від'ємний результат загортається"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// Приклад з даташиту Bosch BMP280: коефіцієнти і сирі значення -&gt; 25.08 °C, ~100653 Па</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">cal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Bmp280Calib</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">t1</span><span class="p">:</span><span class="w"> </span><span class="mi">27504</span><span class="p">,</span>
+<span class="w">        </span><span class="n">t2</span><span class="p">:</span><span class="w"> </span><span class="mi">26435</span><span class="p">,</span>
+<span class="w">        </span><span class="n">t3</span><span class="p">:</span><span class="w"> </span><span class="o">-</span><span class="mi">1000</span><span class="p">,</span>
+<span class="w">        </span><span class="n">p1</span><span class="p">:</span><span class="w"> </span><span class="mi">36477</span><span class="p">,</span>
+<span class="w">        </span><span class="n">p2</span><span class="p">:</span><span class="w"> </span><span class="o">-</span><span class="mi">10685</span><span class="p">,</span>
+<span class="w">        </span><span class="n">p3</span><span class="p">:</span><span class="w"> </span><span class="mi">3024</span><span class="p">,</span>
+<span class="w">        </span><span class="n">p4</span><span class="p">:</span><span class="w"> </span><span class="mi">2855</span><span class="p">,</span>
+<span class="w">        </span><span class="n">p5</span><span class="p">:</span><span class="w"> </span><span class="mi">140</span><span class="p">,</span>
+<span class="w">        </span><span class="n">p6</span><span class="p">:</span><span class="w"> </span><span class="o">-</span><span class="mi">7</span><span class="p">,</span>
+<span class="w">        </span><span class="n">p7</span><span class="p">:</span><span class="w"> </span><span class="mi">15500</span><span class="p">,</span>
+<span class="w">        </span><span class="n">p8</span><span class="p">:</span><span class="w"> </span><span class="o">-</span><span class="mi">14600</span><span class="p">,</span>
+<span class="w">        </span><span class="n">p9</span><span class="p">:</span><span class="w"> </span><span class="mi">6000</span><span class="p">,</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">t</span><span class="p">,</span><span class="w"> </span><span class="n">t_fine</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bmp280_temp</span><span class="p">(</span><span class="o">&amp;</span><span class="n">cal</span><span class="p">,</span><span class="w"> </span><span class="mi">519_888</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">t</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">2508</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">t_fine</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">128_422</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"7: температура 25.08 °C, t_fine = 128422"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">bmp280_pressure</span><span class="p">(</span><span class="o">&amp;</span><span class="n">cal</span><span class="p">,</span><span class="w"> </span><span class="mi">415_148</span><span class="p">,</span><span class="w"> </span><span class="n">t_fine</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">25_767_233</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"7: тиск 25767233 / 256 = 100653.25 Па (Q24.8)"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">zero</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Bmp280Calib</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">p1</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">..</span><span class="n">cal</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">bmp280_pressure</span><span class="p">(</span><span class="o">&amp;</span><span class="n">zero</span><span class="p">,</span><span class="w"> </span><span class="mi">415_148</span><span class="p">,</span><span class="w"> </span><span class="n">t_fine</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"7: P1 = 0 -&gt; захист від ділення на нуль"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Усе зроблено!"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Ще є над чим попрацювати: {failed}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">std</span><span class="p">::</span><span class="n">process</span><span class="p">::</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
 </code></pre></div>
+</details>
 
 </section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
 <table>
@@ -424,48 +685,44 @@ IMU крен    0.4 тангаж   -1.2 gz   -0.3 °/с | BARO 24.81 °C 100734 
 <tr>
 <td>Байти MPU-6050 склали молодшим першим</td>
 <td>Значення «стрибають» хаотично</td>
-<td>MPU — старший першим, QMC5883L — молодший першим</td>
+<td>MPU — <code>i16::from_be_bytes</code>, QMC5883L — <code>from_le_bytes</code></td>
 </tr>
 <tr>
-<td>Без <code>(int16_t)</code> при складанні байтів</td>
+<td><code>u16::from_be_bytes</code> замість <code>i16</code></td>
 <td>Від'ємні прискорення стали 65000+</td>
-<td>Приведи до <code>int16_t</code></td>
+<td>Знаковий тип <code>i16</code></td>
 </tr>
 <tr>
-<td>Неправильні знакові типи калібрування BMP280 (<code>dig_T2</code> як <code>uint16_t</code>)</td>
+<td>Неправильні знакові типи калібрування BMP280 (<code>dig_T2</code> як <code>u16</code>)</td>
 <td>Температура/тиск безглузді</td>
-<td>T1 і P1 — <code>uint16_t</code>, решта — <code>int16_t</code></td>
+<td>T1 і P1 — <code>u16</code>, решта — <code>i16</code></td>
 </tr>
 <tr>
-<td><code>&lt;&lt;</code> від'ємних чисел у компенсації</td>
-<td>Невизначена поведінка (на іншому компіляторі — інший результат)</td>
-<td>Множення на 2ⁿ</td>
+<td><code>f32::atan2</code> у <code>no_std</code></td>
+<td><code>error[E0599]: no method named atan2 found for type f32</code></td>
+<td><code>libm::atan2f</code></td>
 </tr>
 <tr>
-<td><code>strtok</code> для NMEA</td>
-<td>Порожні поля «зникають», номери полів зсуваються</td>
-<td>Розрізати вручну по комах</td>
+<td><code>f64</code> у прошивці</td>
+<td>Повільно (програмна емуляція на M4F)</td>
+<td><code>f32</code> і <code>libm::*f</code></td>
 </tr>
 <tr>
-<td>Не перезапускати прийом у <code>HAL_UART_ErrorCallback</code></td>
-<td>Після першої перешкоди GPS «мовчить» назавжди</td>
-<td>Знову <code>HAL_UART_Receive_IT</code></td>
+<td>Буфер <code>BufferedUart</code> замалий</td>
+<td>Байти GPS губляться під час довгої роботи задачі</td>
+<td>512 байтів для 9600 бод</td>
 </tr>
 <tr>
-<td><code>double</code> і <code>atan2</code> у прошивці</td>
-<td>Повільно (програмна емуляція)</td>
-<td><code>float</code>, <code>atan2f</code>, <code>sqrtf</code>, <code>powf</code></td>
-</tr>
-<tr>
-<td><code>%f</code> у <code>printf</code> без <code>-u _printf_float</code></td>
-<td>Порожнє місце замість числа</td>
-<td>Прапорець у <code>build_flags</code></td>
+<td>Драйвер, що «з'їв» шину (<code>fn new(i2c: I2c)</code>)</td>
+<td>Другий датчик на тій самій шині не створиш</td>
+<td>Передавати <code>&amp;mut i2c</code> у виклики або <code>embedded-hal-bus</code></td>
 </tr>
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Файл: <code>code/lesson10/exercises.c</code>. Додатково на платі: додай у вивід температуру з MPU-6050
-(<code>r.temp / 340.0f + 36.53f</code>) і порівняй з температурою BMP280.</p>
+<p>Файл: <code>code/lesson10/exercises.rs</code>. Додатково на платі: додай у вивід температуру з MPU-6050
+(<code>f32::from(r.temp) / 340.0 + 36.53</code>) і порівняй з температурою BMP280. І ще одна: допиши в
+<code>drivers</code> тест для <code>math::heading_deg</code> з від'ємним схиленням і переконайся, що <code>cargo test</code> його бачить.</p>
 <table>
 <thead>
 <tr>
@@ -529,22 +786,23 @@ IMU крен    0.4 тангаж   -1.2 gz   -0.3 °/с | BARO 24.81 °C 100734 
 <details><summary>Відповідь</summary>Ні: абсолютна висота з тиску залежить від погоди. Дрон рахує висоту відносно тиску в точці зльоту — там вона 0.</details>
 
 <ol start="4">
-<li>Чому прийом GPS переведено на переривання, а не опитування?</li>
+<li>Чому драйвер <code>drivers::bmp280</code> можна протестувати на ПК, хоча він читає регістри по I2C?</li>
 </ol>
-<details><summary>Відповідь</summary>Апаратний буфер UART — один байт. Поки головний цикл читає I2C або друкує, байти GPS губляться. Переривання забирає кожен байт одразу в кільцевий буфер, а main обробляє їх, коли має час.</details>
+<details><summary>Відповідь</summary>Він залежить не від embassy, а від трейту `embedded_hal::i2c::I2c`. У тестах замість справжньої шини підставляється `FakeI2c` — структура з масивом «регістрів», що реалізує той самий трейт.</details>
 
 <ol start="5">
-<li>Чому кільцевий буфер між перериванням і main працює без <code>__disable_irq()</code>?</li>
+<li>Чому кільцевий буфер між перериванням і задачею працює без критичної секції на кожен байт?</li>
 </ol>
-<details><summary>Відповідь</summary>Переривання змінює лише `head`, main — лише `tail`, обидва індекси `volatile`, а запис 32-бітного числа на Cortex-M атомарний. Кожен бачить узгоджений стан, якщо індекс оновлюється після запису даних.</details>
+<details><summary>Відповідь</summary>Переривання змінює лише індекс «голови», задача — лише «хвіст», а запис 32-бітного індексу на Cortex-M атомарний. Кожен бачить узгоджений стан, якщо індекс оновлюється після запису даних.</details>
 
 </section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
 <ul>
 <li>Драйвер датчика = прочитати ID → налаштувати регістри → читати сирі байти → перерахувати у фізичні величини.</li>
+<li>Драйвер на трейтах <code>embedded-hal</code> не залежить від чипа і тестується на ПК (<code>cargo test</code> з імітацією шини).</li>
 <li>MPU-6050: 0x75 = 0x68, розбудити 0x6B, 14 байтів з 0x3B, big-endian; ±2 g = 16384 / g.</li>
 <li>BMP280: 0xD0 = 0x58, калібрування 0x88..0x9F, цілочисельні формули Bosch; висота — відносно старту.</li>
-<li>QMC5883L 0x0D, little-endian; курс = atan2(y, x) + схилення, лише горизонтально.</li>
-<li>GPS: NMEA з контрольною сумою, поля — вручну; UART по перериванню → кільцевий буфер → парсер у main.</li>
+<li>QMC5883L 0x0D, little-endian; курс = atan2(y, x) + схилення, лише горизонтально; у <code>no_std</code> — <code>libm</code>.</li>
+<li>GPS: NMEA з контрольною сумою, поля — <code>split(',')</code>; <code>BufferedUart</code> (переривання → кільцевий буфер) → парсер у задачі.</li>
 </ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="09_protokoly_uart_i2c_spi.html">← Урок 9. Протоколи UART, I2C, SPI: підключення датчиків</a><a class="next" href="11_pamyat.html">Урок 11. Пам&#x27;ять на мікроконтролері: Flash, RAM, стек →</a></nav>
   </main>
   <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>

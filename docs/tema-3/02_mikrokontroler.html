@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Урок 2. Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB · Embedded Dev C</title>
+<title>Урок 2. Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB · Embedded Dev Rust</title>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/code.css">
 <link rel="stylesheet" href="../assets/runner.css">
@@ -13,12 +13,12 @@
 <a class="skip-link" href="#main">До змісту</a>
 <header class="topbar">
   <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
-  <a class="brand" href="../index.html">Embedded Dev C</a>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
   <div class="progress-mini" aria-live="polite"></div>
   <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
 </header>
 <div class="layout">
-  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_elektronika.html"><span class="nav-num">1</span><span class="nav-name">Електроніка для програміста: напруга, струм, резистор, макетна плата, мультиметр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_mikrokontroler.html" aria-current="page"><span class="nav-num">2</span><span class="nav-name">Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_platformio.html"><span class="nav-num">3</span><span class="nav-name">Середовище PlatformIO, serial monitor, перша прошивка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_gpio.html"><span class="nav-num">4</span><span class="nav-name">GPIO: світлодіод, кнопка, усунення дребезгу</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_taimery_shim.html"><span class="nav-num">5</span><span class="nav-name">Таймери та ШІМ (PWM): яскравість, сервопривід, мотор через ESC</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_acp.html"><span class="nav-num">6</span><span class="nav-name">АЦП (ADC): вимірювання напруги батареї, потенціометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_pereryvannya.html"><span class="nav-num">7</span><span class="nav-name">Переривання та неблокуючий код (замість HAL_Delay)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_registry.html"><span class="nav-num">8</span><span class="nav-name">Регістри мікроконтролера, бітові операції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_protokoly_uart_i2c_spi.html"><span class="nav-num">9</span><span class="nav-name">Протоколи UART, I2C, SPI: підключення датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_datchyky.html"><span class="nav-num">10</span><span class="nav-name">Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pamyat.html"><span class="nav-num">11</span><span class="nav-name">Пам&#x27;ять на мікроконтролері: Flash, RAM, стек</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_freertos.html"><span class="nav-num">12</span><span class="nav-name">Основи RTOS (FreeRTOS): задачі, черги, пріоритети</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_nadiynist.html"><span class="nav-num">13</span><span class="nav-name">Надійність: watchdog, обробка збоїв, логування</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_mini_proekt_telemetriya.html"><span class="nav-num">14</span><span class="nav-name">Міні-проєкт: телеметрійний модуль (датчики → UART → ПК)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на C</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_elektronika.html"><span class="nav-num">1</span><span class="nav-name">Електроніка для програміста: напруга, струм, резистор, макетна плата, мультиметр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_mikrokontroler.html" aria-current="page"><span class="nav-num">2</span><span class="nav-name">Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_probe_rs.html"><span class="nav-num">3</span><span class="nav-name">Cargo і probe-rs: крос-компіляція, логи defmt, перша прошивка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_gpio.html"><span class="nav-num">4</span><span class="nav-name">GPIO: світлодіод, кнопка, усунення дребезгу</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_taimery_shim.html"><span class="nav-num">5</span><span class="nav-name">Таймери та ШІМ (PWM): яскравість, сервопривід, мотор через ESC</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_acp.html"><span class="nav-num">6</span><span class="nav-name">АЦП (ADC): вимірювання напруги батареї, потенціометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_pereryvannya.html"><span class="nav-num">7</span><span class="nav-name">Переривання та неблокуючий код (замість блокуючих затримок)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_registry.html"><span class="nav-num">8</span><span class="nav-name">Регістри мікроконтролера, бітові операції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_protokoly_uart_i2c_spi.html"><span class="nav-num">9</span><span class="nav-name">Протоколи UART, I2C, SPI: підключення датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_datchyky.html"><span class="nav-num">10</span><span class="nav-name">Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pamyat.html"><span class="nav-num">11</span><span class="nav-name">Пам&#x27;ять на мікроконтролері: Flash, RAM, стек</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_embassy_zadachi.html"><span class="nav-num">12</span><span class="nav-name">Багатозадачність: задачі embassy, черги, пріоритети</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_nadiynist.html"><span class="nav-num">13</span><span class="nav-name">Надійність: watchdog, обробка збоїв, логування</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_mini_proekt_telemetriya.html"><span class="nav-num">14</span><span class="nav-name">Міні-проєкт: телеметрійний модуль (датчики → UART → ПК)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
   <main id="main" class="content">
     <p class="crumbs"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><h1><span class="lesson-num">Урок 2</span> Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB</h1><p class="lesson-meta">Тема 3 · аудиторія 2 год · самостійно 3 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-3-embedded/code/lesson02" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-3-embedded/02_mikrokontroler.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
 <ul>
@@ -26,13 +26,15 @@
 <li>Порівняємо три популярні плати: Nucleo-F446RE, ESP32, Arduino Uno — і чому курс обрав STM32.</li>
 <li>Розберемо розпіновку Nucleo-F446RE: роз'єми Arduino D0–D15 / A0–A5 і «справжні» імена пінів PA5, PC13...</li>
 <li>Дізнаємося, що таке вбудований ST-LINK і як плата прошивається через один USB-кабель.</li>
-<li>Подивимося, як виглядає програма на C для мікроконтролера: <code>main()</code>, що ніколи не завершується.</li>
+<li>Подивимося, як виглядає програма на Rust для мікроконтролера: <code>#![no_std]</code>, <code>#![no_main]</code> і <code>main</code>,
+  що ніколи не завершується.</li>
 </ul>
 </section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
 <p>Польотний контролер дрона — це плата з мікроконтролером STM32 (F4, F7 або H7), на якій працює
 ArduPilot чи Betaflight. Наша навчальна Nucleo-F446RE — «родичка» контролерів класу F4: те саме ядро
 Cortex-M4 з апаратною плаваючою комою, ті самі таймери, UART, I2C, SPI, АЦП. ArduPilot для STM32
-теж написаний поверх низькорівневих драйверів ST (через ChibiOS). Усе, що вивчиш на Nucleo, напряму
+теж написаний поверх низькорівневих драйверів ST (через ChibiOS), а Rust-прошивки на embassy працюють
+на тих самих чипах. Усе, що вивчиш на Nucleo, напряму
 переноситься на реальне залізо дронів.</p>
 </section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
 <h3 id="компютер-на-одному-чипі">Комп'ютер на одному чипі</h3>
@@ -86,32 +88,39 @@ Cortex-M4 з апаратною плаваючою комою, ті самі т�
 </tr>
 </tbody>
 </table>
-<p>Головні відмінності від ПК: <strong>немає операційної системи</strong> (або є крихітна RTOS — <a href="12_freertos.html">урок 12</a>),
+<p>Головні відмінності від ПК: <strong>немає операційної системи</strong> (або є крихітна RTOS чи async-виконавець — <a href="12_embassy_zadachi.html">урок 12</a>),
 <strong>немає екрана й клавіатури</strong> (спілкуємося через UART — «послідовний порт»), <strong>пам'яті в тисячі разів
 менше</strong>, зате МК стартує за мілісекунди, споживає міліампери і реагує на подію за мікросекунди.</p>
 <p>Кожен периферійний блок за замовчуванням <strong>вимкнений</strong> — на нього не подано тактовий сигнал, щоб
 економити енергію. Перше, що робить будь-яка прошивка перед роботою з блоком, — вмикає його
-тактування (у HAL це макроси <code>__HAL_RCC_GPIOA_CLK_ENABLE()</code> тощо). Забув — блок «мертвий».</p>
-<h3 id="програма-на-c-для-мікроконтролера">Програма на C для мікроконтролера</h3>
+тактування. У embassy це робить сам драйвер: <code>Output::new(p.PA5, ...)</code> вмикає тактування порту A.
+Коли пишеш у регістри напряму (<a href="08_registry.html">урок 8</a>), біт у <code>RCC.AHB1ENR</code> вмикаєш сам. Забув — блок «мертвий».</p>
+<h3 id="програма-на-rust-для-мікроконтролера">Програма на Rust для мікроконтролера</h3>
 <p>Прошивка (firmware) — скомпільована програма, записана у Flash. Після подачі живлення МК виконує
-невеликий стартовий код (startup), який копіює початкові значення змінних у RAM, обнуляє решту і
-викликає твою <code>main()</code>. На ПК <code>main()</code> завершується і повертає код виходу. На МК виходити <strong>нікуди</strong>,
-тому <code>main()</code> має вічний цикл:</p>
-<div class="hl"><pre><span></span><code class="language-c"><span class="cp">#include</span><span class="w"> </span><span class="cpf">"board.h"</span><span class="w">          </span><span class="cm">/* HAL + наша обв'язка плати (урок 3, 4) */</span>
+невеликий стартовий код (startup, його дає крейт <code>cortex-m-rt</code>), який копіює початкові значення
+змінних у RAM, обнуляє решту і викликає твою <code>main</code>. На ПК <code>main</code> завершується і повертає код виходу.
+На МК виходити <strong>нікуди</strong>, тому <code>main</code> має тип <code>-&gt; !</code> («ніколи не повертається») і вічний цикл:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="cp">#![no_std]</span><span class="w">                   </span><span class="c1">// без стандартної бібліотеки: немає ОС, файлів, println! (тема 1, урок 19)</span>
+<span class="cp">#![no_main]</span><span class="w">                  </span><span class="c1">// точку входу дає cortex-m-rt, а не звичайний main</span>
 
-<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">board_init</span><span class="p">();</span><span class="w">           </span><span class="cm">/* один раз: тактування, консоль */</span>
-<span class="w">    </span><span class="cm">/* ... налаштування периферії ... */</span>
-<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(;;)</span><span class="w"> </span><span class="p">{</span><span class="w">              </span><span class="cm">/* «вічний» цикл: робота прошивки */</span>
-<span class="w">        </span><span class="cm">/* опитати датчики, обробити, надіслати */</span>
+<span class="k">use</span><span class="w"> </span><span class="n">firmware</span><span class="p">::</span><span class="n">board</span><span class="p">;</span><span class="w">         </span><span class="c1">// наша обв'язка плати (урок 3)</span>
+<span class="k">use</span><span class="w"> </span><span class="p">{</span><span class="n">defmt_rtt</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">panic_probe</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">_</span><span class="p">};</span><span class="w">   </span><span class="c1">// логи через ST-LINK і обробник паніки</span>
+
+<span class="cp">#[cortex_m_rt::entry]</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="o">!</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">board</span><span class="p">::</span><span class="n">init</span><span class="p">();</span><span class="w">   </span><span class="c1">// один раз: тактування, доступ до периферії</span>
+<span class="w">    </span><span class="c1">// ... налаштування периферії ...</span>
+<span class="w">    </span><span class="k">loop</span><span class="w"> </span><span class="p">{</span><span class="w">                   </span><span class="c1">// «вічний» цикл: робота прошивки</span>
+<span class="w">        </span><span class="c1">// опитати датчики, обробити, надіслати</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
 
-<p>Пишемо на C з бібліотекою <strong>STM32 HAL</strong> (Hardware Abstraction Layer) від виробника — компанії ST.
-HAL дає функції на кшталт <code>HAL_GPIO_WritePin()</code>, <code>HAL_UART_Transmit()</code>, <code>HAL_Delay()</code> і приховує
-десятки регістрів кожного блоку. Пакет HAL для серії F4 називається <strong>STM32CubeF4</strong>.</p>
+<p>Пишемо на Rust з фреймворком <strong>embassy</strong>. Його крейт <code>embassy-stm32</code> — це HAL (Hardware Abstraction
+Layer): типи на кшталт <code>Output</code>, <code>Uart</code>, <code>I2c</code> з методами <code>set_high()</code>, <code>write()</code>, <code>read()</code> приховують
+десятки регістрів кожного блоку. Під HAL лежить PAC (<code>embassy_stm32::pac</code>) — регістри чипа, згенеровані
+з опису від ST. Поряд з embassy є й класичні HAL-крейти (<code>stm32f4xx-hal</code>); у C-світі те саме робить
+бібліотека ST HAL (пакет STM32CubeF4).</p>
 <h3 id="порівняння-трьох-плат">Порівняння трьох плат</h3>
 <table>
 <thead>
@@ -190,6 +199,12 @@ HAL дає функції на кшталт <code>HAL_GPIO_WritePin()</code>, <c
 <td>avr-libc (C)</td>
 </tr>
 <tr>
+<td>Rust</td>
+<td><code>embassy-stm32</code>, <code>stm32f4xx-hal</code></td>
+<td><code>esp-hal</code> (підтримує Espressif)</td>
+<td><code>avr-hal</code></td>
+</tr>
+<tr>
 <td>Де в дронах</td>
 <td>польотні контролери (F4/F7/H7)</td>
 <td>телеметрія, Wi-Fi-міст</td>
@@ -216,7 +231,8 @@ HAL дає функції на кшталт <code>HAL_GPIO_WritePin()</code>, <c
 
 <h3 id="як-називаються-піни">Як називаються піни</h3><div class="widget" data-widget="t3-nucleo-pins"><noscript>Інтерактивний приклад потребує JavaScript.</noscript></div>
 <p>У STM32 піни згруповані в <strong>порти</strong> A, B, C... по 16 пінів (0–15): <code>PA5</code> = порт A, пін 5.
-У HAL пін задається двома речами — портом і маскою: <code>GPIOA</code> і <code>GPIO_PIN_5</code> (маска <code>1 &lt;&lt; 5</code> = <code>0x0020</code>).
+У embassy кожен пін — окреме поле структури периферії: <code>p.PA5</code>, <code>p.PC13</code>. У регістрах пін задається
+двома речами — портом і маскою: <code>GPIOA</code> і <code>1 &lt;&lt; 5</code> = <code>0x0020</code> (<a href="08_registry.html">урок 8</a>).
 На роз'ємах Arduino ті самі піни мають «ардуїнівські» імена — їх зручно шукати на платі, але в коді
 пишемо лише STM32-імена.</p>
 <table>
@@ -337,9 +353,11 @@ HAL дає функції на кшталт <code>HAL_GPIO_WritePin()</code>, <c
 <h3 id="вбудований-st-link-один-кабель-три-функції">Вбудований ST-LINK: один кабель — три функції</h3>
 <p>Верхня частина плати — окремий мікроконтролер-програматор ST-LINK. Через один USB-кабель він дає:</p>
 <ol>
-<li><strong>Прошивку і налагодження</strong> (SWD) — PlatformIO заливає програму у Flash основного МК.</li>
+<li><strong>Прошивку і налагодження</strong> (SWD) — <code>probe-rs</code> заливає програму у Flash основного МК. Тим самим
+   каналом (RTT) ідуть логи <code>defmt</code> — <code>probe-rs</code> друкує їх у терміналі (<a href="03_probe_rs.html">урок 3</a>).</li>
 <li><strong>Віртуальний COM-порт</strong> (VCP) — USART2 (PA2/PA3) основного МК з'являється на ПК як
-   <code>/dev/ttyACM0</code> (Linux), <code>/dev/cu.usbmodemXXXX</code> (macOS), <code>COM5</code> (Windows). Сюди йде наш <code>printf</code>.</li>
+   <code>/dev/ttyACM0</code> (Linux), <code>/dev/cu.usbmodemXXXX</code> (macOS), <code>COM5</code> (Windows). Сюди прошивка може писати
+   текст через UART (<a href="09_protokoly_uart_i2c_spi.html">урок 9</a>).</li>
 <li><strong>Флешку</strong> <code>NODE_F446RE</code> — можна просто перетягнути на неї файл <code>firmware.bin</code>, і плата прошиється.</li>
 </ol>
 <p>Тому для Nucleo окремий USB-UART адаптер не потрібен. Адаптер CP2102 знадобиться пізніше
@@ -348,14 +366,14 @@ HAL дає функції на кшталт <code>HAL_GPIO_WritePin()</code>, <c
 <p>Індикатори: LD3 (PWR) світиться — на плату подано живлення; LD1 (COM) — двоколірний,
 блимає під час прошивки та обміну з ПК.</p>
 </section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
-<p>Проєкт: <code>code/lesson02/</code> — прошивка друкує «паспорт» чипа. Як встановити PlatformIO і прошити —
-детально в <a href="03_platformio.html">уроці 3</a>; тут лише подивись на код і, якщо PlatformIO вже стоїть,
-запусти:</p>
-<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/lesson02
-pio<span class="w"> </span>run<span class="w"> </span>-t<span class="w"> </span>upload<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pio<span class="w"> </span>device<span class="w"> </span>monitor
+<p>Прошивки всіх уроків теми лежать в одному Cargo-проєкті <code>code/firmware/</code>: урок 2 — це
+<code>examples/lesson02_info.rs</code>, він друкує «паспорт» чипа. Як встановити <code>probe-rs</code> і прошити — детально
+в <a href="03_probe_rs.html">уроці 3</a>; тут лише подивись на код і, якщо <code>probe-rs</code> вже стоїть, запусти:</p>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/firmware
+cargo<span class="w"> </span>run<span class="w"> </span>--release<span class="w"> </span>--example<span class="w"> </span>lesson02_info
 </code></pre></div>
 
-<p>Що читає програма (<code>src/main.c</code>):</p>
+<p>Що читає програма:</p>
 <table>
 <thead>
 <tr>
@@ -367,186 +385,186 @@ pio<span class="w"> </span>run<span class="w"> </span>-t<span class="w"> </span>
 <tbody>
 <tr>
 <td>Частота ядра</td>
-<td>змінна CMSIS <code>SystemCoreClock</code></td>
-<td><code>SystemCoreClock / 1000000</code></td>
+<td>наше налаштування тактування</td>
+<td><code>board::SYSCLK_HZ / 1_000_000</code></td>
 </tr>
 <tr>
 <td>Обсяг Flash</td>
-<td>заводський запис за адресою <code>0x1FFF7A22</code></td>
-<td><code>*(const volatile uint16_t *)FLASHSIZE_BASE</code></td>
+<td>заводський запис за адресою <code>0x1FFF_7A22</code></td>
+<td><code>read_volatile(0x1FFF_7A22 as *const u16)</code></td>
 </tr>
 <tr>
 <td>Модель чипа</td>
 <td>регістр налагоджувального блоку</td>
-<td><code>DBGMCU-&gt;IDCODE &amp; 0xFFF</code> (0x421 = F446)</td>
+<td><code>pac::DBGMCU.idcode().read().dev_id()</code> (0x421 = F446)</td>
 </tr>
 <tr>
 <td>Унікальний номер</td>
 <td>96 бітів за адресою <code>UID_BASE</code></td>
-<td>три слова <code>uint32_t</code></td>
+<td><code>embassy_stm32::uid::uid_hex()</code></td>
 </tr>
 </tbody>
 </table>
-<p>Звернення <code>*(const volatile uint16_t *)FLASHSIZE_BASE</code> — це вказівник з <a href="../tema-1/10_vkazivnyky_i_pamyat.html">теми 1</a>,
-тільки адреса тепер не змінної, а комірки всередині чипа. <code>volatile</code> каже компілятору: «читай щоразу
-з пам'яті, не вигадуй».</p>
-<p><strong>Що маєш побачити:</strong> LD2 блимає раз на секунду, а в моніторі приблизно таке:</p>
-<div class="hl"><pre><span></span><code class="language-text">=== Nucleo-F446RE ===
-Частота ядра, МГц: 84
-Flash, КБ: 512
-DEV_ID: 0x421
-UID: 003F0045 3436510A 31383732
-Проходів циклу за секунду: 4199327
-Проходів циклу за секунду: 4199325
+<p><code>read_volatile</code> за сирим вказівником — це <code>unsafe</code> з <a href="../tema-1/19_unsafe_ffi_makrosy.html">теми 1, урок 19</a>,
+тільки адреса тепер не змінної, а комірки всередині чипа. Volatile каже компілятору: «читай щоразу
+з пам'яті, не вигадуй». Через PAC той самий регістр DBGMCU читається вже без <code>unsafe</code>.</p>
+<p><strong>Що маєш побачити</strong> (очікуваний вивід: плату ми не запускали під час підготовки курсу — точні числа
+в тебе будуть свої): LD2 блимає раз на секунду, а <code>probe-rs</code> друкує приблизно таке:</p>
+<div class="hl"><pre><span></span><code class="language-text">0.000000 [INFO ] === Nucleo-F446RE ===
+0.000000 [INFO ] Частота ядра, МГц: 84
+0.000000 [INFO ] Flash, КБ: 512
+0.000000 [INFO ] DEV_ID: 0x421
+0.000000 [INFO ] UID: 003F00453436510A31383732
+1.000000 [INFO ] Проходів циклу за секунду: ...
+2.000000 [INFO ] Проходів циклу за секунду: ...
 </code></pre></div>
 
-<p>UID у кожної плати свій. Кількість проходів залежить від версії компілятора й оптимізації — головне,
-що це <strong>мільйони разів за секунду</strong>: порожній цикл на 84 МГц обертається дуже швидко.
-(Плату ми не запускали під час підготовки курсу — точні числа в тебе будуть свої.)</p>
+<p>Число зліва — час від старту в секундах (його додає <code>defmt</code>). UID у кожної плати свій. Кількість
+проходів залежить від версії компілятора й оптимізації — головне, що це <strong>сотні тисяч чи мільйони разів
+за секунду</strong>: навіть цикл, що щоразу читає таймер, на 84 МГц обертається дуже швидко.</p>
 <p>Вправи на ПК:</p>
 <div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/lesson02
-gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>exercises.c<span class="w"> </span>-o<span class="w"> </span>exercises<span class="w"> </span>-lm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
-</code></pre></div><details class="run-example"><summary>Повний код <code>exercises.c</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-c"><span class="cm">/*</span>
-<span class="cm"> * Тема 3, урок 2. Вправи: такт процесора, пам'ять, розпіновка Nucleo-F446RE.</span>
-<span class="cm"> * Плата не потрібна: це логіка embedded-коду, яку перевіряємо на ПК.</span>
-<span class="cm"> * Збірка: gcc -std=c11 -Wall -Wextra exercises.c -o exercises -lm &amp;&amp; ./exercises</span>
-<span class="cm"> * Заміни заглушки з TODO на код, поки не побачиш «Усе зроблено!».</span>
-<span class="cm"> */</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;math.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdbool.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stddef.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdint.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+</code></pre></div><details class="run-example"><summary>Повний код <code>exercises.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Тема 3, урок 2. Вправи: такти, пам'ять мікроконтролера, імена пінів Nucleo.</span>
+<span class="c1">// Збірка: rustc --edition 2024 exercises.rs &amp;&amp; ./exercises</span>
+<span class="c1">// Заміни заглушки з TODO на код, поки не побачиш "Усе зроблено!".</span>
+<span class="cp">#![allow(unused)]</span>
 
-<span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">g_failed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-
-<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">check</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">ok</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">name</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ok</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"[OK]   %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
-<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"[FAIL] %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
-<span class="w">        </span><span class="n">g_failed</span><span class="o">++</span><span class="p">;</span>
-<span class="w">    </span><span class="p">}</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">near</span><span class="p">(</span><span class="n">a</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">b</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">,</span><span class="w"> </span><span class="n">eps</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">).</span><span class="n">abs</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">eps</span>
 <span class="p">}</span>
 
-<span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">near</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">eps</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">fabs</span><span class="p">(</span><span class="n">a</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">eps</span><span class="p">;</span>
+<span class="c1">// Вправа 1 (★): тривалість одного такту в наносекундах.</span>
+<span class="c1">// 1 секунда = 1 000 000 000 нс. Такт = 1e9 / частота_Гц. Якщо частота &lt;= 0 - поверни 0.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">cycle_ns</span><span class="p">(</span><span class="n">freq_hz</span><span class="p">:</span><span class="w"> </span><span class="kt">f64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="o">-</span><span class="mf">1.0</span>
 <span class="p">}</span>
 
-<span class="cm">/* Вправа 1 (★): тривалість одного такту в наносекундах.</span>
-<span class="cm">   1 секунда = 1 000 000 000 нс. Такт = 1e9 / частота_Гц. Якщо частота &lt;= 0 — поверни 0. */</span>
-<span class="k">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">cycle_ns</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">freq_hz</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="cm">/* TODO */</span>
-<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">freq_hz</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mf">-1.0</span><span class="p">;</span>
+<span class="c1">// Вправа 2 (★): скільки тактів процесор робить за period_ms мілісекунд.</span>
+<span class="c1">// Увага: хвилина на 180 МГц - 10.8 мільярда, у 32 біти не влазить, тому результат u64.</span>
+<span class="c1">// Підказка: u64::from(period_ms) - перетворення без втрат.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">cycles_in</span><span class="p">(</span><span class="n">freq_hz</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="p">,</span><span class="w"> </span><span class="n">period_ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mi">0</span>
 <span class="p">}</span>
 
-<span class="cm">/* Вправа 2 (★): скільки тактів процесор робить за period_ms мілісекунд.</span>
-<span class="cm">   Увага: хвилина на 180 МГц — 10.8 мільярда, у 32 біти не влазить, тому результат uint64_t. */</span>
-<span class="k">static</span><span class="w"> </span><span class="kt">uint64_t</span><span class="w"> </span><span class="nf">cycles_in</span><span class="p">(</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">freq_hz</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">period_ms</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="cm">/* TODO */</span>
-<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">freq_hz</span><span class="p">;</span>
-<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">period_ms</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="c1">// Вправа 3 (★★): відсоток використаної пам'яті (як у звіті cargo size / probe-rs), 0..100+.</span>
+<span class="c1">// used і total - у байтах. Якщо total == 0 - поверни 0.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">usage_percent</span><span class="p">(</span><span class="n">used</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">total</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">f64</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="o">-</span><span class="mf">1.0</span>
 <span class="p">}</span>
 
-<span class="cm">/* Вправа 3 (★★): відсоток використаної пам'яті (як у звіті PlatformIO), 0..100+.</span>
-<span class="cm">   used і total — у байтах. Якщо total == 0 — поверни 0. */</span>
-<span class="k">static</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">usage_percent</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">used</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">total</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="cm">/* TODO */</span>
-<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">used</span><span class="p">;</span>
-<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">total</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mf">-1.0</span><span class="p">;</span>
+<span class="c1">// Вправа 4 (★★): чи влізе прошивка в мікроконтролер.</span>
+<span class="c1">// Flash і RAM задані в кілобайтах (1 КБ = 1024 байти). Поверни true, якщо</span>
+<span class="c1">// flash_used &lt;= flash_kb * 1024 І ram_used &lt;= ram_kb * 1024.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">firmware_fits</span><span class="p">(</span><span class="n">flash_used</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">ram_used</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">flash_kb</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">ram_kb</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="kc">false</span>
 <span class="p">}</span>
 
-<span class="cm">/* Вправа 4 (★★): чи влізе прошивка в мікроконтролер.</span>
-<span class="cm">   Flash і RAM задані в кілобайтах (1 КБ = 1024 байти). Поверни true, якщо</span>
-<span class="cm">   flash_used &lt;= flash_kb * 1024 І ram_used &lt;= ram_kb * 1024. */</span>
-<span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">firmware_fits</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">flash_used</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">ram_used</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">flash_kb</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">ram_kb</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="cm">/* TODO */</span>
-<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">flash_used</span><span class="p">;</span>
-<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">ram_used</span><span class="p">;</span>
-<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">flash_kb</span><span class="p">;</span>
-<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">ram_kb</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
+<span class="c1">// Вправа 5 (★★★): Arduino-назва піна Nucleo-F446RE -&gt; справжній пін STM32.</span>
+<span class="c1">// D2=PA10 D3=PB3 D4=PB5 D5=PB4 D6=PB10 D7=PA8 D8=PA9 D9=PC7</span>
+<span class="c1">// D10=PB6 D11=PA7 D12=PA6 D13=PA5 D14=PB9 D15=PB8 A0=PA0 A1=PA1 A2=PA4 A3=PB0 A4=PC1 A5=PC0.</span>
+<span class="c1">// D0 і D1 зайняті ST-LINK (USART2) - для них, як і для невідомих назв, поверни "?".</span>
+<span class="c1">// Підказка: match по рядку або масив пар [("D2", "PA10"), ...] + .iter().find().</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">nucleo_pin</span><span class="p">(</span><span class="n">arduino_name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="nb">static</span><span class="w"> </span><span class="kt">str</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="s">""</span>
 <span class="p">}</span>
 
-<span class="cm">/* Вправа 5 (★★★): Arduino-назва піна Nucleo-F446RE -&gt; справжній пін STM32 (рядок).</span>
-<span class="cm">   D2=PA10 D3=PB3 D4=PB5 D5=PB4 D6=PB10 D7=PA8 D8=PA9 D9=PC7</span>
-<span class="cm">   D10=PB6 D11=PA7 D12=PA6 D13=PA5 D14=PB9 D15=PB8 A0=PA0 A1=PA1 A2=PA4 A3=PB0 A4=PC1 A5=PC0.</span>
-<span class="cm">   D0 і D1 зайняті ST-LINK (USART2) — для них, як і для невідомих назв, поверни "?".</span>
-<span class="cm">   Підказка: два масиви однакової довжини (назви і піни) + strcmp у циклі. */</span>
-<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="nf">nucleo_pin</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">arduino_name</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="cm">/* TODO */</span>
-<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">arduino_name</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="s">""</span><span class="p">;</span>
+<span class="c1">// Вправа 6 (★★): у регістрах GPIO (урок 8) пін задається ДВОМА речами: портом (GPIOA, GPIOB...)</span>
+<span class="c1">// і маскою 1 &lt;&lt; n (пін 5 = 0x0020). Розбери рядок "PA5" / "PC13" на (буква порту 'A'..'H', маска).</span>
+<span class="c1">// Номер 0..15. Поверни None, якщо формат неправильний: не 'P', буква поза A..H,</span>
+<span class="c1">// немає цифр, номер &gt; 15 або після цифр щось є.</span>
+<span class="c1">// Підказка: name.strip_prefix('P'), chars().next(), &amp;rest[1..].parse::&lt;u8&gt;().</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">pin_mask</span><span class="p">(</span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="p">(</span><span class="kt">char</span><span class="p">,</span><span class="w"> </span><span class="kt">u16</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="nb">Some</span><span class="p">((</span><span class="sc">'?'</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span>
 <span class="p">}</span>
 
-<span class="cm">/* Вправа 6 (★★): у HAL пін задається ДВОМА речами: портом (GPIOA, GPIOB...) і маскою</span>
-<span class="cm">   GPIO_PIN_n = 1 &lt;&lt; n (GPIO_PIN_5 = 0x0020). Розбери рядок "PA5" / "PC13":</span>
-<span class="cm">   *port = буква порту ('A'..'H'), *mask = 1 &lt;&lt; номер. Номер 0..15.</span>
-<span class="cm">   Поверни false (і нічого не записуй), якщо формат неправильний: не 'P', буква поза A..H,</span>
-<span class="cm">   немає цифр, номер &gt; 15 або після цифр щось є. */</span>
-<span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">hal_pin</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">port</span><span class="p">,</span><span class="w"> </span><span class="kt">uint16_t</span><span class="w"> </span><span class="o">*</span><span class="n">mask</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="cm">/* TODO */</span>
-<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">name</span><span class="p">;</span>
-<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">port</span><span class="p">;</span>
-<span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">mask</span><span class="p">;</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span>
-<span class="p">}</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">|</span><span class="n">ok</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[OK]   {name}"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[FAIL] {name}"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">failed</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">};</span>
 
-<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">cycle_ns</span><span class="p">(</span><span class="mf">84e6</span><span class="p">),</span><span class="w"> </span><span class="mf">11.905</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-3</span><span class="p">),</span><span class="w"> </span><span class="s">"1: такт на 84 МГц (наша частота) ~ 11.9 нс"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">cycle_ns</span><span class="p">(</span><span class="mf">180e6</span><span class="p">),</span><span class="w"> </span><span class="mf">5.5556</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-3</span><span class="p">),</span><span class="w"> </span><span class="s">"1: такт на 180 МГц (максимум F446) ~ 5.56 нс"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">cycle_ns</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="s">"1: частота 0 -&gt; 0"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">near</span><span class="p">(</span><span class="n">cycle_ns</span><span class="p">(</span><span class="mf">84e6</span><span class="p">),</span><span class="w"> </span><span class="mf">11.905</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-3</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"1: такт на 84 МГц (наша частота) ~ 11.9 нс"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">near</span><span class="p">(</span><span class="n">cycle_ns</span><span class="p">(</span><span class="mf">180e6</span><span class="p">),</span><span class="w"> </span><span class="mf">5.5556</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-3</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"1: такт на 180 МГц (максимум F446) ~ 5.56 нс"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">cycle_ns</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="s">"1: частота 0 -&gt; 0"</span><span class="p">);</span>
 
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">cycles_in</span><span class="p">(</span><span class="mi">84000000ULL</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">84000ULL</span><span class="p">,</span><span class="w"> </span><span class="s">"2: 84 МГц за 1 мс = 84 000 тактів"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">cycles_in</span><span class="p">(</span><span class="mi">16000000ULL</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">16000000ULL</span><span class="p">,</span><span class="w"> </span><span class="s">"2: 16 МГц за 1 с"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">cycles_in</span><span class="p">(</span><span class="mi">180000000ULL</span><span class="p">,</span><span class="w"> </span><span class="mi">60000</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">10800000000ULL</span><span class="p">,</span><span class="w"> </span><span class="s">"2: хвилина на 180 МГц (не влазить у 32 біти!)"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">cycles_in</span><span class="p">(</span><span class="mi">84_000_000</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">84_000</span><span class="p">,</span><span class="w"> </span><span class="s">"2: 84 МГц за 1 мс = 84 000 тактів"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">cycles_in</span><span class="p">(</span><span class="mi">16_000_000</span><span class="p">,</span><span class="w"> </span><span class="mi">1000</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">16_000_000</span><span class="p">,</span><span class="w"> </span><span class="s">"2: 16 МГц за 1 с"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">cycles_in</span><span class="p">(</span><span class="mi">180_000_000</span><span class="p">,</span><span class="w"> </span><span class="mi">60_000</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">10_800_000_000</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"2: хвилина на 180 МГц (не влазить у 32 біти!)"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
 
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">usage_percent</span><span class="p">(</span><span class="mi">26214</span><span class="p">,</span><span class="w"> </span><span class="mi">524288</span><span class="p">),</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01</span><span class="p">),</span><span class="w"> </span><span class="s">"3: 26214 з 512 КБ Flash ~ 5%"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">near</span><span class="p">(</span><span class="n">usage_percent</span><span class="p">(</span><span class="mi">2048</span><span class="p">,</span><span class="w"> </span><span class="mi">2048</span><span class="p">),</span><span class="w"> </span><span class="mf">100.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-9</span><span class="p">),</span><span class="w"> </span><span class="s">"3: Arduino Uno: 2 КБ з 2 КБ = 100%"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">near</span><span class="p">(</span><span class="n">usage_percent</span><span class="p">(</span><span class="mi">26214</span><span class="p">,</span><span class="w"> </span><span class="mi">524288</span><span class="p">),</span><span class="w"> </span><span class="mf">5.0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.01</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"3: 26214 з 512 КБ Flash ~ 5%"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">near</span><span class="p">(</span><span class="n">usage_percent</span><span class="p">(</span><span class="mi">2048</span><span class="p">,</span><span class="w"> </span><span class="mi">2048</span><span class="p">),</span><span class="w"> </span><span class="mf">100.0</span><span class="p">,</span><span class="w"> </span><span class="mf">1e-9</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"3: Arduino Uno: 2 КБ з 2 КБ = 100%"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
 <span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">usage_percent</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="s">"3: total 0 -&gt; 0"</span><span class="p">);</span>
 
 <span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">firmware_fits</span><span class="p">(</span><span class="mi">30000</span><span class="p">,</span><span class="w"> </span><span class="mi">3000</span><span class="p">,</span><span class="w"> </span><span class="mi">512</span><span class="p">,</span><span class="w"> </span><span class="mi">128</span><span class="p">),</span><span class="w"> </span><span class="s">"4: маленька прошивка в F446"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">firmware_fits</span><span class="p">(</span><span class="mi">30000</span><span class="p">,</span><span class="w"> </span><span class="mi">3000</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span><span class="w"> </span><span class="s">"4: та сама прошивка в Arduino Uno — RAM не вистачить"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">firmware_fits</span><span class="p">(</span><span class="mi">512U</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024U</span><span class="p">,</span><span class="w"> </span><span class="mi">128U</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024U</span><span class="p">,</span><span class="w"> </span><span class="mi">512</span><span class="p">,</span><span class="w"> </span><span class="mi">128</span><span class="p">),</span><span class="w"> </span><span class="s">"4: рівно впритул — влазить"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">firmware_fits</span><span class="p">(</span><span class="mi">512U</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024U</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1U</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">512</span><span class="p">,</span><span class="w"> </span><span class="mi">128</span><span class="p">),</span><span class="w"> </span><span class="s">"4: на 1 байт більше Flash — ні"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="o">!</span><span class="n">firmware_fits</span><span class="p">(</span><span class="mi">30000</span><span class="p">,</span><span class="w"> </span><span class="mi">3000</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"4: та сама прошивка в Arduino Uno - RAM не вистачить"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">firmware_fits</span><span class="p">(</span><span class="mi">512</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">,</span><span class="w"> </span><span class="mi">128</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="p">,</span><span class="w"> </span><span class="mi">512</span><span class="p">,</span><span class="w"> </span><span class="mi">128</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"4: рівно впритул - влазить"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="o">!</span><span class="n">firmware_fits</span><span class="p">(</span><span class="mi">512</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">1024</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">512</span><span class="p">,</span><span class="w"> </span><span class="mi">128</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"4: на 1 байт більше Flash - ні"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
 
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">strcmp</span><span class="p">(</span><span class="n">nucleo_pin</span><span class="p">(</span><span class="s">"D13"</span><span class="p">),</span><span class="w"> </span><span class="s">"PA5"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"5: D13 = PA5 (світлодіод LD2)"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">strcmp</span><span class="p">(</span><span class="n">nucleo_pin</span><span class="p">(</span><span class="s">"D14"</span><span class="p">),</span><span class="w"> </span><span class="s">"PB9"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"5: D14 = PB9 (I2C SDA)"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">strcmp</span><span class="p">(</span><span class="n">nucleo_pin</span><span class="p">(</span><span class="s">"A0"</span><span class="p">),</span><span class="w"> </span><span class="s">"PA0"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"5: A0 = PA0"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">strcmp</span><span class="p">(</span><span class="n">nucleo_pin</span><span class="p">(</span><span class="s">"D2"</span><span class="p">),</span><span class="w"> </span><span class="s">"PA10"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"5: D2 = PA10"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">strcmp</span><span class="p">(</span><span class="n">nucleo_pin</span><span class="p">(</span><span class="s">"D0"</span><span class="p">),</span><span class="w"> </span><span class="s">"?"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"5: D0 — зайнятий ST-LINK, '?'"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">strcmp</span><span class="p">(</span><span class="n">nucleo_pin</span><span class="p">(</span><span class="s">"X7"</span><span class="p">),</span><span class="w"> </span><span class="s">"?"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"5: невідома назва -&gt; '?'"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">nucleo_pin</span><span class="p">(</span><span class="s">"D13"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"PA5"</span><span class="p">,</span><span class="w"> </span><span class="s">"5: D13 = PA5 (світлодіод LD2)"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">nucleo_pin</span><span class="p">(</span><span class="s">"D14"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"PB9"</span><span class="p">,</span><span class="w"> </span><span class="s">"5: D14 = PB9 (I2C SDA)"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">nucleo_pin</span><span class="p">(</span><span class="s">"A0"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"PA0"</span><span class="p">,</span><span class="w"> </span><span class="s">"5: A0 = PA0"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">nucleo_pin</span><span class="p">(</span><span class="s">"D2"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"PA10"</span><span class="p">,</span><span class="w"> </span><span class="s">"5: D2 = PA10"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">nucleo_pin</span><span class="p">(</span><span class="s">"D0"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"?"</span><span class="p">,</span><span class="w"> </span><span class="s">"5: D0 - зайнятий ST-LINK, '?'"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">nucleo_pin</span><span class="p">(</span><span class="s">"X7"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"?"</span><span class="p">,</span><span class="w"> </span><span class="s">"5: невідома назва -&gt; '?'"</span><span class="p">);</span>
 
-<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'-'</span><span class="p">;</span>
-<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">mask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">hal_pin</span><span class="p">(</span><span class="s">"PA5"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">port</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mask</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">port</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'A'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">mask</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x0020</span><span class="p">,</span><span class="w"> </span><span class="s">"6: PA5 -&gt; GPIOA, GPIO_PIN_5 = 0x0020"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">hal_pin</span><span class="p">(</span><span class="s">"PC13"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">port</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mask</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">port</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'C'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">mask</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x2000</span><span class="p">,</span><span class="w"> </span><span class="s">"6: PC13 -&gt; GPIOC, 0x2000 (кнопка B1)"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">hal_pin</span><span class="p">(</span><span class="s">"PB0"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">port</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mask</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">port</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'B'</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">mask</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mh">0x0001</span><span class="p">,</span><span class="w"> </span><span class="s">"6: PB0 -&gt; 0x0001"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'-'</span><span class="p">;</span>
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">hal_pin</span><span class="p">(</span><span class="s">"PA16"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">port</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mask</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">port</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'-'</span><span class="p">,</span><span class="w"> </span><span class="s">"6: PA16 — такого піна немає"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">hal_pin</span><span class="p">(</span><span class="s">"D13"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">port</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mask</span><span class="p">),</span><span class="w"> </span><span class="s">"6: Arduino-назва — не формат STM32"</span><span class="p">);</span>
-<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="o">!</span><span class="n">hal_pin</span><span class="p">(</span><span class="s">"PZ1"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">port</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mask</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">hal_pin</span><span class="p">(</span><span class="s">"PA"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">port</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mask</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">hal_pin</span><span class="p">(</span><span class="s">"PA5x"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">port</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mask</span><span class="p">),</span>
-<span class="w">          </span><span class="s">"6: інші помилки формату"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">pin_mask</span><span class="p">(</span><span class="s">"PA5"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">Some</span><span class="p">((</span><span class="sc">'A'</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0020</span><span class="p">)),</span><span class="w"> </span><span class="s">"6: PA5 -&gt; GPIOA, маска 0x0020"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">pin_mask</span><span class="p">(</span><span class="s">"PC13"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">Some</span><span class="p">((</span><span class="sc">'C'</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2000</span><span class="p">)),</span>
+<span class="w">        </span><span class="s">"6: PC13 -&gt; GPIOC, 0x2000 (кнопка B1)"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">pin_mask</span><span class="p">(</span><span class="s">"PB0"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">Some</span><span class="p">((</span><span class="sc">'B'</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0001</span><span class="p">)),</span><span class="w"> </span><span class="s">"6: PB0 -&gt; 0x0001"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">pin_mask</span><span class="p">(</span><span class="s">"PA16"</span><span class="p">).</span><span class="n">is_none</span><span class="p">(),</span><span class="w"> </span><span class="s">"6: PA16 - такого піна немає"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">pin_mask</span><span class="p">(</span><span class="s">"D13"</span><span class="p">).</span><span class="n">is_none</span><span class="p">(),</span><span class="w"> </span><span class="s">"6: Arduino-назва - не формат STM32"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">pin_mask</span><span class="p">(</span><span class="s">"PZ1"</span><span class="p">).</span><span class="n">is_none</span><span class="p">()</span>
+<span class="w">            </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">pin_mask</span><span class="p">(</span><span class="s">"PA"</span><span class="p">).</span><span class="n">is_none</span><span class="p">()</span>
+<span class="w">            </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">pin_mask</span><span class="p">(</span><span class="s">"PA5x"</span><span class="p">).</span><span class="n">is_none</span><span class="p">()</span>
+<span class="w">            </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">pin_mask</span><span class="p">(</span><span class="s">"PA+5"</span><span class="p">).</span><span class="n">is_none</span><span class="p">(),</span>
+<span class="w">        </span><span class="s">"6: інші помилки формату"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
 
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">g_failed</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Усе зроблено!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Усе зроблено!"</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Ще є над чим попрацювати: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">g_failed</span><span class="p">);</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Ще є над чим попрацювати: {failed}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">std</span><span class="p">::</span><span class="n">process</span><span class="p">::</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
-<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">g_failed</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
 </details>
@@ -564,7 +582,7 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 <tr>
 <td>Плутати D13 і PA13</td>
 <td>PA13 — лінія прошивки SWD; якщо її переналаштувати, плата перестане прошиватися</td>
-<td>У коді пиши лише <code>GPIOA</code>/<code>GPIO_PIN_5</code>; не чіпай PA13/PA14</td>
+<td>У коді пиши лише STM32-імена (<code>p.PA5</code>); не чіпай PA13/PA14</td>
 </tr>
 <tr>
 <td>Підключати схему до D0/D1</td>
@@ -572,9 +590,9 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 <td>Використовуй D2–D15</td>
 </tr>
 <tr>
-<td>Забути увімкнути тактування порту</td>
-<td><code>HAL_GPIO_Init</code> «не працює», пін мовчить</td>
-<td><code>__HAL_RCC_GPIOx_CLK_ENABLE()</code> перед налаштуванням</td>
+<td>Писати в регістри GPIO, не увімкнувши тактування порту (урок 8)</td>
+<td>запис «не працює», пін мовчить</td>
+<td>біт порту в <code>RCC.AHB1ENR</code>; драйвери embassy вмикають його самі</td>
 </tr>
 <tr>
 <td>USB-кабель «тільки для заряджання»</td>
@@ -594,7 +612,7 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 </tbody>
 </table>
 </section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
-<p>Файл: <code>code/lesson02/exercises.c</code>.</p>
+<p>Файл: <code>code/lesson02/exercises.rs</code>.</p>
 <table>
 <thead>
 <tr>
@@ -611,7 +629,7 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 </tr>
 <tr>
 <td>2</td>
-<td>Скільки тактів за заданий час (<code>uint64_t</code>)</td>
+<td>Скільки тактів за заданий час (<code>u64</code>)</td>
 <td>★</td>
 </tr>
 <tr>
@@ -631,7 +649,7 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 </tr>
 <tr>
 <td>6</td>
-<td>Розібрати «PC13» на порт і маску <code>GPIO_PIN_x</code></td>
+<td>Розібрати «PC13» на порт і маску <code>1 &lt;&lt; n</code></td>
 <td>★★</td>
 </tr>
 </tbody>
@@ -648,12 +666,12 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 <details><summary>Відповідь</summary>84. Саме тому МК встигає зробити багато роботи між двома імпульсами датчика.</details>
 
 <ol start="3">
-<li>Що таке <code>PC13</code> на Nucleo і як він поводиться? Як його записати в HAL?</li>
+<li>Що таке <code>PC13</code> на Nucleo і як він поводиться? Як його взяти в embassy?</li>
 </ol>
-<details><summary>Відповідь</summary>Пін 13 порту C, до нього підключена синя кнопка B1 (USER). Ненатиснута — HIGH, натиснута — LOW. У HAL: порт `GPIOC`, маска `GPIO_PIN_13`.</details>
+<details><summary>Відповідь</summary>Пін 13 порту C, до нього підключена синя кнопка B1 (USER). Ненатиснута — HIGH, натиснута — LOW. У embassy: поле `p.PC13`; у регістрах — порт `GPIOC`, маска `1 << 13`.</details>
 
 <ol start="4">
-<li>Чому <code>main()</code> у прошивці містить <code>for (;;)</code>?</li>
+<li>Чому <code>main</code> у прошивці має тип <code>-&gt; !</code> і містить <code>loop</code>?</li>
 </ol>
 <details><summary>Відповідь</summary>На мікроконтролері немає операційної системи, якій можна повернути керування. Прошивка працює, поки є живлення, тому головна робота крутиться у вічному циклі.</details>
 
@@ -664,12 +682,13 @@ gcc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </spa
 
 </section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
 <ul>
-<li>Мікроконтролер = ядро + Flash + RAM + периферія в одному чипі, без ОС; <code>main()</code> ніколи не виходить.</li>
+<li>Мікроконтролер = ядро + Flash + RAM + периферія в одному чипі, без ОС; <code>main</code> ніколи не виходить (<code>-&gt; !</code>).</li>
 <li>STM32F446RE: Cortex-M4F, до 180 МГц (у курсі 84 МГц), 512 КБ Flash, 128 КБ RAM, логіка 3.3 В.</li>
-<li>Пишемо на C з бібліотекою ST HAL (STM32CubeF4); периферію спершу треба «увімкнути» тактуванням.</li>
-<li>Піни мають два імені: Arduino (D13) і STM32 (PA5 = <code>GPIOA</code> + <code>GPIO_PIN_5</code>); LD2 = PA5, B1 = PC13.</li>
-<li>Вбудований ST-LINK: прошивка + віртуальний COM-порт + флешка через один USB.</li>
-</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="01_elektronika.html">← Урок 1. Електроніка для програміста: напруга, струм, резистор, макетна плата, мультиметр</a><a class="next" href="03_platformio.html">Урок 3. Середовище PlatformIO, serial monitor, перша прошивка →</a></nav>
+<li>Пишемо на Rust з embassy (<code>#![no_std]</code>, <code>#![no_main]</code>); периферію спершу треба «увімкнути» тактуванням —
+  драйвери embassy роблять це самі.</li>
+<li>Піни мають два імені: Arduino (D13) і STM32 (PA5 = <code>p.PA5</code>, у регістрах <code>GPIOA</code> + <code>1 &lt;&lt; 5</code>); LD2 = PA5, B1 = PC13.</li>
+<li>Вбудований ST-LINK: прошивка і логи <code>defmt</code> + віртуальний COM-порт + флешка через один USB.</li>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="01_elektronika.html">← Урок 1. Електроніка для програміста: напруга, струм, резистор, макетна плата, мультиметр</a><a class="next" href="03_probe_rs.html">Урок 3. Cargo і probe-rs: крос-компіляція, логи defmt, перша прошивка →</a></nav>
   </main>
   <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
 </div>

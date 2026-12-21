@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Урок 3. Cargo і probe-rs: крос-компіляція, логи defmt, перша прошивка · Embedded Dev Rust</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/code.css">
+<link rel="stylesheet" href="../assets/runner.css">
+<script>try{var t=localStorage.getItem('edc-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">До змісту</a>
+<header class="topbar">
+  <button class="nav-toggle" aria-label="Меню" aria-expanded="false">☰</button>
+  <a class="brand" href="../index.html">Embedded Dev Rust</a>
+  <div class="progress-mini" aria-live="polite"></div>
+  <button class="theme-toggle" aria-label="Світла / темна тема">◐</button>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Уроки"><p class="nav-topic"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><ol class="nav-lessons"><li data-lesson="01"><a href="01_elektronika.html"><span class="nav-num">1</span><span class="nav-name">Електроніка для програміста: напруга, струм, резистор, макетна плата, мультиметр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="02"><a href="02_mikrokontroler.html"><span class="nav-num">2</span><span class="nav-name">Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="03"><a href="03_probe_rs.html" aria-current="page"><span class="nav-num">3</span><span class="nav-name">Cargo і probe-rs: крос-компіляція, логи defmt, перша прошивка</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="04"><a href="04_gpio.html"><span class="nav-num">4</span><span class="nav-name">GPIO: світлодіод, кнопка, усунення дребезгу</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="05"><a href="05_taimery_shim.html"><span class="nav-num">5</span><span class="nav-name">Таймери та ШІМ (PWM): яскравість, сервопривід, мотор через ESC</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="06"><a href="06_acp.html"><span class="nav-num">6</span><span class="nav-name">АЦП (ADC): вимірювання напруги батареї, потенціометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="07"><a href="07_pereryvannya.html"><span class="nav-num">7</span><span class="nav-name">Переривання та неблокуючий код (замість блокуючих затримок)</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="08"><a href="08_registry.html"><span class="nav-num">8</span><span class="nav-name">Регістри мікроконтролера, бітові операції</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="09"><a href="09_protokoly_uart_i2c_spi.html"><span class="nav-num">9</span><span class="nav-name">Протоколи UART, I2C, SPI: підключення датчиків</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="10"><a href="10_datchyky.html"><span class="nav-num">10</span><span class="nav-name">Датчики: IMU (акселерометр, гіроскоп), барометр, GPS, магнітометр</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="11"><a href="11_pamyat.html"><span class="nav-num">11</span><span class="nav-name">Пам&#x27;ять на мікроконтролері: Flash, RAM, стек</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="12"><a href="12_embassy_zadachi.html"><span class="nav-num">12</span><span class="nav-name">Багатозадачність: задачі embassy, черги, пріоритети</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="13"><a href="13_nadiynist.html"><span class="nav-num">13</span><span class="nav-name">Надійність: watchdog, обробка збоїв, логування</span><span class="nav-done" aria-hidden="true"></span></a></li><li data-lesson="14"><a href="14_mini_proekt_telemetriya.html"><span class="nav-num">14</span><span class="nav-name">Міні-проєкт: телеметрійний модуль (датчики → UART → ПК)</span><span class="nav-done" aria-hidden="true"></span></a></li></ol><p class="nav-other">Інші теми</p><ul class="nav-topics"><li><a href="../tema-1/index.html">Тема 1. Основи програмування на Rust</a></li><li><a href="../tema-2/index.html">Тема 2. Алгоритми, структури даних і математика</a></li><li><a href="../tema-4/index.html">Тема 4. MilTech системи: автопілот, дрони, симуляція</a></li><li><a href="../tema-5/index.html">Тема 5. Мережі та інструменти інженера</a></li><li><a href="../pisochnytsia.html">Пісочниця C (компілятор у браузері)</a></li></ul></nav>
+  <main id="main" class="content">
+    <p class="crumbs"><a href="index.html">Тема 3. Embedded-розробка на мікроконтролерах</a></p><h1><span class="lesson-num">Урок 3</span> Cargo і probe-rs: крос-компіляція, логи defmt, перша прошивка</h1><p class="lesson-meta">Тема 3 · аудиторія 2 год · самостійно 3 год · <a href="https://github.com/Vovchick4/embedded-dev-cpp/tree/main/tema-3-embedded/code/lesson03" target="_blank" rel="noopener">Код уроку на GitHub</a> · <a href="https://github.com/Vovchick4/embedded-dev-cpp/blob/main/tema-3-embedded/03_probe_rs.md" target="_blank" rel="noopener">Markdown-версія</a></p><section class="lesson-section sec-goals"><h2 id="що-вивчимо">Що вивчимо</h2>
+<ul>
+<li>Встановимо ціль <code>thumbv7em-none-eabihf</code> і <code>probe-rs</code> на Windows, macOS і Linux (і розберемося з WSL).</li>
+<li>Розберемо проєкт прошивки: <code>Cargo.toml</code>, <code>.cargo/config.toml</code>, <code>src/lib.rs</code>, <code>examples/</code>.</li>
+<li>Зрозуміємо обов'язкові деталі будь-якої Rust-прошивки: <code>#![no_std]</code>, <code>#![no_main]</code>, точка входу,
+  обробник паніки, скрипт лінкера <code>link.x</code>.</li>
+<li>Налаштуємо тактування 84 МГц і час <code>embassy-time</code>.</li>
+<li>Виведемо логи через <code>defmt</code> і побачимо першу прошивку: блимання світлодіодом і повідомлення.</li>
+</ul>
+</section><section class="lesson-section "><h2 id="навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</h2>
+<p>Збірка прошивки — це крос-компіляція: компілятор працює на ПК, а код виконуватиметься на
+ARM-процесорі плати. <code>rustup</code> встановлює стандартну бібліотеку <code>core</code> для ARM, Cargo завантажує
+<code>embassy-stm32</code> з crates.io, а <code>probe-rs</code> прошиває плату і показує логи. Те, що ми сьогодні
+налаштовуємо (ціль збірки, тактування, системний час, логи), є в КОЖНІЙ прошивці STM32 — і в
+польотному контролері теж. Логи — головний інструмент налагодження: так само на стенді читають логи
+автопілота.</p>
+</section><section class="lesson-section "><h2 id="теорія">Теорія</h2>
+<h3 id="інструменти">Інструменти</h3>
+<table>
+<thead>
+<tr>
+<th>Що</th>
+<th>Команда</th>
+<th>Що робить</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rustup</code></td>
+<td><code>rustup target add thumbv7em-none-eabihf</code></td>
+<td>один раз: <code>core</code> для Cortex-M4F з апаратним float</td>
+</tr>
+<tr>
+<td>Cargo</td>
+<td><code>cargo build --release --example lesson03_blinky</code></td>
+<td>компілює прошивку</td>
+</tr>
+<tr>
+<td>Cargo + probe-rs</td>
+<td><code>cargo run --release --example lesson03_blinky</code></td>
+<td>компілює, записує у Flash і показує логи <code>defmt</code></td>
+</tr>
+<tr>
+<td>probe-rs</td>
+<td><code>probe-rs list</code></td>
+<td>які програматори (ST-LINK) підключені</td>
+</tr>
+<tr>
+<td>Cargo</td>
+<td><code>cargo clean</code></td>
+<td>видаляє зібрані файли (<code>target/</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Ціль <code>thumbv7em-none-eabihf</code> читається так: набір інструкцій Thumb, ядро ARMv7E-M (Cortex-M4/M7),
+<code>none</code> — без операційної системи, <code>eabihf</code> — дробові числа в регістрах FPU. Перша збірка завантажує
+крейти з crates.io і компілює embassy — потрібен інтернет і кілька хвилин.</p>
+<h3 id="встановлення">Встановлення</h3>
+<ol>
+<li>Rust уже встановлений з <a href="../tema-1/02_linux_i_terminal.html">теми 1</a>. Додай ціль:</li>
+</ol>
+<p><code>bash
+   rustup target add thumbv7em-none-eabihf</code></p>
+<ol start="2">
+<li>Встанови <code>probe-rs</code> (інсталятор з офіційного сайту https://probe.rs):</li>
+</ol>
+<p><code>bash
+   curl --proto '=https' --tlsv1.2 -LsSf https://github.com/probe-rs/probe-rs/releases/latest/download/probe-rs-tools-installer.sh | sh</code></p>
+<p>На Windows — у PowerShell: <code>irm https://github.com/probe-rs/probe-rs/releases/latest/download/probe-rs-tools-installer.ps1 | iex</code>.
+3. Підключи Nucleo і перевір: <code>probe-rs list</code> має показати <code>STLink V2-1</code>.
+4. У VS Code вистачить rust-analyzer з теми 1. Щоб він не сварився на <code>no_std</code>, відкривай саме папку
+   <code>tema-3-embedded/code/firmware</code> — там лежить <code>.cargo/config.toml</code> з потрібною ціллю.</p>
+<table>
+<thead>
+<tr>
+<th>Система</th>
+<th>Що зробити додатково</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>macOS</strong></td>
+<td>Нічого. Віртуальний COM-порт плати — <code>/dev/cu.usbmodemXXXX</code>.</td>
+</tr>
+<tr>
+<td><strong>Linux</strong></td>
+<td>Правила udev і група dialout (див. нижче). Порт — <code>/dev/ttyACM0</code>.</td>
+</tr>
+<tr>
+<td><strong>Windows</strong></td>
+<td>Див. розділ «WSL — важливий нюанс». Порт — <code>COM3</code>, <code>COM5</code>...</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Linux: доступ до USB без sudo.</strong> Без цього <code>probe-rs</code> падає з помилкою доступу:</p>
+<div class="hl"><pre><span></span><code class="language-bash">curl<span class="w"> </span>-fsSL<span class="w"> </span>https://probe.rs/files/69-probe-rs.rules<span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/udev/rules.d/69-probe-rs.rules
+sudo<span class="w"> </span>udevadm<span class="w"> </span>control<span class="w"> </span>--reload-rules
+sudo<span class="w"> </span>udevadm<span class="w"> </span>trigger
+sudo<span class="w"> </span>usermod<span class="w"> </span>-a<span class="w"> </span>-G<span class="w"> </span>dialout<span class="w"> </span><span class="nv">$USER</span><span class="w">     </span><span class="c1"># доступ до /dev/ttyACM0 (UART, урок 9)</span>
+</code></pre></div>
+
+<p>Після <code>usermod</code> <strong>вийди з сеансу і зайди знову</strong>, інакше група не застосується. Перевірка: <code>groups</code>.</p>
+<h3 id="wsl-важливий-нюанс">WSL — важливий нюанс</h3>
+<p>У темах 1–2 ти працював у WSL. Але <strong>WSL за замовчуванням не бачить USB-пристроїв</strong>.</p>
+<p><strong>Шлях А (рекомендуємо): Rust і probe-rs у самій Windows.</strong> Встанови <code>rustup</code> для Windows
+(https://rustup.rs, потрібні Visual Studio Build Tools), ціль <code>thumbv7em-none-eabihf</code> і <code>probe-rs</code> з
+PowerShell. Скопіюй репозиторій курсу в папку Windows (наприклад <code>C:\Users\&lt;ім'я&gt;\embedded-dev-c</code> —
+збірка з <code>\\wsl$\...</code> повільна) і запускай <code>cargo run</code> звідти. Якщо Windows не бачить плату — встанови
+драйвер ST-LINK (STSW-LINK009 з st.com). Вправи <code>exercises.rs</code> і далі збираєш у WSL через <code>rustc</code>.</p>
+<p><strong>Шлях Б: прокинути USB у WSL через usbipd-win.</strong> PowerShell від адміністратора (один раз):</p>
+<div class="hl"><pre><span></span><code class="language-powershell"><span class="n">winget</span> <span class="n">install</span> <span class="p">-</span><span class="n">-interactive</span> <span class="p">-</span><span class="o">-exact</span> <span class="n">dorssel</span><span class="p">.</span><span class="n">usbipd-win</span>
+<span class="n">usbipd</span> <span class="n">list</span>                          <span class="c"># знайди "ST-Link Debug..." і його BUSID, наприклад 2-3</span>
+<span class="n">usbipd</span> <span class="n">bind</span> <span class="p">-</span><span class="n">-busid</span> <span class="n">2</span><span class="p">-</span><span class="n">3</span>
+</code></pre></div>
+
+<p>Після кожного підключення плати: <code>usbipd attach --wsl --busid 2-3</code>. У WSL перевір <code>lsusb</code> і
+<code>probe-rs list</code>, далі — ті самі udev-правила і група dialout, що й для Linux.</p>
+<h3 id="структура-проєкту-прошивки">Структура проєкту прошивки</h3>
+<p>Усі прошивки теми — в одному Cargo-проєкті, як у прикладах самого embassy:</p>
+<div class="hl"><pre><span></span><code class="language-text">code/firmware/
+├── Cargo.toml                    &lt;- залежності: embassy-stm32, embassy-time, defmt...
+├── Cargo.lock                    &lt;- точні версії крейтів (комітимо: прошивка має збиратися однаково)
+├── .cargo/config.toml            &lt;- ціль збірки, runner probe-rs, скрипти лінкера
+├── src/
+│   ├── lib.rs                    &lt;- спільний код усіх уроків
+│   └── board.rs                  &lt;- обв'язка плати: тактування 84 МГц
+├── examples/
+│   ├── lesson02_info.rs          &lt;- прошивка уроку 2
+│   ├── lesson03_blinky.rs        &lt;- прошивка цього уроку
+│   └── ...                       &lt;- по одній на урок
+└── target/                       &lt;- створюється автоматично: зібрані файли, НЕ додавай у Git
+</code></pre></div>
+
+<p>Кожен файл у <code>examples/</code> — окрема прошивка зі своїм <code>main</code>; усі вони користуються <code>src/lib.rs</code>.
+Залежності збираються один раз на всі уроки.</p>
+<div class="hl"><pre><span></span><code class="language-toml"><span class="c1"># Cargo.toml (скорочено)</span>
+<span class="k">[dependencies]</span>
+<span class="n">embassy-stm32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"0.6"</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"stm32f446re"</span><span class="p">,</span><span class="w"> </span><span class="s2">"time-driver-any"</span><span class="p">,</span><span class="w"> </span><span class="s2">"memory-x"</span><span class="p">,</span><span class="w"> </span><span class="s2">"exti"</span><span class="p">,</span><span class="w"> </span><span class="s2">"defmt"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="n">embassy-executor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"0.10"</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"platform-cortex-m"</span><span class="p">,</span><span class="w"> </span><span class="s2">"executor-thread"</span><span class="p">,</span><span class="w"> </span><span class="s2">"defmt"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="n">embassy-time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"0.5"</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"tick-hz-32_768"</span><span class="p">,</span><span class="w"> </span><span class="s2">"defmt-timestamp-uptime"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="n">defmt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1"</span>
+<span class="n">defmt-rtt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1"</span>
+<span class="n">panic-probe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"1"</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"print-defmt"</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<p>Фіча <code>stm32f446re</code> каже embassy, який саме чип у нас: від неї залежать назви пінів, таблиця
+переривань і розміри пам'яті (<code>memory-x</code> — згенерувати опис Flash і RAM, <a href="11_pamyat.html">урок 11</a>).
+<code>time-driver-any</code> — дозволити embassy взяти будь-який вільний таймер для системного часу.</p>
+<h3 id="обовязкова-деталь-1-cargoconfigtoml">Обов'язкова деталь 1: <code>.cargo/config.toml</code></h3>
+<div class="hl"><pre><span></span><code class="language-toml"><span class="k">[target.thumbv7em-none-eabihf]</span>
+<span class="n">runner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"probe-rs run --chip STM32F446RETx"</span><span class="w">     </span><span class="c1"># що робить cargo run: прошити і показати логи</span>
+<span class="n">rustflags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"-C"</span><span class="p">,</span><span class="w"> </span><span class="s2">"link-arg=--nmagic"</span><span class="p">,</span><span class="w"> </span><span class="s2">"-C"</span><span class="p">,</span><span class="w"> </span><span class="s2">"link-arg=-Tlink.x"</span><span class="p">,</span><span class="w"> </span><span class="s2">"-C"</span><span class="p">,</span><span class="w"> </span><span class="s2">"link-arg=-Tdefmt.x"</span><span class="p">]</span>
+
+<span class="k">[build]</span>
+<span class="n">target</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"thumbv7em-none-eabihf"</span><span class="w">                  </span><span class="c1"># cargo build у цій папці збирає для ARM</span>
+
+<span class="k">[env]</span>
+<span class="n">DEFMT_LOG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"info"</span><span class="w">                                </span><span class="c1"># рівень логів: trace, debug, info, warn, error</span>
+</code></pre></div>
+
+<p>Без <code>[build] target</code> Cargo збиратиме для твого ПК і впаде на першому ж рядку embassy. <code>link.x</code> —
+скрипт лінкера з крейта <code>cortex-m-rt</code>: таблиця векторів переривань на початку Flash, стек наприкінці
+RAM. <code>defmt.x</code> — розділ для рядків логів. Забудеш <code>-Tlink.x</code> — лінкер попередить
+<code>rust-lld: cannot find entry symbol _start; not setting start address</code>, а прошивка не стартує.</p>
+<h3 id="обовязкова-деталь-2-no-std-точка-входу-паніка">Обов'язкова деталь 2: <code>no_std</code>, точка входу, паніка</h3>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="cp">#![no_std]</span><span class="w">                                   </span><span class="c1">// без std: немає ОС, файлів, потоків</span>
+<span class="cp">#![no_main]</span><span class="w">                                  </span><span class="c1">// звичайного main немає: точку входу дає макрос нижче</span>
+
+<span class="k">use</span><span class="w"> </span><span class="p">{</span><span class="n">defmt_rtt</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">panic_probe</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">_</span><span class="p">};</span><span class="w">      </span><span class="c1">// куди йдуть логи і що робити при паніці</span>
+
+<span class="cp">#[embassy_executor::main]</span><span class="w">                    </span><span class="c1">// або #[cortex_m_rt::entry] fn main() -&gt; !</span>
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">_spawner</span><span class="p">:</span><span class="w"> </span><span class="nc">Spawner</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="o">..</span><span class="p">.</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<p><code>use defmt_rtt as _</code> нічого не імпортує в код, але підключає крейт, який передає логи через
+ST-LINK. Забудеш — лінкер не знайде функцій виводу:</p>
+<div class="hl"><pre><span></span><code class="language-text">rust-lld: error: undefined symbol: _defmt_write
+rust-lld: error: undefined symbol: _defmt_release
+rust-lld: error: undefined symbol: _defmt_acquire
+</code></pre></div>
+
+<p><code>panic_probe</code> визначає <code>#[panic_handler]</code> — що робити, коли програма панікує (вихід за межі масиву,
+<code>unwrap()</code> на <code>None</code>): надрукувати повідомлення через <code>defmt</code> і зупинитися. Без нього —
+<code>error: `#[panic_handler]` function required, but not found</code>. На ПК паніку обробляє <code>std</code>, а тут — ти.</p>
+<p><code>#[embassy_executor::main]</code> робить з <code>async fn main</code> точку входу і запускає виконавця (executor) з
+<a href="../tema-1/18_async.html">теми 1, урок 18</a>: той самий цикл «опитай футури — засни до переривання»,
+тільки справжній. <code>#[cortex_m_rt::entry]</code> — простіший варіант без async (так написаний урок 2).</p>
+<h3 id="обовязкова-деталь-3-тактування">Обов'язкова деталь 3: тактування</h3>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">board</span><span class="p">::</span><span class="n">init</span><span class="p">();</span><span class="w">   </span><span class="c1">// src/board.rs: embassy_stm32::init(board::config())</span>
+</code></pre></div>
+
+<p>Після скидання STM32F446 працює від внутрішнього RC-генератора <strong>HSI 16 МГц</strong>. Щоб іти швидше,
+вмикаємо <strong>PLL</strong> — помножувач частоти:</p>
+<div class="hl"><pre><span></span><code class="language-text">HSI 16 МГц ──/M=8──► 2 МГц ──×N=168──► 336 МГц (VCO) ──/P=4──► SYSCLK 84 МГц
+                                                          └/Q=7──► 48 МГц (USB, не використовуємо)
+SYSCLK 84 МГц ──► AHB /1 = 84 МГц (ядро, пам'ять, GPIO)
+              ├─► APB1 /2 = 42 МГц (USART2, I2C1, TIM2..TIM7; максимум 45 МГц) — таймери APB1 отримують ×2 = 84 МГц
+              └─► APB2 /1 = 84 МГц (USART1, SPI1, ADC1, TIM1)
+</code></pre></div>
+
+<p><strong>Чому 84, а не 180 МГц?</strong> 180 МГц — максимум F446, але для нього треба режим Over-Drive, 5 тактів
+очікування Flash і точне налаштування шин, а Nucleo без кварцу (HSE) тактується від HSI з похибкою ~1 %.
+84 МГц — просто, з запасом, і всі «круглі» числа виходять легко: таймер 84 МГц / 84 = рівно 1 МГц
+(1 тік = 1 мкс, <a href="05_taimery_shim.html">урок 5</a>). Для навчання і для телеметрійного модуля цього більш ніж
+досить. Як порахувати свої M, N, P — вправа 2.</p>
+<p>У <code>board::config()</code> ці числа записані в структуру <code>embassy_stm32::Config</code>:</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="n">config</span><span class="p">.</span><span class="n">rcc</span><span class="p">.</span><span class="n">pll_src</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PllSource</span><span class="p">::</span><span class="n">HSI</span><span class="p">;</span>
+<span class="n">config</span><span class="p">.</span><span class="n">rcc</span><span class="p">.</span><span class="n">pll</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">Pll</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">prediv</span><span class="p">:</span><span class="w"> </span><span class="nc">PllPreDiv</span><span class="p">::</span><span class="n">DIV8</span><span class="p">,</span><span class="w">        </span><span class="c1">// M</span>
+<span class="w">    </span><span class="n">mul</span><span class="p">:</span><span class="w"> </span><span class="nc">PllMul</span><span class="p">::</span><span class="n">MUL168</span><span class="p">,</span><span class="w">            </span><span class="c1">// N</span>
+<span class="w">    </span><span class="n">divp</span><span class="p">:</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">PllPDiv</span><span class="p">::</span><span class="n">DIV4</span><span class="p">),</span><span class="w">      </span><span class="c1">// P -&gt; SYSCLK</span>
+<span class="w">    </span><span class="n">divq</span><span class="p">:</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">PllQDiv</span><span class="p">::</span><span class="n">DIV7</span><span class="p">),</span><span class="w">      </span><span class="c1">// Q -&gt; 48 МГц</span>
+<span class="w">    </span><span class="n">divr</span><span class="p">:</span><span class="w"> </span><span class="nb">None</span><span class="p">,</span>
+<span class="p">});</span>
+<span class="n">config</span><span class="p">.</span><span class="n">rcc</span><span class="p">.</span><span class="n">sys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Sysclk</span><span class="p">::</span><span class="n">PLL1_P</span><span class="p">;</span>
+<span class="n">config</span><span class="p">.</span><span class="n">rcc</span><span class="p">.</span><span class="n">apb1_pre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">APBPrescaler</span><span class="p">::</span><span class="n">DIV2</span><span class="p">;</span>
+</code></pre></div>
+
+<p><code>embassy_stm32::init</code> сам вмикає PLL, чекає, поки він стабілізується, ставить такти очікування Flash
+і перемикає ядро. Помилитися в M/N/P так, щоб вийти за межі чипа, embassy не дасть — зупиниться
+з панікою ще на старті, і <code>panic_probe</code> надрукує причину.</p>
+<h3 id="обовязкова-деталь-4-час-embassy-time">Обов'язкова деталь 4: час — <code>embassy-time</code></h3>
+<p>У C-прошивках час рахує <strong>SysTick</strong> — 24-бітний таймер у ядрі Cortex-M, що щомілісекунди
+збільшує лічильник (<code>HAL_GetTick()</code>, <code>millis()</code> в Arduino). Embassy бере для часу апаратний таймер
+мікроконтролера (фіча <code>time-driver-any</code>) і рахує з частотою 32 768 Гц (<code>tick-hz-32_768</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Що</th>
+<th>Як у коді</th>
+<th>Аналог</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Час від старту</td>
+<td><code>Instant::now()</code>, <code>.as_millis()</code>, <code>.as_secs()</code></td>
+<td><code>HAL_GetTick()</code>, <code>millis()</code></td>
+</tr>
+<tr>
+<td>Скільки минуло</td>
+<td><code>start.elapsed()</code></td>
+<td><code>HAL_GetTick() - start</code></td>
+</tr>
+<tr>
+<td>Заснути</td>
+<td><code>Timer::after_millis(500).await</code></td>
+<td><code>HAL_Delay(500)</code>, <code>delay()</code></td>
+</tr>
+</tbody>
+</table>
+<p>Різниця з <code>HAL_Delay</code> принципова: <code>Timer::after_millis(500).await</code> не крутить порожній цикл, а
+<strong>віддає процесор</strong> — виконавець може тим часом виконувати інші задачі або заснути до переривання
+таймера (<a href="12_embassy_zadachi.html">урок 12</a>). Таймер embassy ти не налаштовуєш руками — достатньо
+<code>board::init()</code>.</p>
+<h3 id="обовязкова-деталь-5-логи-defmt">Обов'язкова деталь 5: логи <code>defmt</code></h3>
+<p>На МК немає екрана, тому <code>println!</code> з <code>std</code> тут немає. Його місце займає <code>defmt</code> («deferred
+formatting» — відкладене форматування):</p>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="n">info</span><span class="o">!</span><span class="p">(</span><span class="s">"Блимання #{}, час роботи, с: {}"</span><span class="p">,</span><span class="w"> </span><span class="n">counter</span><span class="p">,</span><span class="w"> </span><span class="n">secs</span><span class="p">);</span>
+<span class="n">warn</span><span class="o">!</span><span class="p">(</span><span class="s">"Напруга низька: {} мВ"</span><span class="p">,</span><span class="w"> </span><span class="n">mv</span><span class="p">);</span>
+<span class="n">defmt</span><span class="p">::</span><span class="n">error</span><span class="o">!</span><span class="p">(</span><span class="s">"Датчик не відповідає"</span><span class="p">);</span>
+</code></pre></div>
+
+<p>Хитрість <code>defmt</code>: рядок формату не потрапляє у Flash і не форматується на МК. У прошивку записується
+лише номер рядка і сирі байти аргументів, а текст і форматування робить <code>probe-rs</code> на ПК — він бере
+рядки з ELF-файлу прошивки. Тому лог займає кілька байтів і мікросекунди, а не кілобайти і мілісекунди,
+як <code>printf</code> через UART. Байти йдуть через <strong>RTT</strong> (Real-Time Transfer) — буфер у RAM, який ST-LINK
+читає по SWD, поки ядро працює. Окремий UART для логів не потрібен.</p>
+<p>Рівень логів задає <code>DEFMT_LOG</code> у <code>.cargo/config.toml</code>: з <code>info</code> рядки <code>debug!</code> і <code>trace!</code> не
+потрапляють у прошивку взагалі. Дробові числа (<code>f32</code>) <code>defmt</code> друкує без додаткових налаштувань.</p>
+<p><code>defmt</code> працює лише з підключеним програматором. Якщо дані мають іти на інший пристрій (на ПК без
+<code>probe-rs</code>, на радіомодем), пишуть у справжній UART — <a href="09_protokoly_uart_i2c_spi.html">урок 9</a>.</p>
+<h3 id="gpio-у-двох-рядках-детально-урок-4">GPIO у двох рядках (детально — урок 4)</h3>
+<div class="hl"><pre><span></span><code class="language-rust"><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">led</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Output</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">PA5</span><span class="p">,</span><span class="w"> </span><span class="n">Level</span><span class="p">::</span><span class="n">Low</span><span class="p">,</span><span class="w"> </span><span class="n">Speed</span><span class="p">::</span><span class="n">Low</span><span class="p">);</span><span class="w">   </span><span class="c1">// PA5 — вихід, спершу LOW</span>
+<span class="n">led</span><span class="p">.</span><span class="n">set_high</span><span class="p">();</span><span class="w">                                              </span><span class="c1">// LD2 світиться</span>
+<span class="n">led</span><span class="p">.</span><span class="n">set_low</span><span class="p">();</span><span class="w">                                               </span><span class="c1">// LD2 згас</span>
+</code></pre></div>
+
+<h3 id="альтернативи-stm32cubemx-c-hal-інші-rust-фреймворки">Альтернативи: STM32CubeMX, C HAL, інші Rust-фреймворки</h3>
+<p>ST має безкоштовні програми: <strong>STM32CubeMX</strong> — графічний конфігуратор (клікаєш піни, тактування,
+периферію — він генерує проєкт на C з бібліотекою ST HAL) і <strong>STM32CubeIDE</strong> — середовище на основі
+Eclipse. Це стандарт у C-світі, і дерево тактування в CubeMX — найкращий спосіб перевірити свої
+M/N/P, навіть якщо прошивку пишеш на Rust. Для C-проєктів поширений і PlatformIO.</p>
+<p>У Rust поряд з embassy є <strong>RTIC</strong> (фреймворк задач на перериваннях, <a href="12_embassy_zadachi.html">урок 12</a>)
+і класичний HAL <code>stm32f4xx-hal</code> без async. Готові шаблони проєктів дає <code>cargo generate</code>
+(наприклад, <code>knurling-rs/app-template</code>). Наш основний шлях — embassy: однаковий на всіх ОС, легко
+лягає в Git і CI, підтримує сотні чипів STM32 і nRF, RP2040, ESP32.</p>
+</section><section class="lesson-section sec-run"><h2 id="запусти-приклад">Запусти приклад</h2>
+<p>Підключи Nucleo і в терміналі:</p>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/firmware
+cargo<span class="w"> </span>run<span class="w"> </span>--release<span class="w"> </span>--example<span class="w"> </span>lesson03_blinky<span class="w">     </span><span class="c1"># вийти — Ctrl+C</span>
+</code></pre></div>
+
+<p><strong>Що маєш побачити</strong> (очікуваний вивід: на платі ми його не запускали, формат рядків <code>probe-rs</code>
+може трохи відрізнятися): спершу <code>probe-rs</code> прошиває плату (<code>Erasing ✔</code>, <code>Programming ✔</code>),
+індикатор LD1 блимає. Потім LD2 блимає раз на секунду, а в терміналі:</p>
+<div class="hl"><pre><span></span><code class="language-text">0.000000 [INFO ] Привіт! Nucleo-F446RE на зв'язку. SYSCLK = 84000000 Гц
+1.000000 [INFO ] Блимання #1, час роботи, с: 1
+2.000000 [INFO ] Блимання #2, час роботи, с: 2
+3.000000 [INFO ] Блимання #3, час роботи, с: 3
+</code></pre></div>
+
+<p>Натисни чорну кнопку RESET (B2) — лічильник почнеться з #1 знову. Розмір прошивки покаже
+<code>llvm-size</code> (з пакета <code>llvm</code>) або <code>cargo size</code> (<code>cargo install cargo-binutils</code>): близько 10 КБ коду —
+2 % Flash.</p>
+<p>Вправи на ПК:</p>
+<div class="hl"><pre><span></span><code class="language-bash"><span class="nb">cd</span><span class="w"> </span>tema-3-embedded/code/lesson03
+rustc<span class="w"> </span>--edition<span class="w"> </span><span class="m">2024</span><span class="w"> </span>exercises.rs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./exercises
+</code></pre></div><details class="run-example"><summary>Повний код <code>exercises.rs</code> з репозиторію</summary><div class="hl"><pre><span></span><code class="language-rust"><span class="c1">// Тема 3, урок 3. Вправи: конфіг Cargo, PLL, швидкість UART, час роботи.</span>
+<span class="c1">// Збірка: rustc --edition 2024 exercises.rs &amp;&amp; ./exercises</span>
+<span class="c1">// Заміни заглушки з TODO на код, поки не побачиш "Усе зроблено!".</span>
+<span class="cp">#![allow(unused)]</span>
+
+<span class="c1">// Вправа 1 (★★): розібрати рядок .cargo/config.toml виду `target = "thumbv7em-none-eabihf"`.</span>
+<span class="c1">// Якщо рядок має вигляд &lt;ключ&gt; = "&lt;значення&gt;" і ключ дорівнює key - поверни значення без лапок</span>
+<span class="c1">// (пробіли навколо ключа, '=' і лапок - не важливі). Інакше (інший ключ, коментар '#',</span>
+<span class="c1">// секція [build], немає '=' або лапок) - None.</span>
+<span class="c1">// Підказка: line.split_once('='), str::trim(), strip_prefix('"') / strip_suffix('"').</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">toml_value</span><span class="o">&lt;'</span><span class="na">a</span><span class="o">&gt;</span><span class="p">(</span><span class="n">line</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="o">'</span><span class="na">a</span><span class="w"> </span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="n">key</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;&amp;'</span><span class="na">a</span><span class="w"> </span><span class="kt">str</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="nb">Some</span><span class="p">(</span><span class="s">""</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 2 (★★): частота SYSCLK з PLL STM32F4 (як у board::config()):</span>
+<span class="c1">//   f_vco_in = f_in / M,  f_vco = f_vco_in * N,  SYSCLK = f_vco / P.</span>
+<span class="c1">// Обмеження F446 (даташит): f_vco_in 1..2 МГц, f_vco 100..432 МГц, P лише 2, 4, 6 або 8,</span>
+<span class="c1">// SYSCLK не більше 180 МГц, M 2..63, N 50..432. Якщо щось порушено - поверни 0.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">pll_sysclk_hz</span><span class="p">(</span><span class="n">f_in_hz</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mi">1</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 3 (★): UART 8N1 передає кожен байт як 10 бітів (старт + 8 даних + стоп).</span>
+<span class="c1">// Скільки байтів за секунду при швидкості baud?</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">bytes_per_second</span><span class="p">(</span><span class="n">baud</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mi">0</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 4 (★★): скільки мікросекунд займе передача length символів на швидкості baud</span>
+<span class="c1">// (ціле, відкидаючи дріб). Якщо baud == 0 - поверни 0. Стільки "висить" blocking_write.</span>
+<span class="c1">// Увага: length * 10 * 1 000 000 у u32 переповниться - рахуй у u64.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">send_time_us</span><span class="p">(</span><span class="n">length</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">,</span><span class="w"> </span><span class="n">baud</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">u32</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="mi">1</span>
+<span class="p">}</span>
+
+<span class="c1">// Вправа 5 (★★★): перетворити Instant::now().as_millis() (мілісекунди від старту) на рядок</span>
+<span class="c1">// "гг:хх:сс" (години можуть бути &gt; 24, тоді більше двох цифр не обрізай). format! з {:02}.</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">uptime_text</span><span class="p">(</span><span class="n">ms</span><span class="p">:</span><span class="w"> </span><span class="kt">u64</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// TODO</span>
+<span class="w">    </span><span class="nb">String</span><span class="p">::</span><span class="n">new</span><span class="p">()</span>
+<span class="p">}</span>
+
+<span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">check</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">|</span><span class="n">ok</span><span class="p">:</span><span class="w"> </span><span class="kt">bool</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[OK]   {name}"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="fm">println!</span><span class="p">(</span><span class="s">"[FAIL] {name}"</span><span class="p">);</span>
+<span class="w">            </span><span class="n">failed</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">};</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">toml_value</span><span class="p">(</span><span class="s">r#"target = "thumbv7em-none-eabihf""#</span><span class="p">,</span><span class="w"> </span><span class="s">"target"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="s">"thumbv7em-none-eabihf"</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"1: target"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">toml_value</span><span class="p">(</span><span class="s">r#"  runner="probe-rs run --chip STM32F446RETx"  "#</span><span class="p">,</span><span class="w"> </span><span class="s">"runner"</span><span class="p">)</span>
+<span class="w">            </span><span class="o">==</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="s">"probe-rs run --chip STM32F446RETx"</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"1: без пробілів навколо '=', пробіли всередині значення лишаються"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">toml_value</span><span class="p">(</span><span class="s">r#"DEFMT_LOG = "info""#</span><span class="p">,</span><span class="w"> </span><span class="s">"DEFMT_LOG"</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="s">"info"</span><span class="p">),</span>
+<span class="w">        </span><span class="s">"1: DEFMT_LOG"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">toml_value</span><span class="p">(</span><span class="s">r#"target = "thumbv7em-none-eabihf""#</span><span class="p">,</span><span class="w"> </span><span class="s">"runner"</span><span class="p">).</span><span class="n">is_none</span><span class="p">(),</span>
+<span class="w">        </span><span class="s">"1: інший ключ -&gt; None"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">toml_value</span><span class="p">(</span><span class="s">r#"# target = "thumbv6m-none-eabi""#</span><span class="p">,</span><span class="w"> </span><span class="s">"target"</span><span class="p">).</span><span class="n">is_none</span><span class="p">(),</span>
+<span class="w">        </span><span class="s">"1: коментар -&gt; None"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">toml_value</span><span class="p">(</span><span class="s">"[build]"</span><span class="p">,</span><span class="w"> </span><span class="s">"target"</span><span class="p">).</span><span class="n">is_none</span><span class="p">(),</span><span class="w"> </span><span class="s">"1: секція без '=' -&gt; None"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">toml_value</span><span class="p">(</span><span class="s">"target = thumbv7em"</span><span class="p">,</span><span class="w"> </span><span class="s">"target"</span><span class="p">).</span><span class="n">is_none</span><span class="p">(),</span>
+<span class="w">        </span><span class="s">"1: значення без лапок -&gt; None"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">pll_sysclk_hz</span><span class="p">(</span><span class="mi">16_000_000</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">168</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">84_000_000</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"2: HSI 16 МГц, M8 N168 P4 = 84 МГц (наш варіант)"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">pll_sysclk_hz</span><span class="p">(</span><span class="mi">16_000_000</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">180</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">180_000_000</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"2: M8 N180 P2 = 180 МГц (максимум)"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">pll_sysclk_hz</span><span class="p">(</span><span class="mi">16_000_000</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">216</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"2: 216 МГц - більше за 180 -&gt; 0"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">pll_sysclk_hz</span><span class="p">(</span><span class="mi">16_000_000</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"2: f_vco_in = 4 МГц - поза 1..2 МГц -&gt; 0"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">pll_sysclk_hz</span><span class="p">(</span><span class="mi">16_000_000</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="mi">336</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"2: P = 3 не буває -&gt; 0"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">pll_sysclk_hz</span><span class="p">(</span><span class="mi">8_000_000</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">168</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">84_000_000</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"2: від 8 МГц ST-LINK (HSE): M4 N168 P4"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">bytes_per_second</span><span class="p">(</span><span class="mi">115_200</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">11_520</span><span class="p">,</span><span class="w"> </span><span class="s">"3: 115200 бод = 11520 байт/с"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">bytes_per_second</span><span class="p">(</span><span class="mi">9600</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">960</span><span class="p">,</span><span class="w"> </span><span class="s">"3: 9600 бод (GPS) = 960 байт/с"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">send_time_us</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="mi">115_200</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">4340</span><span class="p">,</span><span class="w"> </span><span class="s">"4: 50 символів на 115200 ~ 4.3 мс"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span>
+<span class="w">        </span><span class="n">send_time_us</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span><span class="w"> </span><span class="mi">9600</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">83_333</span><span class="p">,</span>
+<span class="w">        </span><span class="s">"4: 80 символів на 9600 ~ 83 мс (це довго!)"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">send_time_us</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="s">"4: baud 0 -&gt; 0"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">uptime_text</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"00:00:00"</span><span class="p">,</span><span class="w"> </span><span class="s">"5: 0 мс"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">uptime_text</span><span class="p">(</span><span class="mi">3_723_000</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"01:02:03"</span><span class="p">,</span><span class="w"> </span><span class="s">"5: 1 год 2 хв 3 с"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">uptime_text</span><span class="p">(</span><span class="mi">59_999</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"00:00:59"</span><span class="p">,</span><span class="w"> </span><span class="s">"5: 59.999 с - ще 59 секунд"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">check</span><span class="p">(</span><span class="n">uptime_text</span><span class="p">(</span><span class="mi">90_000_000</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"25:00:00"</span><span class="p">,</span><span class="w"> </span><span class="s">"5: 25 годин"</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">failed</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Усе зроблено!"</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="fm">println!</span><span class="p">(</span><span class="s">"</span><span class="se">\n</span><span class="s">Ще є над чим попрацювати: {failed}"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">std</span><span class="p">::</span><span class="n">process</span><span class="p">::</span><span class="n">exit</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+</details>
+
+</section><section class="lesson-section sec-mistakes"><h2 id="типові-помилки">Типові помилки</h2>
+<table>
+<thead>
+<tr>
+<th>Помилка</th>
+<th>Що буде</th>
+<th>Як виправити</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Не встановлена ціль</td>
+<td><code>error[E0463]: can't find crate for `core`</code></td>
+<td><code>rustup target add thumbv7em-none-eabihf</code></td>
+</tr>
+<tr>
+<td>Забули <code>use defmt_rtt as _;</code></td>
+<td><code>undefined symbol: _defmt_write</code> під час лінкування</td>
+<td>Додай рядок у кожну прошивку</td>
+</tr>
+<tr>
+<td>Забули <code>panic_probe</code></td>
+<td><code>error: `#[panic_handler]` function required, but not found</code></td>
+<td><code>use panic_probe as _;</code></td>
+</tr>
+<tr>
+<td>Немає <code>-Tlink.x</code> у <code>rustflags</code></td>
+<td><code>cannot find entry symbol _start</code>, плата не стартує</td>
+<td>Скопіюй <code>.cargo/config.toml</code> курсу</td>
+</tr>
+<tr>
+<td><code>cargo build</code> з іншої папки, ніж <code>code/firmware</code></td>
+<td>Cargo не бачить <code>.cargo/config.toml</code> і збирає для ПК</td>
+<td>Запускай з папки проєкту</td>
+</tr>
+<tr>
+<td>Linux: <code>Permission denied</code> / <code>Probe could not be opened</code></td>
+<td><code>probe-rs</code> не бачить плату</td>
+<td>udev-правила, група dialout, перелогінитися</td>
+</tr>
+<tr>
+<td>Відкрили в VS Code корінь репозиторію</td>
+<td>rust-analyzer показує помилки <code>no_std</code></td>
+<td>Відкривай папку <code>code/firmware</code></td>
+</tr>
+</tbody>
+</table>
+</section><section class="lesson-section sec-exercises"><h2 id="вправи">Вправи</h2>
+<p>Файл: <code>code/lesson03/exercises.rs</code> (на ПК, без плати). Додатково на платі: зміни період блимання
+на 100 мс і виводь ще й <code>Instant::now().as_millis()</code>; потім заміни <code>DEFMT_LOG = "info"</code> на <code>"warn"</code> і
+подивись, що станеться з логами (і поверни назад).</p>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Що зробити</th>
+<th>Складність</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Прочитати значення ключа з рядка <code>.cargo/config.toml</code></td>
+<td>★★</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Порахувати SYSCLK з PLL (M, N, P) з перевіркою обмежень F446</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Скільки байтів за секунду передає UART</td>
+<td>★</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Скільки часу займе передача рядка (стільки «висить» <code>blocking_write</code>)</td>
+<td>★★</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Перетворити мілісекунди від старту в «гг:хх:сс»</td>
+<td>★★★</td>
+</tr>
+</tbody>
+</table>
+</section><section class="lesson-section sec-quiz"><h2 id="перевір-себе">Перевір себе</h2>
+<ol>
+<li>Що станеться, якщо забути <code>[build] target</code> у <code>.cargo/config.toml</code>?</li>
+</ol>
+<details><summary>Відповідь</summary>Cargo збиратиме прошивку для ПК (x86_64), де немає ні регістрів STM32, ні `cortex-m-rt`, — збірка впаде з помилками в embassy. Ціль можна передати й вручну: `cargo build --target thumbv7em-none-eabihf`.</details>
+
+<ol start="2">
+<li>Чому <code>defmt</code> швидший і менший за <code>printf</code> через UART?</li>
+</ol>
+<details><summary>Відповідь</summary>Рядок формату не зберігається на МК і не форматується там: у прошивку записується номер рядка і сирі байти аргументів, а текст збирає `probe-rs` на ПК з ELF-файлу. Передача йде через RTT-буфер у RAM, який ST-LINK читає без участі ядра.</details>
+
+<ol start="3">
+<li>Яку частоту отримує TIM2, якщо HCLK = 84 МГц, а APB1 ділить на 2?</li>
+</ol>
+<details><summary>Відповідь</summary>84 МГц: шина APB1 працює на 42 МГц, але якщо подільник APB не 1, таймери на ній отримують подвоєну частоту.</details>
+
+<ol start="4">
+<li>Чим <code>Timer::after_millis(500).await</code> відрізняється від <code>HAL_Delay(500)</code>?</li>
+</ol>
+<details><summary>Відповідь</summary>`HAL_Delay` крутить порожній цикл і займає процесор. `.await` повертає керування виконавцю: той може виконувати інші задачі або заснути, а таймер розбудить задачу через 500 мс.</details>
+
+<ol start="5">
+<li>Скільки часу займе передача рядка зі 100 символів через UART на 115200 бод?</li>
+</ol>
+<details><summary>Відповідь</summary>100 * 10 біт / 115200 ≈ 8.7 мс, і весь цей час `blocking_write` блокує програму. Тому в польотному коді не друкують зайвого, а логи пишуть через `defmt`.</details>
+
+</section><section class="lesson-section sec-summary"><h2 id="коротко">Коротко</h2>
+<ul>
+<li>Прошивка = Cargo-проєкт з ціллю <code>thumbv7em-none-eabihf</code>; <code>cargo run</code> через <code>probe-rs</code> прошиває і показує логи.</li>
+<li>Кожна прошивка: <code>#![no_std]</code>, <code>#![no_main]</code>, точка входу (<code>#[embassy_executor::main]</code>), <code>defmt_rtt</code>, <code>panic_probe</code>, <code>-Tlink.x</code>.</li>
+<li>Тактування курсу: HSI 16 МГц → PLL → 84 МГц; APB1 42 МГц (таймери 84), APB2 84 МГц — у <code>board::config()</code>.</li>
+<li>Час — <code>embassy-time</code>: <code>Instant::now()</code>, <code>Timer::after_millis(..).await</code> віддає процесор, а не крутить цикл.</li>
+<li>Логи — <code>defmt</code> через RTT: швидко, мало байтів, форматування на ПК.</li>
+</ul></section><div class="lesson-done-wrap"><button class="lesson-done" type="button">Позначити урок як пройдений</button></div><nav class="pager"><a class="prev" href="02_mikrokontroler.html">← Урок 2. Мікроконтролер (STM32 / ESP32 / Arduino): будова, прошивка через USB</a><a class="next" href="04_gpio.html">Урок 4. GPIO: світлодіод, кнопка, усунення дребезгу →</a></nav>
+  </main>
+  <aside class="toc" aria-label="На цій сторінці"><p class="toc-title">На цій сторінці</p><ul><li><a href="#що-вивчимо">Що вивчимо</a></li><li><a href="#навіщо-це-дрону-embedded-розробнику">Навіщо це дрону / embedded-розробнику</a></li><li><a href="#теорія">Теорія</a></li><li><a href="#запусти-приклад">Запусти приклад</a></li><li><a href="#типові-помилки">Типові помилки</a></li><li><a href="#вправи">Вправи</a></li><li><a href="#перевір-себе">Перевір себе</a></li><li><a href="#коротко">Коротко</a></li></ul></aside>
+</div>
+<script>window.LESSON = {"topic": "tema-3", "id": "03", "title": "Урок 3. Cargo і probe-rs: крос-компіляція, логи defmt, перша прошивка", "lessons": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14"]};</script>
+<script src="../assets/site.js" defer></script>
+<script src="../assets/runner.js" defer></script>
+
+</body>
+</html>
