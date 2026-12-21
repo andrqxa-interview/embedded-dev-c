@@ -612,6 +612,7 @@ dependencies = [
  "embedded-io-async 0.7.0",
  "panic-probe",
  "static_cell",
+ "telemetry",
 ]
 
 [[package]]
@@ -1022,6 +1023,13 @@ dependencies = [
  "proc-macro2",
  "quote",
  "unicode-ident",
+]
+
+[[package]]
+name = "telemetry"
+version = "0.1.0"
+dependencies = [
+ "heapless",
 ]
 
 [[package]]

@@ -1,0 +1,10 @@
+[package]
+name = "telemetry_rx"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+telemetry = { path = "../protocol" }
+serialport = { version = "4.10", default-features = false } # без libudev: шлях до порту вказуємо самі
+ctrlc = "3"
