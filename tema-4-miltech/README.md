@@ -2,10 +2,10 @@
 
 > Аудиторія 33 год · самостійно 56 год
 
-У цій темі ти з'єднуєш усе, що вже вмієш: C (тема 1), координати, відстані й біти (тема 2),
+У цій темі ти з'єднуєш усе, що вже вмієш: Rust (тема 1), координати, відстані й біти (тема 2),
 UART і STM32 (тема 3) — і пишеш програми, які **керують дроном у симуляторі**.
 Справжній автопілот ArduPilot працює на твоєму комп'ютері (SITL), ти бачиш дрон на карті
-в Mission Planner або QGroundControl, а твоя програма на C через **MAVLink C library**
+в Mission Planner або QGroundControl, а твоя програма на Rust через крейт **`mavlink`**
 читає телеметрію, злітає, облітає маршрут, стежить за батареєю й геозонами і повертає дрон додому.
 Наприкінці та сама програма переїжджає на **Raspberry Pi 5 на справжньому дроні** курсу.
 
@@ -35,11 +35,11 @@ UART і STM32 (тема 3) — і пишеш програми, які **керу
 |---|---|---|---|
 | ArduPilot SITL | у WSL2 (Ubuntu) | `install-prereqs-mac.sh` | `install-prereqs-ubuntu.sh` |
 | Наземна станція | Mission Planner (Windows) | QGroundControl | QGroundControl (AppImage) |
-| MAVLink C library | `./scripts/get_mavlink.sh` у WSL | `./scripts/get_mavlink.sh` | `./scripts/get_mavlink.sh` |
-| Компілятор, CMake, git | у WSL: `sudo apt install build-essential cmake git` | `xcode-select --install` + `brew install cmake` | `sudo apt install build-essential cmake git` |
+| Rust (rustup), git | у WSL: rustup + `sudo apt install build-essential git` | rustup + `xcode-select --install` | rustup + `sudo apt install build-essential git` |
+| Крейт `mavlink` | Cargo завантажить сам при першій збірці | так само | так само |
 
-MAVLink C library — це лише заголовні файли (`.h`): нічого не встановлюється в систему,
-скрипт просто кладе їх у `code/third_party/c_library_v2`.
+rustup — як у [темі 1, урок 2](../tema-1-rust/02_linux_i_terminal.md). Крейт `mavlink` вказано в
+`code/Cargo.toml`, версію фіксує `code/Cargo.lock`; перша `cargo build` потребує інтернету.
 
 ## Схема портів SITL — запам'ятай одразу
 
@@ -47,31 +47,33 @@ MAVLink C library — це лише заголовні файли (`.h`): ніч
                       ArduPilot SITL (arducopter)
                     ┌─────────────────────────────┐
                     │  SERIAL0 ── TCP 5760        │◄──── Mission Planner / QGroundControl
-                    │  SERIAL1 ── TCP 5762        │◄──── наша програма на C
+                    │  SERIAL1 ── TCP 5762        │◄──── наша програма на Rust
                     │  SERIAL2 ── TCP 5763        │◄──── друга програма (журнал, пульт)
                     └─────────────────────────────┘
 
-   C:    адреса "tcp:127.0.0.1:5762"   (на Raspberry Pi: "serial:/dev/serial0:921600")
+   Rust: адреса "tcpout:127.0.0.1:5762"   (на Raspberry Pi: "serial:/dev/serial0:921600")
    GCS:  TCP, адреса 127.0.0.1, порт 5760
 ```
 
-Один TCP-порт — один клієнт. Тому **GCS — на 5760, програма на C — на 5762**.
+Один TCP-порт — один клієнт. Тому **GCS — на 5760, програма на Rust — на 5762**.
 
 ## Як працювати з кодом
 
 ```
 tema-4-miltech/code/
-├── CMakeLists.txt          один проєкт для всіх програм (project(... C))
-├── common/                 mav_link.h/.c (TCP або serial), geo.h/.c (геометрія), drone.h/.c (кроки польоту)
-├── src/                    програми уроків: lesson03_connect.c ... lesson09_sitl_test.c
-├── exercises/              вправи без дрона: lessonNN_exercises.c (звичайний gcc)
-│   └── sitl/               заготовки вправ, які виконуються в SITL (з TODO)
+├── Cargo.toml              один крейт tema4 для всіх програм (залежність — mavlink)
+├── src/
+│   ├── lib.rs              бібліотека курсу: link (TCP / UDP / serial), geo (геометрія), drone (кроки польоту)
+│   ├── link.rs, geo.rs, drone.rs
+│   └── bin/                програми уроків: lesson03_connect.rs ... lesson09_sitl_test.rs
+│                           і заготовки SITL-вправ з TODO: lesson04_dashboard_todo.rs, lesson06_battery_rtl_todo.rs
+├── lessonNN/exercises.rs   вправи без дрона (звичайний rustc, без MAVLink)
 ├── lua/                    Lua-скрипти для борту (урок 7)
-├── third_party/            сюди get_mavlink.sh кладе c_library_v2 (не комітимо)
+├── common/                 стара C-версія спільного коду — лише для проєкту «Реальний дрон» (поки він на C)
 └── scripts/
-    ├── get_mavlink.sh      завантажити MAVLink C library (один раз)
     ├── run_sitl.sh         запустити SITL
-    └── run.sh              зібрати й запустити програму
+    ├── run.sh              зібрати й запустити програму (= cargo run --bin)
+    └── get_mavlink.sh      MAVLink C library — лише для C-проєктів у ../proekty/
 ```
 
 Типовий цикл роботи — **два термінали**:
@@ -87,12 +89,12 @@ cd tema-4-miltech/code
 ./scripts/run.sh lesson04_telemetry
 
 # Вправи без дрона — будь-де, без SITL і без бібліотеки MAVLink:
-cd tema-4-miltech/code/exercises
-gcc -std=c11 -Wall -Wextra lesson06_exercises.c -o ex06 -lm && ./ex06
+cd tema-4-miltech/code/lesson06
+rustc --edition 2024 exercises.rs && ./exercises
 ```
 
-`run.sh` сам завантажить бібліотеку (якщо її ще немає), викличе `cmake`, збере потрібну ціль
-і запустить її з твоїми аргументами. Без запущеного SITL кожна програма чесно
+`run.sh` — це `cargo run -q --bin <ціль> -- <аргументи>`: Cargo збере потрібну програму (перший раз —
+разом із крейтом `mavlink`) і запустить її з твоїми аргументами. Без запущеного SITL кожна програма чесно
 завершиться повідомленням «Автопілот не знайдено» і кодом виходу 1.
 
 ## Правила безпеки теми
