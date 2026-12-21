@@ -271,7 +271,7 @@ seq,time_ms,roll_deg,pitch_deg,alt_m,lat,lon,sats,imu_ok,baro_ok,gps_fix
 | № | Завдання | Складність |
 |---|---|---|
 | Д1 | Додати в пакет напругу батареї (АЦП, [урок 6](06_acp.md)) — поле `uint16_t bat_mv`, LEN = 26; оновити тести й приймач | ★★ |
-| Д2 | Переписати прошивку на FreeRTOS ([урок 12](12_freertos.md)): задачі IMU, BARO, GPS, TX і черга кадрів | ★★★ |
+| Д2 | Розкласти прошивку на задачі embassy ([урок 12](12_embassy_zadachi.md)): задачі IMU, BARO, GPS, TX і черга кадрів | ★★★ |
 | Д3 | Додати магнітометр QMC5883L і поле курсу `uint16_t heading_cdeg` | ★★ |
 | Д4 | Команди з ПК → плата по тому ж USART1 (прийом по перериванню): `RATE,5` змінює частоту телеметрії (1–20 Гц) | ★★★ |
 | Д5 | Відправлення через `HAL_UART_Transmit_DMA` (DMA2 Stream7 Channel4 для USART1_TX) | ★★★ |
