@@ -6,8 +6,7 @@
 #include <string.h>
 
 static int g_failed = 0;
-static void check(bool ok, const char *name)
-{
+static void check(bool ok, const char *name) {
     if (ok) {
         printf("[OK]   %s\n", name);
     } else {
@@ -18,69 +17,104 @@ static void check(bool ok, const char *name)
 
 /* Вправа 1 (★★): індекс максимального елемента. Для count == 0 поверни -1.
    Якщо максимумів кілька — індекс першого. */
-int index_of_max(const int values[], size_t count)
-{
-    /* TODO */
-    (void)values;
-    (void)count;
-    return -2;
+int index_of_max(const int values[], size_t count) {
+    if(count == 0) {
+        return -1;
+    }
+    // int max = values[0];
+    size_t idx = 0;
+    for(size_t i = 1; i < count; i++) {
+        if(values[i] > values[idx]) {
+            // max = values[i];
+            idx = i;
+        }
+    }
+    return idx;
 }
 
 /* Вправа 2 (★): скільки банок мають напругу НИЖЧЕ за поріг threshold. */
-int count_below(const double cells[], size_t count, double threshold)
-{
-    /* TODO */
-    (void)cells;
-    (void)count;
-    (void)threshold;
-    return -1;
+int count_below(const double cells[], size_t count, double threshold) {
+    int amount = 0;
+    for (size_t i = 0; i < count; i++) {
+        if(cells[i] < threshold) {
+            amount++;
+        }
+    }
+    return amount;
 }
 
 /* Вправа 3 (★★): скопіювати в out тільки ті показання з in, що в межах [low, high].
    Порядок зберегти. Поверни, скільки елементів записано. Масив out має місце
    щонайменше на count елементів. */
-size_t filter_range(const int in[], size_t count, int low, int high, int out[])
-{
-    /* TODO */
-    (void)in;
-    (void)count;
-    (void)low;
-    (void)high;
-    (void)out;
-    return 99;
+size_t filter_range(const int in[], size_t count, int low, int high, int out[]) {
+    size_t idx = 0;
+    for (size_t i = 0; i < count; i++) {
+        if (in[i] >= low && in[i] <= high) {
+            out[idx++] = in[i];
+        }
+    }
+    return idx;
 }
 
 /* Вправа 4 (★★): перевести рядок у ВЕЛИКІ латинські літери ('a'..'z' -> 'A'..'Z') НА МІСЦІ.
    Інші символи не змінювати. Підказка: 'a' - 'A' == 32, символи можна порівнювати: c >= 'a'.
    Рядок закінчується символом '\0'. */
-void to_upper_ascii(char *text)
-{
-    /* TODO */
-    (void)text;
+void to_upper_ascii(char *text) {
+    // int i = 0;
+    // while (text[i] != '\0') {
+    //     char curr = text[i];
+    //     if (curr >= 'a' && curr <= 'z') {
+    //         text[i] = curr - 32;
+    //     }
+    //     i++;
+    // }
+    while (*text != '\0') {
+        if (*text >= 'a' && *text <= 'z') {
+            *text -= 'a' - 'A';
+        }
+        text++;
+    }
 }
 
 /* Вправа 5 (★★): скільки полів у рядку, розділених символом sep.
    count_fields("ALT=1;BAT=2;GPS=1", ';') == 3, count_fields("", ';') == 0,
    count_fields("a;;b", ';') == 3 (порожнє поле теж поле). */
-int count_fields(const char *line, char sep)
-{
-    /* TODO */
-    (void)line;
-    (void)sep;
-    return -1;
+int count_fields(const char *line, char sep) {
+    if (*line == '\0') {
+        return 0;
+    }
+    int amount = 1;
+    while (*line != '\0') {
+        if (*line == sep) {
+            amount++;
+        }
+        line++;
+    }
+    return amount;
 }
 
 /* Вправа 6 (★★): безпечно скопіювати src у dst розміром dst_size байтів.
    Результат ЗАВЖДИ закінчується '\0'. Якщо src не влазить — скопіюй скільки влізе
    і поверни false; якщо влізло повністю — true.
    Підказка: strncpy не ставить '\0', якщо рядок не влазить, — постав його сам. */
-bool safe_copy(char *dst, size_t dst_size, const char *src)
-{
-    /* TODO */
-    (void)dst;
-    (void)dst_size;
-    (void)src;
-    return false;
+bool safe_copy(char *dst, size_t dst_size, const char *src) {
+    if (dst_size == 0) {
+        return false;
+    }
+    while (*src != '\0') {
+        if (dst_size-- == 1) {
+            *dst = '\0';
+            return false;
+        }
+        *dst++ = *src++;
+    }
+    *dst = '\0';
+    return true;
+
+    // strncpy(dst, src, dst_size - 1);   /* один байт оставляем под '\0' */
+    // dst[dst_size - 1] = '\0';          /* ставим его сами */
+
+    // return strlen(src) < dst_size;     /* true, если влезло полностью */
 }
 
 /* Вправа 7 (★★★): розібрати відсоток заряду з рядка СТРОГО через strtol.
@@ -88,12 +122,17 @@ bool safe_copy(char *dst, size_t dst_size, const char *src)
    Успіх: записати в *out і повернути true. Інакше — false, *out не чіпати.
    Підказка: char *end; long v = strtol(text, &end, 10);
    end == text — цифр не було; *end != '\0' — після числа є сміття. */
-bool parse_percent(const char *text, int *out)
-{
-    /* TODO */
-    (void)text;
-    (void)out;
-    return false;
+bool parse_percent(const char *text, int *out) {
+    if (text[0] < '0' || text[0] > '9') {
+        return false;
+    }
+    char *end = NULL;
+    long v = strtol(text, &end, 10);
+    if (*end != '\0' || v > 100) {
+        return false;
+    }
+    *out = (int)v;
+    return true;
 }
 
 int main(void)
