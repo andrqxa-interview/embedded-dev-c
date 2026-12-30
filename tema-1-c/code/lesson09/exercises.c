@@ -5,9 +5,10 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "geo.h"
+
 static int g_failed = 0;
-static void check(bool ok, const char *name)
-{
+static void check(bool ok, const char *name) {
     if (ok) {
         printf("[OK]   %s\n", name);
     } else {
@@ -16,20 +17,20 @@ static void check(bool ok, const char *name)
     }
 }
 
-/* Точка на плоскій локальній карті, координати в метрах */
-typedef struct {
-    double x;
-    double y;
-} Point2D;
+// /* Точка на плоскій локальній карті, координати в метрах */
+// typedef struct {
+//     double x;
+//     double y;
+// } Point2D;
 
-/* Вправа 1 (★): відстань між двома точками (теорема Піфагора, sqrt з <math.h>). */
-double point_distance(Point2D a, Point2D b)
-{
-    /* TODO */
-    (void)a;
-    (void)b;
-    return -1.0;
-}
+// /* Вправа 1 (★): відстань між двома точками (теорема Піфагора, sqrt з <math.h>). */
+// double point_distance(Point2D a, Point2D b)
+// {
+//     /* TODO */
+//     (void)a;
+//     (void)b;
+//     return -1.0;
+// }
 
 typedef struct {
     double altitude;   /* м */
@@ -39,21 +40,31 @@ typedef struct {
 
 /* Вправа 2 (★): чи правдоподібний пакет телеметрії:
    altitude від -50 до 1000, battery від 0 до 100, satellites від 0 до 40 (усе включно). */
-bool packet_is_valid(const TelemetryPacket *p)
-{
-    /* TODO */
-    (void)p;
-    return false;
+
+static inline bool between_int(int v, int left, int right) {
+    return v >= left && v <= right;
+}
+static inline bool between_dbl(double v, double left, double right) {
+    return v >= left && v <= right;
+}
+
+bool packet_is_valid(const TelemetryPacket *p) {    /* TODO */
+    return between_dbl(p->altitude, -50.0, 1000.0) 
+    && between_int(p->battery, 0, 100)
+    && between_int(p->satellites, 0, 40);
 }
 
 typedef enum { MODE_STABILIZE, MODE_LOITER, MODE_RTL, MODE_LAND } FlightMode;
 
 /* Вправа 3 (★): назва режиму: "STABILIZE", "LOITER", "RTL", "LAND"; інше -> "UNKNOWN". */
-const char *flight_mode_name(FlightMode mode)
-{
-    /* TODO */
-    (void)mode;
-    return "";
+const char *flight_mode_name(FlightMode mode) {
+    switch (mode) {
+        case MODE_STABILIZE: return "STABILIZE";
+        case MODE_LOITER: return "LOITER";
+        case MODE_RTL: return "RTL";
+        case MODE_LAND: return "LAND";
+    }
+    return "UNKNOWN";
 }
 
 /* "Об'єкт" статистики польоту: дані в struct, поведінка - у функціях stats_... */
@@ -69,31 +80,29 @@ typedef struct {
    stats_average - середня висота; якщо вимірів немає — 0.0.
    stats_max - найбільша висота; якщо вимірів немає — 0.0. Обережно: висоти можуть бути
    від'ємні (нижче точки зльоту), тому перший вимір завжди стає максимумом. */
-void stats_init(FlightStats *s)
-{
-    /* TODO */
-    (void)s;
+void stats_init(FlightStats *s) {
+    s->count = 0;
+    s->sum = 0.0;
+    s->max = 0.0;
 }
 
-void stats_add(FlightStats *s, double altitude)
-{
-    /* TODO */
-    (void)s;
-    (void)altitude;
+void stats_add(FlightStats *s, double altitude) {
+    if (s->count == 0 || s->max < altitude) {
+        s->max = altitude; 
+    }
+    s->sum += altitude;
+    s->count++;
 }
 
-double stats_average(const FlightStats *s)
-{
-    /* TODO */
-    (void)s;
-    return -1.0;
+double stats_average(const FlightStats *s) {
+    if (s->count == 0) {
+        return 0.0;
+    }
+    return s->sum / s->count;
 }
 
-double stats_max(const FlightStats *s)
-{
-    /* TODO */
-    (void)s;
-    return -1.0;
+double stats_max(const FlightStats *s) {
+    return s->max;
 }
 
 #define ROUTE_MAX 4
@@ -110,17 +119,23 @@ typedef struct {
    Для 0 або 1 точки — 0.0. Використай point_distance. */
 bool route_add(Route *r, Point2D p)
 {
-    /* TODO */
-    (void)r;
-    (void)p;
-    return false;
+    if (r->count >= ROUTE_MAX) {
+        return false;
+    }
+    r->points[r->count++] = p;
+    return true;
 }
 
 double route_length(const Route *r)
 {
-    /* TODO */
-    (void)r;
-    return -1.0;
+    // if (r->count == 0 || r->count == 1) {
+    //     return 0.0;
+    // }
+    double length = 0.0;
+    for (int i = 1; i < r->count; i++) {
+        length += point_distance(r->points[i-1], r->points[i]);
+    }
+    return length;
 }
 
 int main(void)
