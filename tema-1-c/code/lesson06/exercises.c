@@ -17,7 +17,6 @@ static void check(bool ok, const char *name)
 /* Вправа 1 (★): сума чисел від 1 до n включно. Якщо n <= 0 — поверни 0. */
 int sum_to(int n)
 {
-    /* TODO */
     if (n <= 0) {
         return 0;
     }
@@ -37,19 +36,14 @@ int sum_to(int n)
    first_divisible(10, 20, 7) == 14. */
 int first_divisible(int from, int to, int k)
 {
-    /* TODO */
     if (k <= 0) {
         return -1;
     }
-    // int result = -1;
     for(int i = from; i <= to; i++) {
         if (i % k == 0) {
-            // result = i;
-            // break;
             return i;
         }
     }
-    // return result;
     return -1;
 }
 
@@ -60,7 +54,6 @@ int first_divisible(int from, int to, int k)
    Якщо charge <= 0 — поверни 0. */
 int seconds_to_empty(int charge, int drain_per_sec)
 {
-    /* TODO */
     if (drain_per_sec <= 0) {
         return -1;
     } 
@@ -74,7 +67,6 @@ int seconds_to_empty(int charge, int drain_per_sec)
    digit_count(0) == 1, digit_count(4095) == 4. */
 int digit_count(int n)
 {
-    /* TODO */
     int digits = 0;
     do {
         n /= 10;
@@ -87,7 +79,6 @@ int digit_count(int n)
    next_pow2(5) == 8, next_pow2(8) == 8. Для n <= 1 поверни 1. */
 int next_pow2(int n)
 {
-    /* TODO */
     if (n <= 1) {
         return 1;
     }
@@ -117,7 +108,6 @@ int count_not_div_3_5(int n)
    cells_in_radius(0) == 1, cells_in_radius(1) == 5. */
 int cells_in_radius(int r)
 {
-    /* TODO */
     int count = 0;
     int r2 = r * r;
     for (int x = -r; x <= r; x++) {
