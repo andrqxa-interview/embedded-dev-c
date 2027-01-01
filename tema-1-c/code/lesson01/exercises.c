@@ -19,14 +19,12 @@ static void check(bool ok, const char *name)
 /* Вправа 1 (★): перевести кілобайти в байти. 1 КБ = 1024 байти. */
 long kb_to_bytes(long kb)
 {
-    /* TODO: поверни kb, помножене на 1024 */
     return 1024 * kb;
 }
 
 /* Вправа 2 (★): перевести гігагерци в мегагерци. 1 ГГц = 1000 МГц. */
 long ghz_to_mhz(long ghz)
 {
-    /* TODO */
     return 1000 * ghz;
 }
 
@@ -35,9 +33,6 @@ long ghz_to_mhz(long ghz)
    Якщо record_bytes дорівнює 0 — поверни 0 (на нуль ділити не можна!). */
 long records_that_fit(long ram_bytes, long record_bytes)
 {
-    /* TODO: спершу перевір record_bytes == 0, потім поділи */
-    (void)ram_bytes;
-    (void)record_bytes;
     if (record_bytes == 0) {
         return 0;
     }
@@ -50,7 +45,6 @@ long records_that_fit(long ram_bytes, long record_bytes)
    Отже: мікросекунди = такти / частота_в_МГц. */
 long cycles_to_microseconds(long cycles, long freq_mhz)
 {
-    /* TODO */
     return cycles / freq_mhz;
 }
 
@@ -59,9 +53,7 @@ long cycles_to_microseconds(long cycles, long freq_mhz)
    (можеш викликати свою функцію kb_to_bytes). Якщо bytes_per_second == 0 — поверни 0. */
 long logging_seconds(long flash_kb, long bytes_per_second)
 {
-    /* TODO */
-    if (bytes_per_second == 0) return 0;
-    return flash_kb * 1024 / bytes_per_second;
+    return bytes_per_second == 0 ? 0 : flash_kb * 1024 / bytes_per_second;
 }
 
 int main(void)
