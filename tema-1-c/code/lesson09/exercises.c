@@ -26,7 +26,6 @@ static void check(bool ok, const char *name) {
 // /* Вправа 1 (★): відстань між двома точками (теорема Піфагора, sqrt з <math.h>). */
 // double point_distance(Point2D a, Point2D b)
 // {
-//     /* TODO */
 //     (void)a;
 //     (void)b;
 //     return -1.0;
@@ -48,7 +47,7 @@ static inline bool between_dbl(double v, double left, double right) {
     return v >= left && v <= right;
 }
 
-bool packet_is_valid(const TelemetryPacket *p) {    /* TODO */
+bool packet_is_valid(const TelemetryPacket *p) {
     return between_dbl(p->altitude, -50.0, 1000.0) 
     && between_int(p->battery, 0, 100)
     && between_int(p->satellites, 0, 40);
@@ -128,9 +127,6 @@ bool route_add(Route *r, Point2D p)
 
 double route_length(const Route *r)
 {
-    // if (r->count == 0 || r->count == 1) {
-    //     return 0.0;
-    // }
     double length = 0.0;
     for (int i = 1; i < r->count; i++) {
         length += point_distance(r->points[i-1], r->points[i]);
