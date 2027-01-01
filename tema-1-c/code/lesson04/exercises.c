@@ -20,9 +20,6 @@ static void check(bool ok, const char *name)
    Після 255 має бути 0 (це і є переповнення, тут воно нам підходить). */
 uint8_t next_packet_counter(uint8_t current)
 {
-    /* TODO */
-    // if (current == 255) return 0;
-    // return ++current;
     return (uint8_t) ++current;
 }
 
@@ -30,7 +27,6 @@ uint8_t next_packet_counter(uint8_t current)
    average_of_two(3, 4) == 3.5, а не 3. */
 double average_of_two(int a, int b)
 {
-    /* TODO */
     return ((double)a + b) / 2;
 }
 
@@ -38,16 +34,13 @@ double average_of_two(int a, int b)
    Підказка: рахуй суму в типі, де вона точно влізе (int), і порівнюй з UINT8_MAX. */
 bool will_overflow_u8(uint8_t a, uint8_t b)
 {
-    /* TODO */
     return (int)a + b > UINT8_MAX;
-    // return a > UINT8_MAX - b;
 }
 
 /* Вправа 4 (★★): перетворити сире значення 12-бітного АЦП (0..4095) у вольти (0..3.3 В).
    Формула: volts = raw * 3.3 / 4095. Обережно: raw * 3 / 4095 у цілих числах дасть 0! */
 double adc_to_volts(uint16_t raw)
 {
-    /* TODO */
     return raw * 3.3 / 4095;
 }
 
@@ -56,7 +49,6 @@ double adc_to_volts(uint16_t raw)
    бо 0.29 * 100 у double = 28.999999... Використай lround з <math.h>. */
 int32_t meters_to_cm(double meters)
 {
-    /* TODO */
     return (int32_t)lround(meters * 100.0);
 }
 
@@ -64,7 +56,6 @@ int32_t meters_to_cm(double meters)
    Використай sizeof, а не "магічне" число 2. */
 size_t u16_array_bytes(size_t count)
 {
-    /* TODO */
     return count * sizeof(uint16_t);
 }
 
@@ -72,7 +63,6 @@ size_t u16_array_bytes(size_t count)
    переводиться в градуси: -125 -> -12.5. */
 float tenths_to_celsius(int16_t tenths)
 {
-    /* TODO */
     return (float)tenths / 10.0f;
 }
 
