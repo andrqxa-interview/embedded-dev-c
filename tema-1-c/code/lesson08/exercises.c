@@ -21,11 +21,9 @@ int index_of_max(const int values[], size_t count) {
     if(count == 0) {
         return -1;
     }
-    // int max = values[0];
     size_t idx = 0;
     for(size_t i = 1; i < count; i++) {
         if(values[i] > values[idx]) {
-            // max = values[i];
             idx = i;
         }
     }
@@ -60,14 +58,6 @@ size_t filter_range(const int in[], size_t count, int low, int high, int out[]) 
    Інші символи не змінювати. Підказка: 'a' - 'A' == 32, символи можна порівнювати: c >= 'a'.
    Рядок закінчується символом '\0'. */
 void to_upper_ascii(char *text) {
-    // int i = 0;
-    // while (text[i] != '\0') {
-    //     char curr = text[i];
-    //     if (curr >= 'a' && curr <= 'z') {
-    //         text[i] = curr - 32;
-    //     }
-    //     i++;
-    // }
     while (*text != '\0') {
         if (*text >= 'a' && *text <= 'z') {
             *text -= 'a' - 'A';
