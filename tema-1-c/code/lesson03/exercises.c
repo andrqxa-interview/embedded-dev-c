@@ -19,23 +19,18 @@ static void check(bool ok, const char *name)
 /* Вправа 1 (★): поверни рядок "Система готова" (точно так, без крапки). */
 const char *ready_message(void)
 {
-    /* TODO */
     return "Система готова";
 }
 
 /* Вправа 2 (★): перевести хвилини в секунди. */
 int minutes_to_seconds(int minutes)
 {
-    /* TODO */
-    // (void)minutes;
     return minutes * 60;
 }
 
 /* Вправа 3 (★): скільки відсотків заряду залишилось, якщо витрачено used відсотків. */
 int battery_left(int used)
 {
-    /* TODO */
-    // (void)used;
     return 100 - used;
 }
 
@@ -51,14 +46,12 @@ int battery_left(int used)
 /* Вправа 4 (★★): у якому рядку помилка? Поверни номер рядка. */
 int error_line(void)
 {
-    /* TODO */
     return 5;
 }
 
 /* Вправа 5 (★★): у якій позиції (колонці) рядка помилка? Поверни номер колонки. */
 int error_column(void)
 {
-    /* TODO */
     return 29;
 }
 
@@ -66,7 +59,6 @@ int error_column(void)
    наприклад return 'x'; */
 char missing_symbol(void)
 {
-    /* TODO */
     return ';';
 }
 
@@ -81,7 +73,6 @@ char missing_symbol(void)
    ціле число battery? Поверни його як рядок, наприклад return "%x"; */
 const char *format_for_int(void)
 {
-    /* TODO */
     return "%d";
 }
 
