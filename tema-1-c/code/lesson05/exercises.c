@@ -21,7 +21,6 @@ static void check(bool ok, const char *name)
    Значення поза 0..100 (помилка датчика) -> "INVALID". */
 const char *battery_status(int percent)
 {
-    /* TODO */
     if (percent < 0 || percent > 100) {
         return "INVALID";
     }
@@ -38,11 +37,7 @@ const char *battery_status(int percent)
    заряд щонайменше 30%, є GPS fix, мотори заармлені (armed == true). */
 bool can_take_off(int battery, bool gps_fix, bool armed)
 {
-    /* TODO */
-    if (battery > 29 && gps_fix && armed) {
-        return true;
-    }
-    return false;
+    return battery >= 30 && gps_fix && armed;
 }
 
 /* Вправа 3 (★★): назва режиму за символом команди (через switch).
@@ -51,7 +46,6 @@ bool can_take_off(int battery, bool gps_fix, bool armed)
    Підказка: кілька case можуть іти підряд перед одним блоком коду. */
 const char *mode_name(char command)
 {
-    /* TODO */
     switch (command) {
         case 'S':
         case 's': return "STABILIZE";
@@ -68,7 +62,6 @@ const char *mode_name(char command)
 /* Вправа 4 (★★): чи висота в дозволеному коридорі: від min_alt до max_alt ВКЛЮЧНО. */
 bool in_corridor(double altitude, double min_alt, double max_alt)
 {
-    /* TODO */
     return altitude >= min_alt && altitude <= max_alt;
 }
 
